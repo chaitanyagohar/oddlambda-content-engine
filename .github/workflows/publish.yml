@@ -1,0 +1,75 @@
+name: Publish package
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "Package folder, e.g. packages/2026-10-26-crew-commune"
+        required: true
+      only:
+        description: "Optional: comma-separated item ids (ig-reel,fb-reel,ig-carousel,fb-photos,ig-stories,fb-stories)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run (print the plan, post nothing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency: publish
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { lfs: false }
+
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+
+      - run: pip install requests
+
+      - name: Check the package is approved
+        run: |
+          python - <<'EOF'
+          import json, sys
+          m = json.load(open("${{ inputs.package }}/manifest.json"))
+          if not m.get("approved"):
+              sys.exit("Package is not approved. Approve it first (python -m engine approve …).")
+          print("Approved by", m.get("approved_by"), "at", m.get("approved_at"))
+          EOF
+
+      - name: Host media publicly on Vercel
+        id: host
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: |
+          url=$(npx --yes vercel@latest deploy "${{ inputs.package }}" --prod --yes --token "$VERCEL_TOKEN")
+          echo "Deployed: $url"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Publish to Instagram and Facebook
+        env:
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          MEDIA_BASE_URL: ${{ steps.host.outputs.url }}
+        run: |
+          args="--yes"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then args="--dry-run"; fi
+          if [ -n "${{ inputs.only }}" ]; then args="$args --only ${{ inputs.only }}"; fi
+          python -m engine publish "${{ inputs.package }}" $args | tee publish.log
+
+      - name: Save the publish log
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "oddlambda-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add "${{ inputs.package }}/manifest.json"
+          git commit -m "Publish log: ${{ inputs.package }}" || echo "nothing to commit"
+          git push

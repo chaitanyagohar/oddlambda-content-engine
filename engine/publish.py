@@ -1,0 +1,183 @@
+"""Publish an approved package to Instagram and Facebook through the Meta Graph API.
+
+Required environment (see docs/META_SETUP.md):
+  META_PAGE_ID        Facebook Page ID
+  META_PAGE_TOKEN     long-lived Page access token (pages_manage_posts, pages_read_engagement, pages_show_list,
+                      instagram_basic, instagram_content_publish)
+  META_IG_USER_ID     Instagram professional account ID linked to the Page
+  MEDIA_BASE_URL      public https URL where this package folder is hosted (Instagram fetches media by URL)
+Optional:
+  META_GRAPH_VERSION  default v26.0
+
+Facebook Reels are uploaded directly from disk (no hosting needed). Instagram requires public URLs (JPEG for images).
+Nothing is posted unless the manifest is approved (`approve`) and --yes is passed; --dry-run prints the plan.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import os
+import time
+from pathlib import Path
+
+import requests
+
+from .util import load, save
+
+V = os.environ.get("META_GRAPH_VERSION", "v26.0")
+G = f"https://graph.facebook.com/{V}"
+
+
+class Meta:
+    def __init__(self, dry=False):
+        self.page = os.environ.get("META_PAGE_ID", "")
+        self.token = os.environ.get("META_PAGE_TOKEN", "")
+        self.ig = os.environ.get("META_IG_USER_ID", "")
+        self.base = os.environ.get("MEDIA_BASE_URL", "").rstrip("/")
+        self.dry = dry
+        self.log: list[str] = []
+
+    def need(self, *keys):
+        miss = [k for k in keys if not getattr(self, k)]
+        if miss and not self.dry:
+            raise SystemExit("Missing env: " + ", ".join({"page": "META_PAGE_ID", "token": "META_PAGE_TOKEN", "ig": "META_IG_USER_ID", "base": "MEDIA_BASE_URL"}[k] for k in miss))
+
+    def call(self, method, path, **params):
+        if self.dry:
+            self.log.append(f"DRY {method} {path} {sorted(k for k in params if k != 'access_token')}")
+            return {"id": "dry-run", "video_id": "dry-run", "success": True}
+        params["access_token"] = self.token
+        url = path if path.startswith("http") else f"{G}/{path.lstrip('/')}"
+        for attempt in range(4):
+            r = requests.request(method, url, data=params if method == "POST" else None, params=params if method == "GET" else None, timeout=120)
+            if r.status_code < 500 and r.status_code != 429:
+                break
+            time.sleep(5 * (attempt + 1))
+        j = r.json() if r.content else {}
+        if r.status_code >= 400 or "error" in j:
+            raise RuntimeError(f"{method} {path} failed: {j.get('error', j)}")
+        return j
+
+    def url(self, rel):
+        return f"{self.base}/{rel}"
+
+    # ---------- Instagram ----------
+    def ig_wait(self, cid, timeout=600):
+        if self.dry: return
+        t0 = time.time()
+        while time.time() - t0 < timeout:
+            s = self.call("GET", cid, fields="status_code,status").get("status_code")
+            if s == "FINISHED": return
+            if s in ("ERROR", "EXPIRED"): raise RuntimeError(f"Instagram container {cid} {s}")
+            time.sleep(10)
+        raise TimeoutError(f"Instagram container {cid} not ready")
+
+    def ig_publish(self, cid):
+        return self.call("POST", f"{self.ig}/media_publish", creation_id=cid)
+
+    def ig_reel(self, it):
+        p = {"media_type": "REELS", "video_url": self.url(it["video"]), "caption": it.get("caption", ""), "share_to_feed": "true" if it.get("share_to_feed", True) else "false"}
+        if it.get("cover"): p["cover_url"] = self.url(it["cover"])
+        if it.get("collaborators"): p["collaborators"] = ",".join(it["collaborators"])
+        cid = self.call("POST", f"{self.ig}/media", **p)["id"]; self.ig_wait(cid); return self.ig_publish(cid)
+
+    def ig_carousel(self, it):
+        kids = []
+        for i, im in enumerate(it["images"][:20]):
+            p = {"image_url": self.url(im), "is_carousel_item": "true"}
+            alt = (it.get("alt_texts") or [""] * 99)[i]
+            if alt: p["alt_text"] = alt
+            kids.append(self.call("POST", f"{self.ig}/media", **p)["id"])
+        for k in kids: self.ig_wait(k, 300)
+        cid = self.call("POST", f"{self.ig}/media", media_type="CAROUSEL", children=",".join(kids), caption=it.get("caption", ""))["id"]
+        self.ig_wait(cid); return self.ig_publish(cid)
+
+    def ig_stories(self, it):
+        out = []
+        for m in it["media"]:
+            key = "video_url" if m["type"] == "video" else "image_url"
+            cid = self.call("POST", f"{self.ig}/media", media_type="STORIES", **{key: self.url(m["file"])})["id"]
+            self.ig_wait(cid); out.append(self.ig_publish(cid))
+        return out
+
+    # ---------- Facebook ----------
+    def fb_upload_video(self, endpoint, file: Path, **finish):
+        start = self.call("POST", f"{self.page}/{endpoint}", upload_phase="start")
+        vid = start.get("video_id")
+        if not self.dry:
+            size = file.stat().st_size
+            r = requests.post(start.get("upload_url") or f"https://rupload.facebook.com/video-upload/{V}/{vid}",
+                              headers={"Authorization": f"OAuth {self.token}", "offset": "0", "file_size": str(size)}, data=file.read_bytes(), timeout=600)
+            if r.status_code >= 400: raise RuntimeError(f"Upload failed: {r.text}")
+        res = self.call("POST", f"{self.page}/{endpoint}", upload_phase="finish", video_id=vid, **finish)
+        return {"video_id": vid, **res}
+
+    def fb_reel(self, it, pkg: Path):
+        fin = {"video_state": "PUBLISHED", "description": it.get("description", "")}
+        if it.get("schedule"):
+            fin["video_state"] = "SCHEDULED"; fin["scheduled_publish_time"] = str(int(dt.datetime.fromisoformat(it["schedule"]).timestamp()))
+        return self.fb_upload_video("video_reels", pkg / it["video"], **fin)
+
+    def fb_photos(self, it, pkg: Path):
+        ids = []
+        for im in it["images"]:
+            if self.base: r = self.call("POST", f"{self.page}/photos", url=self.url(im), published="false")
+            else: r = self._fb_photo_file(pkg / im)
+            ids.append(r["id"])
+        attached = {f"attached_media[{i}]": f'{{"media_fbid":"{x}"}}' for i, x in enumerate(ids)}
+        return self.call("POST", f"{self.page}/feed", message=it.get("message", ""), **attached)
+
+    def _fb_photo_file(self, f: Path):
+        if self.dry: return {"id": "dry-run"}
+        r = requests.post(f"{G}/{self.page}/photos", data={"published": "false", "access_token": self.token}, files={"source": f.open("rb")}, timeout=300)
+        j = r.json()
+        if "error" in j: raise RuntimeError(j["error"])
+        return j
+
+    def fb_stories(self, it, pkg: Path):
+        out = []
+        for m in it["media"]:
+            if m["type"] == "video":
+                out.append(self.fb_upload_video("video_stories", pkg / m["file"]))
+            else:
+                ph = self.call("POST", f"{self.page}/photos", url=self.url(m["file"]), published="false") if self.base else self._fb_photo_file(pkg / m["file"])
+                out.append(self.call("POST", f"{self.page}/photo_stories", photo_id=ph["id"]))
+        return out
+
+
+def approve(pkg: Path, who="owner"):
+    m = load(pkg / "manifest.json"); m["approved"] = True; m["approved_by"] = who; m["approved_at"] = dt.datetime.now().isoformat(timespec="seconds")
+    save(pkg / "manifest.json", m)
+    from .package import review_html
+    content = {}
+    (pkg / "index.html").write_text(review_html(m, content))
+    return m
+
+
+def publish(pkg: Path, only: list[str] | None = None, dry=False, yes=False) -> dict:
+    m = load(pkg / "manifest.json")
+    if not m.get("approved") and not dry:
+        raise SystemExit("Package is not approved. Review it, then run `approve` first.")
+    if not yes and not dry:
+        raise SystemExit("Refusing to post without --yes (use --dry-run to preview).")
+    api = Meta(dry=dry)
+    results = m.setdefault("published", {})
+    for it in m["items"]:
+        if only and it["id"] not in only: continue
+        if results.get(it["id"], {}).get("ok"): continue      # idempotent: never double-post
+        try:
+            if it["platform"] == "instagram":
+                api.need("token", "ig", "base")
+                r = {"reel": api.ig_reel, "carousel": api.ig_carousel, "stories": api.ig_stories}[it["kind"]](it)
+            else:
+                api.need("token", "page")
+                r = {"reel": api.fb_reel, "photos": api.fb_photos, "stories": api.fb_stories}[it["kind"]](it, pkg)
+            results[it["id"]] = {"ok": not dry, "dry": dry, "result": r, "at": dt.datetime.now().isoformat(timespec="seconds")}
+        except Exception as ex:  # keep going; report per item
+            results[it["id"]] = {"ok": False, "error": str(ex)}
+    if not dry: save(pkg / "manifest.json", m)
+    return {"results": results, "log": api.log}
+
+
+def limits():
+    api = Meta(); api.need("token", "ig")
+    return api.call("GET", f"{api.ig}/content_publishing_limit", fields="config,quota_usage")

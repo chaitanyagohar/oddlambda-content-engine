@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+projects/*/build/
+*.raw.wav
+.DS_Store
+.vercel

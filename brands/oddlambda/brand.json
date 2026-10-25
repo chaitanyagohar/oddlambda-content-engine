@@ -1,0 +1,28 @@
+{
+  "name": "OddLambda",
+  "tagline": "Making your business impossible to ignore",
+  "website": "oddlambda.com",
+  "handles": { "instagram": "", "facebook": "" },
+  "colors": { "ink": "#222222", "paper": "#F4F3EF" },
+  "voice": [
+    "Confident and concrete. Show the work, not adjectives.",
+    "Short lines. One idea per scene.",
+    "Credit the client by name and tag them; never invent results, numbers or quotes."
+  ],
+  "hashtags": ["#OddLambda", "#WebDesign", "#WebDevelopment", "#WebsiteDesign", "#UIUX", "#MotionDesign", "#CaseStudy", "#DigitalAgency", "#CreativeAgency", "#MadeInIndia"],
+  "cta": { "dm": "DM us \"WEBSITE\"", "url": "oddlambda.com" },
+  "assets": {
+    "name": "OddLambda",
+    "mark": "@brand/mark.png",
+    "markLight": "@brand/mark-light.png",
+    "word": "@brand/word-dark.png",
+    "wordLight": "@brand/word-light.png",
+    "tag": "@brand/tag-dark.png",
+    "tagLight": "@brand/tag-light.png"
+  },
+  "defaults": {
+    "fps": 30,
+    "bpm": 120,
+    "hud": { "label": "OddLambda / Work", "counter": true, "progress": true }
+  }
+}

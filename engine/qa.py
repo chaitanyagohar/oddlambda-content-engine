@@ -1,0 +1,97 @@
+"""Automatic quality gate. Nothing ships with errors; warnings must be read and either fixed or justified."""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+from . import ledger
+from .music import loudness
+from .render import render_stills, prepare, info_of
+from .util import load, probe, save
+
+LIMITS = {
+    "reel": (3, 90),     # Facebook Reels API 3-90 s (Instagram allows longer; 90 keeps both happy)
+    "story": (1, 60),
+}
+
+
+def _words(s: dict) -> int:
+    txt = " ".join(str(x) for k in ("lines", "body", "small", "chip", "kicker", "items", "words") for x in (s.get(k) if isinstance(s.get(k), list) else [s.get(k) or ""]) if not isinstance(x, dict))
+    return len(re.findall(r"[\w’']+", txt))
+
+
+def contact_sheet(files: list[Path], out: Path, cols=10, tw=270, labels=None):
+    ims = [Image.open(f) for f in files if Path(f).exists()]
+    if not ims:
+        return
+    th = int(tw * ims[0].height / ims[0].width)
+    rows = (len(ims) + cols - 1) // cols
+    sh = Image.new("RGB", (cols * (tw + 6), rows * (th + 26)), "#777"); d = ImageDraw.Draw(sh)
+    for i, im in enumerate(ims):
+        x, y = (i % cols) * (tw + 6), (i // cols) * (th + 26)
+        sh.paste(im.resize((tw, th)), (x, y + 20)); d.text((x + 4, y + 4), (labels or [str(j + 1) for j in range(len(ims))])[i], fill="white")
+    out.parent.mkdir(parents=True, exist_ok=True); sh.save(out, quality=82)
+
+
+def check_storyboard(pdir: Path, file="reel.json", kind="reel") -> dict:
+    import asyncio
+    sb_raw = load(pdir / file)
+    sb, bdir = prepare(pdir, sb_raw)
+    info = asyncio.run(info_of(pdir, sb, bdir))
+    qa_dir = pdir / "build" / "qa" / Path(file).stem
+    settle = [qa_dir / f"s{i + 1:02d}.jpg" for i in range(len(info["times"]))]
+    mids = [qa_dir / f"t{i + 1:02d}.jpg" for i in range(1, len(info["times"]))]
+    _, issues = render_stills(pdir, sb_raw, list(info["settle"]) + [t + 0.08 for t in info["times"][1:]], settle + mids, audit=True)
+    contact_sheet(settle, qa_dir / "sheet-settle.jpg", labels=[f"{i + 1} {s['type']}" for i, s in enumerate(sb["scenes"])])
+    contact_sheet(mids, qa_dir / "sheet-transitions.jpg", labels=[f"→{i + 2} {s.get('in', 'cut')}" for i, s in enumerate(sb["scenes"][1:])])
+    errors = [f"Scene {x['scene']}: {x['issue']} “{x['text']}”" for x in issues]
+    warns = []
+    for i, s in enumerate(sb["scenes"]):
+        d = info["durs"][i]; w = _words(s)
+        if s["type"] not in ("montage", "outro", "logoReveal") and w > (d - 0.4) * 5.5:
+            warns.append(f"Scene {i + 1} ({s['type']}): {w} words in {d:.1f}s is hard to read. Cut copy or add beats.")
+        if i > 0 and info["durs"][i] < 1.5:
+            warns.append(f"Scene {i + 1} is only {d:.1f}s long.")
+    lo, hi = LIMITS.get(kind, (1, 600))
+    if not lo <= info["total"] <= hi:
+        errors.append(f"Duration {info['total']:.1f}s is outside {lo}-{hi}s for {kind}.")
+    if kind == "reel":
+        if info["durs"][0] > 3.6:
+            warns.append("Hook scene is longer than 3.5 s. The first scene should land the hook fast.")
+        types = [s["type"] for s in sb["scenes"]]
+        if len(set(types)) < min(8, len(types) * 0.5):
+            warns.append("Low scene variety. Use more scene types or a custom scene.")
+        trans = [s.get("in", "cut") for s in sb["scenes"][1:]]
+        for j in range(1, len(trans)):
+            if trans[j] == trans[j - 1]:
+                warns.append(f"Scenes {j + 1} and {j + 2} use the same transition back to back ({trans[j]}).")
+    project = load(pdir / "project.json")
+    nov = ledger.novelty(project.get("brand", "oddlambda"), sb) if kind == "reel" else {"warnings": []}
+    rep = {"file": file, "total": info["total"], "scenes": len(info["times"]), "errors": errors, "warnings": warns + nov["warnings"],
+           "new_techniques": nov.get("new_techniques", []), "sheets": [str(qa_dir / "sheet-settle.jpg"), str(qa_dir / "sheet-transitions.jpg")]}
+    save(qa_dir / "report.json", rep)
+    return rep
+
+
+def check_video(path: Path, kind="reel") -> dict:
+    pr = probe(path); errs, warns = [], []
+    v = next((s for s in pr["streams"] if s["codec_type"] == "video"), {})
+    a = next((s for s in pr["streams"] if s["codec_type"] == "audio"), None)
+    dur = float(pr["format"]["duration"])
+    if (v.get("width"), v.get("height")) != (1080, 1920): errs.append(f"Video is {v.get('width')}x{v.get('height')}, expected 1080x1920.")
+    if v.get("codec_name") != "h264": errs.append("Video codec must be H.264.")
+    fps = eval(v.get("r_frame_rate", "30/1"))
+    if not 23.9 <= fps <= 60: errs.append(f"Frame rate {fps} outside 24-60.")
+    lo, hi = LIMITS.get(kind, (1, 600))
+    if not lo <= dur <= hi: errs.append(f"Duration {dur:.1f}s outside {lo}-{hi}s.")
+    if a:
+        if a.get("sample_rate") != "48000": warns.append("Audio should be 48 kHz.")
+        ld = loudness(path)
+        if ld.get("lufs") is not None and not -16.5 <= ld["lufs"] <= -11.5: warns.append(f"Loudness {ld['lufs']} LUFS, target -14.")
+    else:
+        ld = {}
+        if kind == "reel": warns.append("No audio track.")
+    size_mb = int(pr["format"]["size"]) / 1e6
+    return {"file": str(path), "duration": dur, "fps": fps, "size_mb": round(size_mb, 1), "loudness": ld, "errors": errs, "warnings": warns}

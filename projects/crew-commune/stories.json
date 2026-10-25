@@ -1,0 +1,112 @@
+{
+  "base": {
+    "size": [
+      1080,
+      1920
+    ],
+    "bpm": 124,
+    "safe": {
+      "t": 25,
+      "b": 34,
+      "x": 8
+    },
+    "hud": false
+  },
+  "items": [
+    {
+      "name": "story-1",
+      "music": {
+        "preset": "house",
+        "seed": 11,
+        "key": "F"
+      },
+      "scenes": [
+        {
+          "type": "hook",
+          "beats": 5,
+          "bg": "ink",
+          "fx": "grid",
+          "kicker": "New work",
+          "lines": [
+            "Crew",
+            "*Commune.*"
+          ],
+          "size": 26,
+          "textFx": "chars"
+        },
+        {
+          "type": "phone",
+          "beats": 9,
+          "bg": "accent2",
+          "in": "circle",
+          "drop": true,
+          "image": "captures/mf-home.jpg",
+          "lines": [
+            "A sports site",
+            "that moves."
+          ],
+          "size": 14,
+          "scroll": 0.06
+        }
+      ]
+    },
+    {
+      "name": "story-2",
+      "music": {
+        "preset": "house",
+        "seed": 12,
+        "key": "F"
+      },
+      "scenes": [
+        {
+          "type": "bigNumber",
+          "beats": 7,
+          "bg": "ink",
+          "fx": "grid",
+          "drop": true,
+          "chip": "Lighthouse SEO",
+          "value": 100,
+          "lines": [
+            "Built to",
+            "*be found.*"
+          ]
+        },
+        {
+          "type": "checklist",
+          "beats": 7,
+          "bg": "accent",
+          "in": "blinds",
+          "icon": "bolt",
+          "lines": [
+            "Light. Fast.",
+            "Secure."
+          ],
+          "items": [
+            "~50 KB of JavaScript",
+            "Strict security headers",
+            "Tested 360–1920px"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "story-3",
+      "still": true,
+      "scenes": [
+        {
+          "type": "cta",
+          "bg": "paper",
+          "fx": "grid",
+          "lines": [
+            "Want one",
+            "like *this?*"
+          ],
+          "size": 22,
+          "body": "Tap the link or DM us “WEBSITE”.",
+          "valign": "center",
+          "button": "oddlambda.com ↗"
+        }
+      ]
+    }
+  ]
+}
