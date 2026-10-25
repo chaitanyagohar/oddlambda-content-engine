@@ -1,0 +1,151 @@
+{
+  "base": {
+    "size": [
+      1080,
+      1350
+    ],
+    "hud": {
+      "label": "OddLambda / Blissfull Vastu",
+      "counter": false,
+      "progress": false
+    }
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "bg": "paper",
+      "fx": "rings",
+      "kicker": "Case study · Swipe →",
+      "lines": [
+        "Can a website",
+        "have good ^vastu?^"
+      ],
+      "size": 14,
+      "chip": "× Blissfull Vastu · Delhi NCR",
+      "image": "captures/m-home-0.jpg",
+      "device": "phone",
+      "tilt": 7,
+      "alt": "Cover: Can a website have good vastu? The Blissfull Vastu home page on a phone."
+    },
+    {
+      "type": "custom",
+      "beats": 8,
+      "bg": "ink",
+      "lines": [
+        "Nine zones.",
+        "^One centre.^"
+      ],
+      "size": 15,
+      "small": "The Lo Shu square: every row, column and diagonal adds up to fifteen.",
+      "css": ".ls{position:absolute;left:50%;top:50%;width:min(100%,64rem);aspect-ratio:1;transform:translate(-50%,-50%)}.ls .ln2{position:absolute;background:var(--fg);opacity:.85}.ls .h{left:0;right:0;height:.3rem;transform-origin:left}.ls .v{top:0;bottom:0;width:.3rem;transform-origin:top}.ls .cell{position:absolute;width:33.333%;height:33.333%;display:grid;place-items:center;font-family:Marcellus;font-size:15rem;color:var(--fg);line-height:1}.ls .ctr{position:absolute;left:33.333%;top:33.333%;width:33.333%;height:33.333%;background:#C29A6C}.ls .cell.c5{color:#351C0C}",
+      "html": "<div class='ls'><i class='ctr'></i><i class='ln2 h' style='top:0'></i><i class='ln2 h' style='top:33.333%'></i><i class='ln2 h' style='top:66.666%'></i><i class='ln2 h' style='bottom:0'></i><i class='ln2 v' style='left:0'></i><i class='ln2 v' style='left:33.333%'></i><i class='ln2 v' style='left:66.666%'></i><i class='ln2 v' style='right:0'></i><b class='cell' data-n='4' style='left:0;top:0'>4</b><b class='cell' data-n='9' style='left:33.333%;top:0'>9</b><b class='cell' data-n='2' style='left:66.666%;top:0'>2</b><b class='cell' data-n='3' style='left:0;top:33.333%'>3</b><b class='cell c5' data-n='5' style='left:33.333%;top:33.333%'>5</b><b class='cell' data-n='7' style='left:66.666%;top:33.333%'>7</b><b class='cell' data-n='8' style='left:0;top:66.666%'>8</b><b class='cell' data-n='1' style='left:33.333%;top:66.666%'>1</b><b class='cell' data-n='6' style='left:66.666%;top:66.666%'>6</b></div>",
+      "js": "const q=s=>[...el.querySelectorAll(s)]; tl.from(q('.ls .h'),{scaleX:0,duration:.7,stagger:.08,ease:'expo.inOut'},t+.3); tl.from(q('.ls .v'),{scaleY:0,duration:.7,stagger:.08,ease:'expo.inOut'},t+.45); tl.from(el.querySelector('.ctr'),{scale:0,duration:.7,ease:'expo.out'},t+.6); for(let n=1;n<=9;n++){ tl.from(el.querySelector(`.cell[data-n='${n}']`),{opacity:0,scale:.3,duration:.45,ease:'back.out(2)'},t+.9+(n-1)*.26); }",
+      "alt": "The Lo Shu square: 4 9 2, 3 5 7, 8 1 6, with five at the centre."
+    },
+    {
+      "type": "browser",
+      "bg": "ink",
+      "fx": "grid",
+      "image": "captures/d-home-0.jpg",
+      "url": "blissfull vastu · opening",
+      "titlePos": "bottom",
+      "chip": "Chapter 1 · Opening",
+      "lines": [
+        "Space has",
+        "a ^language.^"
+      ],
+      "size": 12,
+      "alt": "Desktop home page: Space has a language, over a 3D bronze tile and a Vastu compass."
+    },
+    {
+      "type": "split",
+      "bg": "paper",
+      "device": "browser",
+      "image": "captures/d-home-5.jpg",
+      "url": "blissfull vastu · vastu",
+      "chip": "Chapter 3 · Vastu",
+      "lines": [
+        "Every room",
+        "^faces somewhere.^"
+      ],
+      "size": 12,
+      "small": "The nine Vastu zones in 3D, with directions and elements.",
+      "alt": "The nine-zone Vastu grid in 3D with Vayu, Jal, Akash, Prithvi and Agni zones."
+    },
+    {
+      "type": "phoneCard",
+      "bg": "accent2",
+      "image": "captures/m-home-6.jpg",
+      "lines": [
+        "Your numbers,",
+        "^built live.^"
+      ],
+      "size": 12,
+      "small": "Calculated on your device. Nothing is sent or stored.",
+      "card": {
+        "label": "Your date of birth",
+        "typed": "14 · 08 · 1992",
+        "button": "Build my grid →"
+      },
+      "alt": "Numerology chapter on a phone with a date-of-birth field that builds a Lo Shu grid."
+    },
+    {
+      "type": "browser",
+      "bg": "#000000",
+      "tone": "dark",
+      "image": "captures/d-home-8.jpg",
+      "url": "blissfull vastu · navagraha",
+      "titlePos": "top",
+      "chip": "Chapter 5 · Navagraha",
+      "lines": [
+        "Nine numbers.",
+        "^Nine grahas.^"
+      ],
+      "size": 12,
+      "small": "Placed in the real sky, for today's date.",
+      "alt": "Navagraha chapter: the nine grahas orbiting in 3D on black."
+    },
+    {
+      "type": "split",
+      "bg": "paper",
+      "image": "assets/Anshikaa.jpeg",
+      "kicker": "About",
+      "lines": [
+        "Anshikaa ^Purii^"
+      ],
+      "size": 12,
+      "small": "Vastu & numerology · Hindi & English · Delhi NCR",
+      "alt": "Portrait of Anshikaa Purii in a red outfit."
+    },
+    {
+      "type": "checklist",
+      "bg": "accent2",
+      "icon": "shield",
+      "lines": [
+        "Private",
+        "^by design.^"
+      ],
+      "size": 14,
+      "items": [
+        "Birth dates stay in the browser",
+        "No third-party scripts",
+        "Strict security headers"
+      ],
+      "alt": "Private by design: birth dates stay in the browser, no third-party scripts, strict security headers."
+    },
+    {
+      "type": "cta",
+      "bg": "#000000",
+      "tone": "dark",
+      "fx": "rings",
+      "lines": [
+        "Your brand",
+        "deserves its",
+        "^own world.^"
+      ],
+      "size": 16,
+      "body": "DM us “WEBSITE” · oddlambda.com",
+      "alt": "Your brand deserves its own world. DM us WEBSITE."
+    }
+  ]
+}

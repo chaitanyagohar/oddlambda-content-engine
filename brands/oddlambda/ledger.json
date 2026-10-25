@@ -1,0 +1,67 @@
+[
+  {
+    "project": "Crew Commune",
+    "package": "2026-10-25-crew-commune",
+    "fingerprint": {
+      "hook": "We built a website that moves.",
+      "types": [
+        "hook",
+        "collab",
+        "statement",
+        "browser",
+        "phone",
+        "rows",
+        "fill",
+        "phone",
+        "lineDraw",
+        "grid",
+        "phoneCard",
+        "devices",
+        "chips",
+        "stats",
+        "checklist",
+        "search",
+        "browser",
+        "montage",
+        "cta",
+        "outro"
+      ],
+      "transitions": [
+        "blinds",
+        "circle",
+        "cut",
+        "diag",
+        "push",
+        "wipeLeft",
+        "wipeUp",
+        "zoom"
+      ],
+      "textFx": [
+        "rise",
+        "stamp"
+      ],
+      "music": {
+        "preset": "drive",
+        "seed": 7,
+        "key": "A"
+      },
+      "display": "archivo-cond",
+      "duration_beats": 134,
+      "techniques": [
+        "engine v1 baseline"
+      ]
+    },
+    "scores": {
+      "hook": 8,
+      "story": 8,
+      "craft": 8,
+      "brand": 9,
+      "truth": 10,
+      "novelty": 8,
+      "platform": 9
+    },
+    "feedback": "Owner loved the original Crew Commune reel; engine test package, not yet posted",
+    "published": {},
+    "date": "2026-10-25"
+  }
+]

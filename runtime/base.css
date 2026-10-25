@@ -4,6 +4,7 @@
 @font-face{font-family:"Space";src:url(fonts/space-grotesk.woff2) format("woff2");font-weight:300 700}
 @font-face{font-family:"Serif";src:url(fonts/instrument-serif.woff2) format("woff2");font-weight:400}
 @font-face{font-family:"Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"Marcellus";src:url(fonts/marcellus.woff2) format("woff2");font-weight:400}
 @font-face{font-family:"Anton";src:url(fonts/anton.woff2) format("woff2");font-weight:400}
 @font-face{font-family:"Geist";src:url(fonts/geist.woff2) format("woff2");font-weight:100 900}
 @font-face{font-family:"Mono";src:url(fonts/geist-mono.woff2) format("woff2");font-weight:100 900}

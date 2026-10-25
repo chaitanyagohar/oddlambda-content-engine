@@ -160,6 +160,17 @@ def capture(url: str, pdir: Path, pages: list[str] | None = None, limit=8, cfg: 
         return index, content
 
     index, content = asyncio.run(main())
+    # Stack each page's mobile viewport frames into one tall strip (ms-<page>.jpg). Full-page screenshots of
+    # 3D / fixed-canvas sites come out blank; the stack is what phone-scroll scenes should use there.
+    for page in sorted({x["page"] for x in index if x["device"] == "m"}):
+        frames = [out / x["file"] for x in index if x["device"] == "m" and x["page"] == page]
+        ims = [Image.open(f).convert("RGB") for f in frames]
+        ims = [im.resize((600, int(im.height * 600 / im.width))) for im in ims]
+        st = Image.new("RGB", (600, sum(i.height for i in ims)), "white"); y = 0
+        for im in ims: st.paste(im, (0, y)); y += im.height
+        if st.height > 30000: st = st.crop((0, 0, 600, 30000))
+        st.save(out / f"ms-{page}.jpg", quality=84)
+        index.append({"file": f"ms-{page}.jpg", "page": page, "device": "ms"})
     save(out / "index.json", index)
     save(out / "content.json", content)
     sheet(out, [x["file"] for x in index if x["device"] == "d"], "sheet-desktop.jpg", 7, 300)

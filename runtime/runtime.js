@@ -30,6 +30,7 @@
     "bricolage": { f: '"Bricolage"', w: 800, s: "88%", c: "none", lh: 0.9, ls: "-0.045em" },
     "space": { f: '"Space"', w: 700, s: "100%", c: "none", lh: 0.92, ls: "-0.05em" },
     "serif": { f: '"Serif"', w: 400, s: "100%", c: "none", lh: 0.92, ls: "-0.015em" },
+    "marcellus": { f: '"Marcellus"', w: 400, s: "100%", c: "none", lh: 0.98, ls: "-0.02em" },
     "geist": { f: '"Geist"', w: 800, s: "100%", c: "none", lh: 0.92, ls: "-0.05em" },
   };
 
@@ -210,7 +211,7 @@
     $$("img", stage).forEach((im) => urls.add(im.src));
     $$("[data-bg]", stage).forEach((d) => urls.add(d.dataset.bg));
     await Promise.all([...urls].filter(Boolean).map((u) => new Promise((res) => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = u; if (im.decode) im.decode().then(res, res); })));
-    await Promise.all(['"Archivo"', '"Mono"', '"Serif"', '"Anton"', '"Bricolage"', '"Space"', '"Geist"'].map((f) => document.fonts.load(`700 40px ${f}`).catch(() => 0)));
+    await Promise.all(['"Archivo"', '"Mono"', '"Serif"', '"Marcellus"', '"Anton"', '"Bricolage"', '"Space"', '"Geist"'].map((f) => document.fonts.load(`700 40px ${f}`).catch(() => 0)));
     await document.fonts.load('italic 400 40px "Serif"').catch(() => 0);
     await document.fonts.ready;
 
@@ -261,6 +262,7 @@
     const out = []; const W = R.W, H = R.H; const m = 6;
     $$(".disp .ln, .body, .chip, .pill, .small, .kicker", sc).forEach((el) => {
       const r = el.getBoundingClientRect(); if (!r.width) return;
+      for (let a = el; a && a !== sc; a = a.parentElement) { const st = getComputedStyle(a); if (+st.opacity === 0 || st.visibility === 'hidden') return; }
       const cs = getComputedStyle(el);
       if (r.left < m || r.right > W - m || r.top < m || r.bottom > H - m) out.push({ scene: i + 1, issue: "outside-canvas", text: el.textContent.trim().slice(0, 40) });
       if (el.classList.contains("ln") && el.scrollWidth > el.clientWidth + 2 && cs.overflow === "hidden") out.push({ scene: i + 1, issue: "line-clipped", text: el.textContent.trim().slice(0, 40) });

@@ -1,0 +1,57 @@
+{
+  "base": {
+    "hud": {
+      "label": "OddLambda / Work",
+      "counter": false,
+      "progress": false
+    }
+  },
+  "items": [
+    {
+      "name": "cover-9x16",
+      "size": [
+        1080,
+        1920
+      ],
+      "alt": "Can a website have good vastu? Blissfull Vastu case study by OddLambda.",
+      "scene": {
+        "type": "cover",
+        "bg": "paper",
+        "fx": "rings",
+        "kicker": "Case study 02 · Blissfull Vastu",
+        "lines": [
+          "Can a website",
+          "have good ^vastu?^"
+        ],
+        "size": 21,
+        "chip": "× Blissfull Vastu · Delhi NCR",
+        "image": "captures/m-home-0.jpg",
+        "device": "phone",
+        "tilt": 7
+      }
+    },
+    {
+      "name": "cover-4x5",
+      "size": [
+        1080,
+        1350
+      ],
+      "alt": "Can a website have good vastu? Blissfull Vastu case study by OddLambda.",
+      "scene": {
+        "type": "cover",
+        "bg": "paper",
+        "fx": "rings",
+        "kicker": "Case study 02 · Blissfull Vastu",
+        "lines": [
+          "Can a website",
+          "have good ^vastu?^"
+        ],
+        "size": 14,
+        "chip": "× Blissfull Vastu · Delhi NCR",
+        "image": "captures/m-home-0.jpg",
+        "device": "phone",
+        "tilt": 7
+      }
+    }
+  ]
+}

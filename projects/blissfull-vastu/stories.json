@@ -1,0 +1,118 @@
+{
+  "base": {
+    "size": [
+      1080,
+      1920
+    ],
+    "bpm": 100,
+    "safe": {
+      "t": 25,
+      "b": 34,
+      "x": 8
+    },
+    "hud": false
+  },
+  "items": [
+    {
+      "name": "story-1",
+      "music": {
+        "preset": "cinematic",
+        "seed": 22,
+        "key": "D",
+        "mode": "major"
+      },
+      "scenes": [
+        {
+          "type": "hook",
+          "beats": 5,
+          "bg": "paper",
+          "fx": "rings",
+          "kicker": "New work",
+          "lines": [
+            "Blissfull",
+            "^Vastu.^"
+          ],
+          "size": 26,
+          "textFx": "blur"
+        },
+        {
+          "type": "phone",
+          "beats": 10,
+          "bg": "#FFD4AE",
+          "tone": "light",
+          "in": "iris",
+          "drop": true,
+          "image": "captures/ms-home.jpg",
+          "lines": [
+            "A 3D site",
+            "^in chapters.^"
+          ],
+          "size": 15,
+          "scroll": 0.5,
+          "tilt": -5
+        }
+      ]
+    },
+    {
+      "name": "story-2",
+      "music": {
+        "preset": "cinematic",
+        "seed": 23,
+        "key": "D",
+        "mode": "major"
+      },
+      "scenes": [
+        {
+          "type": "custom",
+          "beats": 8,
+          "bg": "ink",
+          "lines": [
+            "Nine zones.",
+            "^One centre.^"
+          ],
+          "size": 15,
+          "small": "The Lo Shu square: every row, column and diagonal adds up to fifteen.",
+          "css": ".ls{position:absolute;left:50%;top:50%;width:min(100%,64rem);aspect-ratio:1;transform:translate(-50%,-50%)}.ls .ln2{position:absolute;background:var(--fg);opacity:.85}.ls .h{left:0;right:0;height:.3rem;transform-origin:left}.ls .v{top:0;bottom:0;width:.3rem;transform-origin:top}.ls .cell{position:absolute;width:33.333%;height:33.333%;display:grid;place-items:center;font-family:Marcellus;font-size:15rem;color:var(--fg);line-height:1}.ls .ctr{position:absolute;left:33.333%;top:33.333%;width:33.333%;height:33.333%;background:#C29A6C}.ls .cell.c5{color:#351C0C}",
+          "html": "<div class='ls'><i class='ctr'></i><i class='ln2 h' style='top:0'></i><i class='ln2 h' style='top:33.333%'></i><i class='ln2 h' style='top:66.666%'></i><i class='ln2 h' style='bottom:0'></i><i class='ln2 v' style='left:0'></i><i class='ln2 v' style='left:33.333%'></i><i class='ln2 v' style='left:66.666%'></i><i class='ln2 v' style='right:0'></i><b class='cell' data-n='4' style='left:0;top:0'>4</b><b class='cell' data-n='9' style='left:33.333%;top:0'>9</b><b class='cell' data-n='2' style='left:66.666%;top:0'>2</b><b class='cell' data-n='3' style='left:0;top:33.333%'>3</b><b class='cell c5' data-n='5' style='left:33.333%;top:33.333%'>5</b><b class='cell' data-n='7' style='left:66.666%;top:33.333%'>7</b><b class='cell' data-n='8' style='left:0;top:66.666%'>8</b><b class='cell' data-n='1' style='left:33.333%;top:66.666%'>1</b><b class='cell' data-n='6' style='left:66.666%;top:66.666%'>6</b></div>",
+          "js": "const q=s=>[...el.querySelectorAll(s)]; tl.from(q('.ls .h'),{scaleX:0,duration:.7,stagger:.08,ease:'expo.inOut'},t+.3); tl.from(q('.ls .v'),{scaleY:0,duration:.7,stagger:.08,ease:'expo.inOut'},t+.45); tl.from(el.querySelector('.ctr'),{scale:0,duration:.7,ease:'expo.out'},t+.6); for(let n=1;n<=9;n++){ tl.from(el.querySelector(`.cell[data-n='${n}']`),{opacity:0,scale:.3,duration:.45,ease:'back.out(2)'},t+.9+(n-1)*.26); } tl.to(el.querySelector('.ls'),{rotate:45,scale:.92,duration:1.2,ease:'expo.inOut'},t+d-1.3);",
+          "drop": true
+        },
+        {
+          "type": "browser",
+          "beats": 7,
+          "bg": "#000000",
+          "tone": "dark",
+          "in": "circle",
+          "motion": "tilt",
+          "image": "captures/d-home-8.jpg",
+          "url": "blissfull vastu · navagraha",
+          "titlePos": "top",
+          "lines": [
+            "Nine grahas,",
+            "^in the real sky.^"
+          ],
+          "size": 14
+        }
+      ]
+    },
+    {
+      "name": "story-3",
+      "still": true,
+      "scenes": [
+        {
+          "type": "cta",
+          "bg": "paper",
+          "fx": "rings",
+          "lines": [
+            "Can your website",
+            "feel ^this calm?^"
+          ],
+          "size": 20,
+          "body": "Tap the link or DM us “WEBSITE”.",
+          "button": "oddlambda.com ↗",
+          "valign": "center"
+        }
+      ]
+    }
+  ]
+}

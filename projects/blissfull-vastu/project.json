@@ -1,0 +1,57 @@
+{
+  "name": "Blissfull Vastu",
+  "slug": "blissfull-vastu",
+  "brand": "oddlambda",
+  "url": "https://blissfull-vastu-3d-version-jade.vercel.app/",
+  "kind": "website",
+  "client": {
+    "name": "Blissfull Vastu",
+    "expert": "Anshikaa Purii",
+    "instagram": "",
+    "city": "Delhi NCR",
+    "about": "Vastu and numerology consultations with Anshikaa Purii, online and in person across Delhi NCR, in Hindi and English."
+  },
+  "facts": [
+    "Signature 3D website: Next.js 14 + React Three Fiber (three.js), GSAP, Lenis smooth scroll",
+    "Home is a scroll-driven 3D story in chapters: Opening (Space has a language), The idea, Vastu (Every room faces somewhere), Numerology (Nine numbers. One rhythm.), Navagraha (Nine numbers. Nine grahas.), Light (stone jaali), About Anshikaa, Begin",
+    "Vastu chapter: 3D 9-zone Vastu grid with directions, elements (Vayu NW, Jal NE, Akash centre/Brahmasthan, Agni SE, Prithvi SW) and a live compass",
+    "Numerology chapter: enter a date of birth to build your Lo Shu grid; calculated on the device, nothing is sent or stored",
+    "Navagraha chapter: the nine grahas placed in the real sky for the current date (astronomy-engine); tap a graha for colour, day, gemstone and element",
+    "Pages: home 3D experience, Vastu consultation, Numerology consultation, About, Contact",
+    "Bright warm theme (cream, peach, greige, coffee, espresso, bronze) with Marcellus + Instrument Serif type and optional ambient sound",
+    "Privacy & security: no server endpoints or form posts, birth dates stay in the browser, no third-party scripts at runtime, strict CSP and security headers",
+    "Consultations in Hindi and English; online, in person and site visits across Delhi NCR",
+    "Site is at proposal stage: contact details and social handles are placeholders, no testimonials yet"
+  ],
+  "style": {
+    "palette": {
+      "ink": "#351C0C",
+      "paper": "#FFF6EC",
+      "accent": "#A9744A",
+      "accent2": "#674C37"
+    },
+    "type": {
+      "display": "marcellus",
+      "text": "Geist"
+    }
+  },
+  "capture": {
+    "wait": 6000,
+    "frame_wait": 2200,
+    "fracs": [
+      0,
+      0.06,
+      0.13,
+      0.2,
+      0.27,
+      0.34,
+      0.42,
+      0.5,
+      0.58,
+      0.66,
+      0.75,
+      0.84,
+      0.93
+    ]
+  }
+}

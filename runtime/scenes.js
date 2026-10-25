@@ -421,15 +421,37 @@
   S.callouts = (spec, c) => {
     const r = block(c, spec, { size: 13 });
     const m = mid(c); m.style.overflow = "hidden"; m.style.borderRadius = "3rem";
-    const inner = add(m, h("div", { style: { position: "absolute", inset: 0, transformOrigin: "0 0" } }));
-    const pic = add(inner, img(c, spec.image, "", { width: "100%", position: "absolute", left: 0, top: 0 }));
-    const pins = (spec.pins || []).map((p) => add(inner, h("div", { style: { position: "absolute", left: p.x * 100 + "%", top: p.y * 100 + "%", transform: "translate(-50%,-50%)", display: "flex", alignItems: "center", gap: "1.4rem" } }, `<i style="display:block;width:4rem;height:4rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1.2rem color-mix(in srgb,var(--accent) 35%,transparent)"></i><span class="chip noi" style="background:#0D0D0D;color:#fff">${R.md(p.label)}</span>`)));
-    return { anim(tl, t, d) {
-      blockIn(tl, r, t + 0.1, spec);
-      tl.from(m, { opacity: 0, y: 200, duration: 0.8 }, t + 0.2);
-      const step = (d - 1.2) / Math.max(1, pins.length);
-      pins.forEach((p, i) => { const sp = spec.pins[i]; const tt = t + 0.8 + i * step; const z = sp.zoom || 1.6; tl.to(inner, { scale: z, x: () => m.clientWidth * (0.5 - sp.x * z), y: () => m.clientHeight * (0.5 - sp.y * z) - 0, duration: 0.7, ease: "expo.inOut" }, tt); tl.from(p, { scale: 0, opacity: 0, duration: 0.5, ease: "back.out(2)" }, tt + 0.4); });
-    } };
+    const inner = add(m, h("div", { style: { position: "absolute", left: 0, top: 0, width: "100%", transformOrigin: "0 0" } }));
+    const pic = add(inner, img(c, spec.image, "", { width: "100%", display: "block" }));
+    const pins = (spec.pins || []).map((p) => add(inner, h("div", { style: { position: "absolute", left: p.x * 100 + "%", top: p.y * 100 + "%", display: "flex", flexDirection: p.side === "left" ? "row-reverse" : "row", alignItems: "center", gap: "1.4rem", whiteSpace: "nowrap" } }, `<i style="display:block;width:4rem;height:4rem;flex:0 0 4rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1.2rem color-mix(in srgb,var(--accent) 35%,transparent)"></i><span class="chip noi" style="background:#0D0D0D;color:#fff">${R.md(p.label)}</span>`)));
+    let iw = 0, ih = 0, oy = 0, z0 = 1;
+    return {
+      layout() {
+        iw = m.clientWidth; ih = iw * (pic.naturalHeight / pic.naturalWidth);
+        z0 = Math.max(1, m.clientHeight / ih);                      // base zoom so the image always fills the frame
+        oy = 0; inner.style.height = ih + "px";
+        const f = spec.focus || { x: 0.5, y: 0.5 }; const cl = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+        gsap.set(inner, { scale: z0, x: cl(m.clientWidth / 2 - f.x * iw * z0, m.clientWidth - iw * z0, 0), y: cl(m.clientHeight / 2 - f.y * ih * z0, m.clientHeight - ih * z0, 0) });
+        pins.forEach((el, i) => { const left = spec.pins[i].side === "left"; gsap.set(el, { xPercent: left ? -100 : 0, x: left ? 20 : -20, yPercent: -50, transformOrigin: left ? `${el.offsetWidth - 20}px 50%` : "20px 50%", scale: 1 / z0 }); });
+      },
+      anim(tl, t, d) {
+        blockIn(tl, r, t + 0.1, spec);
+        tl.from(m, { opacity: 0, y: 200, duration: 0.8 }, t + 0.2);
+        const step = (d - 1.2) / Math.max(1, pins.length);
+        const mw = m.clientWidth, mh = m.clientHeight;
+        const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+        pins.forEach((p, i) => { const sp = spec.pins[i]; const tt = t + 0.8 + i * step; const z = Math.max(z0, sp.zoom || z0 * 1.3);
+          const x = clamp(mw / 2 - sp.x * iw * z, mw - iw * z, 0), y = clamp(mh / 2 - sp.y * ih * z, mh - ih * z, 0);
+          const left = sp.side ? sp.side === "left" : (x + sp.x * iw * z) > mw / 2;
+          p.style.flexDirection = left ? "row-reverse" : "row";
+          gsap.set(p, { xPercent: left ? -100 : 0, x: left ? 20 : -20, transformOrigin: left ? `${p.offsetWidth - 20}px 50%` : "20px 50%" });
+          tl.to(inner, { scale: z, x, y, duration: 0.7, ease: "expo.inOut" }, tt);
+          tl.to(pins, { scale: 1 / z, duration: 0.7, ease: "expo.inOut" }, tt);
+          tl.from(p, { opacity: 0, duration: 0.4 }, tt + 0.4);
+          tl.fromTo($("i", p), { scale: 0 }, { scale: 1, duration: 0.5, ease: "back.out(3)", immediateRender: true }, tt + 0.4);
+          if (i > 0) tl.to(pins[i - 1], { opacity: 0, duration: 0.3 }, tt); });
+      },
+    };
   };
 
   S.bigNumber = (spec, c) => {
