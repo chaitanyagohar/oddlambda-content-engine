@@ -1,0 +1,47 @@
+{
+  "name": "Lando Norris",
+  "slug": "lando-norris",
+  "brand": "oddlambda",
+  "url": "https://landonorris.com/",
+  "kind": "showcase",
+  "facts": [
+    "Designed by OFF+BRAND (Awwwards credit)",
+    "Awwwards Site of the Day, 17 Nov 2025",
+    "Built with Webflow, GSAP and WebGL (per Awwwards)",
+    "Observed: one acid-lime accent (#D2FF00) on near-black and cream",
+    "Observed: handwritten script scrawled over bold condensed headlines (Race Day, Collabs, signature)",
+    "Observed: a full-screen '49 PODIUMS' number on the On Track page",
+    "Observed: a live 'next race begins in' countdown (days/hours/minutes/seconds)",
+    "Observed: glowing 3D track map per race on the calendar page, with length, distance, laps and session times",
+    "Observed: helmets 'Hall of Fame' grid of designs by season",
+    "Observed: two moods — On Track (dark) and Off Track (cream, editorial serif)"
+  ],
+  "style": {
+    "palette": {
+      "ink": "#111112",
+      "paper": "#F4F4ED",
+      "accent": "#D2FF00",
+      "accent2": "#282C20",
+      "onAccent": "#111112",
+      "onInk": "#F4F4ED",
+      "accentOnLight": "#5A6E00",
+      "accentTone": "light"
+    },
+    "type": {
+      "display": "archivo-cond",
+      "text": "Archivo"
+    }
+  },
+  "showcase": {
+    "subject": "Lando Norris (landonorris.com)",
+    "credit": "OFF+BRAND",
+    "why": "A sports personality site that treats one colour, handwriting, giant numbers, a live countdown and 3D data as its brand system — ideas any business can borrow."
+  },
+  "sources": [
+    {
+      "title": "Awwwards — Lando Norris (Site of the Day)",
+      "url": "https://www.awwwards.com/sites/lando-norris",
+      "date": "2025-11-17"
+    }
+  ]
+}

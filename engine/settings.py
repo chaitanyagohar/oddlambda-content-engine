@@ -1,0 +1,64 @@
+"""Local settings and secrets in `.env` at the repo root (never committed; listed in .gitignore).
+
+Keys: META_PAGE_ID, META_PAGE_TOKEN, META_IG_USER_ID, META_GRAPH_VERSION, META_APP_ID, META_APP_SECRET,
+      VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID, ANTHROPIC_API_KEY, CLAUDE_MODEL, WHATSAPP_NUMBER, STUDIO_PORT
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+from .util import BRANDS, ROOT, load, save
+
+ENV = ROOT / ".env"
+SECRET = {"META_PAGE_TOKEN", "META_APP_SECRET", "VERCEL_TOKEN", "ANTHROPIC_API_KEY"}
+KEYS = ["META_PAGE_ID", "META_PAGE_TOKEN", "META_IG_USER_ID", "META_GRAPH_VERSION", "META_APP_ID", "META_APP_SECRET",
+        "VERCEL_TOKEN", "VERCEL_ORG_ID", "VERCEL_PROJECT_ID", "ANTHROPIC_API_KEY", "CLAUDE_MODEL", "WHATSAPP_NUMBER", "STUDIO_PORT", "AUTO_POST"]
+
+
+def read() -> dict:
+    vals = {}
+    if ENV.exists():
+        for line in ENV.read_text(encoding="utf-8-sig").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line: continue
+            k, v = line.split("=", 1); vals[k.strip()] = v.strip().strip('"').strip("'")
+    return vals
+
+
+def load_env():
+    """Put .env values into os.environ (real environment variables win)."""
+    for k, v in read().items():
+        os.environ.setdefault(k, v)
+
+
+def write(updates: dict):
+    vals = read()
+    for k, v in updates.items():
+        if v is None: continue
+        if v == "": vals.pop(k, None)
+        else: vals[k] = str(v)
+        os.environ[k] = str(v) if v else os.environ.get(k, "")
+        if v == "": os.environ.pop(k, None)
+    ENV.write_text("# OddLambda Studio settings. Keep this file private; it is not committed.\n" + "".join(f"{k}={vals[k]}\n" for k in sorted(vals)), encoding="utf-8")
+    gi = ROOT / ".gitignore"
+    if gi.exists() and ".env" not in gi.read_text(encoding="utf-8"): gi.write_text(gi.read_text(encoding="utf-8") + "\n.env\n", encoding="utf-8")
+    # mirror the WhatsApp number into the brand kit so templates and scenes can use it
+    if "WHATSAPP_NUMBER" in updates:
+        bj = BRANDS / "oddlambda" / "brand.json"; b = load(bj)
+        num = updates["WHATSAPP_NUMBER"] or ""
+        digits = "".join(ch for ch in num if ch.isdigit())
+        b.setdefault("contact", {}).update({"whatsapp": num, "wa_link": f"https://wa.me/{digits}" if digits else ""})
+        save(bj, b)
+
+
+def public() -> dict:
+    """Settings safe to show in the UI: secrets masked."""
+    vals = read(); out = {}
+    for k in KEYS:
+        v = vals.get(k, "")
+        out[k] = ("••••" + v[-4:]) if (k in SECRET and v) else v
+    return out
+
+
+load_env()

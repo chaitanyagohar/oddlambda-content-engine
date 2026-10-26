@@ -134,6 +134,20 @@
   } });
   TX.blinds = bars(6); TX.slab = bars(1); TX.blinds.pre = 0.55; TX.slab.pre = 0.4; TX.whip.pre = 0.45;
 
+  /* ---------- festive particle layers (deterministic; animated per scene in boot via .fl data) ---------- */
+  let fxSeed = 1;
+  const rnd = () => hash(fxSeed++ * 7919);
+  const dot = (l, st, data) => { const d = h("i", { class: "fl", style: Object.assign({ position: "absolute", display: "block" }, st) }); Object.entries(data).forEach(([k, v]) => (d.dataset[k] = v)); l.appendChild(d); return d; };
+  const FESTIVE = {
+    diyas: (l) => { for (let i = 0; i < 26; i++) { const sz = 0.8 + rnd() * 2.6; dot(l, { left: rnd() * 100 + "%", top: 40 + rnd() * 70 + "%", width: sz + "rem", height: sz + "rem", borderRadius: "50%", background: "radial-gradient(circle, #FFE7A3 0%, #F2A33A 45%, rgba(242,163,58,0) 72%)", filter: "blur(.15rem)", opacity: 0.55 + rnd() * 0.45 }, { dy: -(30 + rnd() * 50) + "rem", dx: (rnd() - 0.5) * 8 + "rem" }); } },
+    sparkle: (l) => { for (let i = 0; i < 22; i++) { const sz = 0.6 + rnd() * 1.6; dot(l, { left: rnd() * 100 + "%", top: rnd() * 100 + "%", width: sz + "rem", height: sz + "rem", background: "var(--accent)", clipPath: "polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)", opacity: 0.8 }, { tw: 1, rot: 90 }); } },
+    snow: (l) => { for (let i = 0; i < 40; i++) { const sz = 0.4 + rnd() * 1.2; dot(l, { left: rnd() * 100 + "%", top: -10 + rnd() * 60 + "%", width: sz + "rem", height: sz + "rem", borderRadius: "50%", background: "#fff", opacity: 0.5 + rnd() * 0.5 }, { dy: 40 + rnd() * 50 + "rem", dx: (rnd() - 0.5) * 10 + "rem" }); } },
+    confetti: (l) => { const cols = ["var(--accent)", "var(--accent2)", "#ffffff", "#FFD166", "#06D6A0"]; for (let i = 0; i < 46; i++) { dot(l, { left: rnd() * 100 + "%", top: -15 + rnd() * 50 + "%", width: 0.8 + rnd() * 1.2 + "rem", height: 1.6 + rnd() * 1.6 + "rem", background: cols[i % cols.length], borderRadius: ".3rem" }, { dy: 60 + rnd() * 60 + "rem", dx: (rnd() - 0.5) * 16 + "rem", rot: (rnd() - 0.5) * 720 }); } },
+    holi: (l) => { const cols = ["#FF3D8B", "#FFC300", "#2C7BE5", "#22C55E", "#A855F7", "#FF7A1A"]; for (let i = 0; i < 9; i++) { const sz = 30 + rnd() * 50; dot(l, { left: rnd() * 100 - 20 + "%", top: rnd() * 100 - 15 + "%", width: sz + "rem", height: sz + "rem", borderRadius: "50%", background: `radial-gradient(circle, ${cols[i % cols.length]} 0%, rgba(255,255,255,0) 65%)`, opacity: 0.55, mixBlendMode: "multiply" }, { burst: 1 }); } },
+    tricolor: (l) => { [["#FF7A1A", "-8%"], ["#FFFFFF", "28%"], ["#138808", "64%"]].forEach(([c, top]) => dot(l, { left: "-30%", right: "-30%", top, height: "26%", background: `linear-gradient(90deg, rgba(0,0,0,0), ${c} 30%, ${c} 70%, rgba(0,0,0,0))`, opacity: 0.22, transform: "rotate(-12deg)" }, { dx: "6rem" })); },
+  };
+  R.FESTIVE = FESTIVE;
+
   /* ---------- background fx ---------- */
   function fxLayer(kind, el) {
     if (!kind || kind === "none") return null;
@@ -143,6 +157,7 @@
       let l;
       if (k === "lanes") l = h("div", { class: "fx-lanes" });
       else if (k === "rings") { l = h("div", { class: "layer fx-rings" }); for (let i = 1; i <= 6; i++) l.appendChild(h("i", { class: "rg", style: { width: i * 26 + "rem", height: i * 26 + "rem" } })); }
+      else if (FESTIVE[k]) { l = h("div", { class: "layer fx-" + k }); FESTIVE[k](l); }
       else l = h("div", { class: "layer fx-" + k });
       el.appendChild(l); out.push(l);
     });
@@ -213,6 +228,10 @@
     await Promise.all([...urls].filter(Boolean).map((u) => new Promise((res) => { const im = new Image(); im.onload = im.onerror = () => res(); im.src = u; if (im.decode) im.decode().then(res, res); })));
     await Promise.all(['"Archivo"', '"Mono"', '"Serif"', '"Marcellus"', '"Anton"', '"Bricolage"', '"Space"', '"Geist"'].map((f) => document.fonts.load(`700 40px ${f}`).catch(() => 0)));
     await document.fonts.load('italic 400 40px "Serif"').catch(() => 0);
+    await document.fonts.load('700 40px "Devanagari"', "क").catch(() => 0);
+    /* video clips (testimonials, screen recordings): wait until each can show a frame */
+    R.clips = $$("video[data-clip]", stage).map((v) => ({ v, scene: +v.dataset.scene, srcStart: +(v.dataset.srcStart || 0), rate: +(v.dataset.rate || 1) }));
+    await Promise.all(R.clips.map(({ v }) => new Promise((res) => { if (v.readyState >= 2) return res(); v.addEventListener("loadeddata", res, { once: true }); v.addEventListener("error", res, { once: true }); setTimeout(res, 8000); v.load(); })));
     await document.fonts.ready;
 
     /* layout: fit headlines, then let scenes measure */
@@ -232,6 +251,12 @@
       if (tr.run && i > 0) tr.run(tl, b.el, built[i - 1].el, t, b.spec.inOpts || {}, ctx);
       if (b.spec.drift !== false && !b.spec.noDrift) tl.fromTo($(".safe", b.el), { scale: 1 }, { scale: 1.025, duration: D[i] + 0.6, ease: "none", immediateRender: false }, t);
       b.api.anim && b.api.anim(tl, t, D[i]);
+      (b.fx || []).forEach((layer) => $$(".fl", layer).forEach((d, k) => {
+        const life = D[i] + 1.2, t0 = Math.max(0, t - 0.5);
+        if (d.dataset.burst) tl.fromTo(d, { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 0.55, duration: 1.2 + (k % 4) * 0.2, ease: "expo.out", immediateRender: false }, t + (k % 5) * 0.12);
+        else if (d.dataset.tw) tl.fromTo(d, { scale: 0, rotate: 0 }, { scale: 1, rotate: 90, duration: 0.6, yoyo: true, repeat: Math.max(1, Math.floor(life / 1.2)), ease: "sine.inOut", immediateRender: false }, t0 + (k % 7) * 0.17);
+        else tl.fromTo(d, { y: 0, x: 0, rotate: 0 }, { y: d.dataset.dy || 0, x: d.dataset.dx || 0, rotate: +(d.dataset.rot || 0), duration: life, ease: "none", immediateRender: false }, t0);
+      }));
     });
     if (hud) {
       const tone = (i) => { const bg = scenes[i].bg || "ink"; return bg === "paper" || (bg.startsWith("#") && scenes[i].tone === "light"); };
@@ -250,6 +275,17 @@
     tl.set({}, {}, TOTAL);
     R.tl = tl;
     window.seek = (s) => { tl.time(Math.min(s, TOTAL - 1e-4), false); };
+    /** seek + set every visible video to the matching frame (used by the renderer) */
+    window.seekAsync = async (s) => {
+      window.seek(s);
+      await Promise.all((R.clips || []).map(({ v, scene, srcStart, rate }) => {
+        const t0 = T[scene], t1 = t0 + D[scene];
+        if (s < t0 - 0.8 || s > t1 + 0.8) return null;
+        const want = Math.max(0, Math.min((v.duration || 1e9) - 0.05, srcStart + Math.max(0, s - t0) * rate));
+        if (Math.abs(v.currentTime - want) < 0.004) return null;
+        return new Promise((res) => { const done = () => res(); v.addEventListener("seeked", done, { once: true }); setTimeout(done, 3000); v.currentTime = want; });
+      }));
+    };
     window.seek(0);
     const info = { total: TOTAL, times: T, durs: D, settle: T.map((t, i) => { const nx = scenes[i + 1]; const tr = nx ? (TX[nx.in || "cut"] || TX.cut) : null; const pre = tr ? Math.max(tr.lead || 0, tr.pre || 0) : 0; return t + D[i] - pre - 0.06; }), size: [W, H] };
     window.REEL = info;

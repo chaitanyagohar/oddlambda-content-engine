@@ -1,0 +1,144 @@
+{
+ "base": {
+  "size": [
+   1080,
+   1350
+  ],
+  "hud": {
+   "label": "OddLambda / Inspiration",
+   "counter": false,
+   "progress": false
+  }
+ },
+ "slides": [
+  {
+   "type": "cover",
+   "bg": "ink",
+   "fx": "glow grid",
+   "kicker": "Website inspiration #01 · Swipe →",
+   "lines": [
+    "Steal these *5 ideas*",
+    "from an ^F1 site.^"
+   ],
+   "size": 14,
+   "chip": "Save for your redesign",
+   "image": "captures/m-calendar-1.jpg",
+   "device": "phone",
+   "tilt": 8,
+   "alt": "Cover: Steal these 5 ideas from an F1 site, with a glowing 3D track map on a phone."
+  },
+  {
+   "type": "statement",
+   "bg": "accent",
+   "chip": "Idea 01",
+   "lines": [
+    "One colour.",
+    "^Everywhere.^"
+   ],
+   "size": 17,
+   "body": "Pick one loud accent and use it for every button, number and highlight. Consistency is what makes it feel like a brand.",
+   "alt": "Idea 1: one colour, used everywhere. Use one loud accent for every button, number and highlight."
+  },
+  {
+   "type": "split",
+   "bg": "paper",
+   "chip": "Idea 02",
+   "chipKind": "o",
+   "lines": [
+    "Handwriting",
+    "over ^headlines.^"
+   ],
+   "size": 12,
+   "body": "A scrawled word or signature over bold type adds a human touch.",
+   "image": "captures/m-home-1.jpg",
+   "device": "phone",
+   "alt": "Idea 2: handwriting over headlines, shown with a signature scrawled across the site's home page."
+  },
+  {
+   "type": "split",
+   "bg": "ink",
+   "chip": "Idea 03",
+   "lines": [
+    "Numbers",
+    "as ^heroes.^"
+   ],
+   "size": 12,
+   "body": "Your best number, full screen: years in business, projects, happy clients.",
+   "image": "captures/m-on-track-1.jpg",
+   "device": "phone",
+   "alt": "Idea 3: numbers as heroes, with a full-screen 49 PODIUMS on a phone."
+  },
+  {
+   "type": "split",
+   "bg": "accent2",
+   "chip": "Idea 04",
+   "lines": [
+    "A live",
+    "^countdown.^"
+   ],
+   "size": 12,
+   "body": "Launches, sales, events: a ticking clock gives people a reason to come back.",
+   "image": "captures/m-on-track-4.jpg",
+   "device": "phone",
+   "alt": "Idea 4: a live countdown, shown with the site's next-race timer."
+  },
+  {
+   "type": "split",
+   "bg": "ink",
+   "chip": "Idea 05",
+   "lines": [
+    "Data",
+    "that ^glows.^"
+   ],
+   "size": 12,
+   "body": "Turn floor plans, delivery zones or schedules into something people want to explore.",
+   "image": "captures/m-calendar-1.jpg",
+   "device": "phone",
+   "alt": "Idea 5: data that glows, shown with a glowing 3D track map and race stats."
+  },
+  {
+   "type": "split",
+   "bg": "paper",
+   "chip": "Bonus",
+   "chipKind": "o",
+   "lines": [
+    "Products as a",
+    "^hall of fame.^"
+   ],
+   "size": 12,
+   "body": "Show your range like a collection people want to browse.",
+   "image": "captures/m-home-5.jpg",
+   "device": "phone",
+   "alt": "Bonus: products as a hall of fame, shown with a grid of helmet designs."
+  },
+  {
+   "type": "checklist",
+   "bg": "ink",
+   "icon": "spark",
+   "lines": [
+    "Your",
+    "^checklist.^"
+   ],
+   "size": 14,
+   "items": [
+    "One accent colour",
+    "A human, handwritten touch",
+    "Your best number, big",
+    "A reason to return",
+    "Data people want to explore"
+   ],
+   "alt": "Checklist: one accent colour, a handwritten touch, your best number big, a reason to return, data people want to explore."
+  },
+  {
+   "type": "cta",
+   "bg": "accent",
+   "lines": [
+    "Want a website",
+    "like *this?*"
+   ],
+   "size": 15,
+   "body": "DM us “WEBSITE” · oddlambda.com",
+   "alt": "Want a website like this? DM us WEBSITE. oddlambda.com"
+  }
+ ]
+}

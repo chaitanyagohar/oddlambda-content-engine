@@ -20,7 +20,8 @@ import json
 import sys
 from pathlib import Path
 
-from .util import PROJECTS, load, project_dir, save, slugify
+from . import settings  # loads .env into the environment
+from .util import PACKAGES, PROJECTS, load, project_dir, save, slugify
 
 
 def main(argv=None):
@@ -30,25 +31,44 @@ def main(argv=None):
         except Exception: pass
     ap = argparse.ArgumentParser(prog="engine", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
-    a = sp.add_parser("new"); a.add_argument("slug"); a.add_argument("--name", required=True); a.add_argument("--url", default=""); a.add_argument("--brand", default="oddlambda"); a.add_argument("--kind", choices=["client", "showcase", "insight"], default="client")
-    a = sp.add_parser("capture"); a.add_argument("project"); a.add_argument("--url"); a.add_argument("--pages", nargs="*"); a.add_argument("--limit", type=int, default=8); a.add_argument("--block", default="")
+    a = sp.add_parser("new"); a.add_argument("slug"); a.add_argument("--name", required=True); a.add_argument("--url", default=""); a.add_argument("--brand", default="oddlambda"); a.add_argument("--kind", choices=["client", "showcase", "insight", "promo", "audit", "testimonial"], default="client")
+    a = sp.add_parser("capture"); a.add_argument("project"); a.add_argument("--url"); a.add_argument("--pages", nargs="*"); a.add_argument("--limit", type=int, default=8); a.add_argument("--block", default=""); a.add_argument("--prefix", default="", help='e.g. "before-" to capture an old site for before/after')
+    a.add_argument("--click", default="", help='text of an intro button to press first, e.g. "ENTER" (comma-separated for several)'); a.add_argument("--wait", type=int, default=0, help="ms to wait after the intro for 3D/WebGL to load, e.g. 8000")
+    a.add_argument("--wheel", action="store_true", help="scroll with the mouse wheel (scroll-jacked / 3D sites; detected automatically)")
+    a.add_argument("--show", action="store_true", help="show the browser window while capturing (to see what happens)")
     a = sp.add_parser("brief"); a.add_argument("project")
     a = sp.add_parser("check"); a.add_argument("project"); a.add_argument("file", nargs="?", default="reel.json"); a.add_argument("--kind", default=None)
-    a = sp.add_parser("produce"); a.add_argument("project"); a.add_argument("--only", default=""); a.add_argument("--workers", type=int)
+    a = sp.add_parser("produce"); a.add_argument("project"); a.add_argument("--only", default="", help="reel,cuts,covers,carousel,stories,ads,lang"); a.add_argument("--workers", type=int); a.add_argument("--lang", default="", help="comma list, e.g. hi")
     a = sp.add_parser("qa-video"); a.add_argument("file"); a.add_argument("--kind", default="reel")
     a = sp.add_parser("package"); a.add_argument("project")
     a = sp.add_parser("approve"); a.add_argument("package"); a.add_argument("--by", default="owner")
-    a = sp.add_parser("publish"); a.add_argument("package"); a.add_argument("--only", default=""); a.add_argument("--dry-run", action="store_true"); a.add_argument("--yes", action="store_true")
+    a = sp.add_parser("publish"); a.add_argument("package"); a.add_argument("--only", default=""); a.add_argument("--dry-run", action="store_true"); a.add_argument("--yes", action="store_true"); a.add_argument("--now", action="store_true", help="ignore schedules and post now")
     sp.add_parser("limits")
     a = sp.add_parser("ledger"); a.add_argument("action", choices=["show", "add"]); a.add_argument("package", nargs="?"); a.add_argument("--brand", default="oddlambda"); a.add_argument("--scores", default="{}"); a.add_argument("--feedback", default="")
     a = sp.add_parser("music"); a.add_argument("project"); a.add_argument("file", nargs="?", default="reel.json")
+    a = sp.add_parser("template", help="build storyboards from a template (promo, audit, testimonial, before/after, launch kit)"); a.add_argument("project"); a.add_argument("--force", action="store_true")
+    a = sp.add_parser("audit", help="capture + audit a prospect's site and build the private video storyboard"); a.add_argument("slug"); a.add_argument("--name", required=True); a.add_argument("--url", required=True)
+    a = sp.add_parser("promo", help="create an offer campaign"); a.add_argument("slug"); a.add_argument("--name", required=True); a.add_argument("--price", required=True); a.add_argument("--ends", required=True, help="YYYY-MM-DD"); a.add_argument("--terms", required=True)
+    a.add_argument("--original", default=""); a.add_argument("--festival", default=""); a.add_argument("--include", action="append", default=[]); a.add_argument("--note", default=""); a.add_argument("--keyword", default="OFFER")
+    a = sp.add_parser("calendar", help="upcoming festivals and campaign reminders"); a.add_argument("--days", type=int, default=60)
+    a = sp.add_parser("landing", help="build the offer landing page inside a package"); a.add_argument("package")
+    a = sp.add_parser("host", help="put a package online on Vercel (media URLs for Instagram, landing page)"); a.add_argument("package")
+    sp.add_parser("publish-due", help="post every approved item whose scheduled time has come")
+    a = sp.add_parser("schedule", help="set when an item posts, e.g. ig-reel 2026-11-01T19:00"); a.add_argument("package"); a.add_argument("item"); a.add_argument("when")
+    a = sp.add_parser("insights", help="pull reach/saves/shares for published posts"); a.add_argument("package", nargs="?")
+    sp.add_parser("meta-test", help="check the Meta connection and token")
+    a = sp.add_parser("meta-discover", help="find Page and Instagram IDs + a non-expiring Page token"); a.add_argument("--user-token", required=True); a.add_argument("--app-id", default=""); a.add_argument("--app-secret", default="")
+    a = sp.add_parser("bundle", help="zip a project for planning in a Claude chat (mode A)"); a.add_argument("project")
+    a = sp.add_parser("import", help="import storyboard/caption files from Claude (zip or json)"); a.add_argument("project"); a.add_argument("files", nargs="+")
+    a = sp.add_parser("ai", help="plan storyboards and captions with the Claude API (mode B)"); a.add_argument("project"); a.add_argument("--brief", default=""); a.add_argument("--rounds", type=int, default=2)
+    a = sp.add_parser("studio", help="open OddLambda Studio in your browser"); a.add_argument("--port", type=int, default=int(__import__("os").environ.get("STUDIO_PORT", 8765))); a.add_argument("--no-browser", action="store_true")
     args = ap.parse_args(argv)
 
     if args.cmd == "new":
         pdir = PROJECTS / slugify(args.slug)
         if pdir.exists(): sys.exit(f"{pdir} exists")
         (pdir / "captures").mkdir(parents=True); (pdir / "assets").mkdir()
-        if args.kind != "insight" and not args.url: sys.exit("--url is required for client and showcase projects")
+        if args.kind in ("client", "showcase") and not args.url: sys.exit("--url is required for client and showcase projects")
         pj = {"name": args.name, "slug": slugify(args.slug), "brand": args.brand, "url": args.url, "kind": args.kind,
               "facts": [], "style": {"palette": {}, "type": {"display": "archivo-cond", "text": "Archivo"}}}
         if args.kind == "client": pj["client"] = {"name": args.name, "instagram": "", "city": "", "about": ""}
@@ -61,7 +81,13 @@ def main(argv=None):
         pdir = project_dir(args.project); pj = load(pdir / "project.json")
         cfg = pj.get("capture", {})
         if args.block: cfg["block"] = args.block.split(",")
-        print(capture(args.url or pj["url"], pdir, args.pages, args.limit, cfg))
+        if args.click or args.wait or args.wheel:          # remember for next time (and for Studio's "Capture again")
+            if args.click: cfg["click"] = [x.strip() for x in args.click.split(",") if x.strip()]
+            if args.wait: cfg["wait"] = args.wait
+            if args.wheel: cfg["wheel"] = True
+            pj["capture"] = cfg; save(pdir / "project.json", pj)
+        if args.show: cfg = dict(cfg, headed=True)
+        print(capture(args.url or pj["url"], pdir, args.pages, args.limit, cfg, prefix=args.prefix))
     elif args.cmd == "brief":
         from . import ledger
         pdir = project_dir(args.project); pj = load(pdir / "project.json")
@@ -79,7 +105,7 @@ def main(argv=None):
         print(json.dumps(rep, indent=2, ensure_ascii=False))
     elif args.cmd == "produce":
         from .produce import all_outputs
-        print(json.dumps(all_outputs(project_dir(args.project), args.workers, [x for x in args.only.split(",") if x] or None), indent=2))
+        print(json.dumps(all_outputs(project_dir(args.project), args.workers, [x for x in args.only.split(",") if x] or None, [x for x in args.lang.split(",") if x] or None), indent=2))
     elif args.cmd == "qa-video":
         from .qa import check_video
         print(json.dumps(check_video(Path(args.file), args.kind), indent=2))
@@ -99,7 +125,11 @@ def main(argv=None):
         approve(Path(args.package), args.by); print("approved")
     elif args.cmd == "publish":
         from .publish import publish
-        print(json.dumps(publish(Path(args.package), [x for x in args.only.split(",") if x] or None, args.dry_run, args.yes), indent=2, ensure_ascii=False))
+        res = publish(Path(args.package), [x for x in args.only.split(",") if x] or None, args.dry_run, args.yes, args.now)
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        bad = [k for k, v in res["results"].items() if v and v.get("error")]
+        if not res["results"]: print("Nothing to post now (already posted, waiting for its scheduled time, or optional and not enabled).")
+        if bad: sys.exit("Some posts failed: " + ", ".join(bad) + ". The error is shown on each post in the Studio.")
     elif args.cmd == "limits":
         from .publish import limits
         print(json.dumps(limits(), indent=2))
@@ -114,6 +144,68 @@ def main(argv=None):
             ledger.add(args.brand, {"project": m["project"], "package": pkg.name, "fingerprint": ledger.fingerprint(resolve_storyboard(pdir, sb)) if sb else {},
                                     "scores": json.loads(args.scores), "feedback": args.feedback, "published": {k: v.get("ok") for k, v in m.get("published", {}).items()}})
             print("ledger updated")
+    elif args.cmd == "template":
+        from .templates import build
+        print("wrote:", build(project_dir(args.project), args.force))
+    elif args.cmd == "audit":
+        from .audit import run
+        from .capture import capture
+        from .templates import audit as tpl
+        pdir = PROJECTS / slugify(args.slug); (pdir / "assets").mkdir(parents=True, exist_ok=True)
+        save(pdir / "project.json", {"name": args.name, "slug": slugify(args.slug), "brand": "oddlambda", "url": args.url, "kind": "audit", "private": True, "facts": []})
+        print(capture(args.url, pdir, ["/"], 1)); rep = run(args.url, pdir)
+        print(f"score {rep['score']} · " + "; ".join(f"{f['severity']}: {f['title']}" for f in rep["findings"]))
+        print("wrote:", tpl(pdir, True))
+    elif args.cmd == "promo":
+        from .templates import promo
+        pdir = PROJECTS / slugify(args.slug); (pdir / "captures").mkdir(parents=True, exist_ok=True); (pdir / "assets").mkdir(exist_ok=True)
+        save(pdir / "project.json", {"name": args.name, "slug": slugify(args.slug), "brand": "oddlambda", "kind": "promo", "url": "",
+             "offer": {"name": args.name, "price": args.price, "original": args.original or None, "ends": args.ends, "terms": args.terms, "festival": args.festival,
+                       "includes": args.include, "note": args.note, "keyword": args.keyword, "currency": "₹"}, "facts": [], "style": {}})
+        print("wrote:", promo(pdir, True))
+    elif args.cmd == "calendar":
+        import datetime as dt
+        cal = load(Path(__file__).resolve().parent.parent / "brands" / "oddlambda" / "calendar.json"); today = dt.date.today()
+        for e in cal["events"]:
+            d = dt.date.fromisoformat(e["date"]); left = (d - today).days
+            if 0 <= left <= args.days:
+                flag = "  ← start the campaign now" if left <= e.get("lead_days", 14) else ""
+                print(f"{e['date']}  {e['name']:<28} in {left:>3} days{' (tentative)' if e.get('tentative') else ''}{flag}")
+    elif args.cmd == "landing":
+        from .landing import build as lb
+        pkg = Path(args.package); m = load(pkg / "manifest.json"); print(lb(project_dir(m["slug"]), pkg))
+    elif args.cmd == "host":
+        from .host import host
+        print(host(Path(args.package)))
+    elif args.cmd == "publish-due":
+        from .publish import publish_due
+        print(json.dumps(publish_due(), indent=2, ensure_ascii=False))
+    elif args.cmd == "schedule":
+        pkg = Path(args.package); m = load(pkg / "manifest.json")
+        hit = [it for it in m["items"] if it["id"] == args.item]
+        if not hit: sys.exit("No item " + args.item + " (items: " + ", ".join(i["id"] for i in m["items"]) + ")")
+        hit[0]["schedule"] = args.when; hit[0]["enabled"] = True; save(pkg / "manifest.json", m); print("scheduled", args.item, args.when, "(India time unless the time has an offset)")
+    elif args.cmd == "insights":
+        from .meta_tools import insights, insights_all
+        print(json.dumps(insights(Path(args.package)) if args.package else insights_all(), indent=2))
+    elif args.cmd == "meta-test":
+        from .meta_tools import test
+        print(json.dumps(test(), indent=2, ensure_ascii=False))
+    elif args.cmd == "meta-discover":
+        from .meta_tools import discover
+        print(json.dumps(discover(args.user_token, args.app_id, args.app_secret), indent=2, ensure_ascii=False))
+    elif args.cmd == "bundle":
+        from .bundle import bundle
+        print(bundle(project_dir(args.project)))
+    elif args.cmd == "import":
+        from .bundle import import_
+        print("wrote:", import_(project_dir(args.project), [(f, Path(f).read_bytes()) for f in args.files]))
+    elif args.cmd == "ai":
+        from .ai import generate
+        print(json.dumps(generate(project_dir(args.project), brief=args.brief, rounds=args.rounds), indent=2, ensure_ascii=False))
+    elif args.cmd == "studio":
+        from studio.server import serve
+        serve(args.port, not args.no_browser)
     elif args.cmd == "music":
         import asyncio
         from .music import compose, plan_from

@@ -1,0 +1,38 @@
+{
+  "name": "Forge Automotive",
+  "slug": "forge-automotive",
+  "brand": "oddlambda",
+  "url": "https://forgeautomotive.co.uk/",
+  "kind": "showcase",
+  "facts": [
+    "Observed on the live site: an intro screen with one line and an ENTER button before the site opens",
+    "Homepage opens on an editorial serif headline: 'For Those Who Refuse Ordinary'",
+    "Positioning line on the homepage: 'We Don't Modify Vehicles. We Build Them For You.'",
+    "Builds archive gives every car its own full screen: name, one-line spec, View build (Defender 110, 911 Carrera, Defender 130, Urus, M3 Touring, G63, Defender 90, RS3)",
+    "A separate Stock page lists finished builds for sale",
+    "Approach section in three steps: Identity, Insight, Cohesion"
+  ],
+  "style": {
+    "palette": {
+      "ink": "#0C0C0C",
+      "paper": "#F2F1ED",
+      "accent": "#B3202A",
+      "accent2": "#410306"
+    },
+    "type": {
+      "display": "serif",
+      "text": "Geist"
+    }
+  },
+  "showcase": {
+    "subject": "Forge Automotive",
+    "credit": "",
+    "why": "A bespoke car atelier whose site feels like a luxury film: intro gate, editorial serif type, one car per screen, a clear positioning line, process and a separate stock page."
+  },
+  "capture": {
+    "click": [
+      "ENTER"
+    ],
+    "wait": 10000
+  }
+}

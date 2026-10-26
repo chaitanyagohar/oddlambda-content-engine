@@ -1,0 +1,135 @@
+[
+  {
+    "url": "https://forgeautomotive.co.uk/",
+    "title": "Bespoke Vehicle Builds & Styling | Forge Automotive",
+    "description": "A luxury automotive atelier for bespoke styling, performance and craftsmanship — one-off Defender, G63, Range Rover, Urus and 911 builds.",
+    "ogImage": "https://cdn.forgeautomotive.media/images/ed72g2cx/production/44525b49e3b784d25700b232fc13009fbfcf2000-1200x630.jpg?w=1200&h=630",
+    "h1": [],
+    "h2": [
+      "Our Approach To Every Build",
+      "A vehicle should say something before it moves. Every line, material, and finish is considered.",
+      "Ends Here",
+      "Previous Builds",
+      "Available Stock"
+    ],
+    "h3": [
+      "Identity",
+      "Insight",
+      "Cohesion",
+      "Bodystyling",
+      "Interior",
+      "Wheels",
+      "Lighting",
+      "Exhaust",
+      "Protection"
+    ],
+    "buttons": [
+      "NAVIGATE CLOSE",
+      "BACK TO TOP"
+    ],
+    "colors": [
+      "rgb(255, 255, 255)",
+      "rgb(242, 241, 237)",
+      "rgb(12, 12, 12)",
+      "color(srgb 0 0 0 / 0.1)",
+      "color(srgb 0.94902 0.945098 0.929412 / 0.8)",
+      "color(srgb 0.94902 0.945098 0.929412 / 0.55)",
+      "rgb(0, 0, 0)",
+      "color(srgb 1 1 1 / 0.1)",
+      "color(srgb 1 1 1 / 0.8)",
+      "rgb(22, 22, 22)"
+    ],
+    "fonts": [
+      "Times New Roman",
+      "GeistSans",
+      "editorial",
+      "Arial"
+    ],
+    "height": 900
+  },
+  {
+    "url": "https://forgeautomotive.co.uk/builds/",
+    "title": "Builds | Forge Automotive",
+    "description": "The archive — a collection of bespoke builds shaped by craft, character and the people behind the wheel.",
+    "ogImage": "https://cdn.forgeautomotive.media/images/ed72g2cx/production/44525b49e3b784d25700b232fc13009fbfcf2000-1200x630.jpg?w=1200&h=630",
+    "h1": [
+      "Builds"
+    ],
+    "h2": [
+      "Defender 110",
+      "911 Carrera",
+      "Defender 130",
+      "Urus",
+      "M3 Touring",
+      "G63",
+      "Defender 90",
+      "RS3"
+    ],
+    "h3": [],
+    "buttons": [
+      "NAVIGATE CLOSE"
+    ],
+    "colors": [
+      "rgb(255, 255, 255)",
+      "rgb(242, 241, 237)",
+      "color(srgb 0.94902 0.945098 0.929412 / 0.1)",
+      "color(srgb 0 0 0 / 0.1)",
+      "color(srgb 0.94902 0.945098 0.929412 / 0.55)",
+      "color(srgb 0.94902 0.945098 0.929412 / 0.8)",
+      "rgb(12, 12, 12)",
+      "color(srgb 1 1 1 / 0.1)",
+      "rgb(0, 0, 0)",
+      "rgb(65, 3, 6)"
+    ],
+    "fonts": [
+      "Times New Roman",
+      "GeistSans",
+      "editorial",
+      "Arial"
+    ],
+    "height": 900
+  },
+  {
+    "url": "https://forgeautomotive.co.uk/stock/",
+    "title": "Bespoke Builds for Sale | Forge Automotive",
+    "description": "Finished Forge Automotive builds for sale now, each with a full specification. Viewings by appointment in Yorkshire and the North West.",
+    "ogImage": "https://cdn.forgeautomotive.media/images/ed72g2cx/production/44525b49e3b784d25700b232fc13009fbfcf2000-1200x630.jpg?w=1200&h=630",
+    "h1": [
+      "Stock"
+    ],
+    "h2": [
+      "Range Rover D300",
+      "VW T6.1"
+    ],
+    "h3": [],
+    "buttons": [
+      "NAVIGATE CLOSE",
+      "VIEW BUILD",
+      "VIEW BUILD",
+      "VIEW BUILD",
+      "VIEW BUILD",
+      "VIEW BUILD",
+      "VIEW BUILD",
+      "VIEW BUILD"
+    ],
+    "colors": [
+      "rgb(255, 255, 255)",
+      "rgb(242, 241, 237)",
+      "rgb(12, 12, 12)",
+      "color(srgb 0.94902 0.945098 0.929412 / 0.1)",
+      "color(srgb 0 0 0 / 0.1)",
+      "color(srgb 0.94902 0.945098 0.929412 / 0.8)",
+      "color(srgb 0.94902 0.945098 0.929412 / 0.55)",
+      "color(srgb 1 1 1 / 0.1)",
+      "rgb(0, 0, 0)",
+      "rgb(65, 3, 6)"
+    ],
+    "fonts": [
+      "Times New Roman",
+      "editorial",
+      "GeistSans",
+      "Arial"
+    ],
+    "height": 900
+  }
+]

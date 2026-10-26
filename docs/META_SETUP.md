@@ -1,5 +1,7 @@
 # One-time setup: posting to Facebook and Instagram
 
+> **Using OddLambda Studio on your PC?** Follow SETUP.md steps 4–5 instead: paste your token in Studio → Settings → *Find my Pages*, add Vercel, and posts go out from the Studio. This page has the background details and the optional GitHub route (step 5).
+
 The engine posts through Meta's official Graph API. You need four things: an Instagram **professional** account linked to your Facebook **Page**, a Meta app, a long-lived Page token, and a public place for media (Instagram downloads videos and images by URL).
 
 ## 1. Link Instagram to your Page

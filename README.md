@@ -1,30 +1,35 @@
-# OddLambda Content Engine
+# OddLambda Content Engine 2.0 + Studio
 
-Turns a published website (Vercel or any URL) into scroll-stopping social content: **motion-graphic Reels with original music, 4:5 carousels, Stories, covers, captions and subtitles**. It then **posts them to Instagram and Facebook after you approve**.
+Turns websites, offers, client reviews and tech news into scroll-stopping social content: **motion-graphic Reels with original music, 4:5 carousels, Stories, covers, captions and subtitles**, then **posts them to Instagram and Facebook after you approve**.
 
-It is designed to be driven by Claude through the `oddlambda-social` skill: Claude studies the site, plans a fresh storyboard, renders, checks every frame, and keeps a ledger so each post has to beat the last. You can also run every step yourself.
+**Start here**
+1. **SETUP.md**: install on Windows (`Setup.bat`), connect Meta, Vercel and (optionally) the Claude API.
+2. **Start Studio.bat**: opens **OddLambda Studio** in your browser (http://127.0.0.1:8765).
+3. **USER_GUIDE.md**: how to make each kind of content, edit, approve, schedule and post.
+
+Six kinds of content: client case studies, website inspiration (never claims authorship), tech insight/news (with dated sources), festival offers (price countdown, WhatsApp CTA, landing page), private prospect audits, and testimonials (with consent). Planning is done by Claude, either in a claude.ai chat (mode A) or automatically via the API (mode B), or from built-in templates.
 
 ```
 URL ──capture──▶ captures/ + content.json
-                    │  (Claude plans: reel.json, carousel.json, stories.json, covers.json, content.json)
+                    │  (Claude or a template plans: reel.json, carousel.json, stories.json, covers.json, content.json)
                     ▼
-               check ──▶ scene + transition contact sheets, overflow audit, readability, novelty vs ledger
+               check ──▶ contact sheets, overflow audit, readability, novelty vs ledger, honesty rules per kind
                     ▼
-              produce ──▶ reel.mp4 (+ original music, .srt) · covers · carousel slides · stories
+              produce ──▶ reel.mp4 (+ original music, .srt) · cuts · covers · carousel · stories · Hindi / 4:5 ad versions
                     ▼
-              package ──▶ packages/<date>-<slug>/ (review page, captions.md, manifest.json)
+              package ──▶ packages/<date>-<slug>/ (review page, captions, manifest, optional landing page)
                     ▼
-     you review → approve ──▶ publish (Meta Graph API) ──▶ ledger + LEARNINGS
+     you review → approve ──▶ publish on schedule (Meta Graph API) ──▶ results → ledger → better next posts
 ```
 
 ## What makes the output good
-- **Motion runtime** (`runtime/`): GSAP timeline, deterministic and frame-accurate. 28 scene types, 18 transitions, 6 text effects, auto-fitting headlines, safe areas for 9:16 / 4:5 / 1:1, and a scene counter whose colour adapts to each scene.
+- **Motion runtime** (`runtime/`): GSAP timeline, deterministic and frame-accurate. 37 scene types, 18 transitions, 6 text effects, auto-fitting headlines, safe areas for 9:16 / 4:5 / 1:1, and a scene counter whose colour adapts to each scene.
 - **Real site footage**: desktop, tablet and phone captures plus full-page scrolls, placed in device frames.
 - **Original soundtrack** (`engine/music.py`): six genre presets composed from code to the storyboard, with the drop on the reveal, a breakdown, whooshes on every cut, and an impact on the outro. Royalty-free, mastered to −14 LUFS, 48 kHz.
 - **Quality gate** (`engine/qa.py`): fails on clipped or out-of-frame text and wrong specs; warns on crowded scenes, repeated transitions, slow hooks, and anything too similar to recent posts.
 - **Memory** (`brands/<brand>/ledger.json`, `LEARNINGS.md`): every post's fingerprint, scores and feedback; new work must differ and must declare a new technique.
 
-## Setup
+## Setup (macOS / Linux; Windows: see SETUP.md)
 ```bash
 pip install -r requirements.txt
 python -m playwright install chromium     # skip if Chromium for Playwright is already installed
@@ -32,12 +37,13 @@ python -m playwright install chromium     # skip if Chromium for Playwright is a
 ```
 Posting to Facebook and Instagram needs a one-time Meta + Vercel setup: see [docs/META_SETUP.md](docs/META_SETUP.md).
 
-## Use it
+## Command line
+Everything the Studio does is also a command (full list in USER_GUIDE.md §11):
 ```bash
 python -m engine new acme --name "Acme Studio" --url https://acme.vercel.app
 python -m engine capture acme                 # screenshots + copy + palette
 python -m engine brief acme                   # planning input: site copy, past posts, learnings, rubric
-#   write projects/acme/{reel,covers,carousel,stories,content}.json   (see projects/crew-commune and docs/SCENES.md)
+#   write projects/acme/{reel,covers,carousel,stories,content}.json   (or: python -m engine ai acme · bundle/import · template)
 python -m engine check acme                   # contact sheets in projects/acme/build/qa/
 python -m engine produce acme                 # renders everything (about 3–5 min for a 60 s reel on 2 cores)
 python -m engine package acme                 # packages/<date>-acme/index.html → review
@@ -50,15 +56,16 @@ python -m engine ledger add packages/<date>-acme --scores '{"hook":8,"story":8,"
 | Path | What |
 |---|---|
 | `runtime/` | stage.html, runtime.js (timeline, transitions, text fx, auto-fit), scenes.js (scene library), base.css, fonts (OFL), GSAP |
-| `engine/` | capture, render, music, qa, produce, package, publish, ledger, CLI (`python -m engine`) |
+| `engine/` | capture, audit, render, music, qa, templates, produce, package, landing, host, publish, meta_tools, ai, bundle, settings, ledger, CLI (`python -m engine`) |
 | `brands/oddlambda/` | logo assets, brand.json (voice, hashtags, defaults), ledger.json, LEARNINGS.md |
 | `projects/<slug>/` | project.json (facts!), captures/, storyboards, content.json, build/ |
 | `packages/` | review-ready and published packages |
 | `docs/` | SCENES.md (storyboard reference), PLAYBOOK.md (creative rules), META_SETUP.md |
-| `.github/workflows/publish.yml` | hosts the approved package on Vercel and posts it |
+| `studio/` | OddLambda Studio: local web app (FastAPI server + plain JS UI) |
+| `.github/workflows/` | optional cloud posting: `publish.yml` (one package), `publish-due.yml` (scheduled posts every 30 min) |
 | `skill/SKILL.md` | the Claude skill that drives the engine |
 
-`projects/crew-commune` is a complete worked example.
+`projects/diwali-sample` is a worked example (sample prices; delete it before real use).
 
 ## Licences
 Fonts: SIL OFL (see runtime/fonts/LICENSES.md). GSAP: free under the GreenSock standard licence. Music is generated by the engine and owned by you. Screenshots are of your clients' sites, so share with their consent.

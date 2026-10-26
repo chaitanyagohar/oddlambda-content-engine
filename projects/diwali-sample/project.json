@@ -1,0 +1,38 @@
+{
+  "name": "Diwali Website Offer",
+  "slug": "diwali-sample",
+  "brand": "oddlambda",
+  "kind": "promo",
+  "url": "",
+  "offer": {
+    "name": "Diwali Website Offer",
+    "price": "24,999",
+    "original": "34,999",
+    "ends": "2026-11-08",
+    "terms": "Sample values for testing. For new projects booked by 8 Nov.",
+    "festival": "diwali-2026",
+    "includes": [
+      "5-page custom website",
+      "Mobile-first design",
+      "Google-ready SEO setup",
+      "WhatsApp chat button",
+      "1 month free care"
+    ],
+    "note": "+ GST",
+    "keyword": "DIWALI",
+    "currency": "₹"
+  },
+  "facts": [],
+  "style": {
+    "palette": {
+      "ink": "#1A0B05",
+      "paper": "#FFF4E2",
+      "accent": "#F2A33A",
+      "accent2": "#8C2A0C"
+    },
+    "type": {
+      "display": "marcellus",
+      "text": "Geist"
+    }
+  }
+}

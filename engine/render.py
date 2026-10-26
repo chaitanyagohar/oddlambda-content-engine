@@ -36,9 +36,49 @@ async def _open(pw, sb: dict, pdir: Path, brand_dir: Path):
     return browser, page, info
 
 
-def prepare(pdir: Path, sb_or_path) -> tuple[dict, Path]:
+def localize(obj, lang: str | None):
+    """Swap every field that has a `<field>_<lang>` twin (e.g. lines_hi, body_hi). Works at any depth."""
+    if not lang:
+        return obj
+    if isinstance(obj, list):
+        return [localize(x, lang) for x in obj]
+    if isinstance(obj, dict):
+        out = {}
+        for k, v in obj.items():
+            if k.endswith("_" + lang):
+                continue
+            alt = obj.get(f"{k}_{lang}")
+            out[k] = localize(alt if alt is not None else v, lang)
+        return out
+    return obj
+
+
+def clip_proxies(pdir: Path, sb: dict) -> dict:
+    """Headless Chromium can't decode H.264, so each clip gets a VP9 .webm proxy (cached) for rendering.
+    The original file is kept in `_source` so its audio can be mixed into the soundtrack."""
+    import hashlib
+    for sc in sb.get("scenes", []):
+        if sc.get("type") != "clip" or not sc.get("video"): continue
+        src = (pdir / sc["video"]).resolve()
+        if not src.exists(): raise FileNotFoundError(f"Clip not found: {sc['video']}")
+        sc["_source"] = str(src)
+        if src.suffix.lower() == ".webm": continue
+        key = hashlib.md5(f"{src}:{src.stat().st_mtime}".encode()).hexdigest()[:10]
+        out = pdir / "build" / "clips" / f"{src.stem}-{key}.webm"
+        if not out.exists():
+            out.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", str(src), "-an", "-vf", "scale=720:-2", "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "34",
+                            "-deadline", "realtime", "-cpu-used", "8", "-row-mt", "1", str(out)], check=True)
+        sc["video"] = out.relative_to(pdir).as_posix()
+    return sb
+
+
+def prepare(pdir: Path, sb_or_path, lang: str | None = None, size=None) -> tuple[dict, Path]:
     sb = load(pdir / sb_or_path) if isinstance(sb_or_path, (str, Path)) else sb_or_path
+    sb = localize(json.loads(json.dumps(sb)), lang)
+    if size: sb["size"] = list(size)
     sb = resolve_storyboard(pdir, sb)
+    sb = clip_proxies(pdir, sb)
     project = load(pdir / "project.json")
     _, bdir = brand_for(project)
     return sb, bdir
@@ -59,7 +99,7 @@ async def _render_range(sb, pdir, bdir, fps, a, b, out: Path, quality=93):
     async with async_playwright() as pw:
         browser, page, info = await _open(pw, sb, pdir, bdir)
         for i in range(a, b):
-            await page.evaluate(f"seek({i / fps})")
+            await page.evaluate("t => seekAsync(t)", i / fps)
             ff.stdin.write(await page.screenshot(type="jpeg", quality=quality))
         await browser.close()
     ff.stdin.close()
@@ -67,9 +107,10 @@ async def _render_range(sb, pdir, bdir, fps, a, b, out: Path, quality=93):
         raise RuntimeError("ffmpeg failed while encoding frames")
 
 
-def render_video(pdir: Path, sb_or_path, out: Path, audio: Path | None = None, fps: int | None = None, workers: int | None = None) -> dict:
+def render_video(pdir: Path, sb_or_path, out: Path, audio: Path | None = None, fps: int | None = None, workers: int | None = None,
+                 lang: str | None = None, size=None) -> dict:
     """Render a storyboard to MP4. Splits frames across parallel browsers and joins the segments losslessly."""
-    sb, bdir = prepare(pdir, sb_or_path)
+    sb, bdir = prepare(pdir, sb_or_path, lang=lang, size=size)
     fps = fps or sb.get("fps", 30)
     info = asyncio.run(info_of(pdir, sb, bdir))
     n = int(round(info["total"] * fps))
@@ -109,7 +150,7 @@ async def _stills(sb, pdir, bdir, times: list[float], outs: list[Path], audit=Fa
     async with async_playwright() as pw:
         browser, page, info = await _open(pw, sb, pdir, bdir)
         for i, (t, o) in enumerate(zip(times, outs)):
-            await page.evaluate(f"seek({t})")
+            await page.evaluate("t => seekAsync(t)", t)
             o.parent.mkdir(parents=True, exist_ok=True)
             if fmt == "png":
                 await page.screenshot(path=str(o), type="png")

@@ -13,8 +13,36 @@ BRANDS = ROOT / "brands"
 PROJECTS = ROOT / "projects"
 PACKAGES = ROOT / "packages"
 
-FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
-FFPROBE = shutil.which("ffprobe") or "ffprobe"
+def _find_tool(name: str) -> str:
+    """Find ffmpeg/ffprobe on PATH, or where winget / common installers put them on Windows (works without a restart)."""
+    hit = shutil.which(name)
+    if hit: return hit
+    import glob, os
+    la = os.environ.get("LOCALAPPDATA", ""); pf = os.environ.get("ProgramFiles", r"C:\Program Files")
+    wg = [os.path.join(la, "Microsoft", "WinGet"), os.path.join(pf, "WinGet")]          # per-user and machine-wide winget
+    pats = [p for w in wg for p in (os.path.join(w, "Links", name + ".exe"),
+                                    os.path.join(w, "Packages", "*FFmpeg*", "**", "bin", name + ".exe"))] + [
+            os.path.join(pf, "FFmpeg", "**", "bin", name + ".exe"),
+            os.path.join(pf, "ffmpeg", "bin", name + ".exe"), os.path.join("C:\\", "ffmpeg", "bin", name + ".exe"),
+            os.path.join(os.environ.get("ChocolateyInstall", r"C:\ProgramData\chocolatey"), "bin", name + ".exe")]
+    for pat in pats:
+        found = sorted(glob.glob(pat, recursive=True))
+        if found:
+            os.environ["PATH"] = os.path.dirname(found[-1]) + os.pathsep + os.environ.get("PATH", "")
+            return found[-1]
+    # Last resort: the static-ffmpeg package (pip) downloads ffmpeg + ffprobe once into the virtual environment
+    try:
+        import static_ffmpeg
+        static_ffmpeg.add_paths(weak=False)
+        hit = shutil.which(name)
+        if hit: return hit
+    except Exception as ex:
+        print(f"Could not set up {name} automatically ({ex}). Install it: winget install --id Gyan.FFmpeg -e")
+    return name
+
+
+FFMPEG = _find_tool("ffmpeg")
+FFPROBE = _find_tool("ffprobe")
 
 
 def load(p: Path | str):
@@ -55,7 +83,7 @@ def brand_for(project: dict) -> tuple[dict, Path]:
     return brand, bdir
 
 
-KINDS = ("client", "showcase", "insight")
+KINDS = ("client", "showcase", "insight", "promo", "audit", "testimonial")
 
 
 def project_kind(project: dict) -> str:

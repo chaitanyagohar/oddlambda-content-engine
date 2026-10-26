@@ -44,6 +44,9 @@ def build(pdir: Path, qa: dict | None = None) -> Path:
         files["reel_preview"] = "preview/reel-720.mp4"
         srt = Path(outs["reel"]["video"]).with_suffix(".srt")
         if srt.exists(): shutil.copy(srt, pkg / "reel.srt"); files["srt"] = "reel.srt"
+    for extra in (outs.get("lang") or []) + (outs.get("ads") or []):
+        nm = f"reel.{extra['lang']}.mp4" if extra.get("lang") else f"{extra['name']}.mp4"
+        shutil.copy(extra["video"], pkg / nm); files.setdefault("extras", []).append(nm)
     for cut in outs.get("cuts", []) or []:
         dst = pkg / f"{cut['name']}.mp4"; shutil.copy(cut["video"], dst); files.setdefault("cuts", []).append(rel(dst))
     for group in ("covers", "carousel"):
@@ -60,6 +63,15 @@ def build(pdir: Path, qa: dict | None = None) -> Path:
             if it.get("poster"): p2 = pkg / "stories" / Path(it["poster"]).name; shutil.copy(it["poster"], p2); e["poster"] = rel(p2)
             files["stories"].append(e)
 
+    if project.get("kind") == "audit" or content.get("private"):
+        msg = content.get("whatsapp_message", "")
+        (pkg / "whatsapp-message.txt").write_text(msg, encoding="utf-8")
+        manifest = {"project": project.get("name"), "slug": slug, "created": dt.datetime.now().isoformat(timespec="seconds"), "private": True,
+                    "approved": False, "items": [], "files": files, "qa": qa or {}, "published": {}, "whatsapp_message": msg}
+        save(pkg / "manifest.json", manifest)
+        (pkg / "index.html").write_text(review_html(manifest, content), encoding="utf-8")
+        (pkg / "review-artifact.html").write_text(fragment(review_html(manifest, content)), encoding="utf-8")
+        return pkg
     ig, fb = content.get("instagram", {}), content.get("facebook", {})
     tags_ig, tags_fb = content.get("hashtags", {}).get("instagram", []), content.get("hashtags", {}).get("facebook", [])
     cover = next((c["file"] for c in files.get("covers", []) if "9x16" in c["file"]), None)
@@ -68,6 +80,7 @@ def build(pdir: Path, qa: dict | None = None) -> Path:
         items.append({"id": "ig-reel", "platform": "instagram", "kind": "reel", "video": files["reel"], "cover": cover, "caption": _cap(ig.get("reel_caption"), tags=tags_ig), "share_to_feed": True, "collaborators": ig.get("collaborators", [])})
         items.append({"id": "fb-reel", "platform": "facebook", "kind": "reel", "video": files["reel"], "description": _cap(fb.get("reel_description"), tags=tags_fb)})
     for k, cut in enumerate(files.get("cuts", [])):
+        if "launch-kit" in cut: continue          # made for the client's own pages, not ours
         items.append({"id": f"ig-{Path(cut).stem}", "platform": "instagram", "kind": "reel", "video": cut, "cover": cover, "caption": _cap(ig.get("short_caption") or ig.get("reel_caption"), tags=tags_ig), "share_to_feed": True, "optional": True})
     if files.get("carousel"):
         imgs = [c["file"] for c in files["carousel"]]
@@ -147,6 +160,8 @@ main{{max-width:1180px;margin:0 auto;padding-block:28px 80px;padding-left:max(16
 {'<h2>Short cuts</h2><div class="row">' + cuts + '</div>' if cuts else ''}
 {'<h2>Carousel</h2><div class="strip">' + car + '</div>' if car else ''}
 {'<h2>Stories</h2><div class="row">' + st + '</div>' if st else ''}
+{'<h2>Private outreach message</h2>' + copy_block('WhatsApp message', m.get('whatsapp_message', '')) if m.get('private') else ''}
+{'<h2>Extra versions</h2><div class="row">' + ''.join(f'<div class="ph{" sm" if "ad-" in x else ""}"><video src="{x}" controls playsinline preload="metadata"></video><p class="meta">{e(x)}</p></div>' for x in f.get('extras', [])) + '</div>' if f.get('extras') else ''}
 <h2>Captions</h2>{caps}
 <h2>Quality check</h2><div class="box">{('<b>Errors</b><ul>' + errs + '</ul>') if errs else '<b>No errors.</b>'}<p><b>Notes</b></p><ul>{warn}</ul></div>
 <h2>Approve &amp; publish</h2><div class="box"><p>Tell Claude <b>“approve”</b> (or list changes). On approval it posts everything above to Facebook and Instagram and logs the result. Manual alternative: <code>python -m engine publish packages/{e(Path(m['slug']).name)} --approve</code>.</p></div>

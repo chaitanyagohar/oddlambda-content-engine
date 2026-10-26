@@ -1,0 +1,129 @@
+{
+ "base": {
+  "size": [
+   1080,
+   1920
+  ],
+  "bpm": 140,
+  "safe": {
+   "t": 25,
+   "b": 34,
+   "x": 8
+  },
+  "hud": false
+ },
+ "items": [
+  {
+   "name": "story-1",
+   "music": {
+    "preset": "future",
+    "seed": 22,
+    "key": "E"
+   },
+   "scenes": [
+    {
+     "type": "hook",
+     "beats": 6,
+     "bg": "ink",
+     "fx": "glow",
+     "kicker": "Website inspiration",
+     "lines": [
+      "5 ideas",
+      "from an ^F1 site.^"
+     ],
+     "size": 22,
+     "textFx": "scramble"
+    },
+    {
+     "type": "custom",
+     "beats": 10,
+     "bg": "ink",
+     "fx": "grid",
+     "in": "circle",
+     "chip": "Idea 04 · A live countdown",
+     "lines": [
+      "Give them a",
+      "^reason to return.^"
+     ],
+     "size": 11,
+     "html": "<div class=\"cd\"><div class=\"g disp\"><span class=\"u\"><b data-k=\"d\">06</b><i>D</i></span><span class=\"u\"><b data-k=\"h\">11</b><i>H</i></span><span class=\"u\"><b data-k=\"m\">47</b><i>M</i></span><span class=\"u\"><b data-k=\"s\">05</b><i>S</i></span></div><div class=\"scr\">Launch day</div></div>",
+     "css": ".cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}.cd .g{display:grid;grid-template-columns:1fr 1fr;gap:1rem 5rem;font-size:31rem;line-height:.86;color:var(--fg)}.cd .u{display:flex;align-items:baseline;gap:1rem}.cd .u i{font-style:normal;font-size:.42em;color:var(--fg2)}.cd .u:nth-child(4) b{color:var(--accent)}.cd .scr{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-11deg);font-family:\"Serif\";font-style:italic;font-size:21rem;color:var(--accent);white-space:nowrap;text-shadow:0 1rem 4rem rgba(0,0,0,.6)}",
+     "js": "const q=(k)=>el.querySelector('[data-k='+k+']');const p=(n)=>String(n).padStart(2,'0');const start=6*86400+11*3600+47*60+5;const o={s:start};\nconst set=()=>{let s=Math.round(o.s);const D=Math.floor(s/86400);s%=86400;const H=Math.floor(s/3600);s%=3600;const M=Math.floor(s/60);const S=s%60;q('d').textContent=p(D);q('h').textContent=p(H);q('m').textContent=p(M);q('s').textContent=p(S);};\ntl.call(set,null,t);tl.fromTo(o,{s:start},{s:start-Math.round(d*1.0),duration:d,ease:'none',onUpdate:set,immediateRender:false},t);\ntl.from(el.querySelectorAll('.u'),{y:140,opacity:0,stagger:0.09,duration:0.7,ease:'expo.out'},t+0.15);\nconst sc=el.querySelector('.scr');tl.fromTo(sc,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:0.8,ease:'power2.inOut',immediateRender:false},t+1.1);tl.set(sc,{clipPath:'inset(0 100% 0 0)'},t);",
+     "caption": "Idea 4: a live countdown gives people a reason to come back.",
+     "drop": true
+    }
+   ]
+  },
+  {
+   "name": "story-2",
+   "music": {
+    "preset": "future",
+    "seed": 23,
+    "key": "E"
+   },
+   "scenes": [
+    {
+     "type": "bigNumber",
+     "beats": 7,
+     "bg": "ink",
+     "in": "none",
+     "chip": "Idea 03 · Numbers as heroes",
+     "value": 49,
+     "lines": [
+      "Podiums,",
+      "^full screen.^"
+     ],
+     "caption": "Idea 3: one number, full screen.",
+     "drop": true
+    },
+    {
+     "type": "callouts",
+     "beats": 10,
+     "bg": "ink",
+     "in": "zoom",
+     "image": "captures/d-calendar-1.jpg",
+     "pins": [
+      {
+       "x": 0.5,
+       "y": 0.5,
+       "label": "3D track map",
+       "zoom": 1.6
+      },
+      {
+       "x": 0.3,
+       "y": 0.09,
+       "label": "Stats at a glance",
+       "zoom": 1.7
+      },
+      {
+       "x": 0.86,
+       "y": 0.26,
+       "label": "Session times",
+       "zoom": 1.7
+      }
+     ],
+     "caption": "A 3D map, stats at a glance and session times."
+    }
+   ]
+  },
+  {
+   "name": "story-3",
+   "still": true,
+   "scenes": [
+    {
+     "type": "cta",
+     "bg": "accent",
+     "fx": "grid",
+     "lines": [
+      "Want one",
+      "like *this?*"
+     ],
+     "size": 22,
+     "body": "Tap the link or DM us “WEBSITE”.",
+     "valign": "center",
+     "button": "oddlambda.com ↗"
+    }
+   ]
+  }
+ ]
+}

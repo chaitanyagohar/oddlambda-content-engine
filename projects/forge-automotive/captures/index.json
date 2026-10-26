@@ -1,0 +1,311 @@
+[
+  {
+    "file": "d-home-0.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 0,
+    "wheel": true
+  },
+  {
+    "file": "d-home-1.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 600,
+    "wheel": true
+  },
+  {
+    "file": "d-home-2.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 1200,
+    "wheel": true
+  },
+  {
+    "file": "d-home-3.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 1800,
+    "wheel": true
+  },
+  {
+    "file": "d-home-4.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 2400,
+    "wheel": true
+  },
+  {
+    "file": "df-home.jpg",
+    "page": "home",
+    "device": "df"
+  },
+  {
+    "file": "m-home-0.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 0,
+    "wheel": true
+  },
+  {
+    "file": "m-home-1.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 500,
+    "wheel": true
+  },
+  {
+    "file": "m-home-2.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 1000,
+    "wheel": true
+  },
+  {
+    "file": "m-home-3.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 1500,
+    "wheel": true
+  },
+  {
+    "file": "m-home-4.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 2000,
+    "wheel": true
+  },
+  {
+    "file": "m-home-5.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 2500,
+    "wheel": true
+  },
+  {
+    "file": "m-home-6.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 3000,
+    "wheel": true
+  },
+  {
+    "file": "m-home-7.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 3500,
+    "wheel": true
+  },
+  {
+    "file": "m-home-8.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 4000,
+    "wheel": true
+  },
+  {
+    "file": "m-home-9.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 4500,
+    "wheel": true
+  },
+  {
+    "file": "mf-home.jpg",
+    "page": "home",
+    "device": "mf"
+  },
+  {
+    "file": "t-home-0.jpg",
+    "page": "home",
+    "device": "t"
+  },
+  {
+    "file": "d-builds-0.jpg",
+    "page": "builds",
+    "device": "d",
+    "y": 0,
+    "wheel": true
+  },
+  {
+    "file": "d-builds-1.jpg",
+    "page": "builds",
+    "device": "d",
+    "y": 600,
+    "wheel": true
+  },
+  {
+    "file": "d-builds-2.jpg",
+    "page": "builds",
+    "device": "d",
+    "y": 1200,
+    "wheel": true
+  },
+  {
+    "file": "d-builds-3.jpg",
+    "page": "builds",
+    "device": "d",
+    "y": 1800,
+    "wheel": true
+  },
+  {
+    "file": "d-builds-4.jpg",
+    "page": "builds",
+    "device": "d",
+    "y": 2400,
+    "wheel": true
+  },
+  {
+    "file": "d-builds-5.jpg",
+    "page": "builds",
+    "device": "d",
+    "y": 3000,
+    "wheel": true
+  },
+  {
+    "file": "d-builds-6.jpg",
+    "page": "builds",
+    "device": "d",
+    "y": 3600,
+    "wheel": true
+  },
+  {
+    "file": "d-builds-7.jpg",
+    "page": "builds",
+    "device": "d",
+    "y": 4200,
+    "wheel": true
+  },
+  {
+    "file": "d-builds-8.jpg",
+    "page": "builds",
+    "device": "d",
+    "y": 4800,
+    "wheel": true
+  },
+  {
+    "file": "d-builds-9.jpg",
+    "page": "builds",
+    "device": "d",
+    "y": 5400,
+    "wheel": true
+  },
+  {
+    "file": "df-builds.jpg",
+    "page": "builds",
+    "device": "df"
+  },
+  {
+    "file": "m-builds-0.jpg",
+    "page": "builds",
+    "device": "m",
+    "y": 0,
+    "wheel": true
+  },
+  {
+    "file": "mf-builds.jpg",
+    "page": "builds",
+    "device": "mf"
+  },
+  {
+    "file": "d-stock-0.jpg",
+    "page": "stock",
+    "device": "d",
+    "y": 0,
+    "wheel": true
+  },
+  {
+    "file": "d-stock-1.jpg",
+    "page": "stock",
+    "device": "d",
+    "y": 600,
+    "wheel": true
+  },
+  {
+    "file": "d-stock-2.jpg",
+    "page": "stock",
+    "device": "d",
+    "y": 1200,
+    "wheel": true
+  },
+  {
+    "file": "d-stock-3.jpg",
+    "page": "stock",
+    "device": "d",
+    "y": 1800,
+    "wheel": true
+  },
+  {
+    "file": "d-stock-4.jpg",
+    "page": "stock",
+    "device": "d",
+    "y": 2400,
+    "wheel": true
+  },
+  {
+    "file": "d-stock-5.jpg",
+    "page": "stock",
+    "device": "d",
+    "y": 3000,
+    "wheel": true
+  },
+  {
+    "file": "d-stock-6.jpg",
+    "page": "stock",
+    "device": "d",
+    "y": 3600,
+    "wheel": true
+  },
+  {
+    "file": "d-stock-7.jpg",
+    "page": "stock",
+    "device": "d",
+    "y": 4200,
+    "wheel": true
+  },
+  {
+    "file": "d-stock-8.jpg",
+    "page": "stock",
+    "device": "d",
+    "y": 4800,
+    "wheel": true
+  },
+  {
+    "file": "d-stock-9.jpg",
+    "page": "stock",
+    "device": "d",
+    "y": 5400,
+    "wheel": true
+  },
+  {
+    "file": "df-stock.jpg",
+    "page": "stock",
+    "device": "df"
+  },
+  {
+    "file": "m-stock-0.jpg",
+    "page": "stock",
+    "device": "m",
+    "y": 0,
+    "wheel": true
+  },
+  {
+    "file": "mf-stock.jpg",
+    "page": "stock",
+    "device": "mf"
+  },
+  {
+    "file": "ms-builds.jpg",
+    "page": "builds",
+    "device": "ms"
+  },
+  {
+    "file": "ms-home.jpg",
+    "page": "home",
+    "device": "ms"
+  },
+  {
+    "file": "ms-stock.jpg",
+    "page": "stock",
+    "device": "ms"
+  }
+]

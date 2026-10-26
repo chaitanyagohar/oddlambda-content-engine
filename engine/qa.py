@@ -72,7 +72,7 @@ def check_storyboard(pdir: Path, file="reel.json", kind="reel") -> dict:
                 warns.append(f"Scenes {j + 1} and {j + 2} use the same transition back to back ({trans[j]}).")
     project = load(pdir / "project.json")
     kc = check_kind(pdir); errors += kc["errors"]; warns += kc["warnings"]
-    nov = ledger.novelty(project.get("brand", "oddlambda"), sb) if kind == "reel" else {"warnings": []}
+    nov = ledger.novelty(project.get("brand", "oddlambda"), sb) if (kind == "reel" and not project.get("private")) else {"warnings": []}
     rep = {"file": file, "total": info["total"], "scenes": len(info["times"]), "errors": errors, "warnings": warns + nov["warnings"],
            "new_techniques": nov.get("new_techniques", []), "sheets": [str(qa_dir / "sheet-settle.jpg"), str(qa_dir / "sheet-transitions.jpg")]}
     save(qa_dir / "report.json", rep)
@@ -141,4 +141,24 @@ def check_kind(pdir: Path) -> dict:
                     age = (dt.date.today() - dt.date.fromisoformat(x["date"][:10])).days
                     if age > 14: warns.append(f"Source is {age} days old: {x.get('title') or x['url']}. News posts should use the last 14 days.")
                 except ValueError: errors.append(f"Bad source date (use YYYY-MM-DD): {x}")
+    if kind == "promo":
+        o = project.get("offer", {})
+        for k in ("name", "price", "ends", "terms"):
+            if not o.get(k): errors.append(f"Offer needs '{k}' (project.json offer.{k}). Clear price, end date and terms keep offers honest (ASCI).")
+        try:
+            if o.get("ends") and dt.date.fromisoformat(o["ends"]) < dt.date.today(): errors.append(f"Offer end date {o['ends']} is in the past.")
+        except ValueError: errors.append("offer.ends must be YYYY-MM-DD.")
+        def n(x):
+            try: return float(str(x).replace(",", "").replace("₹", ""))
+            except ValueError: return None
+        if o.get("original") and n(o["original"]) is not None and n(o.get("price")) is not None and n(o["original"]) <= n(o["price"]):
+            errors.append("Original price must be higher than the offer price.")
+        if o.get("original") and not o.get("original_is_real"):
+            warns.append("Only show a struck-through original price you actually charge (set offer.original_is_real: true to confirm).")
+        if o.get("slots_left") is not None and not o.get("slots_are_real"):
+            warns.append("Only show 'slots left' if the number is true (set offer.slots_are_real: true to confirm).")
+    if kind == "testimonial" and not project.get("testimonial", {}).get("consent"):
+        errors.append("Testimonials need the client's permission: set testimonial.consent = true.")
+    if kind == "audit" and not project.get("private", True) is True:
+        errors.append("Audit videos are private outreach and must stay private.")
     return {"kind": kind, "errors": errors, "warnings": warns}

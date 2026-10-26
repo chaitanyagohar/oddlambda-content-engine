@@ -153,18 +153,45 @@ def approve(pkg: Path, who="owner"):
     return m
 
 
-def publish(pkg: Path, only: list[str] | None = None, dry=False, yes=False) -> dict:
+def _due(it, now):
+    sch = it.get("schedule")
+    if not sch: return True
+    t = dt.datetime.fromisoformat(sch)
+    if t.tzinfo is None: t = t.replace(tzinfo=IST)
+    return t <= now
+
+
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+
+
+def publish(pkg: Path, only: list[str] | None = None, dry=False, yes=False, now=False) -> dict:
+    """Post an approved package. Scheduled items wait for their time unless now=True or they are named in `only`.
+    Items marked optional (e.g. short cuts) post only when enabled or named. Instagram media are hosted first if needed."""
     m = load(pkg / "manifest.json")
+    if m.get("private"): raise SystemExit("This package is private (prospect audit). It can't be posted.")
     if not m.get("approved") and not dry:
         raise SystemExit("Package is not approved. Review it, then run `approve` first.")
     if not yes and not dry:
         raise SystemExit("Refusing to post without --yes (use --dry-run to preview).")
+    tnow = dt.datetime.now(IST)
+    todo = [it for it in m["items"] if (not only or it["id"] in only)
+            and not (it.get("optional") and not it.get("enabled") and not (only and it["id"] in only))
+            and (now or (only and it["id"] in only) or _due(it, tnow))
+            and not m.get("published", {}).get(it["id"], {}).get("ok")]
+    base = os.environ.get("MEDIA_BASE_URL", "")          # explicit override (e.g. the GitHub workflow)
+    host_error = None
+    if any(it["platform"] == "instagram" for it in todo) and not base and not dry:
+        base = (m.get("hosted") or {}).get("url") or ""
+        if not base:
+            from .host import host
+            try: base = host(pkg); m = load(pkg / "manifest.json")
+            except BaseException as ex: host_error = f"Could not put the files online for Instagram: {ex}"
     api = Meta(dry=dry)
+    api.base = base.rstrip("/")
     results = m.setdefault("published", {})
-    for it in m["items"]:
-        if only and it["id"] not in only: continue
-        if results.get(it["id"], {}).get("ok"): continue      # idempotent: never double-post
+    for it in todo:
         try:
+            if host_error and it["platform"] == "instagram": raise RuntimeError(host_error)
             if it["platform"] == "instagram":
                 api.need("token", "ig", "base")
                 r = {"reel": api.ig_reel, "carousel": api.ig_carousel, "stories": api.ig_stories}[it["kind"]](it)
@@ -172,10 +199,33 @@ def publish(pkg: Path, only: list[str] | None = None, dry=False, yes=False) -> d
                 api.need("token", "page")
                 r = {"reel": api.fb_reel, "photos": api.fb_photos, "stories": api.fb_stories}[it["kind"]](it, pkg)
             results[it["id"]] = {"ok": not dry, "dry": dry, "result": r, "at": dt.datetime.now().isoformat(timespec="seconds")}
-        except Exception as ex:  # keep going; report per item
-            results[it["id"]] = {"ok": False, "error": str(ex)}
+        except BaseException as ex:  # keep going; report per item (attempts stop the scheduler retrying forever)
+            if isinstance(ex, KeyboardInterrupt): raise
+            prev = results.get(it["id"], {}).get("attempts", 0)
+            results[it["id"]] = {"ok": False, "error": str(ex), "attempts": prev + 1, "at": dt.datetime.now().isoformat(timespec="seconds")}
     if not dry: save(pkg / "manifest.json", m)
-    return {"results": results, "log": api.log}
+    pending = [it["id"] for it in m["items"] if not results.get(it["id"], {}).get("ok") and it not in todo]
+    return {"results": {it["id"]: results.get(it["id"]) for it in todo}, "pending": pending, "log": api.log}
+
+
+def publish_due() -> dict:
+    """Post every approved item whose scheduled time has come (run by Studio every minute, or by the GitHub cron workflow)."""
+    from .util import PACKAGES
+    out = {}
+    tnow = dt.datetime.now(IST)
+    for pkg in sorted(PACKAGES.glob("*")):
+        mf = pkg / "manifest.json"
+        if not mf.exists(): continue
+        m = load(mf)
+        if not m.get("approved") or m.get("private"): continue
+        pub = m.get("published", {})
+        due = [it["id"] for it in m["items"] if it.get("schedule") and _due(it, tnow)
+               and not _due(it, tnow - dt.timedelta(hours=12))            # more than 12 h late (PC was off): post by hand
+               and not pub.get(it["id"], {}).get("ok")
+               and pub.get(it["id"], {}).get("attempts", 0) < 3          # after 3 failures, wait for a manual retry
+               and (not it.get("optional") or it.get("enabled"))]
+        if due: out[pkg.name] = publish(pkg, only=due, yes=True)
+    return out
 
 
 def limits():

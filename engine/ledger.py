@@ -59,7 +59,7 @@ def novelty(brand: str, sb: dict, recent=6) -> dict:
     warns = []
     used_tech = {t for e in entries(brand) for t in (e.get("fingerprint", {}) or {}).get("techniques", [])}
     for p in past:
-        if SequenceMatcher(None, fp["hook"].lower(), (p.get("hook") or "").lower()).ratio() > 0.6:
+        if SequenceMatcher(None, fp["hook"].lower().split(), (p.get("hook") or "").lower().split()).ratio() > 0.6:
             warns.append(f"Hook too similar to an earlier post: “{p.get('hook')}”")
         if SequenceMatcher(None, fp["types"], p.get("types", [])).ratio() > 0.7:
             warns.append("Scene sequence is >70% the same as an earlier post. Reorder, swap scene types or add a custom scene.")
