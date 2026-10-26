@@ -202,32 +202,32 @@
     "ig-reel": {
       "ok": false,
       "error": "Could not put the files online for Instagram: Hosting needs VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID (Studio → Settings).",
-      "attempts": 1,
-      "at": "2026-10-26T19:53:07"
+      "attempts": 2,
+      "at": "2026-10-26T23:49:05"
     },
     "ig-carousel": {
       "ok": false,
       "error": "Could not put the files online for Instagram: Hosting needs VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID (Studio → Settings).",
-      "attempts": 1,
-      "at": "2026-10-26T19:53:07"
+      "attempts": 2,
+      "at": "2026-10-26T23:49:05"
     },
     "fb-photos": {
       "ok": false,
       "error": "Missing env: META_PAGE_TOKEN, META_PAGE_ID",
-      "attempts": 1,
-      "at": "2026-10-26T19:53:07"
+      "attempts": 2,
+      "at": "2026-10-26T23:49:05"
     },
     "ig-stories": {
       "ok": false,
       "error": "Could not put the files online for Instagram: Hosting needs VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID (Studio → Settings).",
-      "attempts": 1,
-      "at": "2026-10-26T19:53:07"
+      "attempts": 2,
+      "at": "2026-10-26T23:49:05"
     },
     "fb-stories": {
       "ok": false,
       "error": "Missing env: META_PAGE_TOKEN, META_PAGE_ID",
-      "attempts": 1,
-      "at": "2026-10-26T19:53:07"
+      "attempts": 2,
+      "at": "2026-10-26T23:49:05"
     }
   },
   "first_comment": "Site: forgeautomotive.co.uk. Every idea here works for restaurants, clinics, real estate and studios too. Ask us how 👇",
