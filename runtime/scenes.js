@@ -495,6 +495,74 @@
     };
   };
 
+  /** News headline card: source + date, the headline, and what it means for the viewer. */
+  S.newsCard = (spec, c) => {
+    c.safe.style.justifyContent = spec.valign || "center";
+    const top = add(c.safe, h("div", { class: "row", style: { justifyContent: "space-between" } }));
+    const ch = spec.chip ? add(top, h("span", { class: "chip a" }, "<i></i>" + R.md(spec.chip))) : null;
+    const meta = add(top, h("span", { class: "mono", style: { fontSize: "2.4rem", color: "var(--fg2)" } }, ""));
+    const metaTxt = [spec.source, spec.date].filter(Boolean).join(" · ");
+    const card = add(c.safe, h("div", { class: "card", style: { padding: "5rem 5rem 5.6rem", position: "relative", overflow: "hidden" } }));
+    card.appendChild(h("div", { style: { position: "absolute", left: 0, top: 0, bottom: 0, width: "1.2rem", background: "var(--accent)" } }));
+    if (spec.image) card.appendChild(h("div", { class: "tile", "data-bg": c.src(spec.image), style: { height: "34rem", marginBottom: "4rem", backgroundImage: `url("${c.src(spec.image)}")`, boxShadow: "none" } }));
+    const head = c.headline(spec.lines || [], { size: spec.size || 12 }); head.style.setProperty("--fg", "#0D0D0D"); head.style.width = "100%"; card.appendChild(head);
+    let take = null;
+    if (spec.body) { take = add(c.safe, h("div", {}, `<p class="mono" style="font-size:2.4rem;color:var(--accent);margin-bottom:1.6rem">${R.md(spec.takeLabel || "What it means for you")}</p><p class="body">${R.md(spec.body)}</p>`)); }
+    return { anim(tl, t, d) {
+      if (ch) tl.from(ch, { y: -30, opacity: 0, duration: 0.5 }, t + 0.15);
+      const o = { n: 0 }; tl.fromTo(o, { n: 0 }, { n: metaTxt.length, duration: Math.min(0.9, metaTxt.length * 0.03), ease: "none", immediateRender: false, onUpdate: () => (meta.textContent = metaTxt.slice(0, Math.round(o.n))) }, t + 0.3);
+      tl.call(() => (meta.textContent = ""), null, t);
+      tl.from(card, { y: 260, rotate: -3, opacity: 0, duration: 0.9 }, t + 0.25);
+      R.textIn(tl, head, t + 0.6, spec.textFx || "rise", { stagger: 0.1 });
+      if (take) tl.from(take, { opacity: 0, y: 40, duration: 0.8 }, t + 1.4);
+    } };
+  };
+
+  /** A vs B comparison in two columns with a verdict. */
+  S.versus = (spec, c) => {
+    const r = block(c, { chip: spec.chip, lines: spec.lines }, { size: 13 });
+    const grid = add(c.safe, h("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2.4rem", position: "relative", flex: "1 1 auto", minHeight: 0 } }));
+    const col = (o, i) => {
+      const el = add(grid, h("div", { style: { borderRadius: "3rem", padding: "4rem 3.6rem", background: i ? "var(--accent)" : "rgba(127,127,127,.14)", color: i ? "#fff" : "var(--fg)", display: "flex", flexDirection: "column", gap: "2.4rem" } }));
+      const t = c.headline([o.title || ""], { size: 9 }); t.style.setProperty("--fg", i ? "#fff" : "var(--fg)"); el.appendChild(t);
+      (o.points || []).forEach((pt) => el.appendChild(h("p", { class: "pt", style: { fontSize: "3.4rem", lineHeight: 1.25, fontWeight: 600, paddingTop: "2rem", borderTop: `.2rem solid ${i ? "rgba(255,255,255,.3)" : "var(--line)"}` } }, R.md(pt))));
+      return el;
+    };
+    const a = col(spec.left || {}, 0), b = col(spec.right || {}, 1);
+    const vs = add(grid, h("div", { class: "disp", style: { position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)", width: "11rem", height: "11rem", borderRadius: "50%", background: "var(--fg)", color: "var(--bgc)", display: "grid", placeItems: "center", fontSize: "4.6rem", zIndex: 2 } }, "vs"));
+    const verdict = spec.verdict ? add(c.safe, h("p", { class: "body" }, R.md(spec.verdict))) : null;
+    return { anim(tl, t, d) {
+      blockIn(tl, r, t + 0.1, spec);
+      tl.from(a, { x: -400, opacity: 0, duration: 0.8 }, t + 0.35).from(b, { x: 400, opacity: 0, duration: 0.8 }, t + 0.35);
+      tl.from(vs, { scale: 0, rotate: -180, duration: 0.7, ease: "back.out(2)" }, t + 0.7);
+      const pa = $$(".pt", a), pb = $$(".pt", b), n = Math.max(pa.length, pb.length);
+      for (let i = 0; i < n; i++) { const tt = t + 1.0 + i * 0.35; if (pa[i]) tl.from(pa[i], { opacity: 0, y: 30, duration: 0.5 }, tt); if (pb[i]) tl.from(pb[i], { opacity: 0, y: 30, duration: 0.5 }, tt + 0.12); }
+      if (verdict) tl.from(verdict, { opacity: 0, y: 30, duration: 0.6 }, t + 1.2 + n * 0.35);
+    } };
+  };
+
+  /** Code window that types itself, with light syntax colouring. */
+  S.codeCard = (spec, c) => {
+    c.safe.style.justifyContent = spec.valign || "center";
+    const r = block(c, { chip: spec.chip, lines: spec.lines }, { size: 13 });
+    const win = add(c.safe, h("div", { style: { borderRadius: "2.6rem", background: "#0f1115", boxShadow: "0 4rem 8rem rgba(0,0,0,.35)", overflow: "hidden" } }));
+    win.innerHTML = `<div style="display:flex;align-items:center;gap:1rem;padding:2rem 2.6rem;background:#181b21"><i style="width:1.3rem;height:1.3rem;border-radius:50%;background:#ff5f57"></i><i style="width:1.3rem;height:1.3rem;border-radius:50%;background:#febc2e"></i><i style="width:1.3rem;height:1.3rem;border-radius:50%;background:#28c840"></i><span class="mono" style="margin-left:auto;font-size:2rem;color:#8b93a1">${R.md(spec.file || spec.lang || "")}</span></div><pre class="code" style="margin:0;padding:3.4rem 3.6rem;font:500 3rem/1.5 Mono,monospace;color:#e6e6e6;white-space:pre-wrap;min-height:${(spec.code || "").split("\n").length * 4.5 + 7}rem"></pre>`;
+    const pre = $(".code", win);
+    const KW = /\b(const|let|var|function|return|import|from|export|default|await|async|if|else|for|new|class|def|print|true|false|null)\b/g;
+    const esc = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    const paint = (txt) => esc(txt).replace(/(\/\/[^\n]*|#[^\n]*)/g, '<span style="color:#6a7385">$1</span>').replace(/("[^"\n]*"?|'[^'\n]*'?|`[^`\n]*`?)/g, '<span style="color:#a5d6a7">$1</span>').replace(KW, '<span style="color:#ff8a65">$1</span>');
+    const cap = spec.caption2 ? add(c.safe, h("p", { class: "body" }, R.md(spec.caption2))) : null;
+    return { anim(tl, t, d) {
+      blockIn(tl, r, t + 0.1, spec);
+      tl.from(win, { y: 300, opacity: 0, duration: 0.8 }, t + 0.3);
+      const code = spec.code || "", o = { n: 0 };
+      const upd = () => (pre.innerHTML = paint(code.slice(0, Math.round(o.n))) + (o.n < code.length ? '<span style="background:#e6e6e6">&nbsp;</span>' : ""));
+      tl.fromTo(o, { n: 0 }, { n: code.length, duration: Math.min(d - 1.6, code.length * 0.025), ease: "none", onUpdate: upd, immediateRender: false }, t + 0.8);
+      tl.call(upd, null, t);
+      if (cap) tl.from(cap, { opacity: 0, y: 30, duration: 0.6 }, t + Math.max(1.2, d - 1.2));
+    } };
+  };
+
   /** Escape hatch for one-off ideas: spec.html (string), spec.css (string), spec.js = "function body(el, tl, t, d, c, R)" */
   S.custom = (spec, c) => {
     if (spec.css) document.head.appendChild(h("style", {}, spec.css));

@@ -20,7 +20,7 @@ def srt(sb: dict, info: dict, out: Path):
         if not cap: continue
         t, d = info["times"][i], info["durs"][i]
         rows.append(f"{k}\n{ts(t + 0.2)} --> {ts(t + d - 0.05)}\n{cap}\n"); k += 1
-    out.write_text("\n".join(rows))
+    out.write_text("\n".join(rows), encoding="utf-8")
 
 
 def reel(pdir: Path, file="reel.json", workers=None) -> dict:
@@ -86,6 +86,9 @@ def all_outputs(pdir: Path, workers=None, only: list[str] | None = None) -> dict
     out = load(prev) if (only and prev.exists()) else {}
     want = lambda k: not only or k in only
     if want("reel") and (pdir / "reel.json").exists(): out["reel"] = reel(pdir, workers=workers)
+    # extra cuts: reel-short.json, reel-teaser.json, … (e.g. a 15–30 s version for reach)
+    if want("reel") or want("cuts"):
+        out["cuts"] = [dict(reel(pdir, f.name, workers=workers), name=f.stem) for f in sorted(pdir.glob("reel-*.json"))]
     if want("covers"): out["covers"] = stills(pdir, "covers.json", "covers")
     if want("carousel"): out["carousel"] = stills(pdir, "carousel.json", "carousel")
     if want("stories"): out["stories"] = stories(pdir)

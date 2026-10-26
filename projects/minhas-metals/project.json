@@ -1,0 +1,21 @@
+{
+  "name": "Lando Norris",
+  "slug": "minhas-metals",
+  "brand": "oddlambda",
+  "url": "https://landonorris.com/",
+  "kind": "website",
+  "client": {
+    "name": "Lando Norris",
+    "instagram": "",
+    "city": "",
+    "about": ""
+  },
+  "facts": [],
+  "style": {
+    "palette": {},
+    "type": {
+      "display": "archivo-cond",
+      "text": "Archivo"
+    }
+  }
+}

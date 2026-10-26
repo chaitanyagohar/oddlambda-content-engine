@@ -18,12 +18,12 @@ FFPROBE = shutil.which("ffprobe") or "ffprobe"
 
 
 def load(p: Path | str):
-    return json.loads(Path(p).read_text())
+    return json.loads(Path(p).read_text(encoding="utf-8"))
 
 
 def save(p: Path | str, data, indent=2):
     Path(p).parent.mkdir(parents=True, exist_ok=True)
-    Path(p).write_text(json.dumps(data, indent=indent, ensure_ascii=False))
+    Path(p).write_text(json.dumps(data, indent=indent, ensure_ascii=False), encoding="utf-8")
 
 
 def slugify(s: str) -> str:
@@ -55,11 +55,23 @@ def brand_for(project: dict) -> tuple[dict, Path]:
     return brand, bdir
 
 
+KINDS = ("client", "showcase", "insight")
+
+
+def project_kind(project: dict) -> str:
+    """client = a site OddLambda built · showcase = a great site by someone else, framed as inspiration ·
+    insight = tech / web / AI news and education (no single site)."""
+    k = project.get("kind", "client")
+    return "client" if k in ("website", "client", "") else k
+
+
 def resolve_storyboard(pdir: Path, sb: dict) -> dict:
     """Merge brand defaults <- project style <- storyboard, and attach brand assets."""
     project = load(pdir / "project.json")
     brand, _ = brand_for(project)
-    base = deep_merge(brand.get("defaults", {}), project.get("style", {}))
+    kind = project_kind(project)
+    base = deep_merge(brand.get("defaults", {}), brand.get("kinds", {}).get(kind, {}).get("defaults", {}))
+    base = deep_merge(base, project.get("style", {}))
     merged = deep_merge(base, sb)
     merged["brand"] = deep_merge(brand.get("assets", {}), merged.get("brand", {}))
     merged["brand"].setdefault("name", brand.get("name", ""))

@@ -90,7 +90,7 @@ def render_video(pdir: Path, sb_or_path, out: Path, audio: Path | None = None, f
             await asyncio.gather(*jobs)
         asyncio.run(all_jobs())
         lst = Path(td) / "list.txt"
-        lst.write_text("".join(f"file '{p}'\n" for p in parts))
+        lst.write_text("".join(f"file '{p.as_posix()}'\n" for p in parts), encoding="utf-8")
         silent = Path(td) / "video.mp4"
         subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(silent)], check=True)
         if audio:

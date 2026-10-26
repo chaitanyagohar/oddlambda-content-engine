@@ -75,7 +75,7 @@ def novelty(brand: str, sb: dict, recent=6) -> dict:
 
 def learnings(brand: str) -> str:
     p = BRANDS / brand / "LEARNINGS.md"
-    return p.read_text() if p.exists() else ""
+    return p.read_text(encoding="utf-8") if p.exists() else ""
 
 
 def summary(brand: str, n=8) -> str:

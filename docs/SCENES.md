@@ -68,11 +68,15 @@ Rule: never use the same transition twice in a row. Use hard `cut`s inside fast 
 | `cta` | the ask | `lines`, `body`, `button`, `fx` |
 | `outro` | logo lockup + CTA | `chip`, `url`, `light?` |
 | `cover` | thumbnails, carousel slide 1 | `kicker`, `lines`, `chip`, `image`, `device`, `tilt`, `align` |
+| `newsCard` | tech news headline + "what it means for you" | `chip`, `source`, `date`, `lines`, `body`, `takeLabel`, `image?` |
+| `versus` | A vs B comparison with verdict | `left {title, points}`, `right {title, points}`, `lines`, `chip`, `verdict` |
+| `codeCard` | code window that types itself (tips, how-tos) | `code`, `file`/`lang`, `lines`, `chip`, `caption2` |
 | `custom` | anything new | `html`, `css`, `js` = body of `function(el, tl, t, d, c, R)` |
 
 `custom` is how the library grows: when a custom idea works, promote it to a named scene in `runtime/scenes.js` and record it in `brands/<brand>/LEARNINGS.md`.
 
 ## Other deliverables
+- **reel-*.json**: extra cuts of the reel (e.g. `reel-short.json`, a 15–30 s version). They are rendered and packaged next to the main reel.
 - **covers.json**: `{ "base": {…}, "items": [ { "name": "cover-9x16", "size": [1080,1920], "alt": "…", "scene": {…} } ] }`
 - **carousel.json**: `{ "base": { "size": [1080,1350] }, "slides": [ scene, … ] }` (each slide = the scene's final frame; add `alt`)
 - **stories.json**: `{ "base": {…}, "items": [ { "name": "story-1", "music": {…}, "scenes": [ … ] }, { "name": "story-3", "still": true, "scenes": [ … ] } ] }`

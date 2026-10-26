@@ -149,7 +149,7 @@ def approve(pkg: Path, who="owner"):
     save(pkg / "manifest.json", m)
     from .package import review_html
     content = {}
-    (pkg / "index.html").write_text(review_html(m, content))
+    (pkg / "index.html").write_text(review_html(m, content), encoding="utf-8")
     return m
 
 

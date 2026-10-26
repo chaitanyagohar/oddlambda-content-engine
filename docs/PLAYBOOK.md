@@ -58,3 +58,24 @@ Each new piece must:
 2. declare at least one **new technique** in `meta.newTechniques` (a new scene type, a `custom` scene, a new arc, a new transition combo, a new type pairing),
 3. fix every lesson in LEARNINGS.md,
 4. score itself honestly against the rubric (`engine/ledger.py → RUBRIC`), and after posting, record the score and the owner's feedback in the ledger.
+
+## 9. The three content types (`project.json → kind`)
+
+### client: sites OddLambda built
+Case-study framing ("we built", "case study", collab × card), real facts only, and tag the client with their permission. Use Instagram collaborator posts so the reel appears on both profiles.
+
+### showcase: great sites by someone else, as inspiration
+Purpose: show what a world-class website looks like and say "you can have one like this". **Never say or imply OddLambda built it.** The engine blocks "we built / our work / case study / our client" and the collab card, and labels the corner "OddLambda / Inspiration".
+- Formats that work: "Website inspiration #12", "3 things this coffee brand's site gets right", "Steal this idea for your website", "Would this work for your business?".
+- Talk about the *ideas*: motion, type, storytelling, how products are shown, what a business can borrow.
+- CTA: "Want a website like this? DM us WEBSITE" (optionally "We build sites at this level").
+- Don't put a person's face or a brand's logo on the cover. Lead with design. Credit the studio if known (optional, recommended).
+
+### insight: web, software, AI, automation and tech news, plus education
+Purpose: be the account business owners follow to understand tech. Two flavours:
+- **News** (`news: true`): something from the last 14 days. Research with web search and record every source in `project.json → sources` with url and date. Formats: `newsCard` ("Tech brief"), then 2–4 scenes on what changed, then "What it means for your business".
+- **Evergreen education** (`news: false`): explainers, myths, comparisons (`versus`), 30-second tips (`codeCard`), tool picks (`chips`), checklists, before/after.
+Rules: one practical takeaway per post, numbers exactly as sources state them, no hype, and cite sources in the caption ("Source: …").
+
+## 10. Cuts for reach
+Make a 15–30 s cut of every long reel (`reel-short.json`): hook, the 3 best scenes, then CTA. Post the short cut first as a Trial Reel (shown to non-followers first), and keep the long version for the profile or a week later.

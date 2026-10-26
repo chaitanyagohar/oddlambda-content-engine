@@ -9,7 +9,10 @@ from PIL import Image, ImageDraw
 from . import ledger
 from .music import loudness
 from .render import render_stills, prepare, info_of
-from .util import load, probe, save
+import datetime as dt
+import json
+
+from .util import load, probe, project_kind, save
 
 LIMITS = {
     "reel": (3, 90),     # Facebook Reels API 3-90 s (Instagram allows longer; 90 keeps both happy)
@@ -68,6 +71,7 @@ def check_storyboard(pdir: Path, file="reel.json", kind="reel") -> dict:
             if trans[j] == trans[j - 1]:
                 warns.append(f"Scenes {j + 1} and {j + 2} use the same transition back to back ({trans[j]}).")
     project = load(pdir / "project.json")
+    kc = check_kind(pdir); errors += kc["errors"]; warns += kc["warnings"]
     nov = ledger.novelty(project.get("brand", "oddlambda"), sb) if kind == "reel" else {"warnings": []}
     rep = {"file": file, "total": info["total"], "scenes": len(info["times"]), "errors": errors, "warnings": warns + nov["warnings"],
            "new_techniques": nov.get("new_techniques", []), "sheets": [str(qa_dir / "sheet-settle.jpg"), str(qa_dir / "sheet-transitions.jpg")]}
@@ -95,3 +99,46 @@ def check_video(path: Path, kind="reel") -> dict:
         if kind == "reel": warns.append("No audio track.")
     size_mb = int(pr["format"]["size"]) / 1e6
     return {"file": str(path), "duration": dur, "fps": fps, "size_mb": round(size_mb, 1), "loudness": ld, "errors": errs, "warnings": warns}
+
+
+# ---------------- content-type rules ----------------
+AUTHORSHIP = re.compile(r"\b(we|i|our team|oddlambda)\s+(built|made|designed|developed|created|shipped|launched|crafted)\b|\bcase[\s-]?stud(y|ies)\b|\bour (work|client|project|build)s?\b|\bfor our client\b|\bbuilt by (us|oddlambda)\b|\bby oddlambda\b", re.I)
+
+
+def _texts(obj, out):
+    if isinstance(obj, str): out.append(obj)
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in ("css", "js", "image", "images", "url", "path", "src", "file", "html"): continue
+            _texts(v, out)
+    elif isinstance(obj, list):
+        for v in obj: _texts(v, out)
+    return out
+
+
+def check_kind(pdir: Path) -> dict:
+    """Rules per content type. showcase: no authorship claims anywhere. insight: dated sources required."""
+    project = load(pdir / "project.json"); kind = project_kind(project)
+    errors, warns = [], []
+    files = sorted(pdir.glob("reel*.json")) + [pdir / f for f in ("covers.json", "carousel.json", "stories.json", "content.json") if (pdir / f).exists()]
+    if kind == "showcase":
+        for f in files:
+            data = load(f)
+            for t in _texts(data, []):
+                m = AUTHORSHIP.search(t)
+                if m: errors.append(f"{f.name}: implies OddLambda built this site (“{m.group(0)}” in “{t[:60]}”). Showcase posts are inspiration only.")
+            for sc in (data.get("scenes") or data.get("slides") or []):
+                if isinstance(sc, dict) and sc.get("type") == "collab": errors.append(f"{f.name}: no collab (×) scene in showcase posts; it reads as a client project.")
+        if not project.get("showcase", {}).get("credit"):
+            warns.append("No credit set (project.json showcase.credit). Crediting the original studio is optional but recommended; it often earns a reshare.")
+    if kind == "insight":
+        src = project.get("sources", [])
+        if not src: errors.append("Insight posts need project.json sources: [{title, url, date}].")
+        for x in src:
+            if not x.get("url") or not x.get("date"): errors.append(f"Source missing url or date: {x}")
+            elif project.get("news", True):
+                try:
+                    age = (dt.date.today() - dt.date.fromisoformat(x["date"][:10])).days
+                    if age > 14: warns.append(f"Source is {age} days old: {x.get('title') or x['url']}. News posts should use the last 14 days.")
+                except ValueError: errors.append(f"Bad source date (use YYYY-MM-DD): {x}")
+    return {"kind": kind, "errors": errors, "warnings": warns}

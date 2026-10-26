@@ -44,6 +44,8 @@ def build(pdir: Path, qa: dict | None = None) -> Path:
         files["reel_preview"] = "preview/reel-720.mp4"
         srt = Path(outs["reel"]["video"]).with_suffix(".srt")
         if srt.exists(): shutil.copy(srt, pkg / "reel.srt"); files["srt"] = "reel.srt"
+    for cut in outs.get("cuts", []) or []:
+        dst = pkg / f"{cut['name']}.mp4"; shutil.copy(cut["video"], dst); files.setdefault("cuts", []).append(rel(dst))
     for group in ("covers", "carousel"):
         if outs.get(group):
             (pkg / group).mkdir()
@@ -65,6 +67,8 @@ def build(pdir: Path, qa: dict | None = None) -> Path:
     if "reel" in files:
         items.append({"id": "ig-reel", "platform": "instagram", "kind": "reel", "video": files["reel"], "cover": cover, "caption": _cap(ig.get("reel_caption"), tags=tags_ig), "share_to_feed": True, "collaborators": ig.get("collaborators", [])})
         items.append({"id": "fb-reel", "platform": "facebook", "kind": "reel", "video": files["reel"], "description": _cap(fb.get("reel_description"), tags=tags_fb)})
+    for k, cut in enumerate(files.get("cuts", [])):
+        items.append({"id": f"ig-{Path(cut).stem}", "platform": "instagram", "kind": "reel", "video": cut, "cover": cover, "caption": _cap(ig.get("short_caption") or ig.get("reel_caption"), tags=tags_ig), "share_to_feed": True, "optional": True})
     if files.get("carousel"):
         imgs = [c["file"] for c in files["carousel"]]
         items.append({"id": "ig-carousel", "platform": "instagram", "kind": "carousel", "images": imgs, "alt_texts": [c["alt"] for c in files["carousel"]], "caption": _cap(ig.get("carousel_caption"), tags=tags_ig)})
@@ -80,9 +84,9 @@ def build(pdir: Path, qa: dict | None = None) -> Path:
                 "approved": False, "approved_by": None, "items": items, "files": files, "qa": qa or {}, "published": {},
                 "first_comment": ig.get("first_comment", ""), "story_texts": ig.get("story_texts", [])}
     save(pkg / "manifest.json", manifest)
-    (pkg / "captions.md").write_text(captions_md(manifest, content))
-    (pkg / "index.html").write_text(review_html(manifest, content))
-    (pkg / "review-artifact.html").write_text(fragment(review_html(manifest, content)))
+    (pkg / "captions.md").write_text(captions_md(manifest, content), encoding="utf-8")
+    (pkg / "index.html").write_text(review_html(manifest, content), encoding="utf-8")
+    (pkg / "review-artifact.html").write_text(fragment(review_html(manifest, content)), encoding="utf-8")
     return pkg
 
 
@@ -117,6 +121,7 @@ def review_html(m: dict, c: dict) -> str:
     warn = "".join(f"<li>{e(w)}</li>" for w in qa.get("warnings", [])) or "<li>None</li>"
     errs = "".join(f"<li>{e(w)}</li>" for w in qa.get("errors", []))
     reel = f'<div class="ph"><video src="{f.get("reel_preview") or f["reel"]}" controls playsinline preload="metadata" poster="{(f.get("covers") or [{}])[0].get("file","")}"></video></div>' if f.get("reel") else ""
+    cuts = "".join(f'<div class="ph"><video src="{x}" controls playsinline preload="metadata"></video></div>' for x in f.get("cuts", []))
     covers = "".join(f'<figure><img src="{x["file"]}" alt="{e(x.get("alt"))}"><figcaption>{e(Path(x["file"]).stem)}</figcaption></figure>' for x in f.get("covers", []))
     car = "".join(f'<img src="{x["file"]}" alt="{e(x.get("alt"))}">' for x in f.get("carousel", []))
     st = "".join((f'<div class="ph sm"><video src="{x["file"]}" controls playsinline preload="metadata" poster="{x.get("poster","")}"></video></div>' if x["type"] == "video" else f'<div class="ph sm"><img src="{x["file"]}"></div>') for x in f.get("stories", []))
@@ -139,6 +144,7 @@ main{{max-width:1180px;margin:0 auto;padding-block:28px 80px;padding-left:max(16
 <h1>{e(m['project'])}<span class="status">{'Approved' if m.get('approved') else 'Waiting for review'}</span></h1>
 <p class="meta">{len(m['items'])} posts planned: {e(', '.join(i['platform'] + ' ' + i['kind'] for i in m['items']))}</p>
 {'<h2>Reel</h2><div class="row">' + reel + covers + '</div>' if reel or covers else ''}
+{'<h2>Short cuts</h2><div class="row">' + cuts + '</div>' if cuts else ''}
 {'<h2>Carousel</h2><div class="strip">' + car + '</div>' if car else ''}
 {'<h2>Stories</h2><div class="row">' + st + '</div>' if st else ''}
 <h2>Captions</h2>{caps}

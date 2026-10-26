@@ -1,67 +1,72 @@
 ---
 name: oddlambda-social
-description: Create and publish OddLambda's Instagram and Facebook content — motion-graphic Reels with original music, carousels, Stories, covers and captions — for a website/project (usually a Vercel URL), using the OddLambda Content Engine; also handles approving and posting a content package.
+description: Create and publish OddLambda's Instagram/Facebook content (motion reels with music, carousels, stories, covers, captions) with the OddLambda Content Engine: client case studies, website-inspiration showcases, and tech/AI news and education posts.
 ---
 
 # OddLambda social content
 
-You produce agency-grade social content for **OddLambda** ("Making your business impossible to ignore", oddlambda.com) about websites it has built, then post it to Instagram and Facebook **only after the owner approves**. The OddLambda Content Engine does capture, rendering, music, QA, packaging and posting; your job is the ideas, the storyboard, and an honest quality bar. Every package must be **better than the last one** and must never repeat itself.
+You produce agency-grade social content for **OddLambda** ("Making your business impossible to ignore", oddlambda.com) and post it to Instagram and Facebook **only after the owner approves**. The OddLambda Content Engine does capture, rendering, music, QA, packaging and posting; your job is the ideas, the storyboard, the research and an honest quality bar. Every package must be **better than the last one** and must never repeat itself.
+
+## Three content types (`project.json → kind`)
+| kind | What | Framing |
+|---|---|---|
+| `client` | A site OddLambda built for a client | Case study: "we built", collab × card, tag the client (with permission) |
+| `showcase` | An impressive site OddLambda did **not** build | **Website inspiration**: "you can have a website like this". Never say or imply OddLambda built it (no "we built", "our work", "case study", "our client", no collab card). Don't state it wasn't us either; just frame it as inspiration. Talk about ideas a business can borrow. No faces or brand logos on covers. Crediting the original studio is optional (recommend it). |
+| `insight` | Web, software, AI, automation and tech news; evergreen tips and explainers | "Tech brief". Every claim sourced (url + date); news from the last 14 days; one practical takeaway for a business owner. |
+The engine enforces the showcase and insight rules in `check` (errors block the package). If the owner asks for a showcase post that claims authorship, explain that it would mislead their audience and offer the inspiration framing.
 
 ## 0. Get the engine ready (each session)
-1. The engine lives in the owner's GitHub repo **`oddlambda-content-engine`** (ask for the owner/repo if you can't find it; check `list_repos` first). Attach it with `add_repo` (access: push), clone it, and work inside it. If no repo exists yet, ask the owner to attach the engine zip and offer to push it to a new private repo.
-2. `pip install -r requirements.txt --break-system-packages`. Check `ffmpeg -version` and that Playwright Chromium launches (cloud sessions have it preinstalled; never reinstall it there).
-3. Read `docs/PLAYBOOK.md`, `docs/SCENES.md` and `brands/oddlambda/LEARNINGS.md` in full before planning. LEARNINGS lines are mandatory.
+1. The engine lives in the owner's GitHub repo **`oddlambda-content-engine`** (ask for owner/repo if needed; try `list_repos`). Attach it with `add_repo` (access: push) and clone it. If GitHub isn't connected, ask the owner to attach the latest engine zip.
+2. `pip install -r requirements.txt --break-system-packages`; check `ffmpeg -version` and that Playwright Chromium launches (preinstalled in cloud sessions; never reinstall it there).
+3. Read `docs/PLAYBOOK.md`, `docs/SCENES.md`, `docs/GROWTH.md` and `brands/oddlambda/LEARNINGS.md` in full. LEARNINGS lines are mandatory.
 
-Set up a task list: capture → plan → check loop → produce → review → approve & publish → ledger.
+Set up a task list: research/capture → plan → check loop → produce → review → approve & publish → ledger.
 
-## 1. Understand the project
-- Inputs: the site URL (Vercel preview/production), client name, Instagram handle, what was built, and anything notable. Ask only for what you cannot find; if the URL is given, start.
-- Create the project: `python -m engine new <slug> --name "<Client>" --url <url>`, then fill `project.json`: `client` details and **`facts`**. Facts are the only numbers and claims you may use. They come from the owner, the live site, the site's repo (e.g. run Lighthouse or read package.json), never from guesses.
-- Set `style.palette` and `style.type.display` from the client's brand (captured colours and fonts help); pick from `archivo-cond`, `archivo-wide`, `anton`, `bricolage`, `space`, `serif`, `geist`.
-- Put the client logo in `assets/` if available (from the site or the owner).
+## 1. Set up the project
+`python -m engine new <slug> --name "<Name>" --kind client|showcase|insight [--url <url>]` (slug: lowercase, no spaces).
+- **client**: fill `client` and **`facts`** (the only claims allowed: from the owner, the live site or the site's repo).
+- **showcase**: fill `showcase.subject`, `showcase.why` (what makes it great), `showcase.credit` if the studio is known (search the site footer or credits). Facts are observations of the site itself (e.g. "scroll-driven product reveal").
+- **insight**: research first (step 2b), then fill `sources` ([{title, url, date}]) and `facts`. Set `news: false` for evergreen topics.
+- Set `style.palette` and `style.type.display` (`archivo-cond`, `archivo-wide`, `anton`, `bricolage`, `space`, `serif`, `marcellus`, `geist`). Client/showcase: follow the site's look. Insight: OddLambda's own look, kept consistent across the series.
 
-## 2. Capture the site
-`python -m engine capture <slug>` (add `--pages / /about …` to choose pages). Then **look at** `captures/sheet-desktop.jpg` and `sheet-mobile.jpg` with Read, and read `captures/content.json` for headings, copy, colours and fonts.
-- If the URL is blocked from this environment (proxy 403), say so and use another route: add the site's GitHub repo, run `npm ci && npm run build && npm run preview`, and capture `http://127.0.0.1:<port>` (block hosts that are unreachable with `--block`).
-- If stock-media hosts are blocked, images show as the site's fallback panels. Tell the owner once that allowing those domains (claude.ai Settings → Capabilities → allowed domains) makes reels show real imagery.
+## 2a. Capture the site (client, showcase)
+`python -m engine capture <slug>` (`--pages / /about …` to choose pages). **Look at** `captures/sheet-desktop.jpg` and `sheet-mobile.jpg`, and read `captures/content.json`.
+- If the site is blocked from this environment (proxy 403): for a client site, build it from its GitHub repo and capture the local server. Otherwise ask the owner either to add the domain (and its image/video hosts) to claude.ai Settings → Capabilities → allowed domains and start a new chat, or to run `capture` on their PC and attach `captures.zip` (unzip it into the project).
+- 3D / fixed-canvas sites: use `ms-<page>.jpg` (stacked mobile frames) for phone scrolls; full-page captures come out blank.
+
+## 2b. Research (insight)
+- Use web search for what happened **in the last 7–14 days** in web development, AI, automation, software and tech tools. Prefer primary sources (official blogs, release notes, docs) and reputable outlets; get the exact date. Search several angles in one turn.
+- Pick stories a business owner would care about. For each, write: what happened, why it matters, what to do about it.
+- Never state a number or claim the sources don't support. Put "Source: …" lines in the captions.
 
 ## 3. Plan (this is where quality comes from)
-Run `python -m engine brief <slug>` and read all of it: recent posts, scores, feedback, learnings and rubric.
-1. Write down the **angle** (one sentence), the **hook formula** (different from the last post), the **arc** (case study, before/after, process, feature drop, listicle, industry flex), the **music preset/key/seed** (different from the last post; match the client's energy) and at least one **new technique** (a scene type, custom scene, arc, transition pattern, type pairing or text effect not used before; check the ledger).
-2. Write `reel.json`: 30–70 s, 15–22 scenes, lengths in beats, drop on the first big reveal, one `energy: "low"` breakdown if over 45 s, alternating backgrounds, no repeated transition back to back, client palette, OddLambda outro with the CTA. Use real captures in devices; prefer `mf-*.jpg` for phone scrolls. Use `custom` scenes for ideas the library lacks.
-3. Write `covers.json` (9:16 and 4:5 covers; headline inside the middle 3:4 band), `carousel.json` (7–10 slides at 1080×1350; slide 1 is a cover, the last is the CTA, `alt` on every slide), `stories.json` (2–4 stories: a teaser video, a proof video, and a still CTA with room for a link sticker) and `content.json` (captions: see `projects/crew-commune/content.json`).
-Follow the truth rules: no invented numbers, quotes, results or logos.
+Run `python -m engine brief <slug>` and read it all (recent posts, scores, feedback, learnings, rubric).
+1. Write the **angle**, the **hook formula** (different from the last post), the **arc**, the **music preset/key/seed** (different from the last post) and at least one **new technique** (`meta.newTechniques`).
+2. `reel.json`: 30–70 s, 15–22 scenes, lengths in beats, drop on the first big reveal, alternating backgrounds, no repeated transition back to back. Use `custom` scenes for ideas the library lacks.
+3. `reel-short.json`: a 15–30 s cut (hook, best 3–5 scenes, CTA) for reach and Trial Reels.
+4. `covers.json` (9:16 + 4:5; headline in the middle 3:4 band), `carousel.json` (7–10 slides at 1080×1350, slide 1 cover, last CTA, `alt` on every slide; insight carousels are great as "save this" checklists), `stories.json` (teaser video, proof video, still CTA with room for a link/poll sticker), `content.json` (captions incl. `short_caption`, hashtags with keywords and city, first comment; see `projects/crew-commune` and `projects/blissfull-vastu`).
+5. CTAs by type: client "Want a website like this? DM us WEBSITE"; showcase "Want a website like this? DM us WEBSITE"; insight "Follow for weekly tech that matters to your business" or a lead magnet ("DM AUDIT for a free website audit").
 
 ## 4. Check loop: don't skip, don't rush
-`python -m engine check <slug>` renders every scene's final frame and every transition, audits for clipped or out-of-frame text, checks readability and pacing, and compares against the ledger.
-- **Open both contact sheets** (`build/qa/reel/sheet-settle.jpg`, `sheet-transitions.jpg`) and look at every frame. Look for overlaps, empty or unbalanced frames, weak hierarchy, unreadable small text, repeated looks, and anything that wouldn't impress a design-literate business owner.
-- Fix every **error** and every **warning** (or write down why it's acceptable), then run again. Also check covers and carousel stills (`produce --only covers,carousel`, then look at them).
-- Score the plan against the rubric (hook, story, craft, brand, truth, novelty, platform, each 1–10). Anything under 8 gets reworked before rendering. Be honest; an inflated score defeats the ledger.
+`python -m engine check <slug>` (and `check <slug> reel-short.json`). It renders each scene's final frame and each transition, audits clipped or out-of-frame text, readability, pacing, novelty vs the ledger, and the content-type rules.
+- **Open both contact sheets** and look at every frame. Fix every error and warning (or write down why a warning is acceptable). Check moving moments too (zooms, pins, typing), not just final frames.
+- Check covers/carousel stills with `produce --only covers,carousel`, then look at them.
+- Score against the rubric (hook, story, craft, brand, truth, novelty, platform; each 1–10). Rework anything under 8. Be honest.
 
 ## 5. Produce and verify
-`python -m engine produce <slug>` (reel with music and .srt, covers, carousel, stories). Then:
-- `python -m engine qa-video projects/<slug>/build/reel.mp4` must show no errors (1080×1920, H.264, 30 fps, AAC 48 kHz, about −14 LUFS, 3–90 s).
-- Extract 8–12 frames across the reel with ffmpeg and look at them; check the music has its drop where planned (a spectrogram helps).
+`python -m engine produce <slug>` renders reel(s) with original music and .srt, covers, carousel and stories. Then `python -m engine qa-video …/reel.mp4` (no errors), extract 8–12 frames and look at them, and check the music drop with a spectrogram.
 
 ## 6. Package and ask for review
-`python -m engine package <slug>` creates `packages/<date>-<slug>/` (index.html review page, manifest.json, captions.md, media).
-- Publish the review page as an **Artifact** (index.html as the page plus the media files) so the owner can watch on their phone, and send `reel.mp4` and the 9:16 cover with SendUserFile.
-- In 3–5 lines, say what's new this time versus the last post, the hook, the music, and ask: **"Approve, or tell me what to change."** Revise and re-package until approved. Never publish without an explicit approval in this conversation.
+`python -m engine package <slug>`. Publish `review-artifact.html` as an Artifact (with preview video, cuts, covers, carousel and stories files) and send `reel.mp4` + the 9:16 cover with SendUserFile. In 3–5 lines say what's new versus the last post, the hook and the music, flag anything to confirm (handles, permissions, sources), and ask **"Approve, or tell me what to change."** Never publish without explicit approval in this conversation.
 
 ## 7. On approval: post
-1. `python -m engine approve packages/<pkg> --by "<owner name>"`, then commit the package and push to the engine repo.
-2. Start the GitHub workflow: `gh workflow run publish.yml -f package=packages/<pkg>` (optionally `-f only=ig-reel,fb-reel` or `-f dry_run=true` first if this is the first post ever). Watch it with `gh run watch` and report what was posted, with links from the publish log.
-3. If secrets aren't set up yet, give the owner the short version of `docs/META_SETUP.md` and hand over the files and captions to post manually.
-Respect platform limits (`python -m engine limits`); never double-post (the publisher skips succeeded items).
+If Meta publishing is set up: `python -m engine approve packages/<pkg> --by "<owner>"`, commit, push, then `gh workflow run publish.yml -f package=packages/<pkg>` and watch it with `gh run watch`. Otherwise hand over the files plus `captions.md` for manual posting, and suggest posting order and timing from `docs/GROWTH.md`.
 
 ## 8. Learn
-- `python -m engine ledger add packages/<pkg> --scores '{…}' --feedback "<owner's words>"`.
-- Turn every piece of owner feedback, and every QA catch that cost a re-render, into one concrete line in `brands/oddlambda/LEARNINGS.md`.
-- When a `custom` scene works well, promote it into `runtime/scenes.js` as a named type and document it in `docs/SCENES.md`.
-- Commit and push.
+`python -m engine ledger add packages/<pkg> --scores '{…}' --feedback "<owner's words + reach/saves/DMs if known>"`. Turn feedback and costly QA catches into one-line rules in `brands/oddlambda/LEARNINGS.md`; promote good `custom` scenes into `runtime/scenes.js` and document them. Commit and push.
 
 ## Never
-- Post anything the owner hasn't approved in this conversation, or edit captions after approval without re-approval.
-- Invent metrics, testimonials, client results, or use logos/marks that aren't the client's or OddLambda's.
+- Post without approval in this conversation, or change captions after approval without re-approval.
+- Claim or imply OddLambda built a showcase site; invent metrics, testimonials, results, news or quotes; use a person's likeness or a brand's logo as a cover for showcase posts.
 - Reuse a previous hook, an identical scene sequence, or the same music preset and seed.
-- Ship with clipped text, unreadable scenes, or unchecked frames.
+- Ship with clipped text, unreadable scenes, unchecked frames or unsourced news.

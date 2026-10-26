@@ -2,15 +2,35 @@
   "name": "OddLambda",
   "tagline": "Making your business impossible to ignore",
   "website": "oddlambda.com",
-  "handles": { "instagram": "", "facebook": "" },
-  "colors": { "ink": "#222222", "paper": "#F4F3EF" },
+  "handles": {
+    "instagram": "",
+    "facebook": ""
+  },
+  "colors": {
+    "ink": "#222222",
+    "paper": "#F4F3EF"
+  },
   "voice": [
     "Confident and concrete. Show the work, not adjectives.",
     "Short lines. One idea per scene.",
     "Credit the client by name and tag them; never invent results, numbers or quotes."
   ],
-  "hashtags": ["#OddLambda", "#WebDesign", "#WebDevelopment", "#WebsiteDesign", "#UIUX", "#MotionDesign", "#CaseStudy", "#DigitalAgency", "#CreativeAgency", "#MadeInIndia"],
-  "cta": { "dm": "DM us \"WEBSITE\"", "url": "oddlambda.com" },
+  "hashtags": [
+    "#OddLambda",
+    "#WebDesign",
+    "#WebDevelopment",
+    "#WebsiteDesign",
+    "#UIUX",
+    "#MotionDesign",
+    "#CaseStudy",
+    "#DigitalAgency",
+    "#CreativeAgency",
+    "#MadeInIndia"
+  ],
+  "cta": {
+    "dm": "DM us \"WEBSITE\"",
+    "url": "oddlambda.com"
+  },
   "assets": {
     "name": "OddLambda",
     "mark": "@brand/mark.png",
@@ -23,6 +43,54 @@
   "defaults": {
     "fps": 30,
     "bpm": 120,
-    "hud": { "label": "OddLambda / Work", "counter": true, "progress": true }
+    "hud": {
+      "label": "OddLambda / Work",
+      "counter": true,
+      "progress": true
+    }
+  },
+  "kinds": {
+    "client": {
+      "label": "Our work",
+      "defaults": {
+        "hud": {
+          "label": "OddLambda / Work"
+        }
+      },
+      "rules": [
+        "Case-study framing is fine: we built, our client, case study.",
+        "Tag the client (with permission) and use collaborator posts."
+      ]
+    },
+    "showcase": {
+      "label": "Website inspiration",
+      "defaults": {
+        "hud": {
+          "label": "OddLambda / Inspiration"
+        }
+      },
+      "rules": [
+        "Never say or imply OddLambda built the site: no 'we built', 'our work', 'case study', 'our client', no collab (×) scene.",
+        "Frame as inspiration: 'Website inspiration', 'Sites that get it right', 'Want a website like this?'.",
+        "Name the brand only as the subject ('Delta Cafés' website'), never as a client; don't use their logo as a lockup with ours.",
+        "Avoid people's faces/likeness as the cover image; lead with design, motion and type.",
+        "Crediting the original studio is optional but recommended (tag them; it often earns a reshare)."
+      ],
+      "cta": "Want a website like this? DM us \"WEBSITE\""
+    },
+    "insight": {
+      "label": "Tech brief",
+      "defaults": {
+        "hud": {
+          "label": "OddLambda / Tech brief"
+        }
+      },
+      "rules": [
+        "Every claim needs a source in project.json sources (url + date); news must be from the last 14 days.",
+        "Say what it means for a business owner: one practical takeaway per post.",
+        "No hype or invented numbers; quote figures exactly as the source gives them."
+      ],
+      "cta": "Follow for weekly tech that matters to your business"
+    }
   }
 }

@@ -24,9 +24,13 @@ from .util import PROJECTS, load, project_dir, save, slugify
 
 
 def main(argv=None):
+    # Windows consoles default to cp1252; print UTF-8 so ×, “ ” and ₹ never crash the CLI
+    for st in (sys.stdout, sys.stderr):
+        try: st.reconfigure(encoding="utf-8", errors="replace")
+        except Exception: pass
     ap = argparse.ArgumentParser(prog="engine", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
-    a = sp.add_parser("new"); a.add_argument("slug"); a.add_argument("--name", required=True); a.add_argument("--url", required=True); a.add_argument("--brand", default="oddlambda")
+    a = sp.add_parser("new"); a.add_argument("slug"); a.add_argument("--name", required=True); a.add_argument("--url", default=""); a.add_argument("--brand", default="oddlambda"); a.add_argument("--kind", choices=["client", "showcase", "insight"], default="client")
     a = sp.add_parser("capture"); a.add_argument("project"); a.add_argument("--url"); a.add_argument("--pages", nargs="*"); a.add_argument("--limit", type=int, default=8); a.add_argument("--block", default="")
     a = sp.add_parser("brief"); a.add_argument("project")
     a = sp.add_parser("check"); a.add_argument("project"); a.add_argument("file", nargs="?", default="reel.json"); a.add_argument("--kind", default=None)
@@ -44,8 +48,13 @@ def main(argv=None):
         pdir = PROJECTS / slugify(args.slug)
         if pdir.exists(): sys.exit(f"{pdir} exists")
         (pdir / "captures").mkdir(parents=True); (pdir / "assets").mkdir()
-        save(pdir / "project.json", {"name": args.name, "slug": slugify(args.slug), "brand": args.brand, "url": args.url, "kind": "website",
-                                      "client": {"name": args.name, "instagram": "", "city": "", "about": ""}, "facts": [], "style": {"palette": {}, "type": {"display": "archivo-cond", "text": "Archivo"}}})
+        if args.kind != "insight" and not args.url: sys.exit("--url is required for client and showcase projects")
+        pj = {"name": args.name, "slug": slugify(args.slug), "brand": args.brand, "url": args.url, "kind": args.kind,
+              "facts": [], "style": {"palette": {}, "type": {"display": "archivo-cond", "text": "Archivo"}}}
+        if args.kind == "client": pj["client"] = {"name": args.name, "instagram": "", "city": "", "about": ""}
+        if args.kind == "showcase": pj["showcase"] = {"subject": args.name, "credit": "", "why": ""}
+        if args.kind == "insight": pj.update({"news": True, "sources": [], "topic": args.name})
+        save(pdir / "project.json", pj)
         print(pdir)
     elif args.cmd == "capture":
         from .capture import capture
