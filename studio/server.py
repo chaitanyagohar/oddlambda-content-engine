@@ -96,6 +96,7 @@ def start_job(body: dict = Body(...)):
         "dryrun": (["publish", str(PACKAGES / pkg), "--dry-run"], f"Dry run {pkg}"),
         "insights": (["insights"] + ([str(PACKAGES / pkg)] if pkg else []), "Refresh results"),
         "meta-test": (["meta-test"], "Test Meta connection"),
+        "record": (["record", slug] + (["--click", *body["click"].split(",")] if body.get("click") else []) + (["--wait", str(int(body["wait"]))] if body.get("wait") else []), f"Record scroll {slug}"),
         "ap-materialize": (["autopilot", "materialize", "--week", body.get("week", "")], f"Capture week {body.get('week')}"),
         "ap-build": (["autopilot", "build", "--week", body.get("week", "")], f"Render week {body.get('week')}"),
         "ap-brief": (["autopilot", "brief", "--week", body.get("week", "")], f"Brief for {body.get('week')}"),

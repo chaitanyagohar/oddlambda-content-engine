@@ -98,3 +98,12 @@ Rule: never use the same transition twice in a row. Use hard `cut`s inside fast 
 
 ## Music presets
 `drive` (sporty four-on-the-floor) · `house` (premium groove) · `cinematic` (launch / reveal) · `minimal` (tech, SaaS) · `lofi` (warm, behind-the-scenes) · `future` (half-time 808s, bold). Change `seed` every post; change `key` and preset often.
+
+
+## `clip`: a video (screen recording, testimonial, talking head)
+`{ "type": "clip", "video": "captures/scroll-desktop.mp4", "device": "browser", "url": "era.estate", "srcStart": 2, "beats": 8, "chip": "…", "lines": ["…"] }`
+- `device`: `browser` (desktop recording in a browser frame, `vpAspect` 1.6) · `phone` (mobile recording in a phone) · `full` (fills the frame) · omitted = rounded panel.
+- `srcStart`: second of the source video to start from. The clip plays in real time for the scene's length; keep scenes ≤ the recording.
+- Scroll recordings: `python -m engine record <slug> [--click ENTER --wait 6000]` writes `captures/scroll-desktop.mp4` and `captures/scroll-mobile.mp4`
+  (14 s of real scrolling, loading trimmed; `scroll-*-mid.jpg` = a frame to look at). The autopilot records every showcase site automatically.
+- Use clips for the motion moments of 3D / animated sites (2–3 per reel); stills (`browser`, `phone`, `scroll`, `callouts`) for the rest.

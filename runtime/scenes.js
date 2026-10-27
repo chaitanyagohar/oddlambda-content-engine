@@ -739,16 +739,17 @@
     const r = (spec.lines || spec.chip) ? block(c, { chip: spec.chip, lines: spec.lines }, { size: spec.size || 11 }) : null;
     if (r && full) r.head && (r.head.style.setProperty("--fg", "#fff"), r.head.style.color = "#fff");
     const m = full ? c.el : mid(c);
-    const plain = spec.device !== "phone";
-    const wrap = full ? c.el.insertBefore(h("div", { style: { position: "absolute", inset: 0, zIndex: 0, background: "#000", overflow: "hidden" } }), c.el.firstChild)
+    const isB = spec.device === "browser";                 // screen recording of a desktop site, in a browser frame
+    const plain = spec.device !== "phone" && !isB;
+    const wrap = isB ? add(m, h("div", { class: "browser" }, `<span class="url">${R.md(spec.url || "")}</span>`)) : full ? c.el.insertBefore(h("div", { style: { position: "absolute", inset: 0, zIndex: 0, background: "#000", overflow: "hidden" } }), c.el.firstChild)
       : add(m, h("div", { class: plain ? "" : "phone", style: plain ? { position: "absolute", inset: 0, borderRadius: "3.2rem", overflow: "hidden", background: "#000" } : {} }, plain ? "" : '<div class="notch"></div>'));
-    const scr = plain ? wrap : add(wrap, h("div", { class: "scr", style: { background: "#000" } }));
+    const scr = isB ? add(wrap, h("div", { class: "vp", style: { background: "#000" } })) : plain ? wrap : add(wrap, h("div", { class: "scr", style: { background: "#000" } }));
     const v = add(scr, h("video", { muted: "", playsinline: "", preload: "auto", "data-clip": "1", "data-scene": c.index, "data-src-start": spec.srcStart || 0, src: c.src(spec.video), style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" } }));
     v.muted = true;
     const tag = (spec.name || spec.role) ? add(m, h("div", { style: { position: "absolute", left: "3rem", bottom: "3rem", zIndex: 4, display: "flex", flexDirection: "column", gap: ".6rem" } }, `<span class="chip noi" style="background:#fff;color:#111;font-size:2.6rem">${R.md(spec.name || "")}</span>${spec.role ? `<span class="chip noi a" style="font-size:2rem">${R.md(spec.role)}</span>` : ""}`)) : null;
     const subs = (spec.subs || []).map((sb) => add(m, h("div", { style: { position: "absolute", left: "4rem", right: "4rem", bottom: tag ? "16rem" : "5rem", zIndex: 5, textAlign: "center", fontSize: "4.4rem", fontWeight: 800, color: "#fff", textShadow: "0 .4rem 1.6rem rgba(0,0,0,.8)", lineHeight: 1.2, opacity: 0 } }, R.md(sb.text))));
     return {
-      layout() { if (!plain && !full) place(wrap, m, PHONE_AR, { ax: 0.5, ay: 0.5 }); },
+      layout() { if (isB) place(wrap, m, browserAR(spec.vpAspect || 1.6, m.clientWidth), { maxW: spec.width || 1 }); else if (!plain && !full) place(wrap, m, PHONE_AR, { ax: 0.5, ay: 0.5 }); },
       anim(tl, t, d) {
         if (r) blockIn(tl, r, t + 0.1, spec);
         if (!full) tl.from(wrap, { scale: 0.85, opacity: 0, duration: 0.6 }, t + 0.1);

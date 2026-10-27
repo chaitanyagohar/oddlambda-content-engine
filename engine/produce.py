@@ -24,10 +24,19 @@ def srt(sb: dict, info: dict, out: Path):
     out.write_text("\n".join(rows), encoding="utf-8")
 
 
+def _has_audio(path) -> bool:
+    try:
+        r = subprocess.run([FFMPEG, "-hide_banner", "-i", str(path)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+        return "Audio:" in r.stderr
+    except Exception:
+        return True
+
+
 def mix_audio(music: Path | None, sb: dict, info: dict, out: Path) -> Path:
     """Final soundtrack: music (ducked under voice and clips) + voice-over + clip sound + talking-head track.
     music=None gives the voice-only version (for adding a trending sound in Instagram)."""
-    clips = [(i, sc) for i, sc in enumerate(sb["scenes"]) if sc.get("type") == "clip" and sc.get("audio", True) and sc.get("_source") and not sb.get("_talk")]
+    clips = [(i, sc) for i, sc in enumerate(sb["scenes"]) if sc.get("type") == "clip" and sc.get("audio", True) and sc.get("_source") and not sb.get("_talk")
+             and _has_audio(sc["_source"])]               # silent screen recordings: keep the music up
     vo = (sb.get("_vo") or {}).get("track", [])
     talk = sb.get("_talk")
     if music is not None and not clips and not vo and not talk:

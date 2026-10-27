@@ -257,6 +257,10 @@ def materialize(wid: str, log=print) -> dict:
                 log(f"capture {it['slug']} {it['url']}")
                 res = capture(it["url"], pdir, None, 3, load(pdir / "project.json").get("capture", {}))
                 if res.get("warning"): raise RuntimeError("Capture came out blank (intro screen or 3D didn't load). Pick another site or recapture with --click.")
+                try:                                        # real motion for the reel (3D, scroll animation, transitions)
+                    from .record import record
+                    log(f"record {it['slug']}"); record(it["url"], pdir, 14, load(pdir / "project.json").get("capture", {}), log=log)
+                except BaseException as ex: log(f"  no scroll recording: {ex}")
             for link in [l for l in ([it.get("url")] if it["kind"] == "trending" else []) + list(it.get("links") or []) if l]:
                 try: log(f"grab {link}"); grab(pdir, link)
                 except BaseException as ex: log(f"  could not grab {link}: {ex}")
@@ -608,6 +612,11 @@ Follow docs/SCENES.md exactly (schema, image paths must match files in captures/
 docs/PLAYBOOK.md and brands/oddlambda/LEARNINGS.md. Every post needs a different hook formula, music preset and seed.
 {"Add a spoken `vo` line to every reel scene (voice-over is on)." if mix.get("voice") else "No voice-over this week."}
 Showcase: "you can have a website like this", never imply OddLambda built it. Insight/trending: every claim sourced, with dates.
+Showcase projects also have SCROLL RECORDINGS of the live site (real 3D / animation): captures/scroll-desktop.mp4 and
+captures/scroll-mobile.mp4 (about 14 s each; captures/scroll-*-mid.jpg shows a frame). The videos aren't in this zip
+but exist on the owner's PC: use them in reels with the `clip` scene, e.g.
+{{"type": "clip", "video": "captures/scroll-desktop.mp4", "device": "browser", "url": "site.com", "srcStart": 2, "beats": 8, "chip": "…", "lines": ["…"]}}
+or "device": "phone" with scroll-mobile.mp4. Use 2–3 clip scenes per showcase reel for the motion moments; stills for the rest.
 
 {chr(10).join(lines)}
 
