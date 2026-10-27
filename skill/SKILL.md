@@ -72,7 +72,12 @@ The owner usually posts from OddLambda Studio on their PC (approve → schedule 
 ### 8. Learn
 `python -m engine ledger add packages/<pkg> --scores '{…}' --feedback "<owner's words + results>"` (results also arrive via `insights`). Turn feedback and costly QA catches into one-line rules in `brands/oddlambda/LEARNINGS.md`; promote good `custom` scenes into `runtime/scenes.js` and document them.
 
-## Mode W: weekly autopilot planner (the owner's Monday prompt, WEEKLY_PROMPT.md)
+## Mode W: weekly autopilot (planner pack / writer pack in a chat)
+The owner plans each week in a normal chat; you never get GitHub access. The Studio makes the zips and imports yours (see `WEEKLY_PROMPT.md`).
+- **`planner-pack-<week>.zip`** (PROMPT.md, brief.md/json, plan.json, docs): read everything, research with web search, fill every `open` item exactly as its PROMPT.md says (rules below, step 3), **show the plan as a table and wait for the owner's OK or changes**, then return **`claude-plan-<week>.zip`** containing only the updated `plan.json` (same structure; only `open` items changed, now `planned`). Send it with SendUserFile.
+- **`writer-pack-<week>.zip`** (PROMPT.md listing the items, projects/<slug>/ with project.json, captures/, assets/; docs): unzip, **look at** every contact sheet and key capture, write each item's files (step 5 below; Mode A quality rules; image paths must exist in that project's captures/ or assets/), and return **`claude-posts-<week>.zip`** with `projects/<slug>/<file>.json`. If the engine is available, run `check` on each reel first. Then one line per post: hook · music.
+
+### Mode W with repo access (only if the owner attaches the repo)
 The cloud (GitHub Actions) captures, renders, hosts on Cloudflare R2, schedules and posts; you are the brain. See `AUTOPILOT.md`.
 1. Attach and clone the repo (Mode C step 0; push access). `pip install -r requirements.txt --break-system-packages`. Read `AUTOPILOT.md`, `docs/PLAYBOOK.md`, `docs/SCENES.md`, `docs/GROWTH.md`, `brands/oddlambda/LEARNINGS.md`.
 2. `python -m engine autopilot status` (this week) and `--week <next>`; the week to plan is the next one (`python -c "from engine import autopilot as a; print(a.next_week())"`). If `weeks/<W>/brief.md` is missing, run `python -m engine autopilot brief --week <W>`.

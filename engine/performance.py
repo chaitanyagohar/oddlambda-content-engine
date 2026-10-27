@@ -63,7 +63,7 @@ def rows(start: dt.date, end: dt.date) -> list[dict]:
                         "variant": it.get("hook"), "voice": voiced, "day": t.strftime("%a"), "hour": t.hour, "at": p["at"],
                         "reach": _num(r.get("reach") or r.get("post_impressions_unique")), "views": _num(r.get("views") or r.get("blue_reels_play_count")),
                         "saves": _num(r.get("saved")), "shares": _num(r.get("shares")), "comments": _num(r.get("comments")), "likes": _num(r.get("likes")),
-                        "follows": _num(r.get("follows")), "score": score(r), "removed": bool(p.get("removed") or r.get("removed")), "has_data": bool(r)})
+                        "follows": _num(r.get("follows")), "score": score(r), "removed": bool(p.get("removed") or r.get("removed")) and "stories" not in iid, "has_data": bool(r)})
     return sorted(out, key=lambda x: x["at"])
 
 

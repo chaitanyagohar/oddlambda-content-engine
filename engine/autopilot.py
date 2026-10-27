@@ -545,3 +545,130 @@ def run_api(wid: str, log=print) -> dict:
     try: issue(wid)
     except BaseException as ex: log(f"issue: {ex}")
     return plan
+
+
+# ------------------------------------------------------------------ chat packs: plan in a normal Claude chat (no GitHub access for Claude)
+DOCS = ["docs/PLAYBOOK.md", "docs/SCENES.md", "docs/GROWTH.md", "brands/oddlambda/LEARNINGS.md", "skill/SKILL.md", "brands/oddlambda/brand.json"]
+PLAN_FIELDS = ("title", "slug", "kind", "url", "links", "brief", "take", "news", "credit")
+
+
+def _zip_docs(z):
+    for d in DOCS:
+        if (ROOT / d).exists(): z.write(ROOT / d, d)
+
+
+def pack_plan(wid: str) -> Path:
+    """Zip for step 1: the planner brief + plan for a Claude chat. Claude returns claude-plan-<week>.zip (plan.json)."""
+    import zipfile
+    if not (WEEKS / wid / "brief.md").exists(): brief(wid)
+    plan = get_plan(wid); n = sum(1 for i in plan["items"] if i.get("status") == "open")
+    prompt = f"""# For Claude: plan OddLambda's week {wid} (step 1 of 2)
+
+Use the **oddlambda-social** skill (section "Mode W", chat version). OddLambda is a web design & development studio in Delhi;
+the audience is Indian small-business owners. Read everything in this zip first: brief.md (trends, last week's report card,
+festival calendar, used sites, rules), plan.json, docs/PLAYBOOK.md, docs/GROWTH.md, brands/oddlambda/LEARNINGS.md (mandatory).
+
+Fill the {n} items in plan.json whose status is "open":
+- keep id, n, day, date, time and format; never touch "yours" items; you may swap kinds between open items;
+- set title, slug (lowercase-hyphen, unique, ≤ 40 chars), brief (angle, hook idea, sources with dates), status "planned";
+- showcase: url of a real, working, impressive website (search the web; not in used_inspiration_sites; relevant to Indian
+  small businesses where possible; no intro/3D-only sites); never imply OddLambda built it; credit if known;
+- insight: news from the last 14 days with primary sources and exact dates; links = real post/article URLs to show (optional);
+- trending (reel slots): url of the real post/article from the last 7 days + take (one sentence: what it means for a business owner).
+Only real, checkable things. Use last week's suggestions, the calendar and the trends.
+
+First show me the plan as a table (day · time · format · kind · title · site/source) and wait for my changes or OK.
+Then send me **claude-plan-{wid}.zip** containing only the updated plan.json.
+"""
+    out = WEEKS / wid / f"planner-pack-{wid}.zip"
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("PROMPT.md", prompt)
+        for f in ("brief.md", "brief.json", "plan.json"): z.write(WEEKS / wid / f, f)
+        _zip_docs(z)
+    return out
+
+
+def pack_write(wid: str) -> Path:
+    """Zip for step 2: captures + project files for every captured/redo item. Claude returns claude-posts-<week>.zip."""
+    import zipfile
+    plan = get_plan(wid); todo = [i for i in plan["items"] if i.get("status") in ("captured", "redo") and i.get("slug")]
+    if not todo: raise ValueError("Nothing to write: no item is 'captured' or 'redo'. Import the plan and capture first.")
+    mix = plan.get("mix") or get_mix(wid)
+    want = {"reel": "reel.json (+ reel-short.json with 2 alternative `hooks` for ONE reel this week" + (")" if mix.get("hook_tests") else ", only if hook tests are on: they are off)") + ", covers.json, stories.json, content.json",
+            "carousel": "carousel.json (7–10 slides, last one an `ask` slide), covers.json, stories.json, content.json",
+            "image": "carousel.json with exactly ONE slide, covers.json, content.json (with instagram.image_caption)"}
+    lines = [f"- **{i['slug']}** · {i['day']} {i['time']} · {i['format']} · {i['kind']} · {i.get('title', '')}" + (f"\n  REDO, owner's note: {i['note']}" if i.get("status") == "redo" and i.get("note") else "")
+             + f"\n  files: {want[i['format']]}" for i in todo]
+    prompt = f"""# For Claude: write OddLambda's posts for week {wid} (step 2 of 2)
+
+Use the **oddlambda-social** skill (Mode A rules for each project). For each project below, the folder projects/<slug>/ has
+project.json, captures/ (screenshots, contact sheets sheet-desktop.jpg / sheet-mobile.jpg, content.json with the site's text)
+and assets/ (grabbed posts in assets/media.json). Look at the contact sheets and key captures before writing.
+Follow docs/SCENES.md exactly (schema, image paths must match files in captures/ and assets/, ≤ 5.5 words per second of scene),
+docs/PLAYBOOK.md and brands/oddlambda/LEARNINGS.md. Every post needs a different hook formula, music preset and seed.
+{"Add a spoken `vo` line to every reel scene (voice-over is on)." if mix.get("voice") else "No voice-over this week."}
+Showcase: "you can have a website like this", never imply OddLambda built it. Insight/trending: every claim sourced, with dates.
+
+{chr(10).join(lines)}
+
+Send me **claude-posts-{wid}.zip** with the files at projects/<slug>/<file>.json (and project.json only if you changed facts,
+sources, style or meta). Then 1 line per post: hook · music.
+"""
+    out = WEEKS / wid / f"writer-pack-{wid}.zip"
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("PROMPT.md", prompt); z.write(WEEKS / wid / "plan.json", "plan.json"); _zip_docs(z)
+        for i in todo:
+            pdir = PROJECTS / i["slug"]
+            for f in pdir.glob("*.json"): z.write(f, f"projects/{i['slug']}/{f.name}")
+            for sub in ("captures", "assets"):
+                for f in sorted((pdir / sub).glob("*")) if (pdir / sub).exists() else []:
+                    if f.is_file() and f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".json") and not f.name.startswith("_") and f.stat().st_size < 4_000_000:
+                        z.write(f, f"projects/{i['slug']}/{sub}/{f.name}")
+    return out
+
+
+def import_pack(wid: str, name: str, data: bytes) -> dict:
+    """Import what Claude sent back: a plan (plan.json) and/or post files (projects/<slug>/*.json)."""
+    import io
+    import zipfile
+    from .bundle import import_
+    entries = {}
+    if name.lower().endswith(".zip"):
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            for n in z.namelist():
+                if n.endswith(".json") and not n.startswith("__MACOSX"): entries[n] = z.read(n)
+    elif name.endswith(".json"):
+        entries[name] = data
+    out = {"planned": [], "written": {}, "skipped": []}
+    pj = next((v for k, v in entries.items() if Path(k).name == "plan.json"), None)
+    if pj:
+        new = json.loads(pj.decode("utf-8")); plan = get_plan(wid)
+        if new.get("week") and new["week"] != wid: raise ValueError(f"This plan is for {new['week']}, not {wid}. Open that week and import there.")
+        taken = {i.get("slug") for i in plan["items"] if i.get("slug")}
+        for d in new.get("items", []):
+            try: it = _item(plan, d.get("id") or d.get("n"))
+            except KeyError: continue
+            if it.get("status") != "open" or d.get("status") != "planned" or it.get("your_slot"): continue
+            upd = {k: d[k] for k in PLAN_FIELDS if d.get(k) not in (None, "")}
+            slug = slugify(upd.get("slug") or upd.get("title") or it["id"])[:48]; base = slug; k = 2
+            while slug in taken or ((PROJECTS / slug).exists() and not it.get("slug") == slug): slug = f"{base}-{k}"; k += 1
+            taken.add(slug); upd["slug"] = slug
+            if upd.get("kind") not in ("insight", "showcase", "trending"): upd["kind"] = it["kind"]
+            it.update(upd); it["status"] = "planned"; out["planned"].append(it["id"])
+        save_plan(plan)
+    groups = {}
+    for k, v in entries.items():
+        parts = Path(k).parts
+        if "projects" in parts and len(parts) >= parts.index("projects") + 3:
+            slug = parts[parts.index("projects") + 1]; groups.setdefault(slug, []).append((Path(k).name, v))
+    if not groups and not pj:
+        loose = [(Path(k).name, v) for k, v in entries.items()]
+        if loose: raise ValueError("No plan.json or projects/<slug>/ files found. Send the whole zip Claude made (claude-plan-… or claude-posts-…).")
+    plan = get_plan(wid); slugs = {i.get("slug"): i for i in plan["items"] if i.get("slug")}
+    for slug, files in groups.items():
+        if slug not in slugs or not (PROJECTS / slug / "project.json").exists():
+            out["skipped"].append(f"{slug}: not a project in {wid}"); continue
+        try: out["written"][slug] = import_(PROJECTS / slug, files)
+        except Exception as ex: out["skipped"].append(f"{slug}: {ex}")
+    if groups: detect_written(wid)
+    return out

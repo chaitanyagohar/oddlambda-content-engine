@@ -871,6 +871,21 @@ function reportCard(r) {
     <div class="small"><b>What to do next</b><ul style="margin:4px 0 0 18px;padding:0">${(r.suggestions || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></div>`;
 }
 
+function chatPanel(d) {
+  const n = (s) => d.items.filter((i) => i.status === s).length;
+  const open = n("open"), planned = n("planned"), toWrite = n("captured") + n("redo");
+  if (!open && !planned && !toWrite) return "";
+  const step = (k, on, html) => `<div class="cstep ${on ? "on" : ""}"><b>${k}</b><div>${html}</div></div>`;
+  return `<div class="card chat"><h3 style="margin:0 0 4px">Plan this week with Claude (chat)</h3>
+    <p class="small muted" style="margin:0 0 10px">Claude never touches GitHub: you give it a zip in a normal Claude chat and import what it sends back.</p>
+    <div class="csteps">
+      ${step("1", open > 0, `<a class="btn sm ${open ? "red" : "ghost"}" href="/api/week/${d.week}/pack/plan" download>Download planner pack</a><div class="small muted">${open} open slots. New Claude chat → attach it → type <i>Follow PROMPT.md</i>. Check the table, say OK.</div>`)}
+      ${step("2", open > 0 || planned > 0, `<label class="btn sm ghost">Import claude-plan zip<input type="file" accept=".zip,.json" data-imp hidden></label><div class="small muted">${planned ? `${planned} planned: ` : ""}then the sites are captured on this PC.</div>${planned ? `<button class="btn sm red" id="cap">Capture now</button>` : ""}`)}
+      ${step("3", toWrite > 0, `<a class="btn sm ${toWrite ? "red" : "ghost"}" ${toWrite ? `href="/api/week/${d.week}/pack/write" download` : "disabled"}>Download writer pack</a><div class="small muted">${toWrite} to write. Same chat (or a new one) → attach → <i>Follow PROMPT.md</i>.</div>`)}
+      ${step("4", toWrite > 0, `<label class="btn sm ghost">Import claude-posts zip<input type="file" accept=".zip,.json" data-imp hidden></label><div class="small muted">Then <b>↑ Send to cloud</b>: it renders and schedules (or Render on this PC).</div>`)}
+    </div></div>`;
+}
+
 async function weekView(w) {
   const d = await api("/api/week" + (w ? "?w=" + w : ""));
   const items = d.items.filter((i) => !i.your_slot), ready = items.filter((i) => i.status === "rendered").length;
@@ -904,6 +919,7 @@ async function weekView(w) {
     ${nav}
     ${!d.git ? `<div class="note small">This folder isn't linked to GitHub yet, so the cloud can't see your approvals. See <b>AUTOPILOT.md</b> (step 1).</div>` : ""}
     ${d.items.length ? "" : `<div class="empty">No plan for this week yet. The cloud writes it on Sunday evening. <button class="btn sm" id="sk">Create empty slots now</button></div>`}
+    ${chatPanel(d)}
     <div class="wkgrid">${d.items.map(card).join("")}</div>
     <div class="row" style="margin-top:14px"><a class="btn sm ghost" href="#/mix?w=${d.next}">Weekly mix for ${d.next}</a>
       ${items.some((i) => ["captured", "written", "planned"].includes(i.status)) ? `<button class="btn sm ghost" id="bld" title="Render here instead of waiting for the cloud">Render on this PC</button>` : ""}</div>
@@ -921,6 +937,15 @@ async function weekView(w) {
     if (!confirm(`Approve all ${ready} posts? They'll post at their times.`)) return; await api(`/api/week/${wid}/approve-all`, { json: { by } }); toast("Approved. Click ↑ Send to cloud."); route(); });
   $("#pull") && ($("#pull").onclick = async () => { await api("/api/git/pull", { method: "POST" }); toast("Up to date"); route(); });
   $("#push") && ($("#push").onclick = async () => { await api("/api/git/push", { method: "POST" }); toast("Sent. The cloud will post approved items at their times."); });
+  $$("[data-imp]").forEach((inp) => inp.onchange = async () => {
+    const f = inp.files[0]; if (!f) return; const fd = new FormData(); fd.append("file", f);
+    const r = await api(`/api/week/${wid}/import`, { method: "POST", body: fd });
+    const w2 = Object.keys(r.written || {}).length;
+    toast(r.planned.length ? `Plan imported: ${r.planned.length} posts. Capturing the sites…` : w2 ? `Imported ${w2} posts. Click ↑ Send to cloud.` : "Nothing new in that file", !r.planned.length && !w2);
+    if ((r.skipped || []).length) toast("Skipped: " + r.skipped.join("; "), true);
+    if (r.planned.length) startJob({ action: "ap-materialize", week: wid }, refreshIf("#/week")); else route();
+  });
+  $("#cap") && ($("#cap").onclick = () => startJob({ action: "ap-materialize", week: wid }, refreshIf("#/week")));
   $("#sk") && ($("#sk").onclick = async () => { await api(`/api/week/${wid}/skeleton`, { method: "POST" }); route(); });
   $("#bld") && ($("#bld").onclick = () => startJob({ action: "ap-materialize", week: wid }, () => startJob({ action: "ap-build", week: wid }, refreshIf("#/week"))));
 }

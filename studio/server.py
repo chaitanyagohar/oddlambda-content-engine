@@ -155,7 +155,11 @@ def _package_summary(pkg: Path) -> dict:
 @app.get("/api/state")
 def state():
     projects = sorted((_project_summary(p.parent) for p in PROJECTS.glob("*/project.json") if not p.parent.name.startswith("_")), key=lambda x: -x["updated"])
-    packages = sorted((_package_summary(p.parent) for p in PACKAGES.glob("*/manifest.json")), key=lambda x: x["name"], reverse=True)
+    packages = []
+    for p in PACKAGES.glob("*/manifest.json"):
+        try: packages.append(_package_summary(p.parent))
+        except Exception as ex: packages.append({"name": p.parent.name, "project": p.parent.name, "slug": "", "status": "failed", "items": [], "created": "", "results": {}, "hosted": None, "error": f"Broken file (run ↓ Sync): {ex}"})
+    packages.sort(key=lambda x: x["name"], reverse=True)
     return {"projects": projects, "packages": packages, "calendar": calendar(90), "settings": settings.public(), "log": STUDIO_LOG[-20:],
             "ready": {"meta": bool(os.environ.get("META_PAGE_TOKEN")), "vercel": bool(os.environ.get("VERCEL_TOKEN") or os.environ.get("R2_SECRET_ACCESS_KEY")), "claude": bool(os.environ.get("ANTHROPIC_API_KEY")),
                       "voice": bool(os.environ.get("GOOGLE_TTS_KEY") or os.environ.get("AZURE_SPEECH_KEY") or os.environ.get("ELEVENLABS_API_KEY") or os.environ.get("VOICE_PROVIDER") == "kokoro"),
@@ -510,6 +514,20 @@ def week_skeleton(wid: str):
     AP.skeleton(wid); return _week_payload(wid)
 
 
+@app.get("/api/week/{wid}/pack/{which}")
+def week_pack(wid: str, which: str):
+    try: p = AP.pack_plan(wid) if which == "plan" else AP.pack_write(wid)
+    except ValueError as ex: raise HTTPException(400, str(ex))
+    return FileResponse(p, filename=p.name, media_type="application/zip")
+
+
+@app.post("/api/week/{wid}/import")
+async def week_import(wid: str, file: UploadFile = File(...)):
+    try: res = AP.import_pack(wid, file.filename or "upload.zip", await file.read())
+    except Exception as ex: raise HTTPException(400, str(ex))
+    return {**res, **_week_payload(wid)}
+
+
 @app.get("/api/mix")
 def get_mix(w: str = ""):
     wid = w or AP.next_week()
@@ -525,29 +543,20 @@ def put_mix(body: dict = Body(...)):
     return {"week": wid, "mix": mix, "slots": AP.slots(wid)}
 
 
-def _git(*args, timeout=120) -> str:
-    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=timeout)
-    out = (r.stdout + r.stderr).strip()
-    if r.returncode: raise HTTPException(400, out[-800:] or f"git {' '.join(args)} failed")
-    return out
-
-
 @app.post("/api/git/pull")
 def git_pull():
-    if not (ROOT / ".git").exists(): raise HTTPException(400, "This folder isn't linked to GitHub yet. See AUTOPILOT.md, step 1.")
-    _git("add", "-A", *[d for d in ("weeks", "projects", "packages", "brands") if (ROOT / d).exists()])
-    try: _git("commit", "-m", "Studio: local changes")
-    except HTTPException: pass
-    out = _git("pull", "--rebase", "--autostash"); _log("Synced from GitHub"); return {"ok": True, "out": out}
+    from engine import gitsync
+    try: out = gitsync.pull(_log)
+    except Exception as ex: raise HTTPException(400, str(ex))
+    _log("Synced from GitHub"); return {"ok": True, "out": out}
 
 
 @app.post("/api/git/push")
 def git_push():
-    if not (ROOT / ".git").exists(): raise HTTPException(400, "This folder isn't linked to GitHub yet. See AUTOPILOT.md, step 1.")
-    _git("add", "-A", *[d for d in ("weeks", "projects", "packages", "brands") if (ROOT / d).exists()])
-    try: _git("commit", "-m", "Studio: weekly review")
-    except HTTPException: pass
-    _git("pull", "--rebase", "--autostash"); out = _git("push"); _log("Sent to GitHub"); return {"ok": True, "out": out}
+    from engine import gitsync
+    try: gitsync.commit("Studio: weekly review"); out = gitsync.push(_log)
+    except Exception as ex: raise HTTPException(400, str(ex))
+    _log("Sent to GitHub"); return {"ok": True, "out": out}
 
 
 # ------------------------------------------------------------------ app shell + scheduler
@@ -573,7 +582,7 @@ def scheduler():
                 res = publish_due(skip_autopilot=os.environ.get("AUTOPILOT_CLOUD", "1") == "1")
                 for pkg, r in res.items(): _log(f"Scheduled post {pkg}: " + ", ".join(f"{k} {'ok' if (v or {}).get('ok') else 'failed'}" for k, v in r.get("results", {}).items()))
             except BaseException as ex: _log(f"Scheduler: {ex}")
-        if os.environ.get("META_PAGE_TOKEN") and time.time() - last_ins > 6 * 3600:
+        if os.environ.get("META_PAGE_TOKEN") and os.environ.get("AUTOPILOT_CLOUD", "1") != "1" and time.time() - last_ins > 6 * 3600:   # with the cloud on, it pulls results (no clashes)
             try: insights_all(); last_ins = time.time()
             except BaseException as ex: _log(f"Results refresh: {ex}"); last_ins = time.time()
 

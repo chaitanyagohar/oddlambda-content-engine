@@ -87,7 +87,7 @@ def insights(pkg: Path) -> dict:
                             vals[row["name"]] = row.get("values", [{}])[0].get("value")
                 except Exception as ex: vals["error"] = str(ex)
         # still live? (Instagram can remove a post after publishing it)
-        if item_id.startswith("ig-") and ids:
+        if item_id.startswith("ig-") and "stories" not in item_id and ids:      # stories vanish after 24 h by design
             try: _get(ids[0], tok, fields="id")
             except Exception as ex:
                 if "does not exist" in str(ex) or "Unsupported get request" in str(ex):

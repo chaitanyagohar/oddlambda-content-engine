@@ -1,22 +1,21 @@
 # Weekly autopilot (v2.3)
 
 The system plans, makes and schedules next week's **tech insights**, **website inspiration** and **trending** posts.
-You spend about 30 minutes on Monday: paste one prompt into Claude to plan next week, and approve this week's posts. Approved posts go out all week from the cloud, even when your PC is off.
+You spend about 30–40 minutes on Monday: plan next week with Claude in a chat (two zips), and approve this week's posts. Approved posts go out all week from the cloud, even when your PC is off.
 Client work, offers, audits and testimonials stay with you (the yellow "your slot" days).
 
 ```
 Sunday 19:00   GitHub (cloud)       results → last week's report card → trends → next week's brief + empty plan
-Monday         You                  paste the Monday prompt (WEEKLY_PROMPT.md) into Claude, then approve THIS week's posts
-               Claude (your plan)   researches and fills NEXT week's plan: real sites, real news, hooks (you see the table first)
-               GitHub               captures the sites, grabs the posts
-               Claude               writes the storyboards and captions, checks them
+Monday         You + Claude chat    planner pack → Claude researches NEXT week's plan (you see the table first) → import
+               Studio (your PC)     captures the sites, grabs the posts
+               You + Claude chat    writer pack → Claude writes the storyboards and captions → import → ↑ Send to cloud
                GitHub               renders, uploads to Cloudflare R2, schedules, opens the "Weekly plan" issue for next Monday
 Mon–Sat        GitHub               posts approved items at their times (hourly, 09:30–22:30 India time), pulls results daily
 ```
 
 Nothing posts without your approval. Everything here is free on the tiers you already have:
 GitHub Actions (private repo: 2,000 minutes a month; the autopilot uses roughly 800–1,200),
-Cloudflare R2 (10 GB, no download fees) and your Claude plan (you paste the Monday prompt into a Claude chat, no API bill).
+Cloudflare R2 (10 GB, no download fees) and your Claude plan (a normal Claude chat, no API bill; Claude never gets access to GitHub).
 
 ---
 
@@ -89,11 +88,10 @@ The cloud posts on the half hour (09:30–22:30), so pick times ending in :30.
 
 ## 5. The planner (the "brain")
 
-**A · The Monday prompt (recommended, uses your Claude plan).** Every Monday open a new Claude chat and paste the prompt in
-**WEEKLY_PROMPT.md**. Claude opens the repo, reads `weeks/<next week>/brief.md`, researches, shows you the plan as a table
-(change anything you like), waits for the cloud to capture the sites, writes and checks the storyboards and captions, and pushes.
-By the evening the cloud has rendered next week and opened its "Weekly plan" issue. First Monday: say "this week" instead of "next week".
-Claude needs GitHub connected (claude.ai → Settings → Connectors → GitHub) with access to this repo.
+**A · Claude chat with zips (recommended, uses your Claude plan, Claude never touches GitHub).** Every Monday:
+Studio → This week → Next week → ↓ Sync, then the **Plan this week with Claude (chat)** box: download the planner pack,
+attach it in a new claude.ai chat with "Follow PROMPT.md in this zip", check the plan table, import the zip Claude sends,
+let the Studio capture the sites, download the writer pack, same again, import, **↑ Send to cloud**. Step by step: **WEEKLY_PROMPT.md**.
 
 **B · Claude API (fully automatic, pay per use).** Set the variable `AUTOPILOT_BRAIN=api` and the secret `ANTHROPIC_API_KEY`.
 Sunday's workflow then plans, writes and renders in one go, and `/redo` comments rewrite automatically. Roughly a few US dollars a week.
@@ -104,7 +102,7 @@ Sunday's workflow then plans, writes and renders in one go, and `/redo` comments
 - **Approve** (or **Approve all**), then **↑ Send to cloud**. Done for the week.
 - **Edit captions & times** opens the package (changing a caption needs approval again).
 - **Edit scenes** → then **Re-render** (renders in the cloud after you send; or **Render on this PC**).
-- **Redo…** with a note ("punchier hook", "different site"): send to cloud, then in your Monday chat say "do the redo items" (or the next Monday prompt picks them up).
+- **Redo…** with a note ("punchier hook", "different site"): send to cloud, then download the writer pack (redo items only), give it to Claude in a chat, import, send to cloud.
 - **Next week** moves the post to the same kind of slot next week. **Drop** removes it.
 
 **On the phone:** open the issue **"Weekly plan 2026-Wxx"** in the GitHub app. Tick the posts, then comment **/approve**.
@@ -125,7 +123,7 @@ Only you (the repo owner) can run these. The bot replies with what it did and re
 |---|---|
 | A card says **Failed: capture came out blank** | The site hides behind an intro screen or 3D. Redo it ("different site"), or capture it in the Studio with a click/wait and Re-render. |
 | No "Weekly plan" issue on Monday | GitHub → Actions: open the latest run, read the red step. Usually a missing secret. Then Actions → *Autopilot · build the week* → Run workflow. |
-| Plan has empty "(open slot)" cards | The Monday prompt wasn't run for that week: paste it (say "this week" if it's the current week). |
+| Plan has empty "(open slot)" cards | That week wasn't planned yet: This week page → that week → planner pack (WEEKLY_PROMPT.md). |
 | A post failed | Package page → read the error → fix → **Post now**, or let the next hourly run retry (3 tries). |
 | Actions minutes running low | Weekly mix: fewer reels or hook tests; turn off voice-over. Settings → Billing shows usage. |
 | R2 full | Check the lifecycle rule (step 3.4). |

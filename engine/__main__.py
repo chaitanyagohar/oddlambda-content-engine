@@ -68,11 +68,12 @@ def main(argv=None):
     a.add_argument("--take", required=True, help="what it means for a business owner, one sentence"); a.add_argument("--headline", default=""); a.add_argument("--voice", action="store_true")
     a = sp.add_parser("trends", help="refresh the trend radar (Google Trends India, Hacker News, Reddit, Product Hunt)"); a.add_argument("--ideas", action="store_true", help="ask Claude for hooks (API key)")
     a = sp.add_parser("autopilot", help="weekly autopilot: mix, brief, plan, materialize, build, issue, act, report")
-    a.add_argument("action", choices=["mix", "skeleton", "brief", "status", "materialize", "build", "issue", "act", "comment", "approve-all", "plan-api", "write-api", "run-api", "report", "prepare", "sync"])
+    a.add_argument("action", choices=["mix", "skeleton", "brief", "pack-plan", "pack-write", "import", "status", "materialize", "build", "issue", "act", "comment", "approve-all", "plan-api", "write-api", "run-api", "report", "prepare", "sync"])
     a.add_argument("--week", default=None, help="YYYY-Www (default: next week for planning, this week for status/act)")
     a.add_argument("--item", default=None); a.add_argument("--do", default=None, help="approve|unapprove|drop|move|redo|restore|rebuild"); a.add_argument("--note", default="")
     a.add_argument("--set", default=None, help="mix JSON to save, e.g. '{\"reels\":5}'"); a.add_argument("--default", action="store_true", help="also save the mix as the default")
-    a.add_argument("--by", default="owner"); a.add_argument("--limit", type=int, default=None); a.add_argument("--body-file", default=None); a.add_argument("--comment-file", default=None)
+    a.add_argument("--by", default="owner"); a.add_argument("--limit", type=int, default=None); a.add_argument("--body-file", default=None); a.add_argument("--comment-file", default=None); a.add_argument("--file", default=None, help="zip/json from Claude (import)")
+    a = sp.add_parser("sync", help="get the latest from GitHub (and with --send, send your changes); merges result files safely"); a.add_argument("--send", action="store_true")
     a = sp.add_parser("studio", help="open OddLambda Studio in your browser"); a.add_argument("--port", type=int, default=int(__import__("os").environ.get("STUDIO_PORT", 8765))); a.add_argument("--no-browser", action="store_true")
     args = ap.parse_args(argv)
 
@@ -247,7 +248,7 @@ def main(argv=None):
     elif args.cmd == "autopilot":
         from . import autopilot as ap
         act = args.action
-        wk = args.week or (ap.next_week() if act in ("mix", "skeleton", "brief", "plan-api", "write-api", "run-api", "prepare") else ap.this_week())
+        wk = args.week or (ap.next_week() if act in ("mix", "skeleton", "brief", "pack-plan", "pack-write", "import", "plan-api", "write-api", "run-api", "prepare") else ap.this_week())
         if act == "report":
             from .performance import report, to_md
             wk = args.week or ap.week_id(ap.today() - __import__("datetime").timedelta(days=7))
@@ -259,12 +260,21 @@ def main(argv=None):
                "act": lambda: ap.act(wk, args.item, args.do, args.note, args.by), "approve-all": lambda: ap.approve_all(wk, args.by),
                "comment": lambda: ap.apply_comment(wk, Path(args.body_file).read_text(encoding="utf-8") if args.body_file else "", Path(args.comment_file).read_text(encoding="utf-8"), args.by),
                "plan-api": lambda: ap.plan_with_api(wk), "write-api": lambda: ap.write_with_api(wk), "run-api": lambda: ap.run_api(wk),
-               "prepare": lambda: ap.prepare(wk), "sync": lambda: ap.sync()}[act]()
+               "prepare": lambda: ap.prepare(wk), "pack-plan": lambda: {"pack": str(ap.pack_plan(wk))}, "pack-write": lambda: {"pack": str(ap.pack_write(wk))},
+               "import": lambda: ap.import_pack(wk, args.file, Path(args.file).read_bytes()), "sync": lambda: ap.sync()}[act]()
         if isinstance(res, dict) and "items" in res:
             for it in res["items"]: print(f"{it.get('n', '-'):>2} {it['day']} {it['time']} {it['format']:<8} {it['kind']:<9} {it['status']:<10} {it.get('title', '')[:60]}" + (f"  ! {it['error'][:100]}" if it.get("error") else ""))
             print("week", res["week"], "status", res.get("status"))
         else:
             print(json.dumps(res, indent=2, ensure_ascii=False, default=str))
+    elif args.cmd == "sync":
+        from . import gitsync
+        try:
+            print(gitsync.pull())
+            if args.send: gitsync.commit("Studio: changes"); print(gitsync.push())
+            bad = gitsync.check_json()
+            print("All files OK." if not bad else "Broken files (conflict marks): " + ", ".join(bad))
+        except Exception as ex: sys.exit(str(ex))
     elif args.cmd == "studio":
         from studio.server import serve
         serve(args.port, not args.no_browser)
