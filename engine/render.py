@@ -26,11 +26,26 @@ async def _open(pw, sb: dict, pdir: Path, brand_dir: Path):
     browser = await pw.chromium.launch(args=ARGS)
     W, H = sb.get("size", [1080, 1920])
     page = await browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
-    errors: list[str] = []
+    errors: list[str] = []; missing: list[str] = []
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.on("console", lambda m: m.type == "error" and errors.append(m.text))
+    page.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and errors.append(m.text))
+    def _failed(req):
+        from urllib.parse import unquote, urlparse
+        if req.url.startswith("file:") and Path(unquote(urlparse(req.url).path.lstrip("/") if __import__("os").name == "nt" else urlparse(req.url).path)).exists():
+            return                                       # cancelled/restarted (e.g. video range requests), not missing
+        name = req.url
+        for root, label in ((pdir, ""), (brand_dir, "@brand/")):
+            rp = Path(unquote(urlparse(root.as_uri()).path))
+            up = Path(unquote(urlparse(req.url).path))
+            try: name = label + up.relative_to(rp).as_posix(); break
+            except ValueError: continue
+        missing.append(name)
+    page.on("requestfailed", _failed)
     await page.goto(STAGE)
     info = await page.evaluate("([sb, o]) => OLR.boot(sb, o)", [sb, {"base": pdir.as_uri() + "/", "brandBase": brand_dir.as_uri() + "/"}])
+    if missing:
+        raise RuntimeError(f"The storyboard uses {len(missing)} file(s) that aren't in this project ({pdir.name}): " + ", ".join(sorted(set(missing))[:8])
+                           + ". Check you're in the right project, re-import Claude's files there, or capture the site again.")
     if errors:
         raise RuntimeError("Runtime error while booting storyboard: " + " | ".join(errors[:3]))
     return browser, page, info
@@ -76,6 +91,10 @@ def clip_proxies(pdir: Path, sb: dict) -> dict:
 def prepare(pdir: Path, sb_or_path, lang: str | None = None, size=None) -> tuple[dict, Path]:
     sb = load(pdir / sb_or_path) if isinstance(sb_or_path, (str, Path)) else sb_or_path
     sb = localize(json.loads(json.dumps(sb)), lang)
+    from .voice import apply as apply_voice
+    sb = apply_voice(pdir, sb)                       # speak `vo` lines and fit scene lengths to them (cached)
+    if sb.get("talk"):                               # talking head: the speaker's own audio runs under the whole reel
+        tk = sb["talk"]; sb["_talk"] = {"file": str((pdir / tk["file"]).resolve()), "start": float(tk.get("start", 0)), "duck": tk.get("duck", 0.12), "volume": tk.get("volume", 1.5)}
     if size: sb["size"] = list(size)
     sb = resolve_storyboard(pdir, sb)
     sb = clip_proxies(pdir, sb)

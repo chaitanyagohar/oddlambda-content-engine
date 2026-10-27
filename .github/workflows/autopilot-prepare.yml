@@ -1,0 +1,45 @@
+name: Autopilot · Sunday prepare
+
+# Sunday 19:00 India time: pull results, write this week's report card, refresh trends and
+# write next week's planner brief (weeks/<week>/brief.md + an empty plan.json).
+# The weekly Claude task then fills the plan (or, with the repo variable AUTOPILOT_BRAIN=api, the Claude API does it here).
+on:
+  schedule:
+    - cron: "30 13 * * 0"
+  workflow_dispatch:
+    inputs:
+      week: { description: "Week to plan, e.g. 2026-W45 (blank = next week)", required: false, default: "" }
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: { group: autopilot-write, cancel-in-progress: false }
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - name: Results, report card, trends, brief
+        env:
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+        run: |
+          W="${{ inputs.week }}"
+          python -m engine autopilot prepare ${W:+--week $W}
+      - name: Save
+        run: |
+          git config user.name "oddlambda-bot"; git config user.email "bot@users.noreply.github.com"
+          git add weeks packages/*/manifest.json brands || true
+          git commit -m "Autopilot: brief for next week" || echo "nothing to commit"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+      - name: Plan with the Claude API (only when AUTOPILOT_BRAIN=api)
+        if: ${{ vars.AUTOPILOT_BRAIN == 'api' }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run autopilot-build.yml -f mode=api -f week="${{ inputs.week }}"

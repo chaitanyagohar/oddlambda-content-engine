@@ -4,23 +4,11 @@
   "brand": "oddlambda",
   "url": "",
   "kind": "insight",
-  "facts": [
-    "Observed on the live site: an intro screen with one line and an ENTER button before the site opens",
-    "Homepage opens on an editorial serif headline: 'For Those Who Refuse Ordinary'",
-    "Positioning line on the homepage: 'We Don't Modify Vehicles. We Build Them For You.'",
-    "Builds archive gives every car its own full screen: name, one-line spec, View build (Defender 110, 911 Carrera, Defender 130, Urus, M3 Touring, G63, Defender 90, RS3)",
-    "A separate Stock page lists finished builds for sale",
-    "Approach section in three steps: Identity, Insight, Cohesion"
-  ],
+  "facts": [],
   "style": {
-    "palette": {
-      "ink": "#0C0C0C",
-      "paper": "#F2F1ED",
-      "accent": "#B3202A",
-      "accent2": "#410306"
-    },
+    "palette": {},
     "type": {
-      "display": "serif",
+      "display": "archivo-cond",
       "text": "Geist"
     }
   },

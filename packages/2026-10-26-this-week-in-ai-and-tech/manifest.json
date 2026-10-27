@@ -1,0 +1,287 @@
+{
+  "project": "This week in AI and Tech",
+  "slug": "this-week-in-ai-and-tech",
+  "created": "2026-10-26T20:20:31",
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-reel",
+      "platform": "instagram",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "cover": "covers\\cover-9x16.jpg",
+      "caption": "5 AI updates your business can use 👇 Tech brief · 19–25 Oct 2026\n\n1️⃣ Google Meet now translates speech live in 63 languages and detects the language automatically. Speak yours on client calls.\n2️⃣ ChatGPT can lock private chats with a PIN or Face ID. Handy on shared devices (it isn't encryption).\n3️⃣ Apps you make in Gemini can be published to Google Sites in one click. Great for quick calculators and forms.\n4️⃣ Mistral's Voxtral 3 transcribes 50+ languages, from $0.0035 a minute.\n5️⃣ Google Chat now posts meeting recaps with decisions and action items.\n\nDo this week: translate one overseas client call and lock chats that hold client details.\n\nSources: Google Workspace Updates (19 & 22 Oct), TechCrunch (20 Oct), Technobezz (20 Oct).\n\nFollow for the weekly tech brief. Want a free website check? DM us “AUDIT” 💬\n\n#OddLambda #TechBrief #AINews #AIForBusiness #SmallBusinessIndia #GoogleMeet #ChatGPT #GoogleWorkspace #BusinessTech #Automation #DigitalIndia #Delhi",
+      "share_to_feed": true,
+      "collaborators": []
+    },
+    {
+      "id": "fb-reel",
+      "platform": "facebook",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "description": "5 AI updates your business can use this week (19–25 Oct 2026):\n\n• Google Meet: live speech translation in 63 languages\n• ChatGPT: lock private chats with a PIN\n• Gemini: publish mini-apps to Google Sites in one click\n• Mistral Voxtral 3: transcription in 50+ languages from $0.0035/min\n• Google Chat: automatic meeting recaps with action items\n\nSources: Google Workspace Updates, TechCrunch, Technobezz. Follow OddLambda for the weekly tech brief.\n\n#OddLambda #TechBrief #AIForBusiness"
+    },
+    {
+      "id": "ig-reel-short",
+      "platform": "instagram",
+      "kind": "reel",
+      "video": "reel-short.mp4",
+      "cover": "covers\\cover-9x16.jpg",
+      "caption": "Google Meet now translates 63 languages live 🌍 + ChatGPT locked chats + transcripts in 50+ languages. Tech brief · 19–25 Oct. Follow for weekly updates.\n\n#OddLambda #TechBrief #AINews #AIForBusiness #SmallBusinessIndia #GoogleMeet #ChatGPT #GoogleWorkspace #BusinessTech #Automation #DigitalIndia #Delhi",
+      "share_to_feed": true,
+      "optional": true
+    },
+    {
+      "id": "ig-carousel",
+      "platform": "instagram",
+      "kind": "carousel",
+      "images": [
+        "carousel\\slide-01.jpg",
+        "carousel\\slide-02.jpg",
+        "carousel\\slide-03.jpg",
+        "carousel\\slide-04.jpg",
+        "carousel\\slide-05.jpg",
+        "carousel\\slide-06.jpg",
+        "carousel\\slide-07.jpg"
+      ],
+      "alt_texts": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "caption": "Tech brief · 19–25 Oct 2026 → 5 AI updates your business can use this week.\n\nSave this and try one on Monday 📌\n\nSources: Google Workspace Updates (19 & 22 Oct 2026), TechCrunch (20 Oct 2026), Technobezz (20 Oct 2026).\n\nFollow @oddlambda for the weekly tech brief.\n\n#OddLambda #TechBrief #AINews #AIForBusiness #SmallBusinessIndia #GoogleMeet #ChatGPT #GoogleWorkspace #BusinessTech #Automation #DigitalIndia #Delhi"
+    },
+    {
+      "id": "fb-photos",
+      "platform": "facebook",
+      "kind": "photos",
+      "images": [
+        "carousel\\slide-01.jpg",
+        "carousel\\slide-02.jpg",
+        "carousel\\slide-03.jpg",
+        "carousel\\slide-04.jpg",
+        "carousel\\slide-05.jpg",
+        "carousel\\slide-06.jpg",
+        "carousel\\slide-07.jpg"
+      ],
+      "message": "Tech brief · 19–25 Oct 2026: 5 AI updates your business can use. Swipe through, then try one this week.\n\nSources: Google Workspace Updates, TechCrunch, Technobezz.\n\n#OddLambda #TechBrief #AIForBusiness"
+    },
+    {
+      "id": "ig-stories",
+      "platform": "instagram",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories\\story-teaser.mp4",
+          "type": "video"
+        },
+        {
+          "file": "stories\\story-poll.jpg",
+          "type": "image"
+        }
+      ]
+    },
+    {
+      "id": "fb-stories",
+      "platform": "facebook",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories\\story-teaser.mp4",
+          "type": "video"
+        },
+        {
+          "file": "stories\\story-poll.jpg",
+          "type": "image"
+        }
+      ]
+    }
+  ],
+  "files": {
+    "reel": "reel.mp4",
+    "reel_preview": "preview/reel-720.mp4",
+    "srt": "reel.srt",
+    "cuts": [
+      "reel-short.mp4"
+    ],
+    "covers": [
+      {
+        "file": "covers\\cover-9x16.jpg",
+        "alt": "Tech brief, 19 to 25 October 2026: 5 AI updates your business can use"
+      },
+      {
+        "file": "covers\\cover-4x5.jpg",
+        "alt": "Tech brief, 19 to 25 October 2026: 5 AI updates your business can use"
+      }
+    ],
+    "carousel": [
+      {
+        "file": "carousel\\slide-01.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-02.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-03.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-04.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-05.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-06.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-07.jpg",
+        "alt": ""
+      }
+    ],
+    "stories": [
+      {
+        "file": "stories\\story-teaser.mp4",
+        "type": "video",
+        "poster": "stories\\story-teaser.jpg"
+      },
+      {
+        "file": "stories\\story-poll.jpg",
+        "type": "image"
+      }
+    ]
+  },
+  "qa": {
+    "errors": [],
+    "warnings": [],
+    "video": {
+      "file": "C:\\Users\\Chait\\Downloads\\oddlambda-content-engine-v1\\oddlambda-content-engine\\projects\\this-week-in-ai-and-tech\\build\\reel.mp4",
+      "duration": 39.661,
+      "fps": 30.0,
+      "size_mb": 6.4,
+      "loudness": {
+        "lufs": -13.7,
+        "true_peak": -1.8
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "published": {
+    "ig-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "18642188329042699"
+      },
+      "at": "2026-10-26T20:24:20"
+    },
+    "fb-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "video_id": "1451509326906029",
+        "success": true,
+        "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+        "post_id": "122110899861509562"
+      },
+      "at": "2026-10-26T20:24:32"
+    },
+    "ig-carousel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "18112296587615585"
+      },
+      "at": "2026-10-26T20:25:20"
+    },
+    "fb-photos": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "1275461755659883_122110900689509562",
+        "post_supports_client_mutation_id": true
+      },
+      "at": "2026-10-26T20:25:38"
+    },
+    "ig-stories": {
+      "ok": true,
+      "dry": false,
+      "result": [
+        {
+          "id": "18230451487335257"
+        },
+        {
+          "id": "17912512650503021"
+        }
+      ],
+      "at": "2026-10-26T20:26:49"
+    },
+    "fb-stories": {
+      "ok": true,
+      "dry": false,
+      "result": [
+        {
+          "video_id": "2051308445576267",
+          "success": true,
+          "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/page-stories-api.",
+          "post_id": "2309029919665548"
+        },
+        {
+          "success": true,
+          "post_id": "1132937632452580"
+        }
+      ],
+      "at": "2026-10-26T20:27:06"
+    }
+  },
+  "first_comment": "Sources:\n• Google Workspace Updates (Meet translation 22 Oct; Gemini → Sites and Chat recaps 19 Oct): workspaceupdates.googleblog.com\n• TechCrunch, 20 Oct 2026: ChatGPT locked chats\n• Technobezz, 20 Oct 2026: Mistral Voxtral 3\nFeatures roll out gradually and may depend on your plan.",
+  "story_texts": [
+    "Tech brief is out 🔔 Link sticker → the post",
+    "Poll sticker: Meet translation / Locked chats / Gemini mini-apps"
+  ],
+  "approved_at": "2026-10-26T20:22:35",
+  "hosted": {
+    "url": "https://oddlambda-social.vercel.app",
+    "deployment": "https://oddlambda-social.vercel.app",
+    "at": "2026-10-26T20:23:27"
+  },
+  "results": {
+    "ig-reel": {
+      "reach": 24,
+      "likes": 4,
+      "comments": 1,
+      "shares": 0,
+      "saved": 2,
+      "total_interactions": 7,
+      "views": 33,
+      "at": "2026-10-27T17:58"
+    },
+    "fb-reel": {
+      "post_video_avg_time_watched": 1536,
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 1,
+      "at": "2026-10-27T17:59"
+    },
+    "ig-carousel": {
+      "reach": 8,
+      "likes": 6,
+      "comments": 0,
+      "shares": 0,
+      "saved": 1,
+      "total_interactions": 7,
+      "views": 24,
+      "at": "2026-10-27T17:59"
+    }
+  }
+}

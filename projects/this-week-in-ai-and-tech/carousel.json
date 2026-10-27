@@ -1,0 +1,123 @@
+{
+  "base": {
+    "size": [
+      1080,
+      1350
+    ],
+    "hud": {
+      "label": "OddLambda / Tech brief",
+      "counter": false,
+      "progress": false
+    }
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "bg": "ink",
+      "fx": "grid",
+      "kicker": "Tech brief · 19–25 Oct 2026 · Swipe →",
+      "lines": [
+        "5 AI updates",
+        "your business",
+        "can *use.*"
+      ],
+      "size": 16,
+      "chip": "Save this",
+      "alt": "Cover: 5 AI updates your business can use, 19 to 25 October 2026"
+    },
+    {
+      "type": "newsCard",
+      "bg": "paper",
+      "fx": "grid",
+      "chip": "01 · Google Meet",
+      "source": "Google Workspace",
+      "date": "22 Oct 2026",
+      "lines": [
+        "Meet translates",
+        "speech in *63* languages"
+      ],
+      "size": 12,
+      "body": "Speak your language on client calls. Meet detects theirs automatically.",
+      "takeLabel": "Use it for",
+      "alt": "Google Meet real-time speech translation now covers 63 languages with automatic language detection. Source: Google Workspace Updates, 22 Oct 2026"
+    },
+    {
+      "type": "newsCard",
+      "bg": "paper",
+      "chip": "02 · ChatGPT",
+      "source": "TechCrunch",
+      "date": "20 Oct 2026",
+      "lines": [
+        "Lock private chats",
+        "with a *PIN.*"
+      ],
+      "size": 12,
+      "body": "Hide client and money chats on shared devices. It isn't encryption.",
+      "takeLabel": "Use it for",
+      "alt": "ChatGPT lets you lock private chats with a PIN or Face ID. It is not end-to-end encryption. Source: TechCrunch, 20 Oct 2026"
+    },
+    {
+      "type": "newsCard",
+      "bg": "ink",
+      "chip": "03 · Gemini → Sites",
+      "source": "Google Workspace",
+      "date": "19 Oct 2026",
+      "lines": [
+        "Gemini mini-apps,",
+        "*one click* to Sites"
+      ],
+      "size": 12,
+      "body": "Quick calculators and forms. Your main site still needs real design.",
+      "takeLabel": "Use it for",
+      "alt": "Apps made in the Gemini app can be published to a draft Google Site in one click. Source: Google Workspace Updates, 19 Oct 2026"
+    },
+    {
+      "type": "newsCard",
+      "bg": "paper",
+      "chip": "04 · Mistral Voxtral 3",
+      "source": "Technobezz",
+      "date": "20 Oct 2026",
+      "lines": [
+        "Call transcripts in",
+        "*50+ languages*"
+      ],
+      "size": 12,
+      "body": "From $0.0035 a minute. Check your language is covered first.",
+      "takeLabel": "Use it for",
+      "alt": "Mistral Voxtral 3 transcribes 50+ languages, from $0.0035 per minute. Source: Technobezz, 20 Oct 2026"
+    },
+    {
+      "type": "newsCard",
+      "bg": "ink",
+      "fx": "",
+      "chip": "05 · Google Chat",
+      "source": "Google Workspace",
+      "date": "19 Oct 2026",
+      "lines": [
+        "Meetings end with",
+        "*action items.*"
+      ],
+      "size": 12,
+      "body": "Chat posts the summary and to-dos after Meet calls.",
+      "takeLabel": "What changes",
+      "alt": "Google Chat now posts recaps with summary, decisions and action items after Meet calls that use notes. Source: Google Workspace Updates, 19 Oct 2026"
+    },
+    {
+      "type": "checklist",
+      "bg": "accent",
+      "icon": "bolt",
+      "lines": [
+        "Do this",
+        "*week.*"
+      ],
+      "size": 14,
+      "items": [
+        "Translate one overseas client call",
+        "Lock chats with client details",
+        "Try one Gemini mini-app",
+        "Follow for next week's brief"
+      ],
+      "alt": "Do this week: translate one overseas client call, lock chats with client details, try one Gemini mini-app"
+    }
+  ]
+}

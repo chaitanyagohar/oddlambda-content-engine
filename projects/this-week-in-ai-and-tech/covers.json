@@ -1,0 +1,49 @@
+{
+  "base": {
+    "hud": false
+  },
+  "items": [
+    {
+      "name": "cover-9x16",
+      "size": [
+        1080,
+        1920
+      ],
+      "alt": "Tech brief, 19 to 25 October 2026: 5 AI updates your business can use",
+      "scene": {
+        "type": "cover",
+        "bg": "ink",
+        "fx": "grid",
+        "kicker": "Tech brief · 19–25 Oct 2026",
+        "lines": [
+          "5 AI updates",
+          "your business",
+          "can *use.*"
+        ],
+        "size": 22,
+        "chip": "Save for Monday"
+      }
+    },
+    {
+      "name": "cover-4x5",
+      "size": [
+        1080,
+        1350
+      ],
+      "alt": "Tech brief, 19 to 25 October 2026: 5 AI updates your business can use",
+      "scene": {
+        "type": "cover",
+        "bg": "ink",
+        "fx": "grid",
+        "kicker": "Tech brief · 19–25 Oct 2026",
+        "lines": [
+          "5 AI updates",
+          "your business",
+          "can *use.*"
+        ],
+        "size": 18,
+        "chip": "Save for Monday"
+      }
+    }
+  ]
+}

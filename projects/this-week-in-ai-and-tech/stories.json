@@ -1,0 +1,90 @@
+{
+  "base": {
+    "size": [
+      1080,
+      1920
+    ],
+    "bpm": 118,
+    "safe": {
+      "t": 25,
+      "b": 34,
+      "x": 8
+    },
+    "hud": false
+  },
+  "items": [
+    {
+      "name": "story-teaser",
+      "music": {
+        "preset": "minimal",
+        "seed": 291,
+        "key": "E"
+      },
+      "scenes": [
+        {
+          "type": "hook",
+          "beats": 5,
+          "bg": "ink",
+          "fx": "grid",
+          "in": "none",
+          "kicker": "Tech brief · 19–25 Oct 2026",
+          "lines": [
+            "5 AI updates",
+            "your business",
+            "can *use.*"
+          ],
+          "size": 20,
+          "textFx": "scramble",
+          "caption": "5 AI updates your business can use."
+        },
+        {
+          "type": "bigNumber",
+          "beats": 6,
+          "bg": "accent",
+          "in": "zoom",
+          "drop": true,
+          "chip": "01 · Google Meet",
+          "value": 63,
+          "size": 40,
+          "lines": [
+            "languages, translated",
+            "live on calls."
+          ],
+          "caption": "Google Meet now translates 63 languages live."
+        },
+        {
+          "type": "statement",
+          "beats": 5,
+          "bg": "paper",
+          "in": "wipeUp",
+          "chip": "Tech brief",
+          "lines": [
+            "4 more",
+            "*on our page.*"
+          ],
+          "size": 15,
+          "caption": "4 more on our page."
+        }
+      ]
+    },
+    {
+      "name": "story-poll",
+      "still": true,
+      "scenes": [
+        {
+          "type": "statement",
+          "beats": 4,
+          "bg": "ink",
+          "fx": "grid",
+          "chip": "Quick poll",
+          "lines": [
+            "Which one",
+            "will you",
+            "*try first?*"
+          ],
+          "size": 17
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# OddLambda Studio 2.0 — User Guide
+# OddLambda Studio 2.3 — User Guide
 
 How to make, approve and post OddLambda's Instagram + Facebook content with **OddLambda Studio**. Setup is in **SETUP.md**; do that first.
 
@@ -18,6 +18,8 @@ Every piece of content is a **project**. There are six kinds:
 | **Offer / festival** | Diwali, Black Friday, New Year… offers | Price countdown, slots, WhatsApp CTA, countdown stories, landing page | Template (instant), Claude can polish |
 | **Prospect audit** | Winning a new client | Private video of *their* site's problems + your fix, sent on WhatsApp. **Never posted** | Template (instant) |
 | **Testimonial** | A real client on video | Their words, subtitles, their website | Template, **needs their permission** |
+| **Breaking news** | One story while it's trending | The real post (credited) → what it means for you → follow. 15–20 s | Template from a link (1 minute) |
+| **Talking head** | You on camera | Your video, big captions from your speech, real posts as cut-aways | Template from your video |
 
 Each finished project gives you a **package**:
 
@@ -29,7 +31,8 @@ Each finished project gives you a **package**:
 | Carousel (with alt text) | 1080×1350, 5–10 slides |
 | Stories | 1080×1920 videos + stills |
 | Captions | Instagram, Facebook, hashtags, first comment, `.srt` |
-| Optional | Hindi version, 4:5 ad version, offer landing page |
+| Without music | Same reel with only the voice, to add a trending sound in Instagram |
+| Optional | Hindi version, 4:5 ad version, offer landing page, hook-test versions, LinkedIn video + document |
 
 ---
 
@@ -38,12 +41,15 @@ Each finished project gives you a **package**:
 | Screen | What it's for |
 |---|---|
 | **Home** | *Needs you* (packages to approve, scheduled posts, posting problems), *Coming up* (festivals with a **Create offer** button), all projects |
+| **This week** | The autopilot's week: every planned post with its video or slides and caption; approve, edit, redo, move to next week, drop; ↓ Sync / ↑ Send to cloud; last week's report card |
+| **Weekly mix** | How many reels, carousels, single images and stories next week; topic split; posting days, your own slots, times; LinkedIn, voice, hook tests |
 | **New content** | Pick a kind, fill a short form |
 | **Project** → tabs | **Overview** (captures, assets, facts) · **Plan** (Claude / template) · **Edit & preview** (scene editor with live preview) · **Render** · **Package & post** |
 | **Package** | Approve, edit captions, set post times, post, put online, landing page, results |
+| **Trending** | Today's rising AI / web / business-tech stories, ranked for OddLambda, with one-click breaking reels |
 | **Festival calendar** | Every festival and sale day for the next year, with *prepare now* flags |
-| **Results** | Reach, views, likes, comments, shares, saves for everything posted |
-| **Settings** | Meta, hosting, Claude API, WhatsApp number |
+| **Results** | Reach, views, likes, comments, shares, saves for everything posted; a **Removed** badge if Instagram took a post down |
+| **Settings** | Meta, hosting (Cloudflare R2 / Vercel), weekly autopilot, Claude API, voice, LinkedIn, WhatsApp number |
 
 **Jobs panel (bottom right):** anything slow — capturing, rendering, Claude planning, posting — runs as a job with a live log. You can keep working; jobs for the same project wait their turn. **Stop** cancels one.
 
@@ -100,6 +106,19 @@ Name a series for reach: *Website inspiration #7*.
 - **Plan → B · Claude API**: Claude searches the last 7 days, picks what matters to business owners, writes the reel + carousel, and records every source (title, link, date) in `project.json`. The check fails if a source is missing or older than 14 days.
 - Evergreen tip instead: untick *News post*, topic e.g. `Why your website loads slowly: 5 fixes`.
 - In mode A, ask in the chat: *“Make this week's Tech brief from the last 7 days' news, with sources.”*
+
+**Real posts and images (news posts):** found the announcement on X, LinkedIn or a news site? Open the project → **Overview → Add a real post or article** → paste the link → **Grab**. The Studio captures the real post as an image (with author and date), adds it to the sources, and Claude shows it with the `post` scene (a floating card with the credit underneath and the key line highlighted). Works for X/Twitter, Threads, Instagram, LinkedIn public posts, YouTube (thumbnail) and news articles (headline + share image). Grab before you make the Claude bundle, so Claude can use them. Only real posts can be shown; the check blocks mock-ups and missing credits.
+
+### 4.3b Breaking news (be first)
+**Trending → Breaking reel** on a story (or **New content → Breaking news**):
+- **Link**: the real post or article (X, Threads, LinkedIn, Instagram, news site).
+- **Headline** (optional), **What it means for a business owner** (one sentence, required).
+- Tick **voice-over** if you want it spoken.
+
+The Studio grabs the post, credits it, and builds a 15–20 s reel (headline → the real post → what it means → follow), covers, a story and captions with the source. **Render → Package → Approve → Post now.** Aim to post within a few hours of the story breaking. Check the facts before posting: the takeaway is yours.
+
+### 4.3c Talking head (you on camera)
+Film 20–90 s on your phone, vertical, good light, phone at eye level, one idea. **New content → Talking head**: title, upload the video, a hook line for the first seconds (e.g. "Your website is / *losing you customers.*"), and the ending. The Studio writes captions from your speech (word by word), adds the real posts you grabbed in the project as cut-aways (your voice keeps playing), music underneath, and the OddLambda ending. Tip: grab 1–2 posts first (Overview → Add a real post), then **Plan → Build from template** again to place them.
 
 ### 4.4 Offer / festival campaign
 **Home → Coming up → Create offer** next to a festival (or **New content → Offer / festival**).
@@ -161,6 +180,19 @@ Use **Sonnet** for everyday posts, **Opus** for flagship case studies (Settings 
 
 ---
 
+## 5b. Voice-over, captions, hook tests
+
+**Voice-over.** Open a reel in **Edit & preview** → open a scene → **Voice-over line**: what's said in that scene (write it like talking: short sentences, numbers as words). Each scene stretches to fit what's said. Or ask Claude in your brief: *"add a voice-over script"*. **Voice-over & captions → Generate & listen** plays the whole voice track before you render. Change the voice per reel there, or for everything in Settings. Prefer your own voice: **🎙 Record my voice** in a scene.
+Hindi: write `vo_hi` lines (via *Edit this scene as JSON*) and render the language version, with a Hindi voice in Settings.
+
+**Captions.** Voiced reels get big word-by-word captions automatically (tick/untick in *Voice-over & captions*). Without a voice-over, captions follow each scene's text.
+
+**Without music.** Every render also makes a version without music (Render → *Without music*). Post it from the Instagram app and add a trending sound there, quietly under the voice; trending audio can widen reach. The Studio can't add trending sounds itself, because Instagram doesn't allow apps to.
+
+**Hook test.** In **Edit & preview → reel-short → Hook test → + Add another opening**, change the copy (try a different formula: a question, a number, a POV). Render with *Hook test versions* ticked. The package posts each opening as an **Instagram Trial Reel** (shown to non-followers first; Instagram automatically shares the one that performs with your followers). After a day, the package page shows the winner; **Save as a lesson for Claude** adds it to LEARNINGS so future hooks follow what works for your audience.
+
+**New formats** (ask Claude for them, or add the scenes yourself): **POV** (`pov`), **This vs That** (`versus`), **Rate this website /10** (`rating`, always "our take"), **reaction** to a real post (`post`), and endings that ask for a **save / send / comment / follow** (`ask`). Saves and shares count for more than likes.
+
 ## 6. Editing in the Studio
 
 **Edit & preview** shows the files as buttons: `reel`, `reel-short`, `covers`, `carousel`, `stories`, `content` (captions), `project`.
@@ -205,7 +237,9 @@ What happens when posting:
 - Each item is posted once; pressing again never double-posts. Results and errors appear on each item.
 - Scheduled items: the Studio checks every minute while it's open. If your PC was off at the time, it posts when the Studio opens, up to 12 hours late; after that it waits for you (**Post only this now**). After 3 failed attempts it stops retrying and shows the error on Home.
 
-Good posting times for Indian audiences to start with: weekdays 12:30–14:00 and 19:00–21:30; check your Results and adjust.
+**Suggest best times** (package page) fills in times for every post without one: the reel at the best slot, hook tests on the next good slots, the carousel two slots later, stories the morning of reel day, Facebook and LinkedIn alongside. Until 8+ of your posts have results it uses Indian defaults (Tue–Thu 19:30, weekends 11:00); after that it learns from your own Results which days and hours work.
+
+**LinkedIn.** When LinkedIn is connected (Settings), packages include *li-video* (the reel) and *li-document* (the carousel as a swipeable PDF, which does very well on LinkedIn). Edit their text like any caption; untick *Post this one too* to skip.
 
 Instagram allows 100 API posts per 24 hours; Facebook 30 reels per 24 hours.
 
@@ -220,6 +254,13 @@ Add your own notes about what worked to `brands/oddlambda/LEARNINGS.md` (one lin
 ---
 
 ## 9. A sustainable week
+
+**With the weekly autopilot (v2.3, see AUTOPILOT.md)** the system plans and makes the tech insights, website inspiration and trending posts for next week; you only:
+- **Monday (≈30 min):** paste the prompt in **WEEKLY_PROMPT.md** into Claude (plans next week), then Studio → **This week** → ↓ Sync → watch each post → Approve / Edit / Redo / Next week / Drop → ↑ Send to cloud. Or on your phone: the GitHub issue "Weekly plan", tick + comment `/approve`.
+- **Your slot days** (yellow cards): client work, offers, testimonials, made in New content as before.
+- **Any day:** Studio → **Weekly mix** to change next week's amounts, formats, topics, days and times. Studio → This week → **Last week** shows the report card.
+
+Without the autopilot, a good manual rhythm:
 
 | Day | Post |
 |---|---|
@@ -270,6 +311,10 @@ Everything in the Studio is also a command (`.\.venv\Scripts\python.exe -m engin
 | `landing <package>` · `host <package>` | Landing page / put online |
 | `insights [package]` · `meta-test` · `limits` | Results / connection / quota |
 | `calendar [--days 60]` | Upcoming festivals |
+| `trends [--ideas]` | Refresh the trend radar (and Claude hooks) |
+| `breaking <slug> --url <link> --take "…" [--headline "…"] [--voice]` | Breaking-news reel from a link |
+| `grab <slug> <link>` | Capture a real post or article |
+| `voice <slug> [file]` · `voices --provider google --lang en-IN` | Voice-over preview / list voices |
 
 `<package>` is the folder, e.g. `packages\2026-11-01-diwali-offer`.
 

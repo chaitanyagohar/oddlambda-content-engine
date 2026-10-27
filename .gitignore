@@ -7,3 +7,17 @@ projects/*/build/
 
 .env
 trash/
+trends/
+.samples/
+.voice-usage.json
+
+# autopilot: package media live on Cloudflare R2 (manifest + review page stay in git)
+packages/**/*.mp4
+packages/**/*.jpg
+packages/**/*.png
+packages/**/*.pdf
+packages/**/*.wav
+.venv/
+venv/
+claude-bundle-*.zip
+claude-files-*.zip

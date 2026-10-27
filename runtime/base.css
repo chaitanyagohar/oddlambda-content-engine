@@ -89,3 +89,12 @@ img{display:block}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:600;pointer-events:none}
 .tx{position:absolute;inset:0;z-index:550;pointer-events:none;display:flex}
 .tx b{flex:1;background:var(--accent);transform:scaleY(0)}
+
+/* word-by-word captions */
+#subs{position:absolute;left:var(--padX);right:var(--padX);z-index:450;display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.6rem;text-align:center;pointer-events:none;
+  font-family:"Archivo","Devanagari",sans-serif;font-weight:900;font-stretch:80%;text-transform:uppercase;font-size:7.2rem;line-height:1.05;letter-spacing:-.01em;color:#fff;opacity:0}
+#subs.pos-bottom{bottom:calc(var(--safeB) + 2rem)}#subs.pos-middle{top:56%}#subs.pos-top{top:calc(var(--safeT) + 2rem)}
+#subs span{display:inline-block;padding:.4rem 1.4rem;border-radius:1.2rem;background:rgba(10,10,10,.82);opacity:.55;transform:translateY(.6rem);transition:none}
+#subs.nobox span{background:none;text-shadow:0 .4rem 2.4rem rgba(0,0,0,.65)}
+#subs span.on{opacity:1;transform:none}
+#subs span.now{color:var(--subhi,#FFD43B);transform:scale(1.06)}

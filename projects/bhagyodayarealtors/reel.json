@@ -1,0 +1,133 @@
+{
+  "bpm": 112,
+  "music": {
+    "preset": "minimal",
+    "seed": 769,
+    "key": "E"
+  },
+  "hud": {
+    "label": "For bhagyodayarealtors",
+    "counter": false,
+    "progress": true
+  },
+  "meta": {
+    "hook": "Hi bhagyodayarealtors",
+    "private": true
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "beats": 6,
+      "bg": "ink",
+      "fx": "grid",
+      "kicker": "A quick look · just for you",
+      "lines": [
+        "Hi bhagyodayarealtors,",
+        "we looked at",
+        "^your website.^"
+      ],
+      "size": 18,
+      "textFx": "blur"
+    },
+    {
+      "type": "browser",
+      "beats": 7,
+      "bg": "paper",
+      "in": "iris",
+      "drop": true,
+      "image": "captures/d-home-0.jpg",
+      "url": "https://www.bhagyodayarealtors.com/",
+      "titlePos": "bottom",
+      "chip": "Today",
+      "lines": [
+        "Here's what",
+        "*visitors see.*"
+      ],
+      "size": 13
+    },
+    {
+      "type": "bigNumber",
+      "beats": 9,
+      "bg": "ink",
+      "in": "push",
+      "chip": "1 · Heavy page",
+      "value": 3.2,
+      "decimals": 1,
+      "suffix": "MB",
+      "lines": [
+        "MB downloaded on every visit"
+      ],
+      "body": "Resize images and lazy-load what's below the fold."
+    },
+    {
+      "type": "split",
+      "beats": 10,
+      "bg": "accent2",
+      "in": "wipeUp",
+      "device": "browser",
+      "image": "captures/d-home-0.jpg",
+      "url": "https://www.bhagyodayarealtors.com/",
+      "chip": "2 · Plain when shared",
+      "lines": [
+        "Shares on WhatsApp show *no preview*"
+      ],
+      "small": "Add an Open Graph image and title.",
+      "size": 11
+    },
+    {
+      "type": "split",
+      "beats": 10,
+      "bg": "ink",
+      "in": "diag",
+      "device": "browser",
+      "image": "captures/d-home-0.jpg",
+      "url": "https://www.bhagyodayarealtors.com/",
+      "chip": "3 · No rich results",
+      "lines": [
+        "No structured data for *Google*"
+      ],
+      "small": "Add LocalBusiness structured data.",
+      "size": 11
+    },
+    {
+      "type": "grid",
+      "beats": 7,
+      "bg": "paper",
+      "in": "circle",
+      "lines": [
+        "What a modern",
+        "site *looks like.*"
+      ],
+      "images": [
+        "assets/portfolio-1-blissfull-vastu-d-home-0.jpg",
+        "assets/portfolio-3-crew-commune-d-home-0.jpg"
+      ],
+      "cols": 1,
+      "size": 13
+    },
+    {
+      "type": "waCta",
+      "beats": 9,
+      "bg": "paper",
+      "in": "pushUp",
+      "chip": "Free, no obligation",
+      "lines": [
+        "Want a",
+        "*free plan?*"
+      ],
+      "message": "Hi OddLambda, can you share the plan for bhagyodayarealtors?",
+      "reply": "Of course! Sending it today.",
+      "number": null,
+      "size": 12
+    },
+    {
+      "type": "outro",
+      "beats": 7,
+      "bg": "paper",
+      "in": "circle",
+      "impact": true,
+      "chip": "Reply to this message",
+      "url": "oddlambda.com"
+    }
+  ]
+}

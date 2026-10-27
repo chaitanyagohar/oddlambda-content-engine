@@ -79,3 +79,16 @@ Rules: one practical takeaway per post, numbers exactly as sources state them, n
 
 ## 10. Cuts for reach
 Make a 15–30 s cut of every long reel (`reel-short.json`): hook, the 3 best scenes, then CTA. Post the short cut first as a Trial Reel (shown to non-followers first), and keep the long version for the profile or a week later.
+
+## 11. Formats that travel (reach)
+- **Breaking** (one story, < 20 s): the real post (`post` scene, credited) → what it means for a business owner → follow. Speed beats polish: post within hours.
+- **POV** (`pov`): "POV: your website finally looks like your price tag." Relatable, then the proof.
+- **This vs That** (`versus`): two tools, two approaches, one verdict.
+- **Rate this website /10** (`rating`): inspiration sites with criteria bars. Always "our take"; be fair and specific.
+- **Reaction**: a real grabbed post, then our honest take in 2–3 scenes.
+- **Save / send endings** (`ask`): end carousels with "Save this for your next website brief" or "Send this to a friend who needs a website". Saves and shares weigh more than likes.
+- **Talking head**: the owner on camera with captions and real posts as cut-aways builds trust fastest. Mix one in every week.
+- **Hook tests**: give `reel-short.json` 2–3 openings (`hooks`) with different formulas; the winner goes into LEARNINGS.
+
+## 12. Voice-over scripts
+Write `vo` lines like a person talking to one business owner: "Here's what changed this week." not "This reel presents…". Hook line in the first 2 seconds. One idea per scene, max ~2.5 words per second. Numbers in words. Never read the on-screen text word for word; the voice adds, the screen shows. End with the ask ("Follow for the weekly tech brief").

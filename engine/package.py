@@ -9,6 +9,7 @@ packages/<date>-<slug>/
 from __future__ import annotations
 
 import datetime as dt
+import os
 import html
 import shutil
 import subprocess
@@ -49,6 +50,16 @@ def build(pdir: Path, qa: dict | None = None) -> Path:
         shutil.copy(extra["video"], pkg / nm); files.setdefault("extras", []).append(nm)
     for cut in outs.get("cuts", []) or []:
         dst = pkg / f"{cut['name']}.mp4"; shutil.copy(cut["video"], dst); files.setdefault("cuts", []).append(rel(dst))
+    # versions without music (add a trending sound in the Instagram app)
+    for src in [outs.get("reel")] + (outs.get("cuts") or []):
+        if src and src.get("nomusic") and Path(src["nomusic"]).exists():
+            (pkg / "no-music").mkdir(exist_ok=True); dst = pkg / "no-music" / Path(src["nomusic"]).name
+            shutil.copy(src["nomusic"], dst); files.setdefault("nomusic", []).append(rel(dst)); files.setdefault("extras", []).append(rel(dst))
+    # hook test variants
+    for h in outs.get("hooks") or []:
+        if h.get("base"): files.setdefault("hooks", []).append({**h, "video": None}); continue
+        (pkg / "hooks").mkdir(exist_ok=True); dst = pkg / "hooks" / Path(h["video"]).name; shutil.copy(h["video"], dst)
+        files.setdefault("hooks", []).append({**h, "video": rel(dst)}); files.setdefault("extras", []).append(rel(dst))
     for group in ("covers", "carousel"):
         if outs.get(group):
             (pkg / group).mkdir()
@@ -79,17 +90,57 @@ def build(pdir: Path, qa: dict | None = None) -> Path:
     if "reel" in files:
         items.append({"id": "ig-reel", "platform": "instagram", "kind": "reel", "video": files["reel"], "cover": cover, "caption": _cap(ig.get("reel_caption"), tags=tags_ig), "share_to_feed": True, "collaborators": ig.get("collaborators", [])})
         items.append({"id": "fb-reel", "platform": "facebook", "kind": "reel", "video": files["reel"], "description": _cap(fb.get("reel_description"), tags=tags_fb)})
+    tested = {h["file"] for h in files.get("hooks", [])}
     for k, cut in enumerate(files.get("cuts", [])):
         if "launch-kit" in cut: continue          # made for the client's own pages, not ours
+        if Path(cut).stem + ".json" in tested: continue     # becomes hook-test trial A below
         items.append({"id": f"ig-{Path(cut).stem}", "platform": "instagram", "kind": "reel", "video": cut, "cover": cover, "caption": _cap(ig.get("short_caption") or ig.get("reel_caption"), tags=tags_ig), "share_to_feed": True, "optional": True})
+    # hook test: Trial Reels (shown to non-followers first; Instagram shares the best performer with followers automatically)
+    for h in files.get("hooks", []):
+        if h.get("base") and h["file"] == "reel.json":
+            for it in items:
+                if it["id"] == "ig-reel": it["hook"] = "A"; it["hook_text"] = h["hook"]
+            continue
+        video = h["video"] or next((c for c in files.get("cuts", []) if Path(c).stem == Path(h["file"]).stem), None)
+        if not video: continue
+        items.append({"id": f"ig-trial-{h['variant']}", "platform": "instagram", "kind": "reel", "video": video, "cover": cover, "hook": h["variant"], "hook_text": h["hook"],
+                      "trial": content.get("trial_strategy", "SS_PERFORMANCE"), "share_to_feed": True,
+                      "caption": _cap(ig.get("short_caption") or ig.get("reel_caption"), tags=tags_ig)})
     if files.get("carousel"):
         imgs = [c["file"] for c in files["carousel"]]
         items.append({"id": "ig-carousel", "platform": "instagram", "kind": "carousel", "images": imgs, "alt_texts": [c["alt"] for c in files["carousel"]], "caption": _cap(ig.get("carousel_caption"), tags=tags_ig)})
         items.append({"id": "fb-photos", "platform": "facebook", "kind": "photos", "images": imgs, "message": _cap(fb.get("post_text"), tags=tags_fb)})
+    # LinkedIn: the reel as a video post, the carousel as a swipeable PDF document (posted when LinkedIn is connected)
+    li = content.get("linkedin", {}); li_on = bool(os.environ.get("LINKEDIN_TOKEN")) and content.get("linkedin_enabled", True)
+    li_text = li.get("post_text") or fb.get("reel_description") or ig.get("reel_caption") or ""
+    li_tags = " ".join((content.get("hashtags", {}).get("linkedin") or tags_fb or [])[:4])
+    if "reel" in files:
+        items.append({"id": "li-video", "platform": "linkedin", "kind": "video", "video": files["reel"], "title": project.get("name", ""),
+                      "text": (li_text + ("\n\n" + li_tags if li_tags else "")).strip(), "optional": True, "enabled": li_on})
+    if files.get("carousel"):
+        from .linkedin import carousel_pdf
+        pdf = carousel_pdf([pkg / c["file"] for c in files["carousel"]], pkg / "carousel.pdf"); files["carousel_pdf"] = rel(pdf)
+        items.append({"id": "li-document", "platform": "linkedin", "kind": "document", "document": rel(pdf), "title": (li.get("document_title") or project.get("name", ""))[:120],
+                      "text": (li.get("carousel_text") or fb.get("post_text") or ig.get("carousel_caption") or "").strip(), "optional": True, "enabled": li_on})
     if files.get("stories"):
         media = [{"file": s["file"], "type": s["type"]} for s in files["stories"]]
         items.append({"id": "ig-stories", "platform": "instagram", "kind": "stories", "media": media})
         items.append({"id": "fb-stories", "platform": "facebook", "kind": "stories", "media": media})
+    # single image post: the first carousel slide (or the 4:5 cover) as one feed image
+    fmts = project.get("formats")                     # autopilot / weekly mix: only what was planned for this post
+    if fmts and "image" in fmts:
+        img = (files.get("carousel") or [None])[0] or next((c for c in files.get("covers", []) if "4x5" in c["file"]), None)
+        if img:
+            items.append({"id": "ig-image", "platform": "instagram", "kind": "image", "image": img["file"], "alt": img.get("alt", ""), "caption": _cap(ig.get("image_caption") or ig.get("carousel_caption") or ig.get("reel_caption"), tags=tags_ig)})
+            items.append({"id": "fb-photo", "platform": "facebook", "kind": "photo", "image": img["file"], "message": _cap(fb.get("post_text") or fb.get("reel_description"), tags=tags_fb)})
+    if fmts:
+        keep = set()
+        if "reel" in fmts: keep |= {"ig-reel", "fb-reel", "li-video"} | {i["id"] for i in items if i["id"].startswith("ig-trial-")}
+        if "carousel" in fmts: keep |= {"ig-carousel", "fb-photos", "li-document"}
+        if "image" in fmts: keep |= {"ig-image", "fb-photo"}
+        if "stories" in fmts: keep |= {"ig-stories", "fb-stories"}
+        if "short" in fmts: keep |= {i["id"] for i in items if i["id"].startswith("ig-reel-")}
+        items = [i for i in items if i["id"] in keep]
     for it in items:
         sched = content.get("schedule", {}).get(it["id"])
         if sched: it["schedule"] = sched

@@ -11,9 +11,12 @@ from pathlib import Path
 from .util import BRANDS, ROOT, load, save
 
 ENV = ROOT / ".env"
-SECRET = {"META_PAGE_TOKEN", "META_APP_SECRET", "VERCEL_TOKEN", "ANTHROPIC_API_KEY"}
+SECRET = {"META_PAGE_TOKEN", "META_APP_SECRET", "VERCEL_TOKEN", "ANTHROPIC_API_KEY", "GOOGLE_TTS_KEY", "AZURE_SPEECH_KEY", "ELEVENLABS_API_KEY", "LINKEDIN_CLIENT_SECRET", "LINKEDIN_TOKEN", "R2_SECRET_ACCESS_KEY"}
 KEYS = ["META_PAGE_ID", "META_PAGE_TOKEN", "META_IG_USER_ID", "META_GRAPH_VERSION", "META_APP_ID", "META_APP_SECRET",
-        "VERCEL_TOKEN", "VERCEL_ORG_ID", "VERCEL_PROJECT_ID", "ANTHROPIC_API_KEY", "CLAUDE_MODEL", "WHATSAPP_NUMBER", "STUDIO_PORT", "AUTO_POST"]
+        "VERCEL_TOKEN", "VERCEL_ORG_ID", "VERCEL_PROJECT_ID", "ANTHROPIC_API_KEY", "CLAUDE_MODEL", "WHATSAPP_NUMBER", "STUDIO_PORT", "AUTO_POST",
+        "VOICE_PROVIDER", "VOICE_NAME", "VOICE_LANG", "VOICE_RATE", "GOOGLE_TTS_KEY", "AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION", "ELEVENLABS_API_KEY", "TRANSCRIBE_MODEL",
+        "LINKEDIN_CLIENT_ID", "LINKEDIN_CLIENT_SECRET", "LINKEDIN_TOKEN", "LINKEDIN_PERSON", "LINKEDIN_ORG_ID", "LINKEDIN_TOKEN_EXPIRES", "LINKEDIN_NAME", "LINKEDIN_VERSION", "TRENDS_HOUR", "VOICE_MONTHLY_LIMIT",
+        "R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET", "R2_PUBLIC_URL", "MAX_POSTS_PER_RUN", "AUTOPILOT_CLOUD", "AUTOPILOT_BRAIN"]
 
 
 def read() -> dict:
@@ -30,6 +33,15 @@ def load_env():
     """Put .env values into os.environ (real environment variables win)."""
     for k, v in read().items():
         os.environ.setdefault(k, v)
+    # after an update replaced brand.json, put the saved WhatsApp number back into the brand kit
+    num = os.environ.get("WHATSAPP_NUMBER", "")
+    try:
+        bj = BRANDS / "oddlambda" / "brand.json"; b = load(bj)
+        if num and (b.get("contact") or {}).get("whatsapp") != num:
+            digits = "".join(ch for ch in num if ch.isdigit())
+            b.setdefault("contact", {}).update({"whatsapp": num, "wa_link": f"https://wa.me/{digits}" if digits else ""}); save(bj, b)
+    except Exception:
+        pass
 
 
 def write(updates: dict):

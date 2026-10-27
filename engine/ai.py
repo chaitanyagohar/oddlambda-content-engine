@@ -40,6 +40,7 @@ def system_prompt(pj: dict) -> str:
         "Brand: " + json.dumps({k: brand.get(k) for k in ("name", "tagline", "website", "voice", "hashtags", "cta", "contact")}, ensure_ascii=False),
         "Truth rules: use only facts from project.json facts/sources/offer and what is visible in the captures. Never invent numbers, quotes, testimonials, results or news.",
         "Output format: reply with ONE JSON object inside <files>...</files> tags: {\"files\": {\"reel.json\": {...}, \"reel-short.json\": {...}, \"covers.json\": {...}, \"carousel.json\": {...}, \"stories.json\": {...}, \"content.json\": {...}}, \"project\": {optional updates: facts, sources, style, meta}, \"notes\": \"one paragraph: angle, hook, music, new technique\"}. Use image paths exactly as listed (e.g. captures/d-home-0.jpg).",
+        "Reach: add 2 alternative openings as `hooks` on reel-short.json (different hook formulas), end carousels with an `ask` slide (save/send), and use the formats in PLAYBOOK §11 when they fit. If the brief asks for a voice-over, write a `vo` line per scene (PLAYBOOK §12).",
         "Craft bar (non-negotiable): hook in the first 2-3 s; one idea per scene; at most ~5.5 words per second of scene; never repeat a transition back to back; alternate backgrounds; drop on the first big reveal; at least one new technique vs the ledger; headlines 2-3 short lines.",
     ]
     for d in DOCS + [f"brands/{pj.get('brand', 'oddlambda')}/LEARNINGS.md"]:
@@ -54,6 +55,8 @@ def user_prompt(pdir: Path, want: list[str], brief: str = "") -> list:
     blocks = [{"type": "text", "text": "PROJECT (project.json):\n" + json.dumps(pj, indent=1, ensure_ascii=False)}]
     if (cap / "content.json").exists(): blocks.append({"type": "text", "text": "SITE CONTENT (captured text, colours, fonts):\n" + (cap / "content.json").read_text(encoding="utf-8")[:14000]})
     if (cap / "audit.json").exists(): blocks.append({"type": "text", "text": "AUDIT:\n" + (cap / "audit.json").read_text(encoding="utf-8")[:6000]})
+    if (pdir / "assets" / "media.json").exists():
+        blocks.append({"type": "text", "text": "GRABBED REAL POSTS AND ARTICLES (use with the `post` scene: image = file, source = credit, date; never invent posts):\n" + (pdir / "assets" / "media.json").read_text(encoding="utf-8")})
     files = sorted(x.name for x in cap.glob("*.jpg") if not x.name.startswith("sheet-"))
     assets = sorted(x.relative_to(pdir).as_posix() for x in (pdir / "assets").glob("*") if x.is_file()) if (pdir / "assets").exists() else []
     if files or assets: blocks.append({"type": "text", "text": "AVAILABLE IMAGES (use these exact paths):\n" + "\n".join([f"captures/{f}" for f in files] + assets)})

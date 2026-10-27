@@ -1,0 +1,88 @@
+name: Autopilot · build the week
+
+# Runs when the weekly plan or a storyboard is pushed (by the weekly Claude task or the Studio):
+#   planned  → capture the site / grab the posts          (status: captured)
+#   written  → render, package, upload to Cloudflare R2, schedule  (status: rendered)
+# then updates the "Weekly plan" issue so you can approve from your phone.
+on:
+  push:
+    paths: ["weeks/**/plan.json", "projects/**/*.json"]
+  workflow_dispatch:
+    inputs:
+      week: { description: "Week (blank = this week and next week)", required: false, default: "" }
+      mode: { description: "claude (storyboards come from the weekly Claude task) or api (Claude API writes them)", required: false, default: "claude" }
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: { group: autopilot-write, cancel-in-progress: false }
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+      META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
+      GOOGLE_TTS_KEY: ${{ secrets.GOOGLE_TTS_KEY }}
+      VOICE_PROVIDER: ${{ vars.VOICE_PROVIDER }}
+      LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GITHUB_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Anything to do?
+        id: todo
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, glob
+          busy = 0
+          for p in glob.glob("weeks/*/plan.json"):
+              busy += sum(1 for i in json.load(open(p))["items"] if i.get("status") in ("planned", "captured", "written", "redo"))
+          print(f"busy={busy}")
+          PY
+      - uses: actions/setup-python@v5
+        if: steps.todo.outputs.busy != '0' || inputs.mode == 'api'
+        with: { python-version: "3.12", cache: pip }
+      - uses: actions/cache@v4
+        if: steps.todo.outputs.busy != '0' || inputs.mode == 'api'
+        with: { path: "~/.oddlambda\n~/.cache/huggingface", key: "models-v1" }
+      - name: Install the engine
+        if: steps.todo.outputs.busy != '0' || inputs.mode == 'api'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji >/dev/null
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Plan + write with the Claude API
+        if: inputs.mode == 'api'
+        run: |
+          W="${{ inputs.week }}"
+          python -m engine autopilot plan-api ${W:+--week $W}
+          python -m engine autopilot materialize ${W:+--week $W}
+          python -m engine autopilot write-api ${W:+--week $W}
+      - name: Capture, render, upload, schedule
+        if: steps.todo.outputs.busy != '0' || inputs.mode == 'api'
+        run: |
+          WEEKS="${{ inputs.week }}"
+          if [ -z "$WEEKS" ]; then WEEKS=$(python -c "from engine import autopilot as a; print(a.this_week(), a.next_week())"); fi
+          for W in $WEEKS; do
+            [ -f "weeks/$W/plan.json" ] || continue
+            python -m engine autopilot materialize --week $W
+            python -m engine autopilot build --week $W
+            python -m engine autopilot issue --week $W || echo "issue update failed"
+          done
+      - name: Save
+        if: always() && (steps.todo.outputs.busy != '0' || inputs.mode == 'api')
+        run: |
+          git config user.name "oddlambda-bot"; git config user.email "bot@users.noreply.github.com"
+          git add weeks projects packages || true
+          git commit -m "Autopilot: build" || echo "nothing to commit"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

@@ -1,0 +1,39 @@
+1
+00:00:00,200 --> 00:00:03,001
+5 AI updates your business can use.
+
+2
+00:00:03,251 --> 00:00:06,560
+Google Meet now translates 63 languages live.
+
+3
+00:00:06,810 --> 00:00:11,136
+Meet translates speech in 63 languages. Speak yours; it detects theirs.
+
+4
+00:00:11,386 --> 00:00:15,713
+ChatGPT can lock private chats with a PIN or Face ID.
+
+5
+00:00:15,963 --> 00:00:20,289
+Apps made in Gemini publish to Google Sites in one click.
+
+6
+00:00:20,539 --> 00:00:24,357
+Mistral's Voxtral 3 transcribes 50+ languages from $0.0035 a minute.
+
+7
+00:00:24,607 --> 00:00:28,425
+Google Chat now posts meeting recaps with action items.
+
+8
+00:00:28,675 --> 00:00:33,001
+Three things to try this week.
+
+9
+00:00:33,251 --> 00:00:36,052
+Follow for the weekly tech brief.
+
+10
+00:00:36,302 --> 00:00:39,611
+OddLambda: making your business impossible to ignore.

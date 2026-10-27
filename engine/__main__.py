@@ -31,7 +31,7 @@ def main(argv=None):
         except Exception: pass
     ap = argparse.ArgumentParser(prog="engine", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
-    a = sp.add_parser("new"); a.add_argument("slug"); a.add_argument("--name", required=True); a.add_argument("--url", default=""); a.add_argument("--brand", default="oddlambda"); a.add_argument("--kind", choices=["client", "showcase", "insight", "promo", "audit", "testimonial"], default="client")
+    a = sp.add_parser("new"); a.add_argument("slug"); a.add_argument("--name", required=True); a.add_argument("--url", default=""); a.add_argument("--brand", default="oddlambda"); a.add_argument("--kind", choices=["client", "showcase", "insight", "promo", "audit", "testimonial", "talk"], default="client")
     a = sp.add_parser("capture"); a.add_argument("project"); a.add_argument("--url"); a.add_argument("--pages", nargs="*"); a.add_argument("--limit", type=int, default=8); a.add_argument("--block", default=""); a.add_argument("--prefix", default="", help='e.g. "before-" to capture an old site for before/after')
     a.add_argument("--click", default="", help='text of an intro button to press first, e.g. "ENTER" (comma-separated for several)'); a.add_argument("--wait", type=int, default=0, help="ms to wait after the intro for 3D/WebGL to load, e.g. 8000")
     a.add_argument("--wheel", action="store_true", help="scroll with the mouse wheel (scroll-jacked / 3D sites; detected automatically)")
@@ -61,6 +61,18 @@ def main(argv=None):
     a = sp.add_parser("bundle", help="zip a project for planning in a Claude chat (mode A)"); a.add_argument("project")
     a = sp.add_parser("import", help="import storyboard/caption files from Claude (zip or json)"); a.add_argument("project"); a.add_argument("files", nargs="+")
     a = sp.add_parser("ai", help="plan storyboards and captions with the Claude API (mode B)"); a.add_argument("project"); a.add_argument("--brief", default=""); a.add_argument("--rounds", type=int, default=2)
+    a = sp.add_parser("grab", help="grab a real post (X, Threads, Instagram, LinkedIn, YouTube) or article as an image"); a.add_argument("project"); a.add_argument("url"); a.add_argument("--name", default=None)
+    a = sp.add_parser("voice", help="generate the voice-over for a storyboard and write a preview track"); a.add_argument("project"); a.add_argument("file", nargs="?", default="reel.json"); a.add_argument("--lang", default=None)
+    a = sp.add_parser("voices", help="list voices for a provider"); a.add_argument("--provider", default="google"); a.add_argument("--lang", default="")
+    a = sp.add_parser("breaking", help="one-story breaking reel from a link: grabs the real post and builds the reel"); a.add_argument("slug"); a.add_argument("--url", required=True)
+    a.add_argument("--take", required=True, help="what it means for a business owner, one sentence"); a.add_argument("--headline", default=""); a.add_argument("--voice", action="store_true")
+    a = sp.add_parser("trends", help="refresh the trend radar (Google Trends India, Hacker News, Reddit, Product Hunt)"); a.add_argument("--ideas", action="store_true", help="ask Claude for hooks (API key)")
+    a = sp.add_parser("autopilot", help="weekly autopilot: mix, brief, plan, materialize, build, issue, act, report")
+    a.add_argument("action", choices=["mix", "skeleton", "brief", "status", "materialize", "build", "issue", "act", "comment", "approve-all", "plan-api", "write-api", "run-api", "report", "prepare", "sync"])
+    a.add_argument("--week", default=None, help="YYYY-Www (default: next week for planning, this week for status/act)")
+    a.add_argument("--item", default=None); a.add_argument("--do", default=None, help="approve|unapprove|drop|move|redo|restore|rebuild"); a.add_argument("--note", default="")
+    a.add_argument("--set", default=None, help="mix JSON to save, e.g. '{\"reels\":5}'"); a.add_argument("--default", action="store_true", help="also save the mix as the default")
+    a.add_argument("--by", default="owner"); a.add_argument("--limit", type=int, default=None); a.add_argument("--body-file", default=None); a.add_argument("--comment-file", default=None)
     a = sp.add_parser("studio", help="open OddLambda Studio in your browser"); a.add_argument("--port", type=int, default=int(__import__("os").environ.get("STUDIO_PORT", 8765))); a.add_argument("--no-browser", action="store_true")
     args = ap.parse_args(argv)
 
@@ -177,6 +189,35 @@ def main(argv=None):
     elif args.cmd == "host":
         from .host import host
         print(host(Path(args.package)))
+    elif args.cmd == "voice":
+        from .voice import preview
+        print(json.dumps(preview(project_dir(args.project), args.file, args.lang), indent=2))
+    elif args.cmd == "voices":
+        from .voice import voices
+        for v in voices(args.provider, args.lang): print(v)
+    elif args.cmd == "breaking":
+        from .grab import grab
+        from .templates import breaking
+        pdir = PROJECTS / slugify(args.slug)
+        if not (pdir / "project.json").exists():
+            (pdir / "captures").mkdir(parents=True, exist_ok=True); (pdir / "assets").mkdir(exist_ok=True)
+            save(pdir / "project.json", {"name": args.headline or args.slug, "slug": slugify(args.slug), "brand": "oddlambda", "url": "", "kind": "insight", "format": "breaking",
+                                         "news": True, "sources": [], "facts": [], "style": {"palette": {}, "type": {"display": "archivo-cond", "text": "Geist"}},
+                                         "breaking": {"url": args.url, "take": args.take, "headline": args.headline, "voice": bool(args.voice)}})
+        rec = grab(pdir, args.url); print("grabbed:", rec["file"], rec["credit"], rec["date"])
+        print("wrote:", breaking(pdir, True))
+    elif args.cmd == "trends":
+        from .trends import ideas, refresh
+        res = refresh()
+        for it in res["items"][:15]: print(f"{it['rank']:5.1f}  {it['format']:<26} {it['title'][:80]}  [{it['source']}]")
+        if res["errors"]: print("unavailable:", "; ".join(res["errors"]))
+        if args.ideas:
+            for it in ideas(res): print("-", it["title"][:60], "→", it.get("hook"), "|", it.get("takeaway"))
+    elif args.cmd == "grab":
+        from .grab import grab
+        rec = grab(project_dir(args.project), args.url, args.name)
+        print(json.dumps(rec, indent=2, ensure_ascii=False))
+        print(f"Use it in a scene: {{\"type\": \"post\", \"image\": \"{rec['file']}\", \"source\": \"{rec['credit']}\", \"date\": \"{rec['date']}\"}}")
     elif args.cmd == "publish-due":
         from .publish import publish_due
         print(json.dumps(publish_due(), indent=2, ensure_ascii=False))
@@ -203,6 +244,27 @@ def main(argv=None):
     elif args.cmd == "ai":
         from .ai import generate
         print(json.dumps(generate(project_dir(args.project), brief=args.brief, rounds=args.rounds), indent=2, ensure_ascii=False))
+    elif args.cmd == "autopilot":
+        from . import autopilot as ap
+        act = args.action
+        wk = args.week or (ap.next_week() if act in ("mix", "skeleton", "brief", "plan-api", "write-api", "run-api", "prepare") else ap.this_week())
+        if act == "report":
+            from .performance import report, to_md
+            wk = args.week or ap.week_id(ap.today() - __import__("datetime").timedelta(days=7))
+            r = report(wk); print(to_md(r)); return
+        if act == "mix":
+            print(json.dumps(ap.set_mix(wk, json.loads(args.set), args.default) if args.set else ap.get_mix(wk), indent=2)); return
+        res = {"skeleton": lambda: ap.skeleton(wk), "brief": lambda: (ap.brief(wk), {"brief": f"weeks/{wk}/brief.md", "plan": f"weeks/{wk}/plan.json"})[1], "status": lambda: ap.status(wk),
+               "materialize": lambda: ap.materialize(wk), "build": lambda: ap.build(wk, limit=args.limit), "issue": lambda: {"issue": ap.issue(wk)},
+               "act": lambda: ap.act(wk, args.item, args.do, args.note, args.by), "approve-all": lambda: ap.approve_all(wk, args.by),
+               "comment": lambda: ap.apply_comment(wk, Path(args.body_file).read_text(encoding="utf-8") if args.body_file else "", Path(args.comment_file).read_text(encoding="utf-8"), args.by),
+               "plan-api": lambda: ap.plan_with_api(wk), "write-api": lambda: ap.write_with_api(wk), "run-api": lambda: ap.run_api(wk),
+               "prepare": lambda: ap.prepare(wk), "sync": lambda: ap.sync()}[act]()
+        if isinstance(res, dict) and "items" in res:
+            for it in res["items"]: print(f"{it.get('n', '-'):>2} {it['day']} {it['time']} {it['format']:<8} {it['kind']:<9} {it['status']:<10} {it.get('title', '')[:60]}" + (f"  ! {it['error'][:100]}" if it.get("error") else ""))
+            print("week", res["week"], "status", res.get("status"))
+        else:
+            print(json.dumps(res, indent=2, ensure_ascii=False, default=str))
     elif args.cmd == "studio":
         from studio.server import serve
         serve(args.port, not args.no_browser)

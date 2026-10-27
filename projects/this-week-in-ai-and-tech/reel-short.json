@@ -1,0 +1,115 @@
+{
+  "size": [
+    1080,
+    1920
+  ],
+  "bpm": 118,
+  "music": {
+    "preset": "minimal",
+    "seed": 845,
+    "key": "G",
+    "mode": "dorian"
+  },
+  "meta": {
+    "hook": "Google Meet now translates 63 languages live.",
+    "angle": "short cut",
+    "newTechniques": [
+      "short cut leads with the number"
+    ]
+  },
+  "scenes": [
+    {
+      "type": "bigNumber",
+      "beats": 6,
+      "bg": "accent",
+      "in": "none",
+      "drop": false,
+      "chip": "01 · Google Meet",
+      "value": 63,
+      "size": 40,
+      "lines": [
+        "languages, translated",
+        "live on calls."
+      ],
+      "caption": "Google Meet now translates 63 languages live."
+    },
+    {
+      "type": "newsCard",
+      "beats": 9,
+      "bg": "ink",
+      "in": "push",
+      "chip": "02 · ChatGPT",
+      "source": "TechCrunch",
+      "date": "20 Oct 2026",
+      "lines": [
+        "Lock private chats",
+        "with a *PIN.*"
+      ],
+      "size": 12,
+      "body": "Hide client and money chats on shared devices. It isn't encryption.",
+      "takeLabel": "Use it for",
+      "caption": "ChatGPT can lock private chats with a PIN or Face ID.",
+      "drop": true
+    },
+    {
+      "type": "bigNumber",
+      "beats": 7,
+      "bg": "ink",
+      "in": "circle",
+      "chip": "04 · Mistral Voxtral 3",
+      "value": 0.0035,
+      "decimals": 4,
+      "prefix": "$",
+      "size": 22,
+      "lines": [
+        "per minute to transcribe",
+        "in *50+ languages.*"
+      ],
+      "caption": "Mistral's Voxtral 3 transcribes 50+ languages from $0.0035 a minute."
+    },
+    {
+      "type": "checklist",
+      "beats": 8,
+      "bg": "paper",
+      "in": "blinds",
+      "icon": "bolt",
+      "lines": [
+        "Do this",
+        "*week.*"
+      ],
+      "size": 16,
+      "items": [
+        "Translate one client call",
+        "Lock chats with client details"
+      ],
+      "caption": "Two things to try this week."
+    },
+    {
+      "type": "cta",
+      "beats": 6,
+      "bg": "ink",
+      "fx": "lanes",
+      "in": "whip",
+      "lines": [
+        "Follow for",
+        "the weekly",
+        "*tech brief.*"
+      ],
+      "size": 17,
+      "body": "Tech that matters to your business.",
+      "textFx": "stamp",
+      "caption": "Follow for the weekly tech brief."
+    },
+    {
+      "type": "outro",
+      "beats": 6,
+      "bg": "paper",
+      "fx": "grid",
+      "in": "circle",
+      "impact": true,
+      "chip": "Free website check: DM “AUDIT”",
+      "url": "oddlambda.com",
+      "caption": "OddLambda: making your business impossible to ignore."
+    }
+  ]
+}

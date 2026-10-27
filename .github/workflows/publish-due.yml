@@ -1,42 +1,47 @@
-name: Post scheduled items (cloud backup)
+name: Autopilot · post what's due
 
-# Optional. The Studio already posts scheduled items while it is open on your PC.
-# Turn this on if your PC is often off at posting time: it checks every 30 minutes.
-# Needs the package folders committed to the repo and the same secrets as "Publish package".
+# Every hour on the half hour, 09:30–22:30 India time: posts approved items whose time has come
+# (at most MAX_POSTS_PER_RUN per run, so posts are spaced out). The 22:30 run also pulls results
+# and checks posts are still live. Media come from Cloudflare R2, so this needs only `requests`.
 on:
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "0 4-17 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
-concurrency: publish
+concurrency: { group: autopilot-write, cancel-in-progress: false }
 
 jobs:
   due:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+      META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+      LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+      LINKEDIN_PERSON: ${{ secrets.LINKEDIN_PERSON }}
+      LINKEDIN_ORG_ID: ${{ secrets.LINKEDIN_ORG_ID }}
+      MAX_POSTS_PER_RUN: ${{ vars.MAX_POSTS_PER_RUN || '3' }}
     steps:
       - uses: actions/checkout@v4
-        with: { lfs: false }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install requests
-      - uses: actions/setup-node@v4
-        with: { node-version: "20" }
       - name: Post everything that is approved and due
-        env:
-          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
-          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
-          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: python -m engine publish-due
-      - name: Save the publish log
+      - name: Results + still-live check (evening run)
         run: |
-          git config user.name "oddlambda-bot"
-          git config user.email "bot@users.noreply.github.com"
-          git add packages/*/manifest.json || true
+          if [ "$(date -u +%H)" = "17" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python -m engine insights > /dev/null || echo "insights failed"
+          fi
+          python -m engine autopilot sync || true
+      - name: Save the publish log
+        if: always()
+        run: |
+          git config user.name "oddlambda-bot"; git config user.email "bot@users.noreply.github.com"
+          git add packages/*/manifest.json weeks brands || true
           git commit -m "Scheduled posts" || echo "nothing to commit"
-          git push
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

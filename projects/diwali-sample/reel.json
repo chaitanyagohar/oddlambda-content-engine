@@ -29,6 +29,23 @@
       "caption": "This Diwali, get a website that ^sells.^"
     },
     {
+      "type": "grid",
+      "beats": 7,
+      "bg": "paper",
+      "in": "iris",
+      "drop": true,
+      "lines": [
+        "Websites that",
+        "look *premium.*"
+      ],
+      "images": [
+        "assets/portfolio-1-blissfull-vastu-d-home-0.jpg",
+        "assets/portfolio-3-crew-commune-d-home-0.jpg"
+      ],
+      "cols": 1,
+      "size": 14
+    },
+    {
       "type": "offerCard",
       "chip": "Diwali Website Offer",
       "lines": [
@@ -51,8 +68,7 @@
       "beats": 10,
       "bg": "ink",
       "fx": "diyas",
-      "in": "zoom",
-      "drop": true
+      "in": "zoom"
     },
     {
       "type": "countdown",

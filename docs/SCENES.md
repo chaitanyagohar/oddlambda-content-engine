@@ -71,9 +71,23 @@ Rule: never use the same transition twice in a row. Use hard `cut`s inside fast 
 | `newsCard` | tech news headline + "what it means for you" | `chip`, `source`, `date`, `lines`, `body`, `takeLabel`, `image?` |
 | `versus` | A vs B comparison with verdict | `left {title, points}`, `right {title, points}`, `lines`, `chip`, `verdict` |
 | `codeCard` | code window that types itself (tips, how-tos) | `code`, `file`/`lang`, `lines`, `chip`, `caption2` |
+| `post` | a **real** social post or article, grabbed from its link with `grab` (X, Threads, Instagram, LinkedIn, YouTube, news sites) | `image` (from `assets/media.json`), `source` (credit, required), `date`, `highlight [top, bottom]` 0–1 to mark the key line, `tilt`, `zoom`, `chip`, `lines` |
+| `rating` | "Rate this website /10" (our opinion, label it so) | `image`, `url`, `device` browser/phone, `score`, `outOf` (10), `criteria [{label, value}]` (≤ 4), `chip`, `lines` |
+| `pov` | "POV:" opener | `tag` ("POV:"), `lines`, `image?`, `device` phone/browser, `tilt` |
+| `ask` | ending that asks for one action (what Instagram rewards) | `action` save/send/comment/follow, `lines`, `body` |
 | `custom` | anything new | `html`, `css`, `js` = body of `function(el, tl, t, d, c, R)` |
 
 `custom` is how the library grows: when a custom idea works, promote it to a named scene in `runtime/scenes.js` and record it in `brands/<brand>/LEARNINGS.md`.
+
+## Voice-over, captions, hook tests
+- `vo` on any scene: the spoken line. Write it to be heard: short sentences, ~2.5 words per second, numbers as words ("sixty-three"). The scene stretches (in whole beats) to fit. `vo_hi` for the Hindi version. `voFile` = the owner's own recording (Studio records it).
+- `"voice": {"provider": "google|azure|elevenlabs|kokoro|none", "voice": "...", "rate": 1.0}` at the top overrides Settings.
+- `"subs": true` (default when voiced) shows big word-by-word captions synced to the voice (or spread over each scene's `caption` when there's no voice). `"subs": {"pos": "bottom|middle|top", "words": 3}`. Keep the bottom ~30% of key scenes free of important text when captions are on.
+- `"hooks": [scene, scene]`: alternative opening scenes. Each renders as its own version and is posted as an Instagram Trial Reel; Results shows the winner. Use on `reel-short.json`.
+- Every reel also gets a `*-nomusic.mp4` (voice/clip sound only) for adding a trending sound inside Instagram.
+
+## Real posts and articles
+`python -m engine grab <project> <link>` (or Studio → project → Overview → *Add a real post or article*) captures the post through the platform's official embed view, trims it, and records it in `assets/media.json` with link, author, platform and date. News projects also get it added to `sources`. Use only grabbed posts: the check fails a `post` scene whose image wasn't grabbed or that has no `source` credit. Article grabs also save the article's share image (`image` in media.json) for `newsCard`.
 
 ## Other deliverables
 - **reel-*.json**: extra cuts of the reel (e.g. `reel-short.json`, a 15–30 s version). They are rendered and packaged next to the main reel.

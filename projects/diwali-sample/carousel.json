@@ -44,6 +44,34 @@
       "alt": "What's included"
     },
     {
+      "type": "browser",
+      "bg": "ink",
+      "image": "assets/portfolio-1-blissfull-vastu-d-home-0.jpg",
+      "url": "oddlambda · recent work",
+      "titlePos": "bottom",
+      "chip": "Recent work",
+      "lines": [
+        "Built by",
+        "*OddLambda*"
+      ],
+      "size": 11,
+      "alt": "A website recently built by OddLambda"
+    },
+    {
+      "type": "browser",
+      "bg": "ink",
+      "image": "assets/portfolio-3-crew-commune-d-home-0.jpg",
+      "url": "oddlambda · recent work",
+      "titlePos": "bottom",
+      "chip": "Recent work",
+      "lines": [
+        "Built by",
+        "*OddLambda*"
+      ],
+      "size": 11,
+      "alt": "A website recently built by OddLambda"
+    },
+    {
       "type": "offerCard",
       "chip": "Diwali Website Offer",
       "lines": [

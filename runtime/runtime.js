@@ -272,6 +272,41 @@
       const hideAt = sb.hud.hideFromScene ? T[sb.hud.hideFromScene - 1] + 0.2 : T[T.length - 1] + 0.2;
       tl.to([hud, "#hudbar"].filter(Boolean), { opacity: 0, duration: 0.5 }, hideAt);
     }
+    /* word-by-word captions: from voice-over timings, or spread over each scene's caption */
+    if (sb.subs) {
+      const so = sb.subs === true ? {} : sb.subs;
+      const voiced = scenes.some((s) => s.voWords && s.voWords.length);
+      const clean = (x) => String(x || "").replace(/[*~^_]/g, "");
+      const words = (sb.subsWords || []).map((w) => ({ w: clean(w.w), a: w.t0, b: w.t1 }));
+      if (!words.length) scenes.forEach((s, i) => {
+        if (s.subs === false) return;
+        if (s.voWords && s.voWords.length) s.voWords.forEach((w) => words.push({ w: clean(w.w), a: T[i] + w.t0, b: T[i] + w.t1 }));
+        else if (!voiced && (s.caption || s.lines)) {
+          const ws = clean(s.caption || (s.lines || []).join(" ")).split(/\s+/).filter(Boolean);
+          const a0 = T[i] + 0.35, span = Math.max(0.6, D[i] - 0.7);
+          ws.forEach((w, k) => words.push({ w, a: a0 + (span * k) / ws.length, b: a0 + (span * (k + 1)) / ws.length }));
+        }
+      });
+      const per = so.words || 3, chunks = [];
+      for (let k = 0; k < words.length; ) {
+        const c = [words[k]]; k++;
+        while (k < words.length && c.length < per && words[k].a - c[c.length - 1].b < 0.35 && (c.map((x) => x.w).join(" ") + words[k].w).length < 22) { c.push(words[k]); k++; }
+        chunks.push(c);
+      }
+      const box = h("div", { id: "subs", class: "pos-" + (so.pos || "bottom") + (so.box === false ? " nobox" : "") });
+      stage.appendChild(box);
+      let last = "";
+      const draw = (ct) => {
+        let html = "";
+        for (let j = 0; j < chunks.length; j++) {
+          const c = chunks[j], end = Math.min(c[c.length - 1].b + 0.25, j + 1 < chunks.length ? chunks[j + 1][0].a : 1e9);
+          if (ct >= c[0].a - 0.04 && ct < end) { html = c.map((x) => `<span class="${ct >= x.a - 0.04 ? "on" : ""}${ct >= x.a - 0.04 && ct < x.b + 0.05 ? " now" : ""}">${x.w}</span>`).join(" "); break; }
+        }
+        if (html !== last) { box.innerHTML = html; box.style.opacity = html ? 1 : 0; last = html; }
+      };
+      tl.to({ v: 0 }, { v: 1, duration: TOTAL, ease: "none", onUpdate: () => draw(tl.time()) }, 0);
+      R.subs = { words, chunks };
+    }
     tl.set({}, {}, TOTAL);
     R.tl = tl;
     window.seek = (s) => { tl.time(Math.min(s, TOTAL - 1e-4), false); };

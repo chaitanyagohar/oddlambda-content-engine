@@ -121,6 +121,22 @@ def check_kind(pdir: Path) -> dict:
     project = load(pdir / "project.json"); kind = project_kind(project)
     errors, warns = [], []
     files = sorted(pdir.glob("reel*.json")) + [pdir / f for f in ("covers.json", "carousel.json", "stories.json", "content.json") if (pdir / f).exists()]
+    # real posts only: every `post` scene must show a grabbed post (assets/media.json) and credit it
+    media = {m["file"]: m for m in (load(pdir / "assets" / "media.json") if (pdir / "assets" / "media.json").exists() else [])}
+    def _scenes(o):
+        if isinstance(o, dict):
+            if o.get("type") == "post": yield o
+            for v in o.values(): yield from _scenes(v)
+        elif isinstance(o, list):
+            for v in o: yield from _scenes(v)
+    for f in files:
+        if f.name == "content.json": continue
+        for sc in _scenes(load(f)):
+            img = sc.get("image", "")
+            if img not in media:
+                errors.append(f"{f.name}: post scene uses {img or 'no image'}, which wasn't grabbed from a real link. Use `grab <project> <link>` (Studio: Overview → Add a post from a link); never mock up a post.")
+            elif not sc.get("source"):
+                errors.append(f"{f.name}: post scene showing {img} needs a credit: \"source\": \"{media[img].get('credit', '')}\".")
     if kind == "showcase":
         for f in files:
             data = load(f)

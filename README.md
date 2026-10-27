@@ -1,4 +1,4 @@
-# OddLambda Content Engine 2.0 + Studio
+# OddLambda Content Engine 2.3 + Studio
 
 Turns websites, offers, client reviews and tech news into scroll-stopping social content: **motion-graphic Reels with original music, 4:5 carousels, Stories, covers, captions and subtitles**, then **posts them to Instagram and Facebook after you approve**.
 
@@ -6,8 +6,13 @@ Turns websites, offers, client reviews and tech news into scroll-stopping social
 1. **SETUP.md**: install on Windows (`Setup.bat`), connect Meta, Vercel and (optionally) the Claude API.
 2. **Start Studio.bat**: opens **OddLambda Studio** in your browser (http://127.0.0.1:8765).
 3. **USER_GUIDE.md**: how to make each kind of content, edit, approve, schedule and post.
+4. **AUTOPILOT.md** + **WEEKLY_PROMPT.md**: the weekly autopilot. The system plans, makes and schedules next week; you approve on Monday; it posts from the cloud while your PC is off.
 
-Six kinds of content: client case studies, website inspiration (never claims authorship), tech insight/news (with dated sources), festival offers (price countdown, WhatsApp CTA, landing page), private prospect audits, and testimonials (with consent). Planning is done by Claude, either in a claude.ai chat (mode A) or automatically via the API (mode B), or from built-in templates.
+New in 2.3: **weekly autopilot** (cloud on GitHub Actions + Cloudflare R2, Monday planning prompt for Claude (WEEKLY_PROMPT.md), Monday review in the Studio or from your phone via a GitHub issue), a **Weekly mix** (how many reels, carousels, single images and stories; topic split; days, times, your own slots), **performance tracking** with a weekly report card that feeds the next plan, single-image posts, a still-live check that flags posts Instagram removed, and spaced-out automated posting.
+
+New in 2.2: human-sounding voice-over (Google / Azure / ElevenLabs / free offline / your own recording), word-by-word captions, a daily trend radar with one-click breaking-news reels, real posts and articles grabbed from links, talking-head reels with auto captions, hook tests as Instagram Trial Reels, best-time scheduling, no-music versions for trending sounds, LinkedIn cross-posting, and POV / Rate-this / save-send formats.
+
+Eight kinds of content: breaking news, talking head, client case studies, website inspiration (never claims authorship), tech insight/news (with dated sources), festival offers (price countdown, WhatsApp CTA, landing page), private prospect audits, and testimonials (with consent). Planning is done by Claude, either in a claude.ai chat (mode A) or automatically via the API (mode B), or from built-in templates.
 
 ```
 URL ──capture──▶ captures/ + content.json
@@ -62,7 +67,7 @@ python -m engine ledger add packages/<date>-acme --scores '{"hook":8,"story":8,"
 | `packages/` | review-ready and published packages |
 | `docs/` | SCENES.md (storyboard reference), PLAYBOOK.md (creative rules), META_SETUP.md |
 | `studio/` | OddLambda Studio: local web app (FastAPI server + plain JS UI) |
-| `.github/workflows/` | optional cloud posting: `publish.yml` (one package), `publish-due.yml` (scheduled posts every 30 min) |
+| `.github/workflows/` | optional cloud posting: `publish.yml` (one package), `publish-due.yml` (scheduled posts, hourly 09:30–22:30 IST), `autopilot-*.yml` (weekly autopilot, see AUTOPILOT.md) |
 | `skill/SKILL.md` | the Claude skill that drives the engine |
 
 `projects/diwali-sample` is a worked example (sample prices; delete it before real use).

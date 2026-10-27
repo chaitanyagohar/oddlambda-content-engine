@@ -83,7 +83,7 @@ def brand_for(project: dict) -> tuple[dict, Path]:
     return brand, bdir
 
 
-KINDS = ("client", "showcase", "insight", "promo", "audit", "testimonial")
+KINDS = ("client", "showcase", "insight", "promo", "audit", "testimonial", "talk")
 
 
 def project_kind(project: dict) -> str:

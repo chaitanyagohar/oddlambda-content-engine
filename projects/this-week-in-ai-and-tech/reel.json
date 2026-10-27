@@ -1,0 +1,189 @@
+{
+  "size": [
+    1080,
+    1920
+  ],
+  "bpm": 118,
+  "music": {
+    "preset": "minimal",
+    "seed": 623,
+    "key": "F",
+    "mode": "dorian"
+  },
+  "meta": {
+    "hook": "5 AI updates your business can use.",
+    "angle": "Weekly tech brief: only the AI updates a business owner can act on this week, each with one practical use",
+    "newTechniques": [
+      "first Tech brief (insight, news) format",
+      "newsCard + bigNumber alternation",
+      "minimal preset",
+      "scramble hook text effect",
+      "'Do this week' action checklist",
+      "AUDIT lead-magnet CTA"
+    ]
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "beats": 6,
+      "bg": "ink",
+      "fx": "grid",
+      "in": "none",
+      "kicker": "Tech brief · 19–25 Oct 2026",
+      "lines": [
+        "5 AI updates",
+        "your business",
+        "can *use.*"
+      ],
+      "size": 20,
+      "textFx": "scramble",
+      "caption": "5 AI updates your business can use."
+    },
+    {
+      "type": "bigNumber",
+      "beats": 7,
+      "bg": "accent",
+      "in": "zoom",
+      "drop": true,
+      "chip": "01 · Google Meet",
+      "value": 63,
+      "size": 40,
+      "lines": [
+        "languages, translated",
+        "live on calls."
+      ],
+      "caption": "Google Meet now translates 63 languages live."
+    },
+    {
+      "type": "newsCard",
+      "beats": 9,
+      "bg": "paper",
+      "fx": "grid",
+      "in": "push",
+      "chip": "01 · Google Meet",
+      "source": "Google Workspace",
+      "date": "22 Oct 2026",
+      "lines": [
+        "Meet translates",
+        "speech in *63* languages"
+      ],
+      "size": 12,
+      "body": "Speak your language on client calls. Meet detects theirs automatically.",
+      "takeLabel": "Use it for",
+      "caption": "Meet translates speech in 63 languages. Speak yours; it detects theirs."
+    },
+    {
+      "type": "newsCard",
+      "beats": 9,
+      "bg": "ink",
+      "in": "wipeUp",
+      "chip": "02 · ChatGPT",
+      "source": "TechCrunch",
+      "date": "20 Oct 2026",
+      "lines": [
+        "Lock private chats",
+        "with a *PIN.*"
+      ],
+      "size": 12,
+      "body": "Hide client and money chats on shared devices. It isn't encryption.",
+      "takeLabel": "Use it for",
+      "caption": "ChatGPT can lock private chats with a PIN or Face ID."
+    },
+    {
+      "type": "newsCard",
+      "beats": 9,
+      "bg": "paper",
+      "in": "diag",
+      "chip": "03 · Gemini → Sites",
+      "source": "Google Workspace",
+      "date": "19 Oct 2026",
+      "lines": [
+        "Gemini mini-apps,",
+        "*one click* to Sites"
+      ],
+      "size": 12,
+      "body": "Quick calculators and forms. Your main site still needs real design.",
+      "takeLabel": "Use it for",
+      "caption": "Apps made in Gemini publish to Google Sites in one click."
+    },
+    {
+      "type": "bigNumber",
+      "beats": 8,
+      "bg": "ink",
+      "in": "circle",
+      "chip": "04 · Mistral Voxtral 3",
+      "value": 0.0035,
+      "decimals": 4,
+      "prefix": "$",
+      "size": 22,
+      "lines": [
+        "per minute to transcribe",
+        "in *50+ languages.*"
+      ],
+      "caption": "Mistral's Voxtral 3 transcribes 50+ languages from $0.0035 a minute."
+    },
+    {
+      "type": "newsCard",
+      "beats": 8,
+      "bg": "paper",
+      "fx": "grid",
+      "in": "wipeLeft",
+      "chip": "05 · Google Chat",
+      "source": "Google Workspace",
+      "date": "19 Oct 2026",
+      "lines": [
+        "Meetings end with",
+        "*action items.*"
+      ],
+      "size": 12,
+      "body": "Chat posts the summary and to-dos after Meet calls.",
+      "takeLabel": "What changes",
+      "caption": "Google Chat now posts meeting recaps with action items."
+    },
+    {
+      "type": "checklist",
+      "beats": 9,
+      "bg": "accent",
+      "in": "blinds",
+      "icon": "bolt",
+      "lines": [
+        "Do this",
+        "*week.*"
+      ],
+      "size": 16,
+      "items": [
+        "Translate one overseas client call",
+        "Lock chats with client details",
+        "Try one Gemini mini-app"
+      ],
+      "caption": "Three things to try this week."
+    },
+    {
+      "type": "cta",
+      "beats": 6,
+      "bg": "ink",
+      "fx": "lanes",
+      "in": "whip",
+      "lines": [
+        "Follow for",
+        "the weekly",
+        "*tech brief.*"
+      ],
+      "size": 17,
+      "body": "Tech that matters to your business.",
+      "textFx": "stamp",
+      "caption": "Follow for the weekly tech brief."
+    },
+    {
+      "type": "outro",
+      "beats": 7,
+      "bg": "paper",
+      "fx": "grid",
+      "in": "circle",
+      "impact": true,
+      "chip": "Free website check: DM “AUDIT”",
+      "url": "oddlambda.com",
+      "caption": "OddLambda: making your business impossible to ignore."
+    }
+  ]
+}

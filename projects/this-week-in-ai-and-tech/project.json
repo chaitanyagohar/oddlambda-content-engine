@@ -1,0 +1,50 @@
+{
+  "name": "This week in AI and Tech",
+  "slug": "this-week-in-ai-and-tech",
+  "brand": "oddlambda",
+  "url": "",
+  "kind": "insight",
+  "facts": [
+    "Google Meet real-time speech translation expanded to 63 languages with automatic language detection and per-participant controls (22 Oct 2026)",
+    "ChatGPT Locked Chats: lock chats with a 4-digit PIN or Face ID/Touch ID; on Free, Go, Plus, Pro, Business, Enterprise and Edu; rolling out from 20 Oct 2026; not end-to-end encryption; resetting the PIN deletes locked chats",
+    "Interactive apps made in the Gemini app can be exported to a draft Google Site in one click (19 Oct 2026)",
+    "Mistral Voxtral 3 (20 Oct 2026): transcription in 50+ languages; Voxtral Mini Transcribe 3 costs $0.0035 per minute",
+    "Google Chat posts automatic recaps (summary, decisions, action items) after Meet calls that use notes (19 Oct 2026)"
+  ],
+  "style": {
+    "palette": {},
+    "type": {
+      "display": "archivo-cond",
+      "text": "Geist"
+    }
+  },
+  "news": false,
+  "sources": [
+    {
+      "title": "Real-time speech translation in Google Meet expands to 63 languages with automatic language detection (Google Workspace Updates)",
+      "url": "https://workspaceupdates.googleblog.com/2026/",
+      "date": "2026-10-22"
+    },
+    {
+      "title": "ChatGPT now lets you lock your chats (TechCrunch)",
+      "url": "https://techcrunch.com/2026/10/20/chatgpt-now-lets-you-lock-your-chats/",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "Publish interactive apps from the Gemini app to Google Sites (Google Workspace Updates)",
+      "url": "https://workspaceupdates.googleblog.com/2026/",
+      "date": "2026-10-19"
+    },
+    {
+      "title": "Mistral AI launches Voxtral 3 with voice agent SDK and 50+ languages (Technobezz)",
+      "url": "https://www.technobezz.com/news/mistral-ai-voxtral-3-voice-agent-sdk",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "Follow through on your meeting tasks with meeting recaps in Google Chat (Google Workspace Updates)",
+      "url": "https://workspaceupdates.googleblog.com/2026/",
+      "date": "2026-10-19"
+    }
+  ],
+  "topic": "Tech brief, 19–25 Oct 2026: AI updates a business can use this week"
+}

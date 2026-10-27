@@ -22,7 +22,12 @@
       ],
       "size": 20,
       "textFx": "blur",
-      "caption": "This Diwali, get a website that ^sells.^"
+      "caption": "This Diwali, get a website that ^sells.^",
+      "lines_hi": [
+        "इस दिवाली,",
+        "पाइए एक वेबसाइट",
+        "जो ^बेचे।^"
+      ]
     },
     {
       "type": "offerCard",
@@ -48,7 +53,10 @@
       "bg": "ink",
       "fx": "diyas",
       "in": "zoom",
-      "drop": true
+      "drop": true,
+      "lines_hi": [
+        "आपको क्या *मिलेगा*"
+      ]
     },
     {
       "type": "waCta",

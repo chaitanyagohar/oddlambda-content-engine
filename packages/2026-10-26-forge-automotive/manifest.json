@@ -14,7 +14,7 @@
       "caption": "This website makes you press Enter. 🏁\n\nWebsite inspiration #01: Forge Automotive, a bespoke vehicle atelier in the UK. Their site feels less like a website and more like a film, and almost every idea in it works for any premium business.\n\n5 ideas to steal:\n→ Open with a mood, not a menu (one line and an ENTER button)\n→ Say what makes you different: “We don’t modify vehicles. We build them for you.”\n→ Give each product its own full screen: name, one line, the car\n→ Show your process: Identity, Insight, Cohesion\n→ Keep your portfolio and your shop apart: Builds vs Stock\n\nWhich one would you use? 👇\n\nWant a website like this for your business? DM us “WEBSITE” 💬\n\n#OddLambda #WebsiteInspiration #WebDesign #WebsiteDesign #UIUX #LuxuryWebsite #AutomotiveDesign #PremiumBrand #WebDesignInspiration #CreativeWebsite #BusinessWebsite #Delhi #DelhiNCR",
       "share_to_feed": true,
       "collaborators": [],
-      "schedule": "2026-10-27T00:05"
+      "schedule": "2026-10-27T12:02"
     },
     {
       "id": "fb-reel",
@@ -22,7 +22,7 @@
       "kind": "reel",
       "video": "reel.mp4",
       "description": "This website makes you press Enter.\n\nWebsite inspiration #01: the Forge Automotive site (forgeautomotive.co.uk), a bespoke vehicle atelier. It opens with one line and an ENTER button, gives every car its own full screen, says clearly what makes them different, shows their process and keeps finished builds for sale on a separate page.\n\nWant a website like this for your business? Message us or visit oddlambda.com.\n\n#OddLambda #WebsiteInspiration #WebDesign",
-      "schedule": "2026-10-26T00:05"
+      "schedule": "2026-10-27T00:05"
     },
     {
       "id": "ig-reel-short",
@@ -199,35 +199,88 @@
     }
   },
   "published": {
-    "ig-reel": {
-      "ok": false,
-      "error": "Could not put the files online for Instagram: Hosting needs VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID (Studio → Settings).",
-      "attempts": 3,
-      "at": "2026-10-27T04:55:38"
-    },
     "ig-carousel": {
-      "ok": false,
-      "error": "Could not put the files online for Instagram: Hosting needs VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID (Studio → Settings).",
-      "attempts": 3,
-      "at": "2026-10-27T04:55:38"
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "17864638230692528"
+      },
+      "at": "2026-10-27T01:43:17"
     },
     "fb-photos": {
-      "ok": false,
-      "error": "Missing env: META_PAGE_TOKEN, META_PAGE_ID",
-      "attempts": 3,
-      "at": "2026-10-27T04:55:38"
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "1275461755659883_122111029263509562",
+        "post_supports_client_mutation_id": true
+      },
+      "at": "2026-10-27T01:43:36"
     },
     "ig-stories": {
-      "ok": false,
-      "error": "Could not put the files online for Instagram: Hosting needs VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID (Studio → Settings).",
-      "attempts": 3,
-      "at": "2026-10-27T04:55:38"
+      "ok": true,
+      "dry": false,
+      "result": [
+        {
+          "id": "18134959072740672"
+        },
+        {
+          "id": "17904542832671584"
+        },
+        {
+          "id": "18117434524824868"
+        }
+      ],
+      "at": "2026-10-27T03:33:57"
     },
     "fb-stories": {
-      "ok": false,
-      "error": "Missing env: META_PAGE_TOKEN, META_PAGE_ID",
-      "attempts": 3,
-      "at": "2026-10-27T04:55:38"
+      "ok": true,
+      "dry": false,
+      "result": [
+        {
+          "video_id": "1114308788019797",
+          "success": true,
+          "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/page-stories-api.",
+          "post_id": "1628646538719852"
+        },
+        {
+          "video_id": "3535366273292886",
+          "success": true,
+          "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/page-stories-api.",
+          "post_id": "1458139227373434"
+        },
+        {
+          "success": true,
+          "post_id": "1650922030013665"
+        }
+      ],
+      "at": "2026-10-27T01:44:25"
+    },
+    "fb-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "video_id": "1287229256870543",
+        "success": true,
+        "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+        "post_id": "122111392023509562"
+      },
+      "at": "2026-10-27T18:00:33"
+    },
+    "ig-reel-short": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "18117390953100979"
+      },
+      "at": "2026-10-27T03:29:34"
+    },
+    "ig-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "18168538261473467"
+      },
+      "at": "2026-10-27T18:04:10"
     }
   },
   "first_comment": "Site: forgeautomotive.co.uk. Every idea here works for restaurants, clinics, real estate and studios too. Ask us how 👇",
@@ -236,5 +289,11 @@
     "Would this work for your business?",
     "Poll sticker: “Intro screen on a website?” Love it / Skip it"
   ],
-  "approved_at": "2026-10-26T19:12:11"
+  "approved_at": "2026-10-27T02:55:32",
+  "hosted": {
+    "url": "https://oddlambda-social.vercel.app",
+    "deployment": "https://oddlambda-social.vercel.app",
+    "at": "2026-10-27T03:30:25"
+  },
+  "results": {}
 }

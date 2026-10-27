@@ -29,6 +29,8 @@ Everything you need is inside: project.json, captures/ (screenshots, contact she
 Please plan this package following the skill and the playbook, run your full quality process, and send me back a zip named
 `claude-files-{slug}.zip` containing: reel.json, reel-short.json, covers.json, carousel.json, stories.json, content.json
 (and project.json only if you changed facts/sources/style). Image paths must match the files in captures/ and assets/.
+If I ask for a voice-over, add a spoken `vo` line to each scene (see SCENES.md: voice-over). For reach, consider a hook test (`hooks` on reel-short.json) and the formats in PLAYBOOK §11.
+{"Real posts and articles I grabbed are listed in assets/media.json: show them with the `post` scene (image, source = credit, date). Only these; never mock up a post." if (pdir / "assets" / "media.json").exists() else ""}
 """
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("PROMPT.md", prompt); z.writestr("brief.txt", brief)

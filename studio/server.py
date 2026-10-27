@@ -79,6 +79,11 @@ def start_job(body: dict = Body(...)):
         "capture": (["capture", slug] + (["--prefix", body["prefix"]] if body.get("prefix") else []) + (["--url", body["url"]] if body.get("url") else [])
                     + (["--click", body["click"]] if body.get("click") else []) + (["--wait", str(int(body["wait"]))] if body.get("wait") else []), f"Capture {slug}"),
         "check": (["check", slug, body.get("file", "reel.json")], f"Check {slug}"),
+        "grab": (["grab", slug, body.get("url", "")] + (["--name", body["name"]] if body.get("name") else []), f"Grab post for {slug}"),
+        "voice": (["voice", slug, body.get("file", "reel.json")], f"Voice-over {slug}"),
+        "trends": (["trends"], "Refresh trending"),
+        "trend-ideas": (["trends", "--ideas"], "Hooks from Claude"),
+        "breaking": (["breaking", slug, "--url", body.get("url", ""), "--take", body.get("take", "")] + (["--headline", body["headline"]] if body.get("headline") else []) + (["--voice"] if body.get("voice") else []), f"Breaking reel {slug}"),
         "produce": (["produce", slug] + (["--only", body["only"]] if body.get("only") else []) + (["--workers", str(body["workers"])] if body.get("workers") else []) + (["--lang", body["lang"]] if body.get("lang") else []), f"Render {slug}"),
         "package": (["package", slug], f"Package {slug}"),
         "template": (["template", slug, "--force"], f"Template {slug}"),
@@ -91,6 +96,10 @@ def start_job(body: dict = Body(...)):
         "dryrun": (["publish", str(PACKAGES / pkg), "--dry-run"], f"Dry run {pkg}"),
         "insights": (["insights"] + ([str(PACKAGES / pkg)] if pkg else []), "Refresh results"),
         "meta-test": (["meta-test"], "Test Meta connection"),
+        "ap-materialize": (["autopilot", "materialize", "--week", body.get("week", "")], f"Capture week {body.get('week')}"),
+        "ap-build": (["autopilot", "build", "--week", body.get("week", "")], f"Render week {body.get('week')}"),
+        "ap-brief": (["autopilot", "brief", "--week", body.get("week", "")], f"Brief for {body.get('week')}"),
+        "ap-report": (["autopilot", "report", "--week", body.get("week", "")], f"Report card {body.get('week')}"),
     }
     if a not in m: raise HTTPException(400, "Unknown action")
     args, title = m[a]
@@ -148,7 +157,9 @@ def state():
     projects = sorted((_project_summary(p.parent) for p in PROJECTS.glob("*/project.json") if not p.parent.name.startswith("_")), key=lambda x: -x["updated"])
     packages = sorted((_package_summary(p.parent) for p in PACKAGES.glob("*/manifest.json")), key=lambda x: x["name"], reverse=True)
     return {"projects": projects, "packages": packages, "calendar": calendar(90), "settings": settings.public(), "log": STUDIO_LOG[-20:],
-            "ready": {"meta": bool(os.environ.get("META_PAGE_TOKEN")), "vercel": bool(os.environ.get("VERCEL_TOKEN")), "claude": bool(os.environ.get("ANTHROPIC_API_KEY"))}}
+            "ready": {"meta": bool(os.environ.get("META_PAGE_TOKEN")), "vercel": bool(os.environ.get("VERCEL_TOKEN") or os.environ.get("R2_SECRET_ACCESS_KEY")), "claude": bool(os.environ.get("ANTHROPIC_API_KEY")),
+                      "voice": bool(os.environ.get("GOOGLE_TTS_KEY") or os.environ.get("AZURE_SPEECH_KEY") or os.environ.get("ELEVENLABS_API_KEY") or os.environ.get("VOICE_PROVIDER") == "kokoro"),
+                      "linkedin": bool(os.environ.get("LINKEDIN_TOKEN"))}, "trends": {"date": latest_trends().get("date"), "top": latest_trends().get("items", [])[:5]}}
 
 
 @app.get("/api/calendar")
@@ -190,6 +201,7 @@ def create(body: dict = Body(...)):
     if kind == "testimonial":
         pj["testimonial"] = body.get("testimonial", {})
     if kind == "audit": pj["private"] = True
+    if kind == "talk": pj["talk"] = body.get("talk", {}); pj["style"] = {}
     save(pdir / "project.json", pj)
     job = None
     if kind == "audit": job = run_job(["audit", slug, "--name", name, "--url", url], slug, f"Audit {name}")
@@ -211,10 +223,13 @@ def project(slug: str):
     rel = lambda p: "/files/projects/" + Path(p).resolve().relative_to(PROJECTS.resolve()).as_posix() if p and Path(p).exists() else None
     media = {"reel": rel((outs.get("reel") or {}).get("video")), "cuts": [rel(c["video"]) for c in outs.get("cuts", []) or []],
              "covers": [rel(c["file"]) for c in outs.get("covers", []) or []], "carousel": [rel(c["file"]) for c in outs.get("carousel", []) or []],
-             "stories": [rel(s["file"]) for s in outs.get("stories", []) or []], "extras": [rel(x["video"]) for x in (outs.get("lang") or []) + (outs.get("ads") or [])]}
+             "stories": [rel(s["file"]) for s in outs.get("stories", []) or []], "extras": [rel(x["video"]) for x in (outs.get("lang") or []) + (outs.get("ads") or [])],
+             "nomusic": [rel(x["nomusic"]) for x in [outs.get("reel")] + (outs.get("cuts") or []) if x and x.get("nomusic")],
+             "hooks": [{"variant": h["variant"], "hook": h["hook"], "video": rel(h["video"])} for h in outs.get("hooks") or [] if h.get("video") and rel(h["video"])]}
     pkgs = [p.name for p in PACKAGES.glob(f"*-{pdir.name}") if (p / "manifest.json").exists()]
     audit = load(pdir / "captures" / "audit.json") if (pdir / "captures" / "audit.json").exists() else None
-    return {"summary": _project_summary(pdir), "files": files, "captures": caps, "assets": assets, "qa": qa, "media": media, "packages": sorted(pkgs), "audit": audit,
+    media = load(pdir / "assets" / "media.json") if (pdir / "assets" / "media.json").exists() else []
+    return {"summary": _project_summary(pdir), "files": files, "captures": caps, "assets": assets, "qa": qa, "media": media, "packages": sorted(pkgs), "audit": audit, "media": media,
             "bundle": (pdir / "build" / f"claude-bundle-{pdir.name}.zip").exists()}
 
 
@@ -352,6 +367,189 @@ def meta_test():
     return test()
 
 
+# ------------------------------------------------------------------ v2.2: trends, voice, best times, hook tests, LinkedIn
+from engine.trends import latest as latest_trends
+
+
+@app.get("/api/trends")
+def trends():
+    return latest_trends()
+
+
+@app.post("/api/breaking")
+def make_breaking(body: dict = Body(...)):
+    url = (body.get("url") or "").strip(); take = (body.get("take") or "").strip()
+    if not url.startswith("http"): raise HTTPException(400, "Paste the link to the post or article")
+    if len(take) < 10: raise HTTPException(400, "Write one sentence: what it means for a business owner")
+    base = slugify(body.get("slug") or ("breaking-" + (body.get("headline") or url.split("/")[2])))[:50]
+    slug, k = base, 2
+    while (PROJECTS / slug).exists(): slug = f"{base}-{k}"; k += 1
+    return {"slug": slug, "job": run_job(["breaking", slug, "--url", url, "--take", take] + (["--headline", body["headline"]] if body.get("headline") else []) + (["--voice"] if body.get("voice") else []), slug, f"Breaking reel {slug}")}
+
+
+@app.get("/api/voices")
+def list_voices(provider: str = "", lang: str = ""):
+    from engine.voice import voices
+    try: return voices(provider or os.environ.get("VOICE_PROVIDER", "google"), lang)
+    except Exception as ex: raise HTTPException(400, str(ex))
+
+
+SAMPLES = ROOT / ".samples"; SAMPLES.mkdir(exist_ok=True)
+app.mount("/files/samples", StaticFiles(directory=SAMPLES), name="samples")
+
+
+@app.post("/api/voice/sample")
+def voice_sample(body: dict = Body(...)):
+    from engine.voice import config, speak
+    c = config({"voice": {k: body[k] for k in ("provider", "voice", "lang", "rate") if body.get(k)}})
+    text = body.get("text") or "Hi, I'm the OddLambda voice. This week in tech: five AI updates your business can use."
+    try: rec = speak(SAMPLES, text, c)
+    except Exception as ex: raise HTTPException(400, str(ex))
+    return {"url": "/files/samples/build/vo/" + Path(rec["file"]).name, "dur": rec["dur"], "provider": c["provider"], "voice": c["voice"]}
+
+
+@app.post("/api/packages/{name}/suggest-times")
+def suggest_times(name: str):
+    from engine.besttime import learn, suggest
+    plan = suggest(_pkg(name)); L = learn()
+    return {"plan": plan, "learned_from": L["posts"]}
+
+
+@app.get("/api/packages/{name}/hooks")
+def hooks(name: str):
+    from engine.besttime import hook_results
+    return hook_results(_pkg(name))
+
+
+@app.post("/api/learn")
+def learn_line(body: dict = Body(...)):
+    line = (body.get("line") or "").strip().replace("\n", " ")
+    if not line: raise HTTPException(400)
+    f = BRANDS / "oddlambda" / "LEARNINGS.md"
+    f.write_text(f.read_text(encoding="utf-8").rstrip() + f"\n- {line}\n", encoding="utf-8"); return {"ok": True}
+
+
+LI_STATE = {"v": uuid.uuid4().hex}
+
+
+@app.get("/api/linkedin/auth")
+def linkedin_auth():
+    from fastapi.responses import RedirectResponse
+    from engine.linkedin import auth_url
+    if not os.environ.get("LINKEDIN_CLIENT_ID") or not os.environ.get("LINKEDIN_CLIENT_SECRET"):
+        raise HTTPException(400, "Save your LinkedIn Client ID and Client Secret first")
+    return RedirectResponse(auth_url(LI_STATE["v"]))
+
+
+@app.get("/linkedin/callback")
+def linkedin_callback(code: str = "", state: str = "", error: str = "", error_description: str = ""):
+    from fastapi.responses import RedirectResponse
+    from engine.linkedin import exchange
+    if error: return HTMLResponse(f"<p>LinkedIn said: {error_description or error}</p><p><a href='/#/settings'>Back to Settings</a></p>")
+    if state != LI_STATE["v"]: return HTMLResponse("<p>Connection expired, please try again from Settings.</p>")
+    try: settings.write(exchange(code))
+    except Exception as ex: return HTMLResponse(f"<p>Couldn't connect LinkedIn: {ex}</p><p><a href='/#/settings'>Back</a></p>")
+    _log("LinkedIn connected"); return RedirectResponse("/#/settings")
+
+
+# ------------------------------------------------------------------ v2.3: weekly autopilot
+from engine import autopilot as AP
+
+
+def _media_base(m: dict, name: str) -> str:
+    """Local files when this PC has them, otherwise the copy on Cloudflare R2 (cloud-built weeks)."""
+    files = m.get("files") or {}
+    probe = files.get("reel_preview") or (files.get("carousel") or [{}])[0].get("file") or (files.get("covers") or [{}])[0].get("file")
+    if probe and (PACKAGES / name / probe).exists(): return f"/files/packages/{name}/"
+    hosted = (m.get("hosted") or {}).get("url")
+    return (hosted.rstrip("/") + "/") if hosted else f"/files/packages/{name}/"
+
+
+def _week_payload(wid: str) -> dict:
+    plan = AP.status(wid)
+    items = []
+    for it in plan["items"]:
+        x = dict(it)
+        if it.get("package") and (PACKAGES / it["package"] / "manifest.json").exists():
+            m = load(PACKAGES / it["package"] / "manifest.json"); base = _media_base(m, it["package"]); f = m.get("files") or {}
+            first = next((i for i in m["items"] if i["platform"] == "instagram" and i.get("caption")), None)
+            x["pkg"] = {**_package_summary(PACKAGES / it["package"]), "base": base, "approved": m.get("approved"),
+                        "video": f.get("reel_preview") or f.get("reel"), "images": [c["file"] for c in (f.get("carousel") or [])][:10],
+                        "cover": next((c["file"] for c in f.get("covers", []) if "4x5" in c["file"]), None), "caption": (first or {}).get("caption", "")}
+        items.append(x)
+    prev = AP.week_id(AP.week_start(wid) - dt.timedelta(days=7))
+    rep = load(ROOT / "weeks" / prev / "report.json") if (ROOT / "weeks" / prev / "report.json").exists() else None
+    return {**{k: v for k, v in plan.items() if k != "items"}, "week": wid, "items": items, "mix": plan.get("mix") or AP.get_mix(wid),
+            "report": rep, "this": AP.this_week(), "next": AP.next_week(), "brief": (ROOT / "weeks" / wid / "brief.md").exists(),
+            "prev": prev, "following": AP.week_id(AP.week_start(wid) + dt.timedelta(days=7)), "git": (ROOT / ".git").exists()}
+
+
+@app.get("/api/week")
+def week(w: str = ""):
+    wid = w or (AP.this_week() if AP.plan_path(AP.this_week()).exists() and AP.today().weekday() < 6 else AP.next_week())
+    if not re.match(r"^\d{4}-W\d{2}$", wid): raise HTTPException(400, "Week looks like 2026-W45")
+    return _week_payload(wid)
+
+
+@app.post("/api/week/{wid}/act")
+def week_act(wid: str, body: dict = Body(...)):
+    try: AP.act(wid, str(body.get("item")), body.get("action", ""), body.get("note", ""), body.get("by", "owner"))
+    except (KeyError, ValueError) as ex: raise HTTPException(400, str(ex))
+    return _week_payload(wid)
+
+
+@app.post("/api/week/{wid}/approve-all")
+def week_approve_all(wid: str, body: dict = Body(default={})):
+    return {"approved": AP.approve_all(wid, body.get("by", "owner")), **_week_payload(wid)}
+
+
+@app.post("/api/week/{wid}/skeleton")
+def week_skeleton(wid: str):
+    plan = AP.get_plan(wid)
+    if any(i.get("status") not in ("open", "yours") for i in plan["items"]): raise HTTPException(400, "This week already has planned posts. Drop them first.")
+    AP.skeleton(wid); return _week_payload(wid)
+
+
+@app.get("/api/mix")
+def get_mix(w: str = ""):
+    wid = w or AP.next_week()
+    return {"week": wid, "mix": AP.get_mix(wid), "default": AP.default_mix(), "slots": AP.slots(wid), "planned": AP.get_plan(wid).get("status") not in ("empty",) and any(i.get("status") not in ("open", "yours") for i in AP.get_plan(wid)["items"])}
+
+
+@app.put("/api/mix")
+def put_mix(body: dict = Body(...)):
+    wid = body.get("week") or AP.next_week()
+    mix = AP.set_mix(wid, body.get("mix", {}), bool(body.get("as_default")))
+    plan = AP.get_plan(wid)
+    if not any(i.get("status") not in ("open", "yours") for i in plan["items"]): AP.skeleton(wid)      # nothing planned yet: re-cut the slots
+    return {"week": wid, "mix": mix, "slots": AP.slots(wid)}
+
+
+def _git(*args, timeout=120) -> str:
+    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+    out = (r.stdout + r.stderr).strip()
+    if r.returncode: raise HTTPException(400, out[-800:] or f"git {' '.join(args)} failed")
+    return out
+
+
+@app.post("/api/git/pull")
+def git_pull():
+    if not (ROOT / ".git").exists(): raise HTTPException(400, "This folder isn't linked to GitHub yet. See AUTOPILOT.md, step 1.")
+    _git("add", "-A", *[d for d in ("weeks", "projects", "packages", "brands") if (ROOT / d).exists()])
+    try: _git("commit", "-m", "Studio: local changes")
+    except HTTPException: pass
+    out = _git("pull", "--rebase", "--autostash"); _log("Synced from GitHub"); return {"ok": True, "out": out}
+
+
+@app.post("/api/git/push")
+def git_push():
+    if not (ROOT / ".git").exists(): raise HTTPException(400, "This folder isn't linked to GitHub yet. See AUTOPILOT.md, step 1.")
+    _git("add", "-A", *[d for d in ("weeks", "projects", "packages", "brands") if (ROOT / d).exists()])
+    try: _git("commit", "-m", "Studio: weekly review")
+    except HTTPException: pass
+    _git("pull", "--rebase", "--autostash"); out = _git("push"); _log("Sent to GitHub"); return {"ok": True, "out": out}
+
+
 # ------------------------------------------------------------------ app shell + scheduler
 @app.get("/", response_class=HTMLResponse)
 def index():
@@ -366,9 +564,13 @@ def scheduler():
     while True:
         time.sleep(60)
         busy = any(j["status"] in ("queued", "running") and j["args"][:1] == ["publish"] for j in JOBS.values())
-        if not busy and os.environ.get("AUTO_POST", "1") == "1" and os.environ.get("META_PAGE_TOKEN"):
+        hour = int(os.environ.get("TRENDS_HOUR", "8") or 8)
+        if dt.datetime.now().hour >= hour and (latest_trends().get("date") != dt.date.today().isoformat()) and not any(j["args"][:1] == ["trends"] and j["status"] in ("queued", "running") for j in JOBS.values()):
+            if time.time() - getattr(scheduler, "_last_tr", 0) > 3600:
+                scheduler._last_tr = time.time(); run_job(["trends"], "trends", "Daily trend radar")
+        if not busy and os.environ.get("AUTO_POST", "1") == "1" and (os.environ.get("META_PAGE_TOKEN") or os.environ.get("LINKEDIN_TOKEN")):
             try:
-                res = publish_due()
+                res = publish_due(skip_autopilot=os.environ.get("AUTOPILOT_CLOUD", "1") == "1")
                 for pkg, r in res.items(): _log(f"Scheduled post {pkg}: " + ", ".join(f"{k} {'ok' if (v or {}).get('ok') else 'failed'}" for k, v in r.get("results", {}).items()))
             except BaseException as ex: _log(f"Scheduler: {ex}")
         if os.environ.get("META_PAGE_TOKEN") and time.time() - last_ins > 6 * 3600:

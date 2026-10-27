@@ -1,4 +1,4 @@
-# OddLambda Content Engine 2.0 — Setup (Windows)
+# OddLambda Content Engine 2.3 — Setup (Windows)
 
 This gets the engine and **OddLambda Studio** (the app you use in your browser) running on your PC, connected to Instagram + Facebook so approved posts go out automatically.
 
@@ -9,8 +9,11 @@ Time needed: about 30 minutes, once.
 | Python 3.12, ffmpeg | everything (rendering) | **Yes** |
 | Node.js | putting files online for Instagram, offer landing pages | Yes, for Instagram posting |
 | Meta token + IDs | automatic posting | Yes, for posting |
-| Vercel account (free) | Instagram fetches videos from a public link | Yes, for Instagram posting |
+| Cloudflare R2 or Vercel (free) | Instagram fetches videos from a public link | Yes, for Instagram posting (R2 recommended, see AUTOPILOT.md step 3) |
 | Anthropic API key | Creative mode B (Claude plans automatically) | Optional — mode A uses your Claude chat |
+| Google Cloud key (or Azure) | Human-sounding voice-over, free monthly allowance | Optional — a free offline voice works without it |
+| LinkedIn app | Cross-posting reels and carousels to LinkedIn | Optional |
+| GitHub + Cloudflare R2 (free) | Weekly autopilot: posts from the cloud while your PC is off | Optional — see **AUTOPILOT.md** |
 
 ---
 
@@ -130,6 +133,44 @@ Studio → **Settings → WhatsApp** → your business number with country code 
 
 ---
 
+## 7b. Voice-over (optional, free)
+
+Pick one in **Settings → Voice-over**. You can switch any time.
+
+**Google Cloud — most human, recommended** (free up to 1 million characters a month ≈ 1,500 reels; the Studio stops at 950,000 so you're never charged):
+1. Go to **console.cloud.google.com** and sign in. Create a project (e.g. *oddlambda-voice*).
+2. **Billing**: link a billing account (Google asks for a card even for the free allowance). Optional but wise: Billing → **Budgets & alerts** → create a ₹100 budget with email alerts.
+3. Search **"Cloud Text-to-Speech API"** → **Enable**.
+4. **APIs & Services → Credentials → Create credentials → API key**. Click the new key → **API restrictions → Restrict key → Cloud Text-to-Speech API** → Save. Copy the key.
+5. Studio → Settings → Voice-over → service **Google Cloud** → paste the key → **Save settings** → **Load voices** → pick one (Chirp 3 HD voices are the most natural; try *en-IN-Chirp3-HD-Charon* or *-Kore*, or a *hi-IN* voice for Hindi) → **▶ Listen** → Save.
+
+**Microsoft Azure** (free 0.5 million characters a month): portal.azure.com → *Create a resource* → **Speech** → pricing tier **Free F0**, region **Central India** → open it → *Keys and Endpoint* → copy **Key 1** and the region → paste in Settings.
+
+**ElevenLabs**: most realistic, but its free plan doesn't allow business use; needs the Starter plan or higher. Paste the API key from elevenlabs.io → Profile → API keys.
+
+**Free offline voice**: nothing to set up. It downloads about 350 MB the first time it speaks. Good for drafts and timing; clearly less natural.
+
+**Your own voice**: in Edit & preview, open a scene → **🎙 Record my voice** (allow the microphone when the browser asks).
+
+**Captions from your speech** (talking-head reels) run on your PC and download a speech model once (~500 MB). For faster but less accurate captions, add `TRANSCRIBE_MODEL=base` to `.env`.
+
+## 7c. LinkedIn (optional)
+
+Posts your reel as a LinkedIn video and your carousel as a swipeable document.
+1. Go to **linkedin.com/developers/apps** → **Create app**. App name *OddLambda Studio*, your LinkedIn Page (create a Page if you don't have one; LinkedIn requires it for any app), logo, accept terms.
+2. **Products** tab → request **Sign In with LinkedIn using OpenID Connect** and **Share on LinkedIn** (both are approved instantly).
+3. **Auth** tab → *Authorized redirect URLs* → add `http://127.0.0.1:8765/linkedin/callback` → Update. Copy the **Client ID** and **Primary Client Secret**.
+4. Studio → Settings → LinkedIn → paste both → **Save settings** → **Connect LinkedIn** → approve. It says *Connected as <your name>*.
+5. The connection lasts about 60 days; the Studio shows the date and you click **Reconnect**.
+
+This posts on **your personal profile**. Posting as the OddLambda **company Page** needs LinkedIn's *Community Management API* (apply in the Products tab; it can take weeks). Once approved, enter the Page ID in Settings and reconnect.
+
+## 7d. Trending
+
+Nothing to set up. The Studio checks Google Trends India, Hacker News, Reddit and Product Hunt every morning at 8:00 while it's open (change with `TRENDS_HOUR` in `.env`), or click **Refresh now** on the Trending page. With the Claude API key, **Hooks from Claude** suggests a hook and angle for each trend.
+
+---
+
 ## 8. Check it works (5 minutes)
 
 1. **Home** shows the *Diwali Website Offer* sample (sample prices — delete it when you're done: project → Overview → Delete project).
@@ -145,7 +186,7 @@ All green? You're set. Read **USER_GUIDE.md** for daily use.
 
 Scheduled posts are sent by the Studio **while it is open** (it checks every minute; if it was closed at posting time, the post goes out when you open it, up to 12 hours late; after that, post it by hand). So on posting days, leave `Start Studio.bat` running.
 
-Optional cloud backup: `.github/workflows/publish-due.yml` checks every 30 minutes on GitHub, even when your PC is off. It needs the package folders pushed to your GitHub repo and these repository secrets (repo → Settings → Secrets and variables → Actions): `META_PAGE_ID`, `META_PAGE_TOKEN`, `META_IG_USER_ID`, `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`. If you don't want it, delete that file.
+Posting from the cloud (PC off): set up the weekly autopilot in **AUTOPILOT.md** (GitHub + Cloudflare R2, both free). Then `publish-due` on GitHub posts approved items every hour from 09:30 to 22:30 India time, for autopilot weeks and for any package hosted on R2 and sent to GitHub.
 
 Start with Windows (optional): press `Win + R`, type `shell:startup`, Enter, and put a shortcut to `Start Studio.bat` in that folder.
 
@@ -163,6 +204,12 @@ Start with Windows (optional): press `Win + R`, type `shell:startup`, Enter, and
 | Instagram error *media could not be fetched* / *2207…* | Vercel Deployment Protection is still on (step 5.3), or the package wasn't uploaded: package page → **Put online** |
 | Instagram error about permissions | The token lacks `instagram_content_publish`, or Instagram isn't linked to the Page as a Business account |
 | A scheduled post shows *failed* | The Studio stops retrying after 3 attempts. Fix the cause, then press **Post only this now** on that post |
+| Voice-over error from Google: *API has not been used / is disabled* | Enable **Cloud Text-to-Speech API** in the same Google Cloud project as the key, and link billing |
+| *Voice-over paused: … free characters used this month* | The monthly safety cap was reached. Use the free offline voice until next month |
+| Offline voice: *needs kokoro-onnx* | Run `Setup.bat` again (or `.\.venv\Scripts\python.exe -m pip install kokoro-onnx`) |
+| LinkedIn: *redirect_uri does not match* | The redirect URL in your LinkedIn app must be exactly `http://127.0.0.1:8765/linkedin/callback` |
+| LinkedIn 426 / version error | Set `LINKEDIN_VERSION=202602` (or a newer YYYYMM LinkedIn lists) in `.env` |
+| Trending shows *sources didn't answer* | That site was busy or blocked on your network; the others still work. Try Refresh later |
 | Text looks odd (`â€™`) in old files | Python must read files as UTF-8; v2 does. Run things from the Studio or with `.venv\Scripts\python.exe` |
 
 Settings live in `.env` in the engine folder. It is listed in `.gitignore` so it never goes to GitHub — don't share it.

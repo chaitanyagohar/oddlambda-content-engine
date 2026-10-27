@@ -15,6 +15,7 @@ Nothing is posted unless the manifest is approved (`approve`) and --yes is passe
 from __future__ import annotations
 
 import datetime as dt
+import json
 import os
 import time
 from pathlib import Path
@@ -60,6 +61,22 @@ class Meta:
     def url(self, rel):
         return f"{self.base}/{rel}"
 
+    def local(self, pkg: Path, rel: str) -> Path:
+        """The package file on this machine; in the cloud (or on another PC) download it from the hosted copy."""
+        p = pkg / rel
+        if p.exists() or self.dry or not self.base: return p
+        p.parent.mkdir(parents=True, exist_ok=True)
+        with requests.get(self.url(rel), stream=True, timeout=600) as r:
+            r.raise_for_status()
+            with open(p, "wb") as fh:
+                for ch in r.iter_content(1 << 20): fh.write(ch)
+        return p
+
+    def ig_image(self, it):
+        p = {"image_url": self.url(it["image"]), "caption": it.get("caption", "")}
+        if it.get("alt"): p["alt_text"] = it["alt"]
+        cid = self.call("POST", f"{self.ig}/media", **p)["id"]; self.ig_wait(cid, 300); return self.ig_publish(cid)
+
     # ---------- Instagram ----------
     def ig_wait(self, cid, timeout=600):
         if self.dry: return
@@ -78,6 +95,7 @@ class Meta:
         p = {"media_type": "REELS", "video_url": self.url(it["video"]), "caption": it.get("caption", ""), "share_to_feed": "true" if it.get("share_to_feed", True) else "false"}
         if it.get("cover"): p["cover_url"] = self.url(it["cover"])
         if it.get("collaborators"): p["collaborators"] = ",".join(it["collaborators"])
+        if it.get("trial"): p["trial_params"] = json.dumps({"graduation_strategy": it["trial"]})     # Trial Reel: non-followers first
         cid = self.call("POST", f"{self.ig}/media", **p)["id"]; self.ig_wait(cid); return self.ig_publish(cid)
 
     def ig_carousel(self, it):
@@ -112,16 +130,15 @@ class Meta:
         return {"video_id": vid, **res}
 
     def fb_reel(self, it, pkg: Path):
+        # Always publish immediately: the Studio (or publish-due) already waits for the scheduled time itself.
         fin = {"video_state": "PUBLISHED", "description": it.get("description", "")}
-        if it.get("schedule"):
-            fin["video_state"] = "SCHEDULED"; fin["scheduled_publish_time"] = str(int(dt.datetime.fromisoformat(it["schedule"]).timestamp()))
-        return self.fb_upload_video("video_reels", pkg / it["video"], **fin)
+        return self.fb_upload_video("video_reels", self.local(pkg, it["video"]), **fin)
 
     def fb_photos(self, it, pkg: Path):
         ids = []
         for im in it["images"]:
             if self.base: r = self.call("POST", f"{self.page}/photos", url=self.url(im), published="false")
-            else: r = self._fb_photo_file(pkg / im)
+            else: r = self._fb_photo_file(self.local(pkg, im))
             ids.append(r["id"])
         attached = {f"attached_media[{i}]": f'{{"media_fbid":"{x}"}}' for i, x in enumerate(ids)}
         return self.call("POST", f"{self.page}/feed", message=it.get("message", ""), **attached)
@@ -133,13 +150,21 @@ class Meta:
         if "error" in j: raise RuntimeError(j["error"])
         return j
 
+    def fb_photo(self, it, pkg: Path):
+        if self.base: return self.call("POST", f"{self.page}/photos", url=self.url(it["image"]), message=it.get("message", ""))
+        if self.dry: return {"id": "dry-run"}
+        r = requests.post(f"{G}/{self.page}/photos", data={"message": it.get("message", ""), "access_token": self.token}, files={"source": self.local(pkg, it["image"]).open("rb")}, timeout=300)
+        j = r.json()
+        if "error" in j: raise RuntimeError(j["error"])
+        return j
+
     def fb_stories(self, it, pkg: Path):
         out = []
         for m in it["media"]:
             if m["type"] == "video":
-                out.append(self.fb_upload_video("video_stories", pkg / m["file"]))
+                out.append(self.fb_upload_video("video_stories", self.local(pkg, m["file"])))
             else:
-                ph = self.call("POST", f"{self.page}/photos", url=self.url(m["file"]), published="false") if self.base else self._fb_photo_file(pkg / m["file"])
+                ph = self.call("POST", f"{self.page}/photos", url=self.url(m["file"]), published="false") if self.base else self._fb_photo_file(self.local(pkg, m["file"]))
                 out.append(self.call("POST", f"{self.page}/photo_stories", photo_id=ph["id"]))
         return out
 
@@ -187,17 +212,24 @@ def publish(pkg: Path, only: list[str] | None = None, dry=False, yes=False, now=
             try: base = host(pkg); m = load(pkg / "manifest.json")
             except BaseException as ex: host_error = f"Could not put the files online for Instagram: {ex}"
     api = Meta(dry=dry)
+    if not base: base = (m.get("hosted") or {}).get("url") or ""          # cloud runs fetch files from the hosted copy
+    from .linkedin import LinkedIn
+    li = LinkedIn(dry=dry)
     api.base = base.rstrip("/")
     results = m.setdefault("published", {})
     for it in todo:
         try:
             if host_error and it["platform"] == "instagram": raise RuntimeError(host_error)
+            if it["platform"] == "linkedin":
+                r = li.publish_item(it, pkg)
+                results[it["id"]] = {"ok": not dry, "dry": dry, "result": r, "at": dt.datetime.now().isoformat(timespec="seconds")}
+                continue
             if it["platform"] == "instagram":
                 api.need("token", "ig", "base")
-                r = {"reel": api.ig_reel, "carousel": api.ig_carousel, "stories": api.ig_stories}[it["kind"]](it)
+                r = {"reel": api.ig_reel, "carousel": api.ig_carousel, "stories": api.ig_stories, "image": api.ig_image}[it["kind"]](it)
             else:
                 api.need("token", "page")
-                r = {"reel": api.fb_reel, "photos": api.fb_photos, "stories": api.fb_stories}[it["kind"]](it, pkg)
+                r = {"reel": api.fb_reel, "photos": api.fb_photos, "stories": api.fb_stories, "photo": api.fb_photo}[it["kind"]](it, pkg)
             results[it["id"]] = {"ok": not dry, "dry": dry, "result": r, "at": dt.datetime.now().isoformat(timespec="seconds")}
         except BaseException as ex:  # keep going; report per item (attempts stop the scheduler retrying forever)
             if isinstance(ex, KeyboardInterrupt): raise
@@ -205,26 +237,30 @@ def publish(pkg: Path, only: list[str] | None = None, dry=False, yes=False, now=
             results[it["id"]] = {"ok": False, "error": str(ex), "attempts": prev + 1, "at": dt.datetime.now().isoformat(timespec="seconds")}
     if not dry: save(pkg / "manifest.json", m)
     pending = [it["id"] for it in m["items"] if not results.get(it["id"], {}).get("ok") and it not in todo]
-    return {"results": {it["id"]: results.get(it["id"]) for it in todo}, "pending": pending, "log": api.log}
+    return {"results": {it["id"]: results.get(it["id"]) for it in todo}, "pending": pending, "log": api.log + li.log}
 
 
-def publish_due() -> dict:
+def publish_due(skip_autopilot: bool = False) -> dict:
     """Post every approved item whose scheduled time has come (run by Studio every minute, or by the GitHub cron workflow)."""
     from .util import PACKAGES
     out = {}
-    tnow = dt.datetime.now(IST)
+    tnow = dt.datetime.now(IST); posted = 0          # spread automated posts out: at most MAX_POSTS_PER_RUN per run
     for pkg in sorted(PACKAGES.glob("*")):
         mf = pkg / "manifest.json"
         if not mf.exists(): continue
         m = load(mf)
         if not m.get("approved") or m.get("private"): continue
+        if skip_autopilot and m.get("plan_item"): continue          # the cloud posts autopilot weeks (avoids double posts)
         pub = m.get("published", {})
         due = [it["id"] for it in m["items"] if it.get("schedule") and _due(it, tnow)
                and not _due(it, tnow - dt.timedelta(hours=12))            # more than 12 h late (PC was off): post by hand
                and not pub.get(it["id"], {}).get("ok")
                and pub.get(it["id"], {}).get("attempts", 0) < 3          # after 3 failures, wait for a manual retry
                and (not it.get("optional") or it.get("enabled"))]
-        if due: out[pkg.name] = publish(pkg, only=due, yes=True)
+        if due:
+            due = due[: max(0, int(os.environ.get("MAX_POSTS_PER_RUN", "3")) - posted)]
+            if not due: break
+            out[pkg.name] = publish(pkg, only=due, yes=True); posted += len(due)
     return out
 
 

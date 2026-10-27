@@ -59,7 +59,8 @@ def test() -> dict:
     return out
 
 
-IG_SETS = [["reach", "likes", "comments", "shares", "saved", "total_interactions", "views"], ["reach", "likes", "comments", "shares", "saved"], ["reach"]]
+IG_SETS = [["reach", "likes", "comments", "shares", "saved", "total_interactions", "views", "follows", "profile_visits"],
+           ["reach", "likes", "comments", "shares", "saved", "total_interactions", "views"], ["reach", "likes", "comments", "shares", "saved"], ["reach"]]
 
 
 def insights(pkg: Path) -> dict:
@@ -85,7 +86,22 @@ def insights(pkg: Path) -> dict:
                         if row.get("name") in ("blue_reels_play_count", "post_impressions_unique", "post_video_social_actions", "post_video_avg_time_watched"):
                             vals[row["name"]] = row.get("values", [{}])[0].get("value")
                 except Exception as ex: vals["error"] = str(ex)
-        if vals: res[item_id] = dict(vals, at=dt.datetime.now().isoformat(timespec="minutes"))
+        # still live? (Instagram can remove a post after publishing it)
+        if item_id.startswith("ig-") and ids:
+            try: _get(ids[0], tok, fields="id")
+            except Exception as ex:
+                if "does not exist" in str(ex) or "Unsupported get request" in str(ex):
+                    pub["removed"] = dt.datetime.now().isoformat(timespec="minutes"); vals["removed"] = True
+        if vals:
+            res[item_id] = dict(vals, at=dt.datetime.now().isoformat(timespec="minutes"))
+            # keep snapshots at 24 h, 3 days and 7 days after posting, for fair comparisons
+            try:
+                age = (dt.datetime.now() - dt.datetime.fromisoformat(pub.get("at", "")[:19])).total_seconds() / 3600
+                hist = m.setdefault("history", {}).setdefault(item_id, {})
+                for label, hrs in (("24h", 24), ("3d", 72), ("7d", 168)):
+                    if age >= hrs and label not in hist: hist[label] = dict(vals, age_h=round(age))
+            except ValueError:
+                pass
     save(pkg / "manifest.json", m)
     # mirror into the ledger so planning sees real numbers
     entries = ledger.entries("oddlambda")

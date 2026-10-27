@@ -483,6 +483,92 @@
     };
   };
 
+  /** A real social post or article page (grabbed with `engine grab <project> <link>`) as a floating card with credit and an optional highlight. */
+  S.post = (spec, c) => {
+    const r = block(c, spec, { size: spec.size || 12 });
+    const m = mid(c);
+    const card = add(m, h("div", { style: { position: "absolute", borderRadius: "2.4rem", overflow: "hidden", background: "#fff", boxShadow: "0 3rem 8rem rgba(0,0,0,.35)", transformOrigin: "50% 60%" } }));
+    const pic = add(card, img(c, spec.image, "", { width: "100%", height: "100%", display: "block", objectFit: "cover", objectPosition: "top" }));
+    const hl = spec.highlight ? add(card, h("div", { style: { position: "absolute", left: "2.5%", right: "2.5%", top: spec.highlight[0] * 100 + "%", height: (spec.highlight[1] - spec.highlight[0]) * 100 + "%", background: "color-mix(in srgb, var(--accent) 20%, transparent)", borderLeft: ".8rem solid var(--accent)", borderRadius: ".8rem", transformOrigin: "left center" } })) : null;
+    const credTxt = [spec.source, spec.date].filter(Boolean).join(" · ");
+    const cred = credTxt ? add(m, h("div", { class: "mono", style: { position: "absolute", left: 0, right: 0, fontSize: "2.4rem", color: "var(--fg2)", textAlign: "center" } }, R.md(credTxt))) : null;
+    return {
+      layout() {
+        const ar = (pic.naturalWidth || 1) / (pic.naturalHeight || 1);
+        const g = place(card, m, ar, { maxW: spec.maxW || 0.98, maxH: cred ? 0.88 : 0.96, ay: 0.35 });
+        if (cred) cred.style.top = parseFloat(card.style.top) + g.h + 28 + "px";
+      },
+      anim(tl, t, d) {
+        blockIn(tl, r, t + 0.1, spec);
+        const tilt = spec.tilt ?? -3;
+        tl.set(card, { opacity: 0 }, t); if (hl) tl.set(hl, { scaleX: 0 }, t);
+        tl.fromTo(card, { y: 300, opacity: 0, rotate: tilt * 2, scale: 0.9 }, { y: 0, opacity: 1, rotate: tilt, scale: 1, duration: 1, ease: "expo.out", immediateRender: false }, t + 0.3);
+        tl.to(card, { scale: spec.zoom || 1.05, duration: Math.max(0.5, d - 1.3), ease: "none" }, t + 1.3);
+        if (hl) tl.fromTo(hl, { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.out", immediateRender: false }, t + 1.3);
+        if (cred) tl.from(cred, { opacity: 0, y: 20, duration: 0.6 }, t + 0.9);
+      },
+    };
+  };
+
+  /** "Rate this website": screenshot, a score that counts up, and criteria bars. Scores are opinions: label them as yours. */
+  S.rating = (spec, c) => {
+    const r = block(c, spec, { size: spec.size || 13 });
+    const m = mid(c);
+    let dev = null;
+    if (spec.image) { dev = spec.device === "phone" ? phone(c, spec.image) : browser(c, spec.image, spec.url); m.appendChild(dev.el); }
+    const box = add(m, h("div", { style: { position: "absolute", left: 0, right: 0, bottom: 0, display: "flex", gap: "4rem", alignItems: "flex-end" } }));
+    const sc = add(box, h("div", { class: "disp acc", style: { fontSize: (spec.scoreSize || 24) + "rem", lineHeight: ".8", whiteSpace: "nowrap" } }, "0"));
+    const bars = add(box, h("div", { style: { flex: 1, display: "flex", flexDirection: "column", gap: "1.8rem", paddingBottom: "1rem" } }));
+    const rows = (spec.criteria || []).slice(0, 4).map((k) => {
+      const row = add(bars, h("div", {}, `<div class="mono" style="display:flex;justify-content:space-between;font-size:2.3rem;margin-bottom:.8rem"><span>${R.md(k.label)}</span><b>${k.value}</b></div><div style="height:1.4rem;border-radius:1rem;background:color-mix(in srgb,var(--fg) 15%,transparent);overflow:hidden"><i style="display:block;height:100%;width:${(k.value / (spec.outOf || 10)) * 100}%;background:var(--accent);transform-origin:left"></i></div>`));
+      return row;
+    });
+    return {
+      layout() {
+        if (!dev) return; const hb = box.offsetHeight + 40;
+        if (spec.device === "phone") { place(dev.el, m, PHONE_AR, { ax: 0.5, ay: 0, maxH: (m.clientHeight - hb) / m.clientHeight }); }
+        else { place(dev.el, m, browserAR(1.6, m.clientWidth), { ay: 0, maxH: (m.clientHeight - hb) / m.clientHeight }); }
+      },
+      anim(tl, t, d) {
+        blockIn(tl, r, t + 0.1, spec);
+        if (dev) tl.from(dev.el, { y: 300, opacity: 0, duration: 0.9 }, t + 0.25);
+        const o = { v: 0 }, to = Number(spec.score || 0), dec = spec.decimals ?? (String(spec.score).includes(".") ? 1 : 0), outOf = spec.outOf || 10;
+        const set = () => (sc.innerHTML = o.v.toFixed(dec) + `<span style="font-size:.38em;opacity:.6">/${outOf}</span>`);
+        tl.call(set, null, t);
+        tl.fromTo(o, { v: 0 }, { v: to, duration: 1.6, ease: "power3.out", onUpdate: set, immediateRender: false }, t + 0.9);
+        tl.from(sc, { scale: 0.6, opacity: 0, duration: 0.7, transformOrigin: "left bottom" }, t + 0.8);
+        rows.forEach((row, k) => { tl.from(row, { opacity: 0, x: 60, duration: 0.5 }, t + 1.0 + k * 0.18); tl.from($("i", row), { scaleX: 0, duration: 0.9, ease: "power3.out" }, t + 1.15 + k * 0.18); });
+      },
+    };
+  };
+
+  /** "POV:" opener: big POV label, the situation, optional tilted phone/browser. */
+  S.pov = (spec, c) => {
+    c.safe.style.justifyContent = spec.image ? "flex-start" : "center";
+    const tag = add(c.safe, h("div", { class: "disp acc", style: { fontSize: (spec.tagSize || 16) + "rem", lineHeight: ".9" } }, R.md(spec.tag || "POV:")));
+    const r = block(c, Object.assign({}, spec, { chip: null }), { size: spec.size || 14 });
+    let dev = null, m = null;
+    if (spec.image) { m = mid(c); dev = spec.device === "browser" ? browser(c, spec.image, spec.url) : phone(c, spec.image); m.appendChild(dev.el); }
+    return {
+      layout() { if (!dev) return; if (spec.device === "browser") place(dev.el, m, browserAR(1.6, m.clientWidth), { maxW: 0.92 }); else { place(dev.el, m, PHONE_AR, { ax: 0.5, maxH: 1 }); dev.el.style.transform = `rotate(${spec.tilt ?? -6}deg)`; } },
+      anim(tl, t) { tl.from(tag, { scale: 2.2, opacity: 0, duration: 0.6, ease: "expo.out", transformOrigin: "left center" }, t + 0.05); blockIn(tl, r, t + 0.35, spec); if (dev) tl.from(dev.el, { y: 700, rotate: 0, duration: 1, ease: "expo.out" }, t + 0.5); },
+    };
+  };
+
+  /** Carousel / reel ending that asks for one action: save, send, comment or follow (the actions Instagram rewards). */
+  S.ask = (spec, c) => {
+    c.safe.style.justifyContent = "center"; c.safe.style.alignItems = "flex-start";
+    const ICONS = {
+      save: '<path d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+      send: '<path d="M21 3 3 10.5l7 2.5 2.5 7z M21 3 10 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+      comment: '<path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+      follow: '<circle cx="10" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 20c1-4 4-6 7-6s6 2 7 6M19 7v6M16 10h6" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+    };
+    const ic = add(c.safe, h("div", { class: "acc", style: { width: "18rem", height: "18rem", marginBottom: "4rem" } }, `<svg viewBox="0 0 24 24" width="100%" height="100%">${ICONS[spec.action || "save"] || ICONS.save}</svg>`));
+    const r = block(c, spec, { size: spec.size || 15 });
+    return { anim(tl, t) { tl.from(ic, { scale: 0, rotate: -20, duration: 0.7, ease: "back.out(2)" }, t + 0.1); blockIn(tl, r, t + 0.35, spec); tl.to(ic, { scale: 1.08, duration: 0.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, t + 1.2); } };
+  };
+
   /** Static cover / thumbnail layout (also usable as an opening scene). */
   S.cover = (spec, c) => {
     const r = block(c, spec, { size: spec.size || 20 });
@@ -647,20 +733,25 @@
 
   /** Video clip (testimonial, screen recording). The renderer seeks the video frame-accurately; audio is mixed by the engine. */
   S.clip = (spec, c) => {
+    const full = spec.device === "full";             // talking head: the video fills the whole frame
+    if (full) c.el.insertBefore(h("div", { style: { position: "absolute", inset: 0, zIndex: 1, background: "linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,0) 62%,rgba(0,0,0,.45) 100%)", pointerEvents: "none" } }), c.safe);
+    if (full) c.safe.style.zIndex = 2;
     const r = (spec.lines || spec.chip) ? block(c, { chip: spec.chip, lines: spec.lines }, { size: spec.size || 11 }) : null;
-    const m = mid(c);
+    if (r && full) r.head && (r.head.style.setProperty("--fg", "#fff"), r.head.style.color = "#fff");
+    const m = full ? c.el : mid(c);
     const plain = spec.device !== "phone";
-    const wrap = add(m, h("div", { class: plain ? "" : "phone", style: plain ? { position: "absolute", inset: 0, borderRadius: "3.2rem", overflow: "hidden", background: "#000" } : {} }, plain ? "" : '<div class="notch"></div>'));
+    const wrap = full ? c.el.insertBefore(h("div", { style: { position: "absolute", inset: 0, zIndex: 0, background: "#000", overflow: "hidden" } }), c.el.firstChild)
+      : add(m, h("div", { class: plain ? "" : "phone", style: plain ? { position: "absolute", inset: 0, borderRadius: "3.2rem", overflow: "hidden", background: "#000" } : {} }, plain ? "" : '<div class="notch"></div>'));
     const scr = plain ? wrap : add(wrap, h("div", { class: "scr", style: { background: "#000" } }));
     const v = add(scr, h("video", { muted: "", playsinline: "", preload: "auto", "data-clip": "1", "data-scene": c.index, "data-src-start": spec.srcStart || 0, src: c.src(spec.video), style: { position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" } }));
     v.muted = true;
     const tag = (spec.name || spec.role) ? add(m, h("div", { style: { position: "absolute", left: "3rem", bottom: "3rem", zIndex: 4, display: "flex", flexDirection: "column", gap: ".6rem" } }, `<span class="chip noi" style="background:#fff;color:#111;font-size:2.6rem">${R.md(spec.name || "")}</span>${spec.role ? `<span class="chip noi a" style="font-size:2rem">${R.md(spec.role)}</span>` : ""}`)) : null;
     const subs = (spec.subs || []).map((sb) => add(m, h("div", { style: { position: "absolute", left: "4rem", right: "4rem", bottom: tag ? "16rem" : "5rem", zIndex: 5, textAlign: "center", fontSize: "4.4rem", fontWeight: 800, color: "#fff", textShadow: "0 .4rem 1.6rem rgba(0,0,0,.8)", lineHeight: 1.2, opacity: 0 } }, R.md(sb.text))));
     return {
-      layout() { if (!plain) place(wrap, m, PHONE_AR, { ax: 0.5, ay: 0.5 }); },
+      layout() { if (!plain && !full) place(wrap, m, PHONE_AR, { ax: 0.5, ay: 0.5 }); },
       anim(tl, t, d) {
         if (r) blockIn(tl, r, t + 0.1, spec);
-        tl.from(wrap, { scale: 0.85, opacity: 0, duration: 0.6 }, t + 0.1);
+        if (!full) tl.from(wrap, { scale: 0.85, opacity: 0, duration: 0.6 }, t + 0.1);
         if (tag) tl.from(tag, { x: -200, opacity: 0, duration: 0.6 }, t + 0.6);
         (spec.subs || []).forEach((sb, i) => { const a = t + (sb.at || 0), b = t + (sb.end ?? ((spec.subs[i + 1] || {}).at ?? d)); tl.set(subs[i], { opacity: 1 }, a).set(subs[i], { opacity: 0 }, Math.min(t + d, b)); });
       },

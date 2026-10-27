@@ -228,8 +228,116 @@ def launch_kit(pdir: Path, force=False) -> list[str]:
     return _write(pdir, {"reel-launch-kit.json": reel}, force)
 
 
+# ---------------------------------------------------------------- breaking news (one story, real post, 15-20 s)
+def _split(text: str, n=3, width=16) -> list[str]:
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        if cur and len(cur) + 1 + len(w) > width and len(lines) < n - 1: lines.append(cur); cur = w
+        else: cur = (cur + " " + w).strip()
+    return lines + [cur] if cur else lines
+
+
+def breaking(pdir: Path, force=False) -> list[str]:
+    """project.breaking = {headline, take, url?, voice?}; uses the grabbed post in assets/media.json (newest first)."""
+    pj = load(pdir / "project.json"); brand = _brand(pj); b = pj.get("breaking", {})
+    media = load(pdir / "assets" / "media.json") if (pdir / "assets" / "media.json").exists() else []
+    post = next((m for m in reversed(media) if not b.get("url") or m["url"] == b["url"]), media[-1] if media else None)
+    if not post: raise SystemExit("Grab the post or article first (Overview → Add a real post or article), then build the template.")
+    head = b.get("headline") or post.get("title") or pj["name"]
+    take = b.get("take") or (pj.get("facts") or [""])[0]
+    if not take: raise SystemExit("Add 'What it means for you' (one sentence) so the reel gives viewers a takeaway.")
+    hl = _split(head, 3, 15); hl[-1] = f"*{hl[-1]}*"
+    when = post.get("date") or TODAY().isoformat()
+    try: when_txt = dt.date.fromisoformat(when[:10]).strftime("%d %b %Y").lstrip("0")
+    except ValueError: when_txt = when
+    seed = zlib.crc32(pdir.name.encode()) % 900 + 50
+    voice = b.get("voice")
+    scenes = [
+        {"type": "hook", "beats": 6, "bg": "accent", "fx": "stripes", "in": "none", "kicker": f"Breaking · {when_txt}", "lines": hl, "size": 19, "textFx": "stamp", "caption": head},
+        {"type": "post", "beats": 9, "bg": "ink", "in": "zoom", "drop": True, "chip": f"Source · {post['platform'] if post['platform'] != 'Web' else post['credit']}", "image": post["file"],
+         "source": post["credit"], "date": when_txt, "caption": f"Source: {post['credit']}"},
+        {"type": "statement", "beats": 8, "bg": "paper", "fx": "grid", "in": "wipeUp", "chip": "What it means for you", "lines": ["What it means", "*for you.*"], "size": 15, "body": take, "caption": take},
+        {"type": "outro", "beats": 6, "bg": "paper", "in": "circle", "impact": True, "chip": "Follow for the weekly tech brief", "url": brand.get("website", "oddlambda.com")},
+    ]
+    if voice:
+        scenes[0]["vo"] = head.rstrip(".") + "."
+        scenes[1]["vo"] = f"Here's the {('post from ' + post['credit'].split(' · ')[0]) if post['platform'] != 'Web' else 'story'}."
+        scenes[2]["vo"] = "What it means for you: " + take
+        scenes[3]["vo"] = "Follow for the weekly tech brief."
+    reel = {"bpm": 124, "music": {"preset": "minimal", "seed": seed, "key": "E"}, "subs": bool(voice),
+            "meta": {"hook": head, "angle": "Breaking: one story, the real post, one takeaway", "newTechniques": ["breaking template"]}, "scenes": scenes}
+    if voice: reel["voice"] = {} if voice is True else voice
+    cov = lambda size, s: {"type": "cover", "bg": "accent", "fx": "stripes", "kicker": f"Breaking · {when_txt}", "lines": hl, "size": s, "chip": post["credit"]}
+    covers = {"base": {"hud": False}, "items": [{"name": "cover-9x16", "size": [1080, 1920], "alt": head, "scene": cov(None, 20)},
+                                               {"name": "cover-4x5", "size": [1080, 1350], "alt": head, "scene": cov(None, 16)}]}
+    stories = {"base": {"size": [1080, 1920], "bpm": 124, "safe": {"t": 25, "b": 34, "x": 8}, "hud": False}, "items": [
+        {"name": "story-breaking", "music": {"preset": "minimal", "seed": seed + 7, "key": "A"}, "scenes": [dict(scenes[0], beats=5), dict(scenes[1], beats=7, drop=False, **{"in": "zoom"})]},
+        {"name": "story-poll", "still": True, "scenes": [{"type": "statement", "bg": "ink", "chip": "Quick poll", "lines": ["Useful for", "*your business?*"], "size": 16}]}]}
+    tags = brand.get("hashtags", [])[:6] + ["#TechNews", "#AINews", "#AIForBusiness", "#Breaking"]
+    content = {"instagram": {"reel_caption": f"{head} 🚨\n\nWhat it means for you: {take}\n\nSource: {post['credit']} ({when_txt}) · {post['url']}\n\nFollow for the weekly tech brief. Want a free website check? DM us “AUDIT” 💬",
+                             "short_caption": f"{head} 🚨 Source: {post['credit']}.", "story_texts": ["Breaking 🚨 Link sticker → the post", "Poll: Useful / Not for me"],
+                             "first_comment": f"Source: {post['url']}", "collaborators": []},
+               "facebook": {"reel_description": f"{head}\n\nWhat it means for you: {take}\n\nSource: {post['credit']}, {when_txt}: {post['url']}"},
+               "hashtags": {"instagram": tags, "facebook": ["#OddLambda", "#TechNews", "#AIForBusiness"]}, "schedule": {}}
+    pj.setdefault("sources", [])
+    if not any(x.get("url") == post["url"] for x in pj["sources"]): pj["sources"].append({"title": post.get("title") or post["credit"], "url": post["url"], "date": when[:10]})
+    pj.setdefault("facts", [])
+    if take not in pj["facts"]: pj["facts"].append(take)
+    pj["news"] = True; save(pdir / "project.json", pj)
+    return _write(pdir, {"reel.json": reel, "covers.json": covers, "stories.json": stories, "content.json": content}, force)
+
+
+# ---------------------------------------------------------------- talking head (your own video + captions + cut-aways)
+def talk(pdir: Path, force=False) -> list[str]:
+    """project.talk = {video, hook: [lines], start?, end?, lang?}; cut-aways use grabbed posts (assets/media.json)."""
+    from .transcribe import transcribe
+    from .util import probe
+    pj = load(pdir / "project.json"); brand = _brand(pj); t = pj.get("talk", {})
+    if not t.get("video") or not (pdir / t["video"]).exists(): raise SystemExit("Upload your video first (New content → Talking head, or Overview → Assets).")
+    dur = float(probe(pdir / t["video"])["format"]["duration"])
+    a = float(t.get("start", 0)); b = min(float(t.get("end") or dur), dur); T = round(b - a, 2)
+    if T < 5: raise SystemExit("The video is shorter than 5 seconds.")
+    words, text = [], ""
+    try:
+        tr = transcribe(pdir / t["video"], t.get("lang"), pdir / "assets"); text = tr["text"]
+        words = [{"w": w["w"], "t0": round(w["t0"] - a, 3), "t1": round(w["t1"] - a, 3)} for w in tr["words"] if a <= w["t0"] < b]
+    except Exception as ex:
+        print(f"No captions: {ex}")
+    media = load(pdir / "assets" / "media.json") if (pdir / "assets" / "media.json").exists() else []
+    hook = t.get("hook") or ["Watch *this.*"]
+    hook_d = min(3.0, T / 3)
+    cuts = []
+    if media and T > 12:
+        for k, m in enumerate(media[:3]):
+            at = round(T * [0.35, 0.6, 0.82][k], 2)
+            if at + 3.2 < T - 1.5: cuts.append((at, 3.2, m))
+    scenes, cur = [], 0.0
+    def clip(t0, t1, first=False):
+        s = {"type": "clip", "dur": round(t1 - t0, 3), "bg": "#000000", "in": "none", "device": "full", "video": t["video"], "srcStart": round(a + t0, 3), "audio": False, "noDrift": True}
+        if first: s.update({"lines": hook, "size": 15, "textFx": "stamp"})
+        return s
+    scenes.append(clip(0, hook_d, True)); cur = hook_d
+    for at, d, m in cuts:
+        if at > cur + 0.5: scenes.append(clip(cur, at))
+        scenes.append({"type": "post", "dur": d, "bg": "ink", "in": "cut", "image": m["file"], "source": m["credit"], "date": m.get("date", ""), "noDrift": True})
+        cur = at + d
+    scenes.append(clip(cur, T))
+    scenes.append({"type": "outro", "dur": 3.2, "bg": "paper", "in": "circle", "impact": True, "chip": t.get("cta") or "Follow for more", "url": brand.get("website", "oddlambda.com")})
+    seed = zlib.crc32(pdir.name.encode()) % 900 + 50
+    reel = {"bpm": 100, "music": {"preset": "lofi", "seed": seed, "key": "F"}, "hud": False, "subs": bool(words), "subsWords": words,
+            "talk": {"file": t["video"], "start": a, "duck": 0.12, "volume": 1.5},
+            "meta": {"hook": " ".join(hook).replace("*", ""), "angle": "Talking head with captions and cut-aways", "newTechniques": ["talking-head template"]}, "scenes": scenes}
+    first = (text.split(". ")[0] if text else " ".join(hook).replace("*", "")).strip()
+    content = {"instagram": {"reel_caption": f"{first}\n\n(Edit this caption.)\n\nFollow @oddlambda for more. Want a website that works as hard as you do? DM us “WEBSITE” 💬", "short_caption": first, "first_comment": "", "collaborators": []},
+               "facebook": {"reel_description": first + "\n\nMessage us or visit oddlambda.com."},
+               "hashtags": {"instagram": brand.get("hashtags", [])[:10], "facebook": ["#OddLambda"]}, "schedule": {}, "transcript": text}
+    return _write(pdir, {"reel.json": reel, "content.json": content}, force)
+
+
 def build(pdir: Path, force=False) -> list[str]:
     pj = load(pdir / "project.json"); k = project_kind(pj)
+    if pj.get("format") == "breaking": return breaking(pdir, force)
+    if k == "talk": return talk(pdir, force)
     if k == "promo": return promo(pdir, force)
     if k == "audit": return audit(pdir, force)
     if k == "testimonial": return testimonial(pdir, force)

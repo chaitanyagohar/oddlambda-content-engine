@@ -91,10 +91,18 @@
         "No hype or invented numbers; quote figures exactly as the source gives them."
       ],
       "cta": "Follow for weekly tech that matters to your business"
+    },
+    "talk": {
+      "label": "Talking head",
+      "defaults": {
+        "hud": false
+      },
+      "rules": [
+        "Only your own video, or someone's with their consent.",
+        "Captions must match what is said.",
+        "Cut-aways must be real grabbed posts (credited)."
+      ],
+      "cta": "Follow for more"
     }
-  },
-  "contact": {
-    "whatsapp": "",
-    "wa_link": ""
   }
 }
