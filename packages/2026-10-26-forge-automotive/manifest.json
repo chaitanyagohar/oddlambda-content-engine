@@ -1,9 +1,196 @@
 {
   "project": "Forge Automotive",
-  "slug": "forge-automotive",
+  "published": {
+    "ig-stories": {
+      "ok": true,
+      "dry": false,
+      "result": [
+        {
+          "id": "18134959072740672"
+        },
+        {
+          "id": "17904542832671584"
+        },
+        {
+          "id": "18117434524824868"
+        }
+      ],
+      "at": "2026-10-27T03:33:57"
+    },
+    "fb-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "video_id": "1287229256870543",
+        "success": true,
+        "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+        "post_id": "122111392023509562"
+      },
+      "at": "2026-10-27T18:00:33"
+    },
+    "fb-photos": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "1275461755659883_122111029263509562",
+        "post_supports_client_mutation_id": true
+      },
+      "at": "2026-10-27T01:43:36"
+    },
+    "ig-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "18168538261473467"
+      },
+      "at": "2026-10-27T18:04:10",
+      "removed": "2026-10-27T19:14"
+    },
+    "ig-carousel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "17864638230692528"
+      },
+      "at": "2026-10-27T01:43:17",
+      "removed": "2026-10-27T19:14"
+    },
+    "fb-stories": {
+      "ok": true,
+      "dry": false,
+      "result": [
+        {
+          "video_id": "1114308788019797",
+          "success": true,
+          "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/page-stories-api.",
+          "post_id": "1628646538719852"
+        },
+        {
+          "video_id": "3535366273292886",
+          "success": true,
+          "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/page-stories-api.",
+          "post_id": "1458139227373434"
+        },
+        {
+          "success": true,
+          "post_id": "1650922030013665"
+        }
+      ],
+      "at": "2026-10-27T01:44:25"
+    },
+    "ig-reel-short": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "18117390953100979"
+      },
+      "at": "2026-10-27T03:29:34",
+      "removed": "2026-10-27T19:14"
+    }
+  },
+  "results": {
+    "fb-reel": {
+      "post_video_avg_time_watched": 0,
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 0,
+      "at": "2026-10-28T00:23"
+    },
+    "ig-reel": {
+      "removed": true,
+      "at": "2026-10-28T00:23"
+    },
+    "ig-carousel": {
+      "removed": true,
+      "at": "2026-10-28T00:23"
+    },
+    "ig-reel-short": {
+      "removed": true,
+      "at": "2026-10-28T00:23"
+    }
+  },
   "created": "2026-10-26T18:51:20",
+  "files": {
+    "reel": "reel.mp4",
+    "reel_preview": "preview/reel-720.mp4",
+    "srt": "reel.srt",
+    "cuts": [
+      "reel-short.mp4"
+    ],
+    "covers": [
+      {
+        "file": "covers\\cover-9x16.jpg",
+        "alt": "Website inspiration #01: a car atelier website that opens with an Enter screen"
+      },
+      {
+        "file": "covers\\cover-4x5.jpg",
+        "alt": "Website inspiration #01: a car atelier website that opens with an Enter screen"
+      }
+    ],
+    "carousel": [
+      {
+        "file": "carousel\\slide-01.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-02.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-03.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-04.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-05.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-06.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-07.jpg",
+        "alt": ""
+      }
+    ],
+    "stories": [
+      {
+        "file": "stories\\story-gate.mp4",
+        "type": "video",
+        "poster": "stories\\story-gate.jpg"
+      },
+      {
+        "file": "stories\\story-builds.mp4",
+        "type": "video",
+        "poster": "stories\\story-builds.jpg"
+      },
+      {
+        "file": "stories\\story-poll.jpg",
+        "type": "image"
+      }
+    ]
+  },
+  "first_comment": "Site: forgeautomotive.co.uk. Every idea here works for restaurants, clinics, real estate and studios too. Ask us how 👇",
+  "qa": {
+    "errors": [],
+    "warnings": [],
+    "video": {
+      "file": "C:\\Users\\Chait\\Downloads\\oddlambda-content-engine-v1\\oddlambda-content-engine\\projects\\forge-automotive\\build\\reel.mp4",
+      "duration": 52.2,
+      "fps": 30.0,
+      "size_mb": 14.4,
+      "loudness": {
+        "lufs": -13.3,
+        "true_peak": -1.8
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
   "approved": true,
-  "approved_by": "Chaitanya",
   "items": [
     {
       "id": "ig-reel",
@@ -118,210 +305,23 @@
       "schedule": "2026-10-27T00:14"
     }
   ],
-  "files": {
-    "reel": "reel.mp4",
-    "reel_preview": "preview/reel-720.mp4",
-    "srt": "reel.srt",
-    "cuts": [
-      "reel-short.mp4"
-    ],
-    "covers": [
-      {
-        "file": "covers\\cover-9x16.jpg",
-        "alt": "Website inspiration #01: a car atelier website that opens with an Enter screen"
-      },
-      {
-        "file": "covers\\cover-4x5.jpg",
-        "alt": "Website inspiration #01: a car atelier website that opens with an Enter screen"
-      }
-    ],
-    "carousel": [
-      {
-        "file": "carousel\\slide-01.jpg",
-        "alt": ""
-      },
-      {
-        "file": "carousel\\slide-02.jpg",
-        "alt": ""
-      },
-      {
-        "file": "carousel\\slide-03.jpg",
-        "alt": ""
-      },
-      {
-        "file": "carousel\\slide-04.jpg",
-        "alt": ""
-      },
-      {
-        "file": "carousel\\slide-05.jpg",
-        "alt": ""
-      },
-      {
-        "file": "carousel\\slide-06.jpg",
-        "alt": ""
-      },
-      {
-        "file": "carousel\\slide-07.jpg",
-        "alt": ""
-      }
-    ],
-    "stories": [
-      {
-        "file": "stories\\story-gate.mp4",
-        "type": "video",
-        "poster": "stories\\story-gate.jpg"
-      },
-      {
-        "file": "stories\\story-builds.mp4",
-        "type": "video",
-        "poster": "stories\\story-builds.jpg"
-      },
-      {
-        "file": "stories\\story-poll.jpg",
-        "type": "image"
-      }
-    ]
-  },
-  "qa": {
-    "errors": [],
-    "warnings": [],
-    "video": {
-      "file": "C:\\Users\\Chait\\Downloads\\oddlambda-content-engine-v1\\oddlambda-content-engine\\projects\\forge-automotive\\build\\reel.mp4",
-      "duration": 52.2,
-      "fps": 30.0,
-      "size_mb": 14.4,
-      "loudness": {
-        "lufs": -13.3,
-        "true_peak": -1.8
-      },
-      "errors": [],
-      "warnings": []
-    }
-  },
-  "published": {
-    "ig-carousel": {
-      "ok": true,
-      "dry": false,
-      "result": {
-        "id": "17864638230692528"
-      },
-      "at": "2026-10-27T01:43:17",
-      "removed": "2026-10-27T19:14"
-    },
-    "fb-photos": {
-      "ok": true,
-      "dry": false,
-      "result": {
-        "id": "1275461755659883_122111029263509562",
-        "post_supports_client_mutation_id": true
-      },
-      "at": "2026-10-27T01:43:36"
-    },
-    "ig-stories": {
-      "ok": true,
-      "dry": false,
-      "result": [
-        {
-          "id": "18134959072740672"
-        },
-        {
-          "id": "17904542832671584"
-        },
-        {
-          "id": "18117434524824868"
-        }
-      ],
-      "at": "2026-10-27T03:33:57"
-    },
-    "fb-stories": {
-      "ok": true,
-      "dry": false,
-      "result": [
-        {
-          "video_id": "1114308788019797",
-          "success": true,
-          "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/page-stories-api.",
-          "post_id": "1628646538719852"
-        },
-        {
-          "video_id": "3535366273292886",
-          "success": true,
-          "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/page-stories-api.",
-          "post_id": "1458139227373434"
-        },
-        {
-          "success": true,
-          "post_id": "1650922030013665"
-        }
-      ],
-      "at": "2026-10-27T01:44:25"
-    },
-    "fb-reel": {
-      "ok": true,
-      "dry": false,
-      "result": {
-        "video_id": "1287229256870543",
-        "success": true,
-        "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
-        "post_id": "122111392023509562"
-      },
-      "at": "2026-10-27T18:00:33"
-    },
-    "ig-reel-short": {
-      "ok": true,
-      "dry": false,
-      "result": {
-        "id": "18117390953100979"
-      },
-      "at": "2026-10-27T03:29:34",
-      "removed": "2026-10-27T19:14"
-    },
-    "ig-reel": {
-      "ok": true,
-      "dry": false,
-      "result": {
-        "id": "18168538261473467"
-      },
-      "at": "2026-10-27T18:04:10",
-      "removed": "2026-10-27T19:14"
-    }
-  },
-  "first_comment": "Site: forgeautomotive.co.uk. Every idea here works for restaurants, clinics, real estate and studios too. Ask us how 👇",
+  "approved_at": "2026-10-27T02:55:32",
   "story_texts": [
     "Website inspiration #01 🏁 Full reel on our page",
     "Would this work for your business?",
     "Poll sticker: “Intro screen on a website?” Love it / Skip it"
   ],
-  "approved_at": "2026-10-27T02:55:32",
+  "history": {
+    "fb-reel": {},
+    "ig-reel": {},
+    "ig-carousel": {},
+    "ig-reel-short": {}
+  },
+  "approved_by": "Chaitanya",
   "hosted": {
     "url": "https://oddlambda-social.vercel.app",
     "deployment": "https://oddlambda-social.vercel.app",
     "at": "2026-10-27T03:30:25"
   },
-  "results": {
-    "ig-carousel": {
-      "removed": true,
-      "at": "2026-10-27T19:14"
-    },
-    "fb-reel": {
-      "post_video_avg_time_watched": 0,
-      "post_video_social_actions": {},
-      "blue_reels_play_count": 0,
-      "at": "2026-10-27T19:14"
-    },
-    "ig-reel-short": {
-      "removed": true,
-      "at": "2026-10-27T19:14"
-    },
-    "ig-reel": {
-      "removed": true,
-      "at": "2026-10-27T19:14"
-    }
-  },
-  "history": {
-    "ig-carousel": {},
-    "fb-reel": {},
-    "ig-reel-short": {},
-    "ig-reel": {}
-  }
+  "slug": "forge-automotive"
 }
