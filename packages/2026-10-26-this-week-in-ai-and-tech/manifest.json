@@ -225,7 +225,8 @@
           "id": "17912512650503021"
         }
       ],
-      "at": "2026-10-26T20:26:49"
+      "at": "2026-10-26T20:26:49",
+      "removed": "2026-10-27T19:14"
     },
     "fb-stories": {
       "ok": true,
@@ -258,20 +259,20 @@
   },
   "results": {
     "ig-reel": {
-      "reach": 24,
+      "reach": 27,
       "likes": 4,
       "comments": 1,
       "shares": 0,
-      "saved": 2,
-      "total_interactions": 7,
-      "views": 33,
-      "at": "2026-10-27T17:58"
+      "saved": 3,
+      "total_interactions": 8,
+      "views": 37,
+      "at": "2026-10-27T19:14"
     },
     "fb-reel": {
       "post_video_avg_time_watched": 1536,
       "post_video_social_actions": {},
       "blue_reels_play_count": 1,
-      "at": "2026-10-27T17:59"
+      "at": "2026-10-27T19:14"
     },
     "ig-carousel": {
       "reach": 8,
@@ -281,7 +282,19 @@
       "saved": 1,
       "total_interactions": 7,
       "views": 24,
-      "at": "2026-10-27T17:59"
+      "follows": 0,
+      "profile_visits": 0,
+      "at": "2026-10-27T19:14"
+    },
+    "ig-stories": {
+      "removed": true,
+      "at": "2026-10-27T19:14"
     }
+  },
+  "history": {
+    "ig-reel": {},
+    "fb-reel": {},
+    "ig-carousel": {},
+    "ig-stories": {}
   }
 }

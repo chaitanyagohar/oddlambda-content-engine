@@ -1,0 +1,507 @@
+{
+  "week": "2026-W45",
+  "from": "2026-11-02",
+  "to": "2026-11-08",
+  "mix": {
+    "enabled": true,
+    "reels": 4,
+    "carousels": 2,
+    "images": 1,
+    "stories_per_day": 2,
+    "split": {
+      "insight": 40,
+      "showcase": 40,
+      "trending": 20
+    },
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "your_slots": [
+      {
+        "day": "Thu",
+        "note": "Your slot: client work / offer / testimonial"
+      }
+    ],
+    "times": {
+      "reel": "19:30",
+      "carousel": "13:30",
+      "image": "13:30",
+      "stories": "10:30",
+      "alt": "12:30"
+    },
+    "linkedin": true,
+    "voice": false,
+    "hook_tests": 1,
+    "series": {
+      "insight": "Tech brief",
+      "showcase": "Website inspiration",
+      "trending": "Breaking"
+    }
+  },
+  "plan": [
+    {
+      "id": "2026-w45-1",
+      "n": 1,
+      "day": "Mon",
+      "date": "2026-11-02",
+      "time": "13:30",
+      "format": "carousel",
+      "kind": "insight",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w45-2",
+      "n": 2,
+      "day": "Mon",
+      "date": "2026-11-02",
+      "time": "19:30",
+      "format": "reel",
+      "kind": "trending",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w45-3",
+      "n": 3,
+      "day": "Tue",
+      "date": "2026-11-03",
+      "time": "13:30",
+      "format": "carousel",
+      "kind": "showcase",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w45-4",
+      "n": 4,
+      "day": "Tue",
+      "date": "2026-11-03",
+      "time": "19:30",
+      "format": "reel",
+      "kind": "insight",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w45-5",
+      "n": 5,
+      "day": "Wed",
+      "date": "2026-11-04",
+      "time": "19:30",
+      "format": "reel",
+      "kind": "showcase",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w45-you-thu",
+      "day": "Thu",
+      "date": "2026-11-05",
+      "time": "19:30",
+      "format": "reel",
+      "kind": "yours",
+      "title": "Your slot: client work / offer / testimonial",
+      "status": "yours",
+      "your_slot": true
+    },
+    {
+      "id": "2026-w45-6",
+      "n": 6,
+      "day": "Fri",
+      "date": "2026-11-06",
+      "time": "13:30",
+      "format": "image",
+      "kind": "insight",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w45-7",
+      "n": 7,
+      "day": "Sat",
+      "date": "2026-11-07",
+      "time": "19:30",
+      "format": "reel",
+      "kind": "showcase",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    }
+  ],
+  "trends": [
+    {
+      "title": "Anthropic trained Claude on illegally obtained Stanford professors' books",
+      "url": "https://stanforddaily.com/2026/10/27/professors-books-pirated-to-train-claude/",
+      "source": "Hacker News",
+      "format": "Breaking reel",
+      "rank": 8.46,
+      "context": "",
+      "age_hours": 3.8
+    },
+    {
+      "title": "PulseDev",
+      "url": "https://www.producthunt.com/products/pulsedev",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 7.75,
+      "context": "Click any UI bug on localhost and your AI agent fixes it Discussion | Link",
+      "age_hours": 20.5
+    },
+    {
+      "title": "The Mythical Man-Month in the Age of AI",
+      "url": "https://j11g.com/the-mythical-man-month-in-the-age-of-ai",
+      "source": "Hacker News",
+      "format": "Breaking reel",
+      "rank": 7.18,
+      "context": "",
+      "age_hours": 12.8
+    },
+    {
+      "title": "Wikipedia's Cleanup of AI-Generated Content",
+      "url": "https://spectrum.ieee.org/wikipedia-wikiproject-ai-writing-cleanup",
+      "source": "Hacker News",
+      "format": "Breaking reel",
+      "rank": 6.92,
+      "context": "",
+      "age_hours": 8.1
+    },
+    {
+      "title": "Police Are Using AI to Pull over Drivers for 'Suspicious' Behavior",
+      "url": "https://gizmodo.com/police-are-using-ai-to-pull-over-drivers-for-suspicious-behavior-2000831220",
+      "source": "Hacker News",
+      "format": "Breaking reel",
+      "rank": 6.87,
+      "context": "",
+      "age_hours": 2.6
+    },
+    {
+      "title": "N8N Chat UI",
+      "url": "https://www.producthunt.com/products/n8n-chat-ui-2",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 6.6,
+      "context": "Beautiful, no-code, on-brand AI chat widgets for n8n Discussion | Link",
+      "age_hours": 472.5
+    },
+    {
+      "title": "Llama Windows",
+      "url": "https://www.producthunt.com/products/llama-windows",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 6.6,
+      "context": "One local AI server for all your Windows apps Discussion | Link",
+      "age_hours": 88.6
+    },
+    {
+      "title": "apple m6 macbook pro",
+      "url": "https://www.apple.com/in/newsroom/2026/10/apple-introduces-the-new-14-inch-macbook-pro-with-m6/",
+      "source": "Google Trends India",
+      "format": "Breaking reel",
+      "rank": 6.0,
+      "context": "Apple introduces the new 14-inch MacBook Pro with M6 · Apple updates 14-inch MacBook Pro and iMac with the M6 processor - GSMArena.com news",
+      "age_hours": 24.0
+    },
+    {
+      "title": "Here be monsters: What do you still need to know when agents do the work?",
+      "url": "https://blog.adrq.dev/here-be-monsters-what-do-you-still-need-to-know-when-agents-do-the-work",
+      "source": "Hacker News",
+      "format": "Breaking reel",
+      "rank": 5.95,
+      "context": "",
+      "age_hours": 5.9
+    },
+    {
+      "title": "Software may be getting worse, but it used to be horrible",
+      "url": "https://www.bitlog.com/2026/10/27/software-may-be-getting-worse-but-it-used-to-be-horrible/",
+      "source": "Hacker News",
+      "format": "Breaking reel",
+      "rank": 5.89,
+      "context": "",
+      "age_hours": 7.7
+    },
+    {
+      "title": "Nuvio 5.0",
+      "url": "https://www.producthunt.com/products/nuvio",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 5.84,
+      "context": "Hand your financial admin to your AI agent Discussion | Link",
+      "age_hours": 23.1
+    },
+    {
+      "title": "Apple introduces the new 14‑inch MacBook Pro with M6",
+      "url": "https://www.apple.com/in/newsroom/2026/10/apple-introduces-the-new-14-inch-macbook-pro-with-m6/",
+      "source": "Hacker News",
+      "format": "Breaking reel",
+      "rank": 5.79,
+      "context": "",
+      "age_hours": 3.1
+    },
+    {
+      "title": "Amazon Is Gutting Its AI Division After Sustained Failure",
+      "url": "https://futurism.com/artificial-intelligence/amazon-ai-division-failure-nova",
+      "source": "Hacker News",
+      "format": "Breaking reel",
+      "rank": 5.52,
+      "context": "",
+      "age_hours": 2.8
+    },
+    {
+      "title": "Jobmate AI",
+      "url": "https://www.producthunt.com/products/jobmate-ai-3",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 4.96,
+      "context": "The humanized AI Copilot for your entire Job search Discussion | Link",
+      "age_hours": 44.3
+    },
+    {
+      "title": "AVP",
+      "url": "https://www.producthunt.com/products/avp",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 4.95,
+      "context": "Open source alternative to Git for AI coding agents Discussion | Link",
+      "age_hours": 44.4
+    },
+    {
+      "title": "WhoIsCooking",
+      "url": "https://www.producthunt.com/products/whoiscooking",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 4.9,
+      "context": "See which AI agent is heating your Mac and cool it down. Discussion | Link",
+      "age_hours": 45.5
+    },
+    {
+      "title": "फ्लिपकार्ट",
+      "url": "https://www.aajtak.in/technology/tech-deals-/story/xiaomi-43-inch-tv-flipkart-big-bang-diwali-sale-discount-prym-dskc-2681197-2026-10-27",
+      "source": "Google Trends India",
+      "format": "Breaking reel",
+      "rank": 4.85,
+      "context": "₹14 हजार सस्ता मिल रहा Xiaomi का 43 इंच का Smart TV, Flipkart दिवाली सेल में खरीदने का मौका · Flipkart Big Bang Diwali Sale इस तारीख से शुरू होगी, iPhone 17 समेत इन प्रोडक्ट्स पर मिलेगी छूट",
+      "age_hours": 24.0
+    },
+    {
+      "title": "ManyAgents",
+      "url": "https://www.producthunt.com/products/manyagents",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 4.83,
+      "context": "Run a team of AI coding agents from one Mac window Discussion | Link",
+      "age_hours": 47.3
+    },
+    {
+      "title": "Strawberry 1.0",
+      "url": "https://www.producthunt.com/products/strawberry",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 4.8,
+      "context": "AI Browser that saves your team >100h/week Discussion | Link",
+      "age_hours": 363.0
+    },
+    {
+      "title": "SurgePix",
+      "url": "https://www.producthunt.com/products/surgepix",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 4.8,
+      "context": "AI visuals. Edit every layer. Agent-callable. Discussion | Link",
+      "age_hours": 275.9
+    }
+  ],
+  "last_week": {
+    "week": "2026-W44",
+    "totals": {
+      "reach": 35,
+      "views": 61,
+      "saves": 4,
+      "shares": 0,
+      "comments": 1,
+      "likes": 10,
+      "follows": 0
+    },
+    "best": [
+      {
+        "package": "2026-10-26-this-week-in-ai-and-tech",
+        "project": "This week in AI and Tech",
+        "item": "ig-carousel",
+        "platform": "ig",
+        "format": "carousel",
+        "kind": "insight",
+        "hook": "5 AI updates your business can use.",
+        "variant": null,
+        "voice": false,
+        "day": "Mon",
+        "hour": 20,
+        "at": "2026-10-26T20:25:20",
+        "reach": 8.0,
+        "views": 24.0,
+        "saves": 1.0,
+        "shares": 0.0,
+        "comments": 0.0,
+        "likes": 6.0,
+        "follows": 0.0,
+        "score": 112.5,
+        "removed": false,
+        "has_data": true
+      },
+      {
+        "package": "2026-10-26-this-week-in-ai-and-tech",
+        "project": "This week in AI and Tech",
+        "item": "ig-reel",
+        "platform": "ig",
+        "format": "reel",
+        "kind": "insight",
+        "hook": "5 AI updates your business can use.",
+        "variant": null,
+        "voice": false,
+        "day": "Mon",
+        "hour": 20,
+        "at": "2026-10-26T20:24:20",
+        "reach": 27.0,
+        "views": 37.0,
+        "saves": 3.0,
+        "shares": 0.0,
+        "comments": 1.0,
+        "likes": 4.0,
+        "follows": 0.0,
+        "score": 55.56,
+        "removed": false,
+        "has_data": true
+      },
+      {
+        "package": "2026-10-26-forge-automotive",
+        "project": "Forge Automotive",
+        "item": "ig-carousel",
+        "platform": "ig",
+        "format": "carousel",
+        "kind": "showcase",
+        "hook": "This website makes you press Enter.",
+        "variant": null,
+        "voice": false,
+        "day": "Tue",
+        "hour": 1,
+        "at": "2026-10-27T01:43:17",
+        "reach": 0.0,
+        "views": 0.0,
+        "saves": 0.0,
+        "shares": 0.0,
+        "comments": 0.0,
+        "likes": 0.0,
+        "follows": 0.0,
+        "score": 0.0,
+        "removed": true,
+        "has_data": true
+      }
+    ],
+    "by_format": {
+      "reel": {
+        "posts": 3,
+        "avg_score": 18.52,
+        "avg_reach": 9
+      },
+      "carousel": {
+        "posts": 2,
+        "avg_score": 56.25,
+        "avg_reach": 4
+      }
+    },
+    "by_kind": {
+      "showcase": {
+        "posts": 3,
+        "avg_score": 0.0,
+        "avg_reach": 0
+      },
+      "insight": {
+        "posts": 2,
+        "avg_score": 84.03,
+        "avg_reach": 18
+      }
+    },
+    "suggestions": [
+      "Carousels scored 56.25 vs 18.52 for reels. Consider one more carousel and one less reel next week (Weekly mix).",
+      "Best topic type: insight (score 84.03). The planner will lean toward it within your mix.",
+      "Highest reach around 20:00. Best-time scheduling uses this once enough posts have results.",
+      "Instagram removed: This week in AI and Tech · ig-stories; Forge Automotive · ig-carousel; Forge Automotive · ig-reel-short; Forge Automotive · ig-reel. Check Account status in the Instagram app before reposting.",
+      "Worth boosting with a small ad budget (already strong without ads): This week in AI and Tech (carousel, score 112.5); This week in AI and Tech (reel, score 55.56). Median reach was 0."
+    ],
+    "hook_tests": [],
+    "removed": [
+      "This week in AI and Tech · ig-stories",
+      "Forge Automotive · ig-carousel",
+      "Forge Automotive · ig-reel-short",
+      "Forge Automotive · ig-reel"
+    ]
+  },
+  "calendar": [
+    {
+      "id": "dhanteras-2026",
+      "name": "Dhanteras",
+      "date": "2026-11-06",
+      "type": "festival",
+      "theme": "diwali",
+      "lead_days": 14
+    },
+    {
+      "id": "diwali-2026",
+      "name": "Diwali",
+      "date": "2026-11-08",
+      "type": "festival",
+      "theme": "diwali",
+      "lead_days": 21
+    }
+  ],
+  "used_inspiration_sites": [
+    "https://forgeautomotive.co.uk/",
+    "https://landonorris.com/"
+  ],
+  "recent_posts": "- 2026-10-25 · Crew Commune · hook “We built a website that moves.” · music drive/7 · avg score 8.6 · feedback: Owner loved the original Crew Commune reel; engine test package, not yet posted",
+  "learnings": "# OddLambda content: learnings\nApply every line on every new piece. Add a line whenever the owner gives feedback or QA catches something new.\n\n- Owner loved the Crew Commune reel (Oct 2026): bold condensed type, client palette, a scene counter top-right, real site captures in devices, beat-synced transitions, and an original soundtrack. That reel is the minimum bar.\n- Keep headlines to 2–3 short lines; the engine auto-fits, but fewer words still read better.\n- More than ~5.5 words per second of scene is too much; split the scene or cut the copy.\n- Never put two identical transitions back to back. Diagonal, circle and blinds feel best on section changes.\n- Put the drop on the first big website reveal (scene 4 in the Crew reel). It feels like the \"wow\" moment.\n- Only state numbers from the facts list. Accessibility was 96–97, so the reel says 96.\n- When the capture environment can't load stock photos and videos, the site shows its own colour panels. Either allow those domains (claude.ai Settings → Capabilities → allowed domains: *.vercel.app, images.unsplash.com, assets.mixkit.co, …) or capture from the user's computer, so reels show the real imagery.\n- Covers: headline in the middle 3:4 band (the profile grid crops 9:16 to 3:4), phone tilted about 8°, accent chip with the client name.\n- 4:5 slides need the corner label close to the top (the engine handles this); check carousel slide 1 reads as a cover.\n- If a Vercel site is blocked from the capture environment, build it from its GitHub repo and capture the local server (worked for Blissfull Vastu, including WebGL/three.js scenes).\n- 3D / fixed-canvas sites: full-page screenshots come out blank. Use the stacked mobile frames (`ms-<page>.jpg`) for phone-scroll scenes.\n- Use the client's own display face when it's free (Marcellus for Blissfull Vastu): the reel immediately feels like their brand.\n- `callouts` zoom: keep the image filling the frame and let labels pick their side automatically; check each pin moment, not only the scene's last frame.\n- Sites at proposal stage (placeholder contacts or handles): never show the contact page, don't tag unconfirmed handles, and get the client's OK before posting.\n",
+  "rules": [
+    "Fill every item with status 'open': title, slug (lowercase-hyphen, unique), kind, brief; showcase: url of a real, impressive, working website (not one in used_inspiration_sites; prefer ones relevant to Indian small businesses: restaurants, clinics, real estate, salons, D2C brands, studios); trending: url of the real post/article + take (one sentence: what it means for a business owner); insight: links (real post/article URLs to grab, optional) + sources in brief. Set status to 'planned'.",
+    "Only real, checkable things: dated sources ≤ 14 days for news; never invent posts, numbers or quotes.",
+    "Keep the format, day and time of each slot (the owner's weekly mix). Don't touch 'yours' slots.",
+    "Vary hooks and formats; use last_week suggestions; use one hook test (hooks on reel-short.json) per week when hook_tests > 0."
+  ]
+}
