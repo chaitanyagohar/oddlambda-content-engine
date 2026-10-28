@@ -1,0 +1,47 @@
+{
+  "name": "Instagram now wants 90-minute videos",
+  "slug": "instagram-features-long-video",
+  "brand": "oddlambda",
+  "url": "",
+  "kind": "insight",
+  "facts": [
+    "Reels still bring new customers; Instagram is now testing long videos too, so record one longer walkthrough of your best service now."
+  ],
+  "sources": [
+    {
+      "title": "Instagram tests 'Features' long-form videos, but missing YouTube's ad share for now",
+      "url": "https://9to5google.com/2026/10/26/instagram-features-long-form-video-test/",
+      "date": "2026-10-26"
+    },
+    {
+      "title": "Instagram",
+      "url": "https://www.instagram.com/p/De9ZzxeAJ76/",
+      "date": "2026-10-28"
+    }
+  ],
+  "formats": [
+    "reel",
+    "stories"
+  ],
+  "style": {
+    "palette": {},
+    "type": {
+      "display": "archivo-cond",
+      "text": "Geist"
+    }
+  },
+  "autopilot": {
+    "week": "2026-W45",
+    "item": "2026-w45-2",
+    "brief": "Breaking reel. Instagram 'Features': long-form horizontal video up to 90 min, announced by Adam Mosseri and Tessa Lyons on 26 Oct 2026 (9to5Google, same day); a test, US-first. Say clearly it's a US test for now."
+  },
+  "news": true,
+  "topic": "Instagram now wants 90-minute videos",
+  "format": "breaking",
+  "breaking": {
+    "url": "https://9to5google.com/2026/10/26/instagram-features-long-form-video-test/",
+    "take": "Reels still bring new customers; Instagram is now testing long videos too, so record one longer walkthrough of your best service now.",
+    "headline": "Instagram now wants 90-minute videos",
+    "voice": false
+  }
+}

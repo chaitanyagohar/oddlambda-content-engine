@@ -1,0 +1,59 @@
+[
+  {
+    "url": "https://era.estate/",
+    "title": "ERA Residential Complex - ERA",
+    "description": "A luxury residential complex in the heart of city. The triumph of Art Deco on the Russian property market. Apartments with a view, ranging from studios to penthouses.",
+    "ogImage": "https://era.estate/assets/manifest/og.png",
+    "h1": [
+      "place of art"
+    ],
+    "h2": [
+      "The new Art Deco era",
+      "architecture <img class=\"svg-fix img-full \" draggable=\"false\" width=\"1267\" height=\"170\" alt=\"architecture\" style=\"--line-index: 0;\" src=\"/assets/images/media/landing/architecture/en/title.svg\" >",
+      "Joys of every day <img class=\"joy-title__title joy-title__title--1 svg-fix \" draggable=\"false\" width=\"852\" height=\"236\" alt=\"The Joy\" style=\"--line-index: 0;\" src=\"/assets/images/media/landing/joy/en/title-1.svg\" > <img class=\"is-hidden--sm-down joy-title__title joy-title__title--2 svg-fix \" draggable=\"false\" width=\"1279\" height=\"251\" alt=\"of every\" style=\"--line-index: 1;\" src=\"/assets/images/media/landing/joy/en/title-2.svg\" > <img class=\"is-hidden--md-up joy-title__title joy-title__title--2 svg-fix \" draggable=\"false\" width=\"320\" height=\"70\" alt=\"of every\" style=\"--line-index: 1;\" src=\"/assets/images/media/landing/joy/en/title-2-xs.svg\" > <img class=\"joy-title__title joy-title__title--3 svg-fix \" draggable=\"false\" width=\"344\" height=\"241\" alt=\"day\" style=\"--line-index: 2;\" src=\"/assets/images/media/landing/joy/en/title-3.svg\" > <img class=\"is-hidden--sm-down joy-title__title joy-title__title--4 svg-fix \" draggable=\"false\" width=\"509\" height=\"180\" alt=\"life\" style=\"--line-index: 3;\" src=\"/assets/images/media/landing/joy/en/title-4.svg\" > <img class=\"is-hidden--md-up joy-title__title joy-title__title--4 svg-fix \" draggable=\"false\" width=\"97\" height=\"50\" alt=\"life\" src=\"/assets/images/media/landing/joy/en/title-4-xs.svg\" >",
+      "A touch of sophistication <img class=\"touch-title svg-fix \" draggable=\"false\" width=\"1280\" height=\"311\" alt=\"A touch of sophistication\" style=\"--line-index: 0;\" src=\"/assets/images/media/landing/touch/en/title.svg\" >",
+      "Интерьеры <img class=\"img-full svg-fix \" draggable=\"false\" width=\"1280\" height=\"217\" alt=\"Интерьеры\" style=\"--line-index: 0;\" src=\"/assets/images/media/landing/interiors/en/title.svg\" >",
+      "Apartments",
+      "A new ERA for the city, a new chapter in your life."
+    ],
+    "h3": [],
+    "buttons": [
+      "Skip",
+      "menu",
+      "Select Apartment",
+      "virtual tour",
+      "Request a call",
+      "apartments",
+      "Architecture",
+      "Location",
+      "Amenities",
+      "Amenities",
+      "Request a call",
+      "Request a call",
+      "construction progress",
+      "construction progress",
+      "Website by Vide Infra",
+      "construction progress",
+      "construction progress",
+      "select apartment",
+      "virtual tour",
+      "Request a call"
+    ],
+    "colors": [
+      "rgb(248, 240, 232)",
+      "rgb(5, 25, 54)",
+      "rgb(207, 143, 125)",
+      "rgb(104, 96, 88)",
+      "rgb(192, 120, 99)",
+      "rgb(0, 0, 0)",
+      "rgba(0, 0, 0, 0.85)",
+      "rgb(255, 255, 255)"
+    ],
+    "fonts": [
+      "Gilroy",
+      "Decart",
+      ""
+    ],
+    "height": 900
+  }
+]

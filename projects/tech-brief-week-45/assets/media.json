@@ -1,0 +1,32 @@
+[
+  {
+    "file": "assets/post-web-blog-google.png",
+    "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-tools-small-business-owners/",
+    "platform": "Web",
+    "author": "Google",
+    "title": "New Gemini tools for small business owners",
+    "date": "2026-10-20",
+    "grabbed": "2026-10-28",
+    "credit": "Google",
+    "image": "assets/post-web-blog-google-image.jpg",
+    "size": [
+      2560,
+      1800
+    ]
+  },
+  {
+    "file": "assets/post-web-www-seroundtable-com.png",
+    "url": "https://www.seroundtable.com/google-business-home-42363.html",
+    "platform": "Web",
+    "author": "Barry Schwartz",
+    "title": "Google Business Profiles New Business Home",
+    "date": "2026-10-22",
+    "grabbed": "2026-10-28",
+    "credit": "Search Engine Roundtable",
+    "image": "assets/post-web-www-seroundtable-com-image.jpg",
+    "size": [
+      2560,
+      1800
+    ]
+  }
+]

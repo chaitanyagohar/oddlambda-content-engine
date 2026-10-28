@@ -1,0 +1,49 @@
+{
+  "base": {
+    "hud": false
+  },
+  "items": [
+    {
+      "name": "cover-9x16",
+      "size": [
+        1080,
+        1920
+      ],
+      "alt": "Instagram now wants 90-minute videos",
+      "scene": {
+        "type": "cover",
+        "bg": "accent",
+        "fx": "stripes",
+        "kicker": "Breaking · 26 Oct 2026",
+        "lines": [
+          "Instagram now",
+          "wants 90-minute",
+          "*videos*"
+        ],
+        "size": 20,
+        "chip": "9to5Google"
+      }
+    },
+    {
+      "name": "cover-4x5",
+      "size": [
+        1080,
+        1350
+      ],
+      "alt": "Instagram now wants 90-minute videos",
+      "scene": {
+        "type": "cover",
+        "bg": "accent",
+        "fx": "stripes",
+        "kicker": "Breaking · 26 Oct 2026",
+        "lines": [
+          "Instagram now",
+          "wants 90-minute",
+          "*videos*"
+        ],
+        "size": 16,
+        "chip": "9to5Google"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Tech brief · Week 45: 3 updates for your business",
+  "slug": "tech-brief-week-45",
+  "brand": "oddlambda",
+  "url": "",
+  "kind": "insight",
+  "facts": [],
+  "sources": [
+    {
+      "title": "New Gemini tools for small business owners",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-tools-small-business-owners/",
+      "date": "2026-10-20"
+    },
+    {
+      "title": "Google Business Profiles New Business Home",
+      "url": "https://www.seroundtable.com/google-business-home-42363.html",
+      "date": "2026-10-22"
+    }
+  ],
+  "formats": [
+    "carousel",
+    "stories"
+  ],
+  "style": {
+    "palette": {},
+    "type": {
+      "display": "archivo-cond",
+      "text": "Geist"
+    }
+  },
+  "autopilot": {
+    "week": "2026-W45",
+    "item": "2026-w45-1",
+    "brief": "Carousel, series 'Tech brief'. Hook: 'Google just gave small businesses an AI office.' 1) Gemini small-business hub (Google blog, 20 Oct 2026): one place for branding, finances, customer insights; connects Google Business Profile, Ads, Workspace + Canva, Shopify, Wix, Zoho, Xero; on-brand images from your website/brand kit; rolling out globally. 2) Google Business Home (Search Engine Roundtable 22 Oct 2026, Google help doc support.google.com/businesshome/answer/17190673): one portal for Business Profile, Merchant Center, YouTube, Ads; closed beta in US/UK only, not India yet. 3) ChatGPT locked chats (OpenAI release notes, 20 Oct 2026): hide chats behind a PIN, useful when staff share a device. Takeaway slide: keep your website and brand kit up to date, AI tools now build from them. Ask slide: save for later."
+  },
+  "news": true,
+  "topic": "Tech brief · Week 45: 3 updates for your business"
+}

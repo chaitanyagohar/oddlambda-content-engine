@@ -1,0 +1,36 @@
+{
+  "name": "ERA: a home you discover through a glowing 3D city",
+  "slug": "era-estate-3d",
+  "brand": "oddlambda",
+  "url": "https://era.estate/",
+  "kind": "showcase",
+  "facts": [],
+  "sources": [],
+  "formats": [
+    "carousel",
+    "stories"
+  ],
+  "style": {
+    "palette": {},
+    "type": {
+      "display": "archivo-cond",
+      "text": "Geist"
+    }
+  },
+  "autopilot": {
+    "week": "2026-W45",
+    "item": "2026-w45-3",
+    "brief": "Website inspiration carousel. Residential project site by Vide Infra; Site of the Day at Awwwards, FWA and CSS Design Awards. Three.js: glowing animated silhouette of the buildings over a reflective 'wet asphalt' plane, interactive 3D area map with particle cars, a 'road to home' flyover, a scroll zoom into architectural details, a parametric floor selector. Carousel = 'ideas an Indian builder can borrow', one per slide: 3D skyline intro, neighbourhood map, road-to-home, floor picker. Never imply we built it; credit ERA and Vide Infra. If the splash needs a click, recapture with click/wait."
+  },
+  "showcase": {
+    "subject": "ERA: a home you discover through a glowing 3D city",
+    "credit": "ERA · Tekta · Vide Infra",
+    "why": "Website inspiration carousel. Residential project site by Vide Infra; Site of the Day at Awwwards, FWA and CSS Design Awards. Three.js: glowing animated silhouette of the buildings over a reflective 'wet asphalt' plane, interactive 3D area map with particle cars, a 'road to home' flyover, a scroll zoom into architectural details, a parametric floor selector. Carousel = 'ideas an Indian builder can borrow', one per slide: 3D skyline intro, neighbourhood map, road-to-home, floor picker. Never imply we built it; credit ERA and Vide Infra. If the splash needs a click, recapture with click/wait."
+  },
+  "recordings": {
+    "desktop": "captures/scroll-desktop.mp4",
+    "mobile": "captures/scroll-mobile.mp4",
+    "seconds": 14,
+    "url": "https://era.estate/"
+  }
+}

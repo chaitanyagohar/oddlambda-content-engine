@@ -1,0 +1,30 @@
+{
+  "name": "Hubtown: an Indian real-estate site in 3D",
+  "slug": "hubtown-3d-website",
+  "brand": "oddlambda",
+  "url": "https://hubtown.co.in/",
+  "kind": "showcase",
+  "facts": [],
+  "sources": [],
+  "formats": [
+    "reel",
+    "stories"
+  ],
+  "style": {
+    "palette": {},
+    "type": {
+      "display": "archivo-cond",
+      "text": "Geist"
+    }
+  },
+  "autopilot": {
+    "week": "2026-W45",
+    "item": "2026-w45-5",
+    "brief": "Website inspiration reel. Indian real-estate developer; Awwwards Site of the Day (June 2026), built by Unseen Studio with WebGL + GSAP: a glowing 3D monolith over a dark reflective landscape that reveals detail as you move. Angle: 'Real estate websites in India don't have to look like brochures.' Ideas to borrow: one strong 3D symbol, dark premium palette, motion that rewards exploring. Never imply we built it."
+  },
+  "showcase": {
+    "subject": "Hubtown: an Indian real-estate site in 3D",
+    "credit": "Hubtown · Unseen Studio",
+    "why": "Website inspiration reel. Indian real-estate developer; Awwwards Site of the Day (June 2026), built by Unseen Studio with WebGL + GSAP: a glowing 3D monolith over a dark reflective landscape that reveals detail as you move. Angle: 'Real estate websites in India don't have to look like brochures.' Ideas to borrow: one strong 3D symbol, dark premium palette, motion that rewards exploring. Never imply we built it."
+  }
+}

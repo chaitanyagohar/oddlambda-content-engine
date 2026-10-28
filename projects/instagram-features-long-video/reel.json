@@ -1,0 +1,70 @@
+{
+  "bpm": 124,
+  "music": {
+    "preset": "minimal",
+    "seed": 486,
+    "key": "E"
+  },
+  "subs": false,
+  "meta": {
+    "hook": "Instagram now wants 90-minute videos",
+    "angle": "Breaking: one story, the real post, one takeaway",
+    "newTechniques": [
+      "breaking template"
+    ]
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "beats": 6,
+      "bg": "accent",
+      "fx": "stripes",
+      "in": "none",
+      "kicker": "Breaking · 26 Oct 2026",
+      "lines": [
+        "Instagram now",
+        "wants 90-minute",
+        "*videos*"
+      ],
+      "size": 19,
+      "textFx": "stamp",
+      "caption": "Instagram now wants 90-minute videos"
+    },
+    {
+      "type": "post",
+      "beats": 9,
+      "bg": "ink",
+      "in": "zoom",
+      "drop": true,
+      "chip": "Source · 9to5Google",
+      "image": "assets/post-web-9to5google-com.png",
+      "source": "9to5Google",
+      "date": "26 Oct 2026",
+      "caption": "Source: 9to5Google"
+    },
+    {
+      "type": "statement",
+      "beats": 8,
+      "bg": "paper",
+      "fx": "grid",
+      "in": "wipeUp",
+      "chip": "What it means for you",
+      "lines": [
+        "What it means",
+        "*for you.*"
+      ],
+      "size": 15,
+      "body": "Reels still bring new customers; Instagram is now testing long videos too, so record one longer walkthrough of your best service now.",
+      "caption": "Reels still bring new customers; Instagram is now testing long videos too, so record one longer walkthrough of your best service now."
+    },
+    {
+      "type": "outro",
+      "beats": 6,
+      "bg": "paper",
+      "in": "circle",
+      "impact": true,
+      "chip": "Follow for the weekly tech brief",
+      "url": "oddlambda.com"
+    }
+  ]
+}

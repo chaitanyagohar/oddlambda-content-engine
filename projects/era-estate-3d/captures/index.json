@@ -1,0 +1,60 @@
+[
+  {
+    "file": "d-home-0.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 0,
+    "wheel": true
+  },
+  {
+    "file": "df-home.jpg",
+    "page": "home",
+    "device": "df"
+  },
+  {
+    "file": "m-home-0.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 0
+  },
+  {
+    "file": "m-home-1.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 1343
+  },
+  {
+    "file": "m-home-2.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 2799
+  },
+  {
+    "file": "m-home-3.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 4479
+  },
+  {
+    "file": "m-home-4.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 6159
+  },
+  {
+    "file": "m-home-5.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 7839
+  },
+  {
+    "file": "t-home-0.jpg",
+    "page": "home",
+    "device": "t"
+  },
+  {
+    "file": "ms-home.jpg",
+    "page": "home",
+    "device": "ms"
+  }
+]
