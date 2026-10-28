@@ -1,0 +1,42 @@
+{
+  "instagram": {
+    "reel_caption": "Real estate websites look like brochures. Not this one. ✨ Website inspiration #03\n\nHubtown is a Mumbai real estate developer with 40+ years of projects. Their website opens on a glowing 3D monolith over dark water, and light ribbons move as you scroll.\n\n5 ideas to steal for your project website:\n→ One 3D symbol that becomes the brand\n→ A dark, premium palette\n→ Motion that rewards scrolling\n→ Your story in big, bold type\n→ Projects on a glowing city map\n\nWhich one would you use? 👇\n\nWant a website like this for your project? DM us “WEBSITE” 💬",
+    "short_caption": "Real estate websites look like brochures. Not this one. ✨ Want a website like this? DM “WEBSITE” 💬",
+    "story_texts": [
+      "Website inspiration #03: a builder's site that glows → new reel",
+      "Poll: 3D on a builder's website? Love it / Too much"
+    ],
+    "first_comment": "Site: hubtown.co.in · Awwwards Site of the Day, June 2026, by Unseen Studio. Developers in Delhi NCR: ask us how this works for your project 👇",
+    "collaborators": []
+  },
+  "facebook": {
+    "reel_description": "Real estate websites look like brochures. Not this one.\n\nWebsite inspiration #03: Hubtown (hubtown.co.in), a Mumbai real estate developer. A glowing 3D monolith over dark water, motion on scroll, their story in big type, and projects on a glowing city map.\n\nWant a website like this for your project? Message us or visit oddlambda.com."
+  },
+  "linkedin": {
+    "post_text": "Real estate websites look like brochures. Hubtown's (hubtown.co.in, by Unseen Studio) doesn't: one 3D symbol, a dark premium palette, motion on scroll and projects on a city map. Five ideas Indian developers can borrow."
+  },
+  "hashtags": {
+    "instagram": [
+      "#OddLambda",
+      "#WebsiteInspiration",
+      "#3DWebsite",
+      "#WebGL",
+      "#RealEstateWebsite",
+      "#RealEstateMarketing",
+      "#WebDesign",
+      "#UIUX",
+      "#MotionDesign",
+      "#Mumbai",
+      "#Delhi",
+      "#DelhiNCR"
+    ],
+    "facebook": [
+      "#OddLambda",
+      "#WebsiteInspiration",
+      "#3DWebsite"
+    ]
+  },
+  "trial_strategy": "SS_PERFORMANCE",
+  "schedule": {},
+  "notes": "Showcase rule: inspiration only. Hook test on reel-short.json (A contrarian, B POV, C 'this is a builder's site')."
+}

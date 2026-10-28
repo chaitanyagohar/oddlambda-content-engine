@@ -1,0 +1,71 @@
+{
+  "base": {
+    "size": [
+      1080,
+      1920
+    ],
+    "bpm": 100,
+    "safe": {
+      "t": 25,
+      "b": 34,
+      "x": 8
+    },
+    "hud": false
+  },
+  "items": [
+    {
+      "name": "story-era",
+      "music": {
+        "preset": "house",
+        "seed": 864,
+        "key": "Bb",
+        "mode": "minor"
+      },
+      "scenes": [
+        {
+          "type": "browser",
+          "beats": 6,
+          "bg": "#051936",
+          "in": "none",
+          "image": "captures/d-home-3.jpg",
+          "url": "era.estate",
+          "titlePos": "bottom",
+          "chip": "Website inspiration #02",
+          "lines": [
+            "Golden hour.",
+            "^Then floor plans.^"
+          ],
+          "size": 13
+        },
+        {
+          "type": "statement",
+          "beats": 5,
+          "bg": "paper",
+          "in": "wipeUp",
+          "chip": "New post",
+          "lines": [
+            "5 ideas to steal.",
+            "^Swipe the post.^"
+          ],
+          "size": 15
+        }
+      ]
+    },
+    {
+      "name": "story-poll",
+      "still": true,
+      "scenes": [
+        {
+          "type": "statement",
+          "bg": "#051936",
+          "chip": "Quick poll",
+          "lines": [
+            "Pick your flat",
+            "^on a skyline?^"
+          ],
+          "size": 15
+        }
+      ]
+    }
+  ]
+}

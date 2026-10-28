@@ -1,0 +1,71 @@
+{
+  "base": {
+    "size": [
+      1080,
+      1920
+    ],
+    "bpm": 118,
+    "safe": {
+      "t": 25,
+      "b": 34,
+      "x": 8
+    },
+    "hud": false
+  },
+  "items": [
+    {
+      "name": "story-brief",
+      "music": {
+        "preset": "minimal",
+        "seed": 731,
+        "key": "G",
+        "mode": "dorian"
+      },
+      "scenes": [
+        {
+          "type": "hook",
+          "beats": 5,
+          "bg": "ink",
+          "fx": "grid",
+          "in": "none",
+          "kicker": "Tech brief · Week 45",
+          "lines": [
+            "Google just gave",
+            "small businesses",
+            "an *AI office.*"
+          ],
+          "size": 16,
+          "textFx": "rise"
+        },
+        {
+          "type": "statement",
+          "beats": 6,
+          "bg": "paper",
+          "in": "wipeUp",
+          "chip": "New post",
+          "lines": [
+            "3 updates.",
+            "*Swipe the post.*"
+          ],
+          "size": 15
+        }
+      ]
+    },
+    {
+      "name": "story-poll",
+      "still": true,
+      "scenes": [
+        {
+          "type": "statement",
+          "bg": "ink",
+          "chip": "Quick poll",
+          "lines": [
+            "Using Gemini",
+            "*for your business?*"
+          ],
+          "size": 15
+        }
+      ]
+    }
+  ]
+}

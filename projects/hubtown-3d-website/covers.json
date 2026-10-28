@@ -1,0 +1,56 @@
+{
+  "base": {
+    "hud": false
+  },
+  "items": [
+    {
+      "name": "cover-9x16",
+      "size": [
+        1080,
+        1920
+      ],
+      "alt": "Website inspiration #03: a real estate website that glows",
+      "scene": {
+        "type": "cover",
+        "bg": "#020A18",
+        "tone": "dark",
+        "fx": "glow",
+        "kicker": "Website inspiration #03",
+        "lines": [
+          "Real estate",
+          "websites look like",
+          "^brochures.^"
+        ],
+        "size": 17,
+        "chip": "Not this one",
+        "image": "captures/d-home-4.jpg",
+        "device": "browser",
+        "url": "hubtown.co.in"
+      }
+    },
+    {
+      "name": "cover-4x5",
+      "size": [
+        1080,
+        1350
+      ],
+      "alt": "Website inspiration #03: a real estate website that glows",
+      "scene": {
+        "type": "cover",
+        "bg": "#020A18",
+        "tone": "dark",
+        "fx": "glow",
+        "kicker": "Website inspiration #03",
+        "lines": [
+          "Real estate sites look",
+          "like ^brochures.^"
+        ],
+        "size": 13,
+        "chip": "Not this one",
+        "image": "captures/d-home-4.jpg",
+        "device": "browser",
+        "url": "hubtown.co.in"
+      }
+    }
+  ]
+}

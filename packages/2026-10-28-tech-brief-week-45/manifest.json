@@ -1,0 +1,162 @@
+{
+  "project": "Tech brief · Week 45: 3 updates for your business",
+  "slug": "tech-brief-week-45",
+  "created": "2026-10-28T21:41:46",
+  "approved": false,
+  "approved_by": null,
+  "items": [
+    {
+      "id": "ig-carousel",
+      "platform": "instagram",
+      "kind": "carousel",
+      "images": [
+        "carousel\\slide-01.jpg",
+        "carousel\\slide-02.jpg",
+        "carousel\\slide-03.jpg",
+        "carousel\\slide-04.jpg",
+        "carousel\\slide-05.jpg",
+        "carousel\\slide-06.jpg",
+        "carousel\\slide-07.jpg"
+      ],
+      "alt_texts": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "caption": "Google just gave small businesses an AI office 🧠 Tech brief · Week 45\n\n01 · Gemini small-business hub: branding, money and customer insights in one place, connected to Business Profile, Ads, Canva, Shopify, Wix, Zoho and Xero. It can keep your brand style in the images it makes. (Google, 20 Oct 2026)\n02 · Google Business Home: one portal for Business Profile, Merchant Center, YouTube and Ads. Closed beta in the US and UK only. (Search Engine Roundtable, 22 Oct 2026)\n03 · Instagram is testing “Features”: long horizontal videos up to 90 minutes. A US test for now. (9to5Google, 26 Oct 2026)\n\nThis week: put your logo, fonts and colours in one folder, complete your Google Business Profile, and plan one longer video of your best service.\n\nSave this 📌 Follow for the weekly tech brief.\n\n#OddLambda #TechBrief #AIForBusiness #GoogleGemini #GoogleBusinessProfile #InstagramTips #SmallBusinessIndia #DigitalMarketing #Delhi",
+      "schedule": "2026-11-02T13:30"
+    },
+    {
+      "id": "fb-photos",
+      "platform": "facebook",
+      "kind": "photos",
+      "images": [
+        "carousel\\slide-01.jpg",
+        "carousel\\slide-02.jpg",
+        "carousel\\slide-03.jpg",
+        "carousel\\slide-04.jpg",
+        "carousel\\slide-05.jpg",
+        "carousel\\slide-06.jpg",
+        "carousel\\slide-07.jpg"
+      ],
+      "message": "Tech brief · Week 45: Google just gave small businesses an AI office.\n\n1) Gemini's new small-business hub connects Business Profile, Ads, Canva, Shopify, Zoho and more, and keeps your brand style in the images it makes (Google, 20 Oct 2026).\n2) Google Business Home, one portal for Profile, Merchant Center, YouTube and Ads, is in closed beta in the US and UK (Search Engine Roundtable, 22 Oct 2026).\n3) Instagram is testing 90-minute “Features” videos in the US (9to5Google, 26 Oct 2026).\n\nFollow OddLambda for the weekly tech brief.\n\n#OddLambda #TechBrief #AIForBusiness",
+      "schedule": "2026-11-02T13:30"
+    },
+    {
+      "id": "li-document",
+      "platform": "linkedin",
+      "kind": "document",
+      "document": "carousel.pdf",
+      "title": "Tech brief · Week 45: 3 updates for your business",
+      "text": "Tech brief · Week 45. Gemini's small-business hub (Google, 20 Oct 2026), Google Business Home beta (Search Engine Roundtable, 22 Oct 2026) and Instagram's 90-minute Features test (9to5Google, 26 Oct 2026), with what to do this week.",
+      "optional": true,
+      "enabled": true,
+      "schedule": "2026-11-02T13:30"
+    },
+    {
+      "id": "ig-stories",
+      "platform": "instagram",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories\\story-brief.mp4",
+          "type": "video"
+        },
+        {
+          "file": "stories\\story-poll.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2026-11-02T10:30"
+    },
+    {
+      "id": "fb-stories",
+      "platform": "facebook",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories\\story-brief.mp4",
+          "type": "video"
+        },
+        {
+          "file": "stories\\story-poll.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2026-11-02T10:30"
+    }
+  ],
+  "files": {
+    "covers": [
+      {
+        "file": "covers\\cover-9x16.jpg",
+        "alt": "Tech brief week 45: Google just gave small businesses an AI office"
+      },
+      {
+        "file": "covers\\cover-4x5.jpg",
+        "alt": "Tech brief week 45: Google just gave small businesses an AI office"
+      }
+    ],
+    "carousel": [
+      {
+        "file": "carousel\\slide-01.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-02.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-03.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-04.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-05.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-06.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-07.jpg",
+        "alt": ""
+      }
+    ],
+    "stories": [
+      {
+        "file": "stories\\story-brief.mp4",
+        "type": "video",
+        "poster": "stories\\story-brief.jpg"
+      },
+      {
+        "file": "stories\\story-poll.jpg",
+        "type": "image"
+      }
+    ],
+    "carousel_pdf": "carousel.pdf"
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "Sources: blog.google (20 Oct 2026) · seroundtable.com (22 Oct 2026) · 9to5google.com (26 Oct 2026)",
+  "story_texts": [
+    "Tech brief · Week 45 → swipe the post",
+    "Poll: Using Gemini for your business? Yes / Not yet"
+  ],
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-tech-brief-week-45",
+    "provider": "r2",
+    "at": "2026-10-28T21:41:57",
+    "uploaded": 16
+  },
+  "week": "2026-W45",
+  "plan_item": "2026-w45-1"
+}

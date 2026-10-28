@@ -1,0 +1,122 @@
+{
+  "base": {
+    "size": [
+      1080,
+      1350
+    ],
+    "hud": {
+      "label": "OddLambda / Tech brief",
+      "counter": false,
+      "progress": false
+    }
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "bg": "ink",
+      "fx": "grid",
+      "kicker": "Tech brief · Week 45 · Swipe →",
+      "lines": [
+        "Google just gave",
+        "small businesses",
+        "an *AI office.*"
+      ],
+      "size": 15,
+      "chip": "Save this",
+      "alt": "Cover: Google just gave small businesses an AI office. Tech brief, week 45, 2026"
+    },
+    {
+      "type": "newsCard",
+      "bg": "paper",
+      "fx": "grid",
+      "chip": "01 · Gemini",
+      "source": "Google",
+      "date": "20 Oct 2026",
+      "lines": [
+        "One Gemini hub",
+        "for your *business.*"
+      ],
+      "size": 12,
+      "body": "Branding, money and customer insights in one place. Connects Business Profile, Ads, Canva, Shopify, Zoho.",
+      "takeLabel": "What it is",
+      "image": "assets/post-web-blog-google-image.jpg",
+      "alt": "Google added a small-business hub to the Gemini app that connects Google Business Profile, Google Ads, Workspace, Canva, Shopify, Wix, Zoho and Xero. Source: Google blog, 20 Oct 2026"
+    },
+    {
+      "type": "checklist",
+      "bg": "accent",
+      "icon": "spark",
+      "chip": "01 · How to use it",
+      "lines": [
+        "Feed it your",
+        "*brand kit.*"
+      ],
+      "size": 13,
+      "items": [
+        "Upload your logo, fonts and colours",
+        "Get images in your own style",
+        "Turn receipts into charts"
+      ],
+      "alt": "How to use it: upload your website or brand kit so Gemini keeps your style in images, and turn spreadsheets and receipts into charts. Rolling out globally, per Google's 20 Oct 2026 post"
+    },
+    {
+      "type": "newsCard",
+      "bg": "paper",
+      "chip": "02 · Google Business Home",
+      "source": "Search Engine Roundtable",
+      "date": "22 Oct 2026",
+      "lines": [
+        "Profile, Ads, YouTube:",
+        "*one portal.*"
+      ],
+      "size": 12,
+      "body": "Closed beta in the US and UK only. Not in India yet, so finish your Business Profile now.",
+      "takeLabel": "What to do",
+      "image": "assets/post-web-www-seroundtable-com-image.jpg",
+      "alt": "Google Business Home brings Business Profile, Merchant Center, YouTube and Ads into one portal. Closed beta in the US and UK. Source: Search Engine Roundtable, 22 Oct 2026, citing Google's help page"
+    },
+    {
+      "type": "newsCard",
+      "bg": "ink",
+      "chip": "03 · Instagram",
+      "source": "9to5Google",
+      "date": "26 Oct 2026",
+      "lines": [
+        "Instagram tests",
+        "*90-minute* videos"
+      ],
+      "size": 12,
+      "body": "Called Features: long horizontal videos. A US test for now. Reels still bring new followers.",
+      "takeLabel": "What it means",
+      "alt": "Instagram is testing Features, long-form horizontal videos up to 90 minutes, announced 26 Oct 2026. US test for now. Source: 9to5Google"
+    },
+    {
+      "type": "checklist",
+      "bg": "paper",
+      "icon": "bolt",
+      "chip": "Do this week",
+      "lines": [
+        "3 jobs for",
+        "*this week.*"
+      ],
+      "size": 13,
+      "items": [
+        "Update logo, fonts and colours in one folder",
+        "Complete your Google Business Profile",
+        "Plan one longer video of your best service"
+      ],
+      "alt": "Do this week: keep your brand kit in one folder, complete your Google Business Profile, plan one longer video"
+    },
+    {
+      "type": "ask",
+      "bg": "accent",
+      "action": "send",
+      "lines": [
+        "Send this",
+        "*to a shop owner.*"
+      ],
+      "size": 11,
+      "alt": "Send this to a business owner. Follow OddLambda for the weekly tech brief"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "base": {
+    "hud": false
+  },
+  "items": [
+    {
+      "name": "cover-9x16",
+      "size": [
+        1080,
+        1920
+      ],
+      "alt": "Website inspiration #04: a resort website you fly through",
+      "scene": {
+        "type": "cover",
+        "bg": "accent2",
+        "kicker": "Website inspiration #04",
+        "lines": [
+          "A resort site",
+          "you ^fly through.^"
+        ],
+        "size": 18,
+        "chip": "Hotels, steal this",
+        "image": "captures/m-home-3.jpg",
+        "device": "phone"
+      }
+    },
+    {
+      "name": "cover-4x5",
+      "size": [
+        1080,
+        1350
+      ],
+      "alt": "Website inspiration #04: a resort website you fly through",
+      "scene": {
+        "type": "cover",
+        "bg": "accent2",
+        "kicker": "Website inspiration #04",
+        "lines": [
+          "A resort site",
+          "you ^fly through.^"
+        ],
+        "size": 14,
+        "chip": "Hotels, steal this",
+        "image": "captures/d-home-2.jpg",
+        "device": "browser",
+        "url": "explore.ownprimland.com"
+      }
+    }
+  ]
+}

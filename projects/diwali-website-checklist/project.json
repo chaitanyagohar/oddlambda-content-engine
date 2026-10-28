@@ -4,8 +4,17 @@
   "brand": "oddlambda",
   "url": "",
   "kind": "insight",
-  "facts": [],
-  "sources": [],
+  "facts": [
+    "Dhanteras is Friday 6 Nov 2026; Diwali is Sunday 8 Nov 2026 (brand festival calendar).",
+    "Google Business Profile lets businesses set Special hours for holidays (Google help)."
+  ],
+  "sources": [
+    {
+      "title": "How to set Special hours - Google Business Profile Help",
+      "url": "https://support.google.com/business/answer/6303076",
+      "date": "2026-10-28"
+    }
+  ],
   "formats": [
     "reel",
     "stories"

@@ -1,0 +1,72 @@
+{
+  "base": {
+    "size": [
+      1080,
+      1920
+    ],
+    "bpm": 140,
+    "safe": {
+      "t": 25,
+      "b": 34,
+      "x": 8
+    },
+    "hud": false
+  },
+  "items": [
+    {
+      "name": "story-hubtown",
+      "music": {
+        "preset": "future",
+        "seed": 402,
+        "key": "F#",
+        "mode": "minor"
+      },
+      "scenes": [
+        {
+          "type": "clip",
+          "beats": 10,
+          "bg": "#020A18",
+          "tone": "dark",
+          "in": "none",
+          "video": "captures/scroll-mobile.mp4",
+          "device": "phone",
+          "srcStart": 1,
+          "chip": "Website inspiration #03",
+          "lines": [
+            "A builder's site",
+            "^that glows.^"
+          ],
+          "size": 13
+        },
+        {
+          "type": "statement",
+          "beats": 6,
+          "bg": "paper",
+          "in": "wipeUp",
+          "chip": "New reel",
+          "lines": [
+            "5 ideas to steal.",
+            "^Watch the reel.^"
+          ],
+          "size": 15
+        }
+      ]
+    },
+    {
+      "name": "story-poll",
+      "still": true,
+      "scenes": [
+        {
+          "type": "statement",
+          "bg": "#020A18",
+          "chip": "Quick poll",
+          "lines": [
+            "3D on a builder's",
+            "^website?^"
+          ],
+          "size": 15
+        }
+      ]
+    }
+  ]
+}

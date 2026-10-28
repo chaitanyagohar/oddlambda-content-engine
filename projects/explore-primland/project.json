@@ -11,9 +11,14 @@
     "stories"
   ],
   "style": {
-    "palette": {},
+    "palette": {
+      "ink": "#1E2A20",
+      "paper": "#F2EFE6",
+      "accent": "#C9B98B",
+      "accent2": "#3E5A3F"
+    },
     "type": {
-      "display": "archivo-cond",
+      "display": "marcellus",
       "text": "Geist"
     }
   },

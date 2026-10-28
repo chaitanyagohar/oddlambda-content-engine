@@ -1,0 +1,204 @@
+{
+  "size": [
+    1080,
+    1920
+  ],
+  "bpm": 140,
+  "music": {
+    "preset": "future",
+    "seed": 377,
+    "key": "C#",
+    "mode": "minor"
+  },
+  "palette": {
+    "ink": "#020A18",
+    "paper": "#EEF2FF",
+    "accent": "#3D7BFF",
+    "accent2": "#0B1C3F"
+  },
+  "meta": {
+    "hook": "Real estate websites look like brochures.",
+    "angle": "Website inspiration #03: a Mumbai developer's 3D site, and 5 ideas any builder can steal",
+    "newTechniques": [
+      "real scroll recordings in browser and phone frames (clip)",
+      "future preset at 140 bpm",
+      "site palette (deep navy + electric blue)",
+      "contrarian hook"
+    ]
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "beats": 6,
+      "bg": "#020A18",
+      "tone": "dark",
+      "fx": "glow",
+      "in": "none",
+      "kicker": "Website inspiration #03",
+      "lines": [
+        "Real estate websites",
+        "look like ^brochures.^"
+      ],
+      "size": 16,
+      "textFx": "blur",
+      "caption": "Real estate websites look like brochures."
+    },
+    {
+      "type": "clip",
+      "beats": 12,
+      "bg": "#020A18",
+      "tone": "dark",
+      "in": "cut",
+      "drop": true,
+      "video": "captures/scroll-desktop.mp4",
+      "device": "browser",
+      "url": "hubtown.co.in",
+      "srcStart": 0.5,
+      "chip": "Not this one",
+      "lines": [
+        "A glowing",
+        "^3D monolith.^"
+      ],
+      "size": 12,
+      "caption": "Not this one: a glowing 3D monolith over dark water."
+    },
+    {
+      "type": "statement",
+      "beats": 8,
+      "bg": "accent",
+      "in": "iris",
+      "chip": "01 · A symbol, not stock photos",
+      "lines": [
+        "One 3D object",
+        "*is the brand.*"
+      ],
+      "size": 14,
+      "caption": "One 3D object becomes the brand."
+    },
+    {
+      "type": "browser",
+      "beats": 8,
+      "bg": "#020A18",
+      "tone": "dark",
+      "in": "wipeUp",
+      "image": "captures/d-home-5.jpg",
+      "url": "hubtown.co.in",
+      "titlePos": "bottom",
+      "chip": "02 · Dark and premium",
+      "lines": [
+        "Night sky.",
+        "^Glowing water.^"
+      ],
+      "size": 12,
+      "caption": "Night sky, glowing water: it feels premium."
+    },
+    {
+      "type": "browser",
+      "beats": 8,
+      "bg": "paper",
+      "in": "diag",
+      "motion": "dolly",
+      "image": "captures/d-about-0.jpg",
+      "url": "hubtown.co.in",
+      "titlePos": "top",
+      "chip": "03 · Motion on scroll",
+      "lines": [
+        "Light ribbons move",
+        "^as you scroll.^"
+      ],
+      "size": 11,
+      "caption": "Light ribbons move as you scroll."
+    },
+    {
+      "type": "clip",
+      "beats": 12,
+      "bg": "paper",
+      "in": "push",
+      "video": "captures/scroll-mobile.mp4",
+      "device": "phone",
+      "srcStart": 1,
+      "lines": [
+        "Same scene,",
+        "^in your pocket.^"
+      ],
+      "size": 13,
+      "caption": "The same scene on a phone."
+    },
+    {
+      "type": "montage",
+      "beats": 8,
+      "bg": "#020A18",
+      "tone": "dark",
+      "in": "fade",
+      "beatsEach": 2,
+      "chip": "04 · The story in big type",
+      "images": [
+        "captures/d-about-2.jpg",
+        "captures/d-about-5.jpg",
+        "captures/d-about-6.jpg",
+        "captures/d-about-9.jpg"
+      ],
+      "caption": "Their 40-year story, told in big, bold type."
+    },
+    {
+      "type": "browser",
+      "beats": 8,
+      "bg": "accent2",
+      "in": "circle",
+      "image": "captures/d-projects-0.jpg",
+      "url": "hubtown.co.in/projects",
+      "titlePos": "bottom",
+      "chip": "05 · Projects on a map",
+      "lines": [
+        "Projects on a",
+        "^glowing city map.^"
+      ],
+      "size": 11,
+      "caption": "Projects sit on a glowing 3D city map."
+    },
+    {
+      "type": "checklist",
+      "beats": 12,
+      "bg": "paper",
+      "in": "blinds",
+      "icon": "spark",
+      "lines": [
+        "Steal these."
+      ],
+      "size": 16,
+      "items": [
+        "One 3D symbol for your brand",
+        "A dark, premium palette",
+        "Motion that rewards scrolling",
+        "Your story in big type",
+        "Projects on a map"
+      ],
+      "caption": "Five ideas to steal for your project website."
+    },
+    {
+      "type": "cta",
+      "beats": 8,
+      "bg": "#020A18",
+      "tone": "dark",
+      "in": "wipeLeft",
+      "lines": [
+        "Your projects deserve",
+        "^a site like this.^"
+      ],
+      "size": 14,
+      "body": "We build websites at this level.",
+      "textFx": "stamp",
+      "caption": "Your projects deserve a website like this."
+    },
+    {
+      "type": "outro",
+      "beats": 8,
+      "bg": "paper",
+      "in": "zoom",
+      "impact": true,
+      "chip": "DM us “WEBSITE”",
+      "url": "oddlambda.com",
+      "caption": "OddLambda: making your business impossible to ignore."
+    }
+  ]
+}

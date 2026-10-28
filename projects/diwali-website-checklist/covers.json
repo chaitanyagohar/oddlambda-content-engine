@@ -1,0 +1,48 @@
+{
+  "base": {
+    "hud": false
+  },
+  "items": [
+    {
+      "name": "cover-9x16",
+      "size": [
+        1080,
+        1920
+      ],
+      "alt": "Dhanteras is Friday: 5 website fixes before the rush",
+      "scene": {
+        "type": "cover",
+        "bg": "accent",
+        "fx": "stripes",
+        "kicker": "Diwali checklist",
+        "lines": [
+          "Dhanteras",
+          "is Friday.",
+          "*5 fixes.*"
+        ],
+        "size": 20,
+        "chip": "Do these by Thursday"
+      }
+    },
+    {
+      "name": "cover-4x5",
+      "size": [
+        1080,
+        1350
+      ],
+      "alt": "Dhanteras is Friday: 5 website fixes before the rush",
+      "scene": {
+        "type": "cover",
+        "bg": "accent",
+        "fx": "stripes",
+        "kicker": "Diwali checklist",
+        "lines": [
+          "Dhanteras is Friday.",
+          "*5 website fixes.*"
+        ],
+        "size": 14,
+        "chip": "Do these by Thursday"
+      }
+    }
+  ]
+}

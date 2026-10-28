@@ -1,0 +1,33 @@
+{
+  "base": {
+    "size": [
+      1080,
+      1350
+    ],
+    "hud": {
+      "label": "OddLambda / Tips",
+      "counter": false,
+      "progress": false
+    }
+  },
+  "slides": [
+    {
+      "type": "checklist",
+      "bg": "accent",
+      "fx": "stripes",
+      "icon": "search",
+      "chip": "Dhanteras tip",
+      "lines": [
+        "Closed on Diwali?",
+        "*Tell Google first.*"
+      ],
+      "size": 15,
+      "items": [
+        "Open your Business Profile",
+        "Edit profile → Hours",
+        "Special hours → add 8 Nov"
+      ],
+      "alt": "Closed on Diwali? Tell Google first: open your Business Profile, Edit profile, Hours, Special hours, add 8 November"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "size": [
+    1080,
+    1920
+  ],
+  "bpm": 96,
+  "music": {
+    "preset": "cinematic",
+    "seed": 655,
+    "key": "E",
+    "mode": "major"
+  },
+  "palette": {
+    "ink": "#1E2A20",
+    "paper": "#F2EFE6",
+    "accent": "#C9B98B",
+    "accent2": "#3E5A3F"
+  },
+  "type": {
+    "display": "marcellus",
+    "text": "Geist"
+  },
+  "meta": {
+    "hook": "POV: you book a resort by flying over it.",
+    "angle": "Website inspiration #04: a mountain resort site you fly through, and 5 ideas for hotels and homestays",
+    "newTechniques": [
+      "POV opener",
+      "serif display (Marcellus) with a forest palette",
+      "phone scroll recording as the drop",
+      "'sound optional' idea"
+    ]
+  },
+  "scenes": [
+    {
+      "type": "pov",
+      "beats": 5,
+      "bg": "ink",
+      "in": "none",
+      "tag": "POV:",
+      "lines": [
+        "You book a resort",
+        "by ^flying over it.^"
+      ],
+      "size": 13,
+      "image": "captures/m-home-3.jpg",
+      "device": "phone",
+      "caption": "POV: you book a resort by flying over it."
+    },
+    {
+      "type": "clip",
+      "beats": 10,
+      "bg": "accent2",
+      "in": "cut",
+      "drop": true,
+      "video": "captures/scroll-mobile.mp4",
+      "device": "phone",
+      "srcStart": 2,
+      "chip": "Website inspiration #04",
+      "lines": [
+        "Scroll",
+        "^and the clouds part.^"
+      ],
+      "size": 13,
+      "caption": "Scroll, and the clouds part."
+    },
+    {
+      "type": "browser",
+      "beats": 8,
+      "bg": "paper",
+      "in": "wipeUp",
+      "motion": "dolly",
+      "image": "captures/d-home-2.jpg",
+      "url": "explore.ownprimland.com",
+      "titlePos": "bottom",
+      "chip": "01 · Lead with the place",
+      "lines": [
+        "The place first.",
+        "^Rooms later.^"
+      ],
+      "size": 12,
+      "caption": "Lead with the place. Rooms come later."
+    },
+    {
+      "type": "clip",
+      "beats": 10,
+      "bg": "ink",
+      "in": "iris",
+      "video": "captures/scroll-desktop.mp4",
+      "device": "browser",
+      "url": "explore.ownprimland.com",
+      "srcStart": 4,
+      "chip": "02 · Scroll moves the camera",
+      "lines": [
+        "Real terrain.",
+        "^Real 3D.^"
+      ],
+      "size": 13,
+      "caption": "Scrolling moves the camera over real terrain."
+    },
+    {
+      "type": "callouts",
+      "beats": 10,
+      "bg": "paper",
+      "in": "zoom",
+      "image": "captures/d-home-3.jpg",
+      "lines": [
+        "Three things",
+        "^on screen.^"
+      ],
+      "size": 12,
+      "focus": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pins": [
+        {
+          "x": 0.5,
+          "y": 0.43,
+          "label": "One promise",
+          "zoom": 1.7
+        },
+        {
+          "x": 0.5,
+          "y": 0.63,
+          "label": "One button",
+          "zoom": 1.9
+        },
+        {
+          "x": 0.5,
+          "y": 0.07,
+          "label": "A small logo",
+          "zoom": 1.6
+        }
+      ],
+      "caption": "One promise, one button, a small logo."
+    },
+    {
+      "type": "statement",
+      "beats": 6,
+      "bg": "accent2",
+      "in": "diag",
+      "chip": "04 · Sound is optional",
+      "lines": [
+        "“Start without audio.”",
+        "^Your guest decides.^"
+      ],
+      "size": 12,
+      "caption": "Sound is the guest's choice."
+    },
+    {
+      "type": "checklist",
+      "beats": 10,
+      "bg": "paper",
+      "in": "blinds",
+      "icon": "spark",
+      "lines": [
+        "Steal these."
+      ],
+      "size": 16,
+      "items": [
+        "Lead with the place",
+        "Let scrolling move the camera",
+        "One clear promise",
+        "One button: explore",
+        "Sound optional"
+      ],
+      "caption": "Five ideas for hotels, resorts and homestays."
+    },
+    {
+      "type": "cta",
+      "beats": 6,
+      "bg": "ink",
+      "in": "wipeLeft",
+      "lines": [
+        "Hotel? Homestay?",
+        "^Make them feel it.^"
+      ],
+      "size": 14,
+      "body": "We build websites at this level.",
+      "textFx": "rise",
+      "caption": "Hotel or homestay? Make guests feel it before they book."
+    },
+    {
+      "type": "outro",
+      "beats": 6,
+      "bg": "paper",
+      "in": "circle",
+      "impact": true,
+      "chip": "DM us “WEBSITE”",
+      "url": "oddlambda.com",
+      "caption": "OddLambda: making your business impossible to ignore."
+    }
+  ]
+}

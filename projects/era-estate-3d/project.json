@@ -11,9 +11,14 @@
     "stories"
   ],
   "style": {
-    "palette": {},
+    "palette": {
+      "ink": "#051936",
+      "paper": "#F8F0E8",
+      "accent": "#CF8F7D",
+      "accent2": "#C07863"
+    },
     "type": {
-      "display": "archivo-cond",
+      "display": "serif",
       "text": "Geist"
     }
   },

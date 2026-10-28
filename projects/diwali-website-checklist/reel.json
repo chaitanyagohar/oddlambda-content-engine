@@ -1,0 +1,203 @@
+{
+  "size": [
+    1080,
+    1920
+  ],
+  "bpm": 122,
+  "music": {
+    "preset": "house",
+    "seed": 509,
+    "key": "E",
+    "mode": "minor"
+  },
+  "hud": {
+    "label": "OddLambda / Diwali tips",
+    "counter": true,
+    "progress": true
+  },
+  "meta": {
+    "hook": "Dhanteras is Friday. Is your website ready?",
+    "angle": "Deadline checklist: five fixes a shop can do before the Diwali rush",
+    "newTechniques": [
+      "deadline hook with a date chip",
+      "waCta + search + versus as three demo fixes",
+      "save-for-Thursday ask"
+    ]
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "beats": 6,
+      "bg": "accent",
+      "fx": "stripes",
+      "in": "none",
+      "kicker": "Dhanteras · Friday 6 Nov",
+      "lines": [
+        "Dhanteras is Friday.",
+        "Is your website",
+        "*ready?*"
+      ],
+      "size": 17,
+      "textFx": "stamp",
+      "caption": "Dhanteras is Friday. Is your website ready?"
+    },
+    {
+      "type": "bigNumber",
+      "beats": 6,
+      "bg": "ink",
+      "in": "cut",
+      "value": 5,
+      "chip": "Do these by Thursday",
+      "lines": [
+        "fixes before",
+        "*the rush.*"
+      ],
+      "size": 13,
+      "caption": "Five fixes before the rush."
+    },
+    {
+      "type": "waCta",
+      "beats": 10,
+      "bg": "paper",
+      "in": "wipeUp",
+      "drop": true,
+      "chip": "01 · WhatsApp button",
+      "lines": [
+        "On every page.",
+        "*Not just Contact.*"
+      ],
+      "size": 12,
+      "contact": "Your shop",
+      "message": "Hi! Do you deliver before Diwali?",
+      "reply": "Yes! Order by Thursday.",
+      "caption": "One: a WhatsApp button on every page."
+    },
+    {
+      "type": "search",
+      "beats": 10,
+      "bg": "ink",
+      "in": "push",
+      "chip": "02 · Diwali hours on Google",
+      "query": "sweet shop near me open now",
+      "result": {
+        "url": "google.com/maps",
+        "title": "Your Shop · Open till 11 pm on Dhanteras",
+        "desc": "Special hours set for Diwali week"
+      },
+      "caption": "Two: set your Diwali hours on Google."
+    },
+    {
+      "type": "statement",
+      "beats": 8,
+      "bg": "accent2",
+      "in": "diag",
+      "chip": "03 · Test on a phone",
+      "lines": [
+        "Open it on",
+        "mobile data.",
+        "*Slow? Fix today.*"
+      ],
+      "size": 13,
+      "caption": "Three: open your site on a phone, on mobile data."
+    },
+    {
+      "type": "versus",
+      "beats": 10,
+      "bg": "paper",
+      "in": "wipeLeft",
+      "chip": "04 · One clear offer",
+      "left": {
+        "title": "Vague",
+        "points": [
+          "Big Diwali sale!",
+          "Hurry!"
+        ]
+      },
+      "right": {
+        "title": "Clear",
+        "points": [
+          "20% off gift boxes",
+          "Ends Sunday 8 Nov"
+        ]
+      },
+      "lines": [
+        "Say what.",
+        "*Say till when.*"
+      ],
+      "size": 11,
+      "verdict": "One offer. One end date.",
+      "caption": "Four: one clear offer with an end date."
+    },
+    {
+      "type": "statement",
+      "beats": 8,
+      "bg": "ink",
+      "in": "circle",
+      "chip": "05 · Payments that work",
+      "lines": [
+        "Pay yourself ₹1",
+        "*on your own link.*"
+      ],
+      "size": 13,
+      "body": "UPI link, payment page, QR: test each one.",
+      "caption": "Five: pay yourself one rupee to test every payment link."
+    },
+    {
+      "type": "checklist",
+      "beats": 12,
+      "bg": "accent",
+      "in": "blinds",
+      "icon": "bolt",
+      "lines": [
+        "Your Diwali",
+        "*checklist.*"
+      ],
+      "size": 14,
+      "items": [
+        "WhatsApp on every page",
+        "Diwali hours on Google",
+        "Fast on mobile data",
+        "One offer, one end date",
+        "Payments tested"
+      ],
+      "caption": "Your Diwali website checklist."
+    },
+    {
+      "type": "cta",
+      "beats": 6,
+      "bg": "ink",
+      "in": "zoom",
+      "lines": [
+        "Not sure?",
+        "*We'll check it free.*"
+      ],
+      "size": 15,
+      "body": "DM us “AUDIT” before Thursday.",
+      "textFx": "stamp",
+      "caption": "Not sure? DM us AUDIT and we'll check it free."
+    },
+    {
+      "type": "ask",
+      "beats": 6,
+      "bg": "accent",
+      "in": "wipeUp",
+      "action": "save",
+      "lines": [
+        "Save this",
+        "*for Thursday.*"
+      ],
+      "size": 15,
+      "caption": "Save this for Thursday."
+    },
+    {
+      "type": "outro",
+      "beats": 6,
+      "bg": "paper",
+      "in": "iris",
+      "impact": true,
+      "chip": "DM us “AUDIT”",
+      "url": "oddlambda.com",
+      "caption": "OddLambda: making your business impossible to ignore."
+    }
+  ]
+}

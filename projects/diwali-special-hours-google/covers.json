@@ -1,0 +1,27 @@
+{
+  "base": {
+    "hud": false
+  },
+  "items": [
+    {
+      "name": "cover-4x5",
+      "size": [
+        1080,
+        1350
+      ],
+      "alt": "Closed on Diwali? Tell Google first",
+      "scene": {
+        "type": "cover",
+        "bg": "accent",
+        "fx": "stripes",
+        "kicker": "Dhanteras tip",
+        "lines": [
+          "Closed on Diwali?",
+          "*Tell Google first.*"
+        ],
+        "size": 15,
+        "chip": "Special hours"
+      }
+    }
+  ]
+}

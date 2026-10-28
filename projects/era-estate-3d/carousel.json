@@ -1,0 +1,144 @@
+{
+  "base": {
+    "size": [
+      1080,
+      1350
+    ],
+    "hud": {
+      "label": "OddLambda / Inspiration",
+      "counter": false,
+      "progress": false
+    }
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "bg": "#051936",
+      "tone": "dark",
+      "kicker": "Website inspiration #02 · Swipe →",
+      "lines": [
+        "5 ideas to steal",
+        "from a ^housing website.^"
+      ],
+      "size": 13,
+      "chip": "era.estate",
+      "image": "captures/d-home-3.jpg",
+      "device": "browser",
+      "url": "era.estate",
+      "alt": "Cover: 5 ideas to steal from a housing website, era.estate"
+    },
+    {
+      "type": "browser",
+      "bg": "paper",
+      "image": "captures/d-home-0.jpg",
+      "url": "era.estate",
+      "titlePos": "bottom",
+      "chip": "01 · Steal this",
+      "lines": [
+        "Sell a feeling",
+        "^before a floor plan.^"
+      ],
+      "size": 11,
+      "alt": "Homepage opens on the words 'Place of Art' over a sunset sky, before any prices or plans"
+    },
+    {
+      "type": "browser",
+      "bg": "#051936",
+      "image": "captures/d-home-3.jpg",
+      "url": "era.estate",
+      "titlePos": "bottom",
+      "chip": "02 · Steal this",
+      "lines": [
+        "Show the towers",
+        "^at golden hour.^"
+      ],
+      "size": 11,
+      "alt": "Full-screen render of the towers at sunset"
+    },
+    {
+      "type": "browser",
+      "bg": "paper",
+      "image": "captures/d-home-5.jpg",
+      "url": "era.estate",
+      "titlePos": "bottom",
+      "chip": "03 · Steal this",
+      "lines": [
+        "Name your style.",
+        "^Own one word.^"
+      ],
+      "size": 11,
+      "alt": "Section titled 'The new Art Deco era' with a glowing ring of light around a tower"
+    },
+    {
+      "type": "browser",
+      "bg": "#051936",
+      "image": "captures/d-flats-1.jpg",
+      "url": "era.estate/flats",
+      "titlePos": "bottom",
+      "chip": "04 · Steal this",
+      "lines": [
+        "Filters and plans,",
+        "^not a PDF.^"
+      ],
+      "size": 11,
+      "alt": "Apartments page with filters and a grid of floor plans with prices"
+    },
+    {
+      "type": "browser",
+      "bg": "paper",
+      "image": "captures/d-visual-search-0.jpg",
+      "url": "era.estate/visual-search",
+      "titlePos": "bottom",
+      "chip": "05 · Steal this",
+      "lines": [
+        "Pick your home",
+        "^on the real skyline.^"
+      ],
+      "size": 11,
+      "alt": "Housing selection: pins over an aerial photo of the towers and the city"
+    },
+    {
+      "type": "phone",
+      "bg": "#051936",
+      "image": "captures/ms-home.jpg",
+      "scroll": 0.35,
+      "chip": "Bonus",
+      "lines": [
+        "The same story",
+        "^on a phone.^"
+      ],
+      "size": 12,
+      "alt": "The ERA homepage scrolling on a phone"
+    },
+    {
+      "type": "checklist",
+      "bg": "accent",
+      "icon": "spark",
+      "chip": "Builders in India, steal these",
+      "lines": [
+        "Your project",
+        "site, *upgraded.*"
+      ],
+      "size": 13,
+      "items": [
+        "A feeling first",
+        "Golden-hour renders",
+        "One style word",
+        "Filters and floor plans",
+        "Choose on the skyline"
+      ],
+      "alt": "Recap: lead with a feeling, golden-hour renders, one style word, filters and floor plans, choose your home on the skyline"
+    },
+    {
+      "type": "ask",
+      "bg": "ink",
+      "action": "send",
+      "lines": [
+        "Send this",
+        "^to your team.^"
+      ],
+      "size": 12,
+      "alt": "Send this to your marketing team. Want a website like this? DM us WEBSITE"
+    }
+  ]
+}

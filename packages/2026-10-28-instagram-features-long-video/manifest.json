@@ -1,0 +1,105 @@
+{
+  "project": "Instagram now wants 90-minute videos",
+  "slug": "instagram-features-long-video",
+  "created": "2026-10-28T21:42:41",
+  "approved": false,
+  "approved_by": null,
+  "items": [
+    {
+      "id": "ig-reel",
+      "platform": "instagram",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "cover": "covers\\cover-9x16.jpg",
+      "caption": "Instagram now wants 90-minute videos 🚨\n\nWhat it means for you: Reels still bring new customers; Instagram is now testing long videos too, so record one longer walkthrough of your best service now.\n\nSource: 9to5Google (26 Oct 2026) · https://9to5google.com/2026/10/26/instagram-features-long-form-video-test/\n\nFollow for the weekly tech brief. Want a free website check? DM us “AUDIT” 💬\n\n#OddLambda #WebDesign #WebDevelopment #WebsiteDesign #UIUX #MotionDesign #TechNews #AINews #AIForBusiness #Breaking",
+      "share_to_feed": true,
+      "collaborators": []
+    },
+    {
+      "id": "fb-reel",
+      "platform": "facebook",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "description": "Instagram now wants 90-minute videos\n\nWhat it means for you: Reels still bring new customers; Instagram is now testing long videos too, so record one longer walkthrough of your best service now.\n\nSource: 9to5Google, 26 Oct 2026: https://9to5google.com/2026/10/26/instagram-features-long-form-video-test/\n\n#OddLambda #TechNews #AIForBusiness"
+    },
+    {
+      "id": "li-video",
+      "platform": "linkedin",
+      "kind": "video",
+      "video": "reel.mp4",
+      "title": "Instagram now wants 90-minute videos",
+      "text": "Instagram now wants 90-minute videos\n\nWhat it means for you: Reels still bring new customers; Instagram is now testing long videos too, so record one longer walkthrough of your best service now.\n\nSource: 9to5Google, 26 Oct 2026: https://9to5google.com/2026/10/26/instagram-features-long-form-video-test/\n\n#OddLambda #TechNews #AIForBusiness",
+      "optional": true,
+      "enabled": true
+    },
+    {
+      "id": "ig-stories",
+      "platform": "instagram",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories\\story-breaking.mp4",
+          "type": "video"
+        },
+        {
+          "file": "stories\\story-poll.jpg",
+          "type": "image"
+        }
+      ]
+    },
+    {
+      "id": "fb-stories",
+      "platform": "facebook",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories\\story-breaking.mp4",
+          "type": "video"
+        },
+        {
+          "file": "stories\\story-poll.jpg",
+          "type": "image"
+        }
+      ]
+    }
+  ],
+  "files": {
+    "reel": "reel.mp4",
+    "reel_preview": "preview/reel-720.mp4",
+    "srt": "reel.srt",
+    "nomusic": [
+      "no-music\\reel-nomusic.mp4"
+    ],
+    "extras": [
+      "no-music\\reel-nomusic.mp4"
+    ],
+    "covers": [
+      {
+        "file": "covers\\cover-9x16.jpg",
+        "alt": "Instagram now wants 90-minute videos"
+      },
+      {
+        "file": "covers\\cover-4x5.jpg",
+        "alt": "Instagram now wants 90-minute videos"
+      }
+    ],
+    "stories": [
+      {
+        "file": "stories\\story-breaking.mp4",
+        "type": "video",
+        "poster": "stories\\story-breaking.jpg"
+      },
+      {
+        "file": "stories\\story-poll.jpg",
+        "type": "image"
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "Source: https://9to5google.com/2026/10/26/instagram-features-long-form-video-test/",
+  "story_texts": [
+    "Breaking 🚨 Link sticker → the post",
+    "Poll: Useful / Not for me"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "base": {
+    "hud": false
+  },
+  "items": [
+    {
+      "name": "cover-9x16",
+      "size": [
+        1080,
+        1920
+      ],
+      "alt": "Website inspiration #02: 5 ideas to steal from a housing website",
+      "scene": {
+        "type": "cover",
+        "bg": "#051936",
+        "tone": "dark",
+        "kicker": "Website inspiration #02",
+        "lines": [
+          "5 ideas to steal",
+          "from a",
+          "^housing website.^"
+        ],
+        "size": 16,
+        "chip": "Swipe →",
+        "image": "captures/d-home-3.jpg",
+        "device": "browser",
+        "url": "era.estate"
+      }
+    },
+    {
+      "name": "cover-4x5",
+      "size": [
+        1080,
+        1350
+      ],
+      "alt": "Website inspiration #02: 5 ideas to steal from a housing website",
+      "scene": {
+        "type": "cover",
+        "bg": "#051936",
+        "tone": "dark",
+        "kicker": "Website inspiration #02",
+        "lines": [
+          "5 ideas to steal",
+          "from a ^housing website.^"
+        ],
+        "size": 13,
+        "chip": "Swipe →",
+        "image": "captures/d-home-3.jpg",
+        "device": "browser",
+        "url": "era.estate"
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "base": {
+    "size": [
+      1080,
+      1920
+    ],
+    "bpm": 122,
+    "safe": {
+      "t": 25,
+      "b": 34,
+      "x": 8
+    },
+    "hud": false
+  },
+  "items": [
+    {
+      "name": "story-diwali",
+      "music": {
+        "preset": "house",
+        "seed": 517,
+        "key": "A",
+        "mode": "minor"
+      },
+      "scenes": [
+        {
+          "type": "hook",
+          "beats": 6,
+          "bg": "accent",
+          "fx": "stripes",
+          "in": "none",
+          "kicker": "Dhanteras · Friday",
+          "lines": [
+            "Is your website",
+            "*Diwali-ready?*"
+          ],
+          "size": 16,
+          "textFx": "stamp"
+        },
+        {
+          "type": "statement",
+          "beats": 6,
+          "bg": "ink",
+          "in": "wipeUp",
+          "chip": "New reel",
+          "lines": [
+            "5 fixes.",
+            "*Watch the reel.*"
+          ],
+          "size": 15
+        }
+      ]
+    },
+    {
+      "name": "story-poll",
+      "still": true,
+      "scenes": [
+        {
+          "type": "statement",
+          "bg": "accent",
+          "chip": "Quick poll",
+          "lines": [
+            "Diwali hours",
+            "*set on Google?*"
+          ],
+          "size": 15
+        }
+      ]
+    }
+  ]
+}
