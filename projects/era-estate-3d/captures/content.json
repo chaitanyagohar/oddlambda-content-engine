@@ -55,6 +55,55 @@
     "height": 900
   },
   {
+    "url": "https://era.estate/flats",
+    "title": "Apartments - ERA",
+    "description": "",
+    "ogImage": "https://era.estate/assets/manifest/og.png",
+    "h1": [
+      "APARTMENTS"
+    ],
+    "h2": [],
+    "h3": [],
+    "buttons": [
+      "Skip",
+      "MENU",
+      "VISUAL SELECTION",
+      "VIRTUAL TOUR",
+      "REQUEST A CALL",
+      "apartments",
+      "C",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "MORE FILTERS",
+      "0",
+      "PRICE PER M²: LOW TO HIGH",
+      "Price: Low to High",
+      "Price: High to Low",
+      "Price per m²: Low to High",
+      "Price per m²: High to Low",
+      "Area: Low to High"
+    ],
+    "colors": [
+      "rgb(248, 240, 232)",
+      "rgb(5, 25, 54)",
+      "rgb(207, 143, 125)",
+      "rgb(104, 96, 88)",
+      "rgb(192, 120, 99)",
+      "rgb(255, 255, 255)",
+      "rgba(5, 25, 54, 0.15)",
+      "rgb(0, 0, 0)",
+      "rgba(0, 0, 0, 0.85)"
+    ],
+    "fonts": [
+      "Gilroy",
+      "Decart"
+    ],
+    "height": 900
+  },
+  {
     "url": "https://era.estate/visual-search",
     "title": "Apartments - Visual Selection - ERA",
     "description": "",

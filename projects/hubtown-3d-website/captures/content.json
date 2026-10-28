@@ -1,0 +1,39 @@
+[
+  {
+    "url": "https://hubtown.co.in/about/",
+    "title": "About Hubtown | Leading Real Estate Developer in Mumbai & India",
+    "description": "Learn about Hubtown, a leading real estate developer in Mumbai and India with expertise in residential, commercial and redevelopment projects across key locations.",
+    "ogImage": "https://hubtown.co.in/images/share_asset.jpg",
+    "h1": [],
+    "h2": [
+      "SHAPE THE FUTURE",
+      "HUBTOWN HAS HELPED SHAPE THE CITY FOR OVER 40 YEARS AND WE'RE JUST GETTING STARTED.",
+      "Formerly known as Ackruti City Limited, Hubtown is one of India’s leading real estate companies, with over 4 decades of experience, with projects covering the entire spectrum of real estate development including Residential, Commercial, IT, Industrial, Infrastructure.",
+      "WORK WITH US",
+      "We are not just real estate developers. We are inventors, architects, engineers, designers, city planners, safety experts, artists… All coming together to shape the future."
+    ],
+    "h3": [],
+    "buttons": [
+      "LOGIN",
+      "MENU",
+      "Sound OffSound Off"
+    ],
+    "colors": [
+      "rgb(213, 224, 255)",
+      "rgb(0, 0, 0)",
+      "rgba(213, 224, 255, 0.05)",
+      "rgb(2, 10, 24)",
+      "rgb(2, 10, 25)",
+      "rgb(255, 255, 255)",
+      "rgba(213, 224, 255, 0.1)"
+    ],
+    "fonts": [
+      "ui-sans-serif",
+      "Grotesk Bold",
+      "Grotesk Light",
+      "Commit Mono",
+      "Grotesk Regular"
+    ],
+    "height": 900
+  }
+]

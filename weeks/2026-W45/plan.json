@@ -59,7 +59,7 @@
       ],
       "brief": "Carousel, series 'Tech brief'. Hook: 'Google just gave small businesses an AI office.' 1) Gemini small-business hub (Google blog, 20 Oct 2026): one place for branding, finances, customer insights; connects Google Business Profile, Ads, Workspace + Canva, Shopify, Wix, Zoho, Xero; on-brand images from your website/brand kit; rolling out globally. 2) Google Business Home (Search Engine Roundtable 22 Oct 2026, Google help doc support.google.com/businesshome/answer/17190673): one portal for Business Profile, Merchant Center, YouTube, Ads; closed beta in US/UK only, not India yet. 3) ChatGPT locked chats (OpenAI release notes, 20 Oct 2026): hide chats behind a PIN, useful when staff share a device. Takeaway slide: keep your website and brand kit up to date, AI tools now build from them. Ask slide: save for later.",
       "take": "",
-      "status": "planned",
+      "status": "captured",
       "news": true
     },
     {
@@ -78,7 +78,7 @@
       ],
       "brief": "Breaking reel. Instagram 'Features': long-form horizontal video up to 90 min, announced by Adam Mosseri and Tessa Lyons on 26 Oct 2026 (9to5Google, same day); a test, US-first. Say clearly it's a US test for now.",
       "take": "Reels still bring new customers; Instagram is now testing long videos too, so record one longer walkthrough of your best service now.",
-      "status": "planned"
+      "status": "written"
     },
     {
       "id": "2026-w45-3",
@@ -94,7 +94,7 @@
       "links": [],
       "brief": "Website inspiration carousel. Residential project site by Vide Infra; Site of the Day at Awwwards, FWA and CSS Design Awards. Three.js: glowing animated silhouette of the buildings over a reflective 'wet asphalt' plane, interactive 3D area map with particle cars, a 'road to home' flyover, a scroll zoom into architectural details, a parametric floor selector. Carousel = 'ideas an Indian builder can borrow', one per slide: 3D skyline intro, neighbourhood map, road-to-home, floor picker. Never imply we built it; credit ERA and Vide Infra. If the splash needs a click, recapture with click/wait.",
       "take": "",
-      "status": "planned",
+      "status": "captured",
       "credit": "ERA · Tekta · Vide Infra"
     },
     {
@@ -111,7 +111,7 @@
       "links": [],
       "brief": "Evergreen tip reel, timely. Hook: 'Dhanteras is Friday. Is your website ready?' 1) WhatsApp button visible on every page 2) Diwali hours on Google 3) Test your site on a phone with mobile data 4) One clear Diwali offer with an end date 5) UPI/payment link that works. No statistics. CTA: DM AUDIT for a free website check before Friday.",
       "take": "",
-      "status": "planned",
+      "status": "captured",
       "news": false
     },
     {
@@ -128,7 +128,7 @@
       "links": [],
       "brief": "Website inspiration reel. Indian real-estate developer; Awwwards Site of the Day (June 2026), built by Unseen Studio with WebGL + GSAP: a glowing 3D monolith over a dark reflective landscape that reveals detail as you move. Angle: 'Real estate websites in India don't have to look like brochures.' Ideas to borrow: one strong 3D symbol, dark premium palette, motion that rewards exploring. Never imply we built it.",
       "take": "",
-      "status": "planned",
+      "status": "captured",
       "credit": "Hubtown · Unseen Studio"
     },
     {
@@ -158,7 +158,7 @@
       ],
       "brief": "Single image post on Dhanteras. Tip: set Special hours in Google Business Profile for Diwali so customers don't arrive to a closed shutter (Google help: 'How to set Special hours'). 3 short steps on the image: Business Profile → Edit profile → Hours → Special hours.",
       "take": "",
-      "status": "planned",
+      "status": "captured",
       "news": false
     },
     {
@@ -175,11 +175,11 @@
       "links": [],
       "brief": "Website inspiration reel for hotels, resorts and homestays. Three.js aerial flythrough of real mountain terrain with atmospheric fog; the camera glides as you scroll (featured on Awwwards, 2026). Angle: 'Your hotel website should feel like arriving.' Backups if capture is blank: oryzo.ai (Lusion, Awwwards Site of the Month Apr 2026) or iventions.com (events company, Three.js spotlit projects). Never imply we built it.",
       "take": "",
-      "status": "planned",
+      "status": "captured",
       "credit": "Primland"
     }
   ],
-  "updated": "2026-10-28T19:39+05:30",
+  "updated": "2026-10-28T21:23+05:30",
   "status": "in progress",
   "start": "2026-11-02"
 }

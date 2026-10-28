@@ -111,6 +111,123 @@
     "y": 7839
   },
   {
+    "file": "m-home-6.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 9519
+  },
+  {
+    "file": "mf-home.jpg",
+    "page": "home",
+    "device": "mf"
+  },
+  {
+    "file": "t-home-0.jpg",
+    "page": "home",
+    "device": "t"
+  },
+  {
+    "file": "d-flats-0.jpg",
+    "page": "flats",
+    "device": "d",
+    "y": 0,
+    "wheel": true
+  },
+  {
+    "file": "d-flats-1.jpg",
+    "page": "flats",
+    "device": "d",
+    "y": 600,
+    "wheel": true
+  },
+  {
+    "file": "d-flats-2.jpg",
+    "page": "flats",
+    "device": "d",
+    "y": 1200,
+    "wheel": true
+  },
+  {
+    "file": "d-flats-3.jpg",
+    "page": "flats",
+    "device": "d",
+    "y": 1800,
+    "wheel": true
+  },
+  {
+    "file": "d-flats-4.jpg",
+    "page": "flats",
+    "device": "d",
+    "y": 2400,
+    "wheel": true
+  },
+  {
+    "file": "d-flats-5.jpg",
+    "page": "flats",
+    "device": "d",
+    "y": 3000,
+    "wheel": true
+  },
+  {
+    "file": "d-flats-6.jpg",
+    "page": "flats",
+    "device": "d",
+    "y": 3600,
+    "wheel": true
+  },
+  {
+    "file": "df-flats.jpg",
+    "page": "flats",
+    "device": "df"
+  },
+  {
+    "file": "m-flats-0.jpg",
+    "page": "flats",
+    "device": "m",
+    "y": 0
+  },
+  {
+    "file": "m-flats-1.jpg",
+    "page": "flats",
+    "device": "m",
+    "y": 492
+  },
+  {
+    "file": "m-flats-2.jpg",
+    "page": "flats",
+    "device": "m",
+    "y": 1025
+  },
+  {
+    "file": "m-flats-3.jpg",
+    "page": "flats",
+    "device": "m",
+    "y": 1640
+  },
+  {
+    "file": "m-flats-4.jpg",
+    "page": "flats",
+    "device": "m",
+    "y": 2255
+  },
+  {
+    "file": "m-flats-5.jpg",
+    "page": "flats",
+    "device": "m",
+    "y": 2870
+  },
+  {
+    "file": "m-flats-6.jpg",
+    "page": "flats",
+    "device": "m",
+    "y": 3485
+  },
+  {
+    "file": "mf-flats.jpg",
+    "page": "flats",
+    "device": "mf"
+  },
+  {
     "file": "d-visual-search-0.jpg",
     "page": "visual-search",
     "device": "d",
@@ -168,6 +285,11 @@
     "file": "mf-visual-search.jpg",
     "page": "visual-search",
     "device": "mf"
+  },
+  {
+    "file": "ms-flats.jpg",
+    "page": "flats",
+    "device": "ms"
   },
   {
     "file": "ms-home.jpg",

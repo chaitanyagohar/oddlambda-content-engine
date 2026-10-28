@@ -26,5 +26,11 @@
     "subject": "Explore Primland: a resort you fly through by scrolling",
     "credit": "Primland",
     "why": "Website inspiration reel for hotels, resorts and homestays. Three.js aerial flythrough of real mountain terrain with atmospheric fog; the camera glides as you scroll (featured on Awwwards, 2026). Angle: 'Your hotel website should feel like arriving.' Backups if capture is blank: oryzo.ai (Lusion, Awwwards Site of the Month Apr 2026) or iventions.com (events company, Three.js spotlit projects). Never imply we built it."
+  },
+  "recordings": {
+    "desktop": "captures/scroll-desktop.mp4",
+    "mobile": "captures/scroll-mobile.mp4",
+    "seconds": 14,
+    "url": "https://explore.ownprimland.com/"
   }
 }
