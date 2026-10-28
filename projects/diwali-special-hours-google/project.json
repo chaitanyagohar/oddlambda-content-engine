@@ -1,0 +1,33 @@
+{
+  "name": "Closed on Diwali? Tell Google first",
+  "slug": "diwali-special-hours-google",
+  "brand": "oddlambda",
+  "url": "",
+  "kind": "insight",
+  "facts": [],
+  "sources": [
+    {
+      "title": "How to set Special hours - Google Business Profile Help",
+      "url": "https://support.google.com/business/answer/6303076",
+      "date": "2026-10-28"
+    }
+  ],
+  "formats": [
+    "image",
+    "stories"
+  ],
+  "style": {
+    "palette": {},
+    "type": {
+      "display": "archivo-cond",
+      "text": "Geist"
+    }
+  },
+  "autopilot": {
+    "week": "2026-W45",
+    "item": "2026-w45-6",
+    "brief": "Single image post on Dhanteras. Tip: set Special hours in Google Business Profile for Diwali so customers don't arrive to a closed shutter (Google help: 'How to set Special hours'). 3 short steps on the image: Business Profile → Edit profile → Hours → Special hours."
+  },
+  "news": false,
+  "topic": "Closed on Diwali? Tell Google first"
+}

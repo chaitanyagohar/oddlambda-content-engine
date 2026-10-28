@@ -1,0 +1,28 @@
+[
+  {
+    "file": "d-home-0.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 0,
+    "wheel": true
+  },
+  {
+    "file": "t-home-0.jpg",
+    "page": "home",
+    "device": "t"
+  },
+  {
+    "file": "d-home-1.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 600,
+    "wheel": true
+  },
+  {
+    "file": "d-home-2.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 1200,
+    "wheel": true
+  }
+]

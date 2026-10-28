@@ -1,0 +1,30 @@
+{
+  "name": "Explore Primland: a resort you fly through by scrolling",
+  "slug": "explore-primland",
+  "brand": "oddlambda",
+  "url": "https://explore.ownprimland.com/",
+  "kind": "showcase",
+  "facts": [],
+  "sources": [],
+  "formats": [
+    "reel",
+    "stories"
+  ],
+  "style": {
+    "palette": {},
+    "type": {
+      "display": "archivo-cond",
+      "text": "Geist"
+    }
+  },
+  "autopilot": {
+    "week": "2026-W45",
+    "item": "2026-w45-7",
+    "brief": "Website inspiration reel for hotels, resorts and homestays. Three.js aerial flythrough of real mountain terrain with atmospheric fog; the camera glides as you scroll (featured on Awwwards, 2026). Angle: 'Your hotel website should feel like arriving.' Backups if capture is blank: oryzo.ai (Lusion, Awwwards Site of the Month Apr 2026) or iventions.com (events company, Three.js spotlit projects). Never imply we built it."
+  },
+  "showcase": {
+    "subject": "Explore Primland: a resort you fly through by scrolling",
+    "credit": "Primland",
+    "why": "Website inspiration reel for hotels, resorts and homestays. Three.js aerial flythrough of real mountain terrain with atmospheric fog; the camera glides as you scroll (featured on Awwwards, 2026). Angle: 'Your hotel website should feel like arriving.' Backups if capture is blank: oryzo.ai (Lusion, Awwwards Site of the Month Apr 2026) or iventions.com (events company, Three.js spotlit projects). Never imply we built it."
+  }
+}
