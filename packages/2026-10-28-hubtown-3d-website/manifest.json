@@ -1,0 +1,186 @@
+{
+  "project": "Hubtown: an Indian real-estate site in 3D",
+  "slug": "hubtown-3d-website",
+  "created": "2026-10-28T21:49:20",
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-reel",
+      "platform": "instagram",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "cover": "covers\\cover-9x16.jpg",
+      "caption": "Real estate websites look like brochures. Not this one. ✨ Website inspiration #03\n\nHubtown is a Mumbai real estate developer with 40+ years of projects. Their website opens on a glowing 3D monolith over dark water, and light ribbons move as you scroll.\n\n5 ideas to steal for your project website:\n→ One 3D symbol that becomes the brand\n→ A dark, premium palette\n→ Motion that rewards scrolling\n→ Your story in big, bold type\n→ Projects on a glowing city map\n\nWhich one would you use? 👇\n\nWant a website like this for your project? DM us “WEBSITE” 💬\n\n#OddLambda #WebsiteInspiration #3DWebsite #WebGL #RealEstateWebsite #RealEstateMarketing #WebDesign #UIUX #MotionDesign #Mumbai #Delhi #DelhiNCR",
+      "share_to_feed": true,
+      "collaborators": [],
+      "schedule": "2026-11-04T19:30"
+    },
+    {
+      "id": "fb-reel",
+      "platform": "facebook",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "description": "Real estate websites look like brochures. Not this one.\n\nWebsite inspiration #03: Hubtown (hubtown.co.in), a Mumbai real estate developer. A glowing 3D monolith over dark water, motion on scroll, their story in big type, and projects on a glowing city map.\n\nWant a website like this for your project? Message us or visit oddlambda.com.\n\n#OddLambda #WebsiteInspiration #3DWebsite",
+      "schedule": "2026-11-04T19:30"
+    },
+    {
+      "id": "ig-trial-A",
+      "platform": "instagram",
+      "kind": "reel",
+      "video": "reel-short.mp4",
+      "cover": "covers\\cover-9x16.jpg",
+      "hook": "A",
+      "hook_text": "Real estate websites look like brochures.",
+      "trial": "SS_PERFORMANCE",
+      "share_to_feed": true,
+      "caption": "Real estate websites look like brochures. Not this one. ✨ Want a website like this? DM “WEBSITE” 💬\n\n#OddLambda #WebsiteInspiration #3DWebsite #WebGL #RealEstateWebsite #RealEstateMarketing #WebDesign #UIUX #MotionDesign #Mumbai #Delhi #DelhiNCR",
+      "schedule": "2026-11-05T12:30"
+    },
+    {
+      "id": "ig-trial-B",
+      "platform": "instagram",
+      "kind": "reel",
+      "video": "hooks\\reel-short-hookB.mp4",
+      "cover": "covers\\cover-9x16.jpg",
+      "hook": "B",
+      "hook_text": "You're buying a flat and the website glows.",
+      "trial": "SS_PERFORMANCE",
+      "share_to_feed": true,
+      "caption": "Real estate websites look like brochures. Not this one. ✨ Want a website like this? DM “WEBSITE” 💬\n\n#OddLambda #WebsiteInspiration #3DWebsite #WebGL #RealEstateWebsite #RealEstateMarketing #WebDesign #UIUX #MotionDesign #Mumbai #Delhi #DelhiNCR",
+      "schedule": "2026-11-06T12:30"
+    },
+    {
+      "id": "ig-trial-C",
+      "platform": "instagram",
+      "kind": "reel",
+      "video": "hooks\\reel-short-hookC.mp4",
+      "cover": "covers\\cover-9x16.jpg",
+      "hook": "C",
+      "hook_text": "This is a Mumbai builder's website.",
+      "trial": "SS_PERFORMANCE",
+      "share_to_feed": true,
+      "caption": "Real estate websites look like brochures. Not this one. ✨ Want a website like this? DM “WEBSITE” 💬\n\n#OddLambda #WebsiteInspiration #3DWebsite #WebGL #RealEstateWebsite #RealEstateMarketing #WebDesign #UIUX #MotionDesign #Mumbai #Delhi #DelhiNCR",
+      "schedule": "2026-11-07T12:30"
+    },
+    {
+      "id": "li-video",
+      "platform": "linkedin",
+      "kind": "video",
+      "video": "reel.mp4",
+      "title": "Hubtown: an Indian real-estate site in 3D",
+      "text": "Real estate websites look like brochures. Hubtown's (hubtown.co.in, by Unseen Studio) doesn't: one 3D symbol, a dark premium palette, motion on scroll and projects on a city map. Five ideas Indian developers can borrow.\n\n#OddLambda #WebsiteInspiration #3DWebsite",
+      "optional": true,
+      "enabled": true,
+      "schedule": "2026-11-04T19:30"
+    },
+    {
+      "id": "ig-stories",
+      "platform": "instagram",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories\\story-hubtown.mp4",
+          "type": "video"
+        },
+        {
+          "file": "stories\\story-poll.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2026-11-04T10:30"
+    },
+    {
+      "id": "fb-stories",
+      "platform": "facebook",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories\\story-hubtown.mp4",
+          "type": "video"
+        },
+        {
+          "file": "stories\\story-poll.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2026-11-04T10:30"
+    }
+  ],
+  "files": {
+    "reel": "reel.mp4",
+    "reel_preview": "preview/reel-720.mp4",
+    "srt": "reel.srt",
+    "cuts": [
+      "reel-short.mp4"
+    ],
+    "nomusic": [
+      "no-music\\reel-nomusic.mp4",
+      "no-music\\reel-short-nomusic.mp4"
+    ],
+    "extras": [
+      "no-music\\reel-nomusic.mp4",
+      "no-music\\reel-short-nomusic.mp4",
+      "hooks\\reel-short-hookB.mp4",
+      "hooks\\reel-short-hookC.mp4"
+    ],
+    "hooks": [
+      {
+        "file": "reel-short.json",
+        "variant": "A",
+        "video": null,
+        "hook": "Real estate websites look like brochures.",
+        "base": true
+      },
+      {
+        "file": "reel-short.json",
+        "variant": "B",
+        "video": "hooks\\reel-short-hookB.mp4",
+        "hook": "You're buying a flat and the website glows."
+      },
+      {
+        "file": "reel-short.json",
+        "variant": "C",
+        "video": "hooks\\reel-short-hookC.mp4",
+        "hook": "This is a Mumbai builder's website."
+      }
+    ],
+    "covers": [
+      {
+        "file": "covers\\cover-9x16.jpg",
+        "alt": "Website inspiration #03: a real estate website that glows"
+      },
+      {
+        "file": "covers\\cover-4x5.jpg",
+        "alt": "Website inspiration #03: a real estate website that glows"
+      }
+    ],
+    "stories": [
+      {
+        "file": "stories\\story-hubtown.mp4",
+        "type": "video",
+        "poster": "stories\\story-hubtown.jpg"
+      },
+      {
+        "file": "stories\\story-poll.jpg",
+        "type": "image"
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "Site: hubtown.co.in · Awwwards Site of the Day, June 2026, by Unseen Studio. Developers in Delhi NCR: ask us how this works for your project 👇",
+  "story_texts": [
+    "Website inspiration #03: a builder's site that glows → new reel",
+    "Poll: 3D on a builder's website? Love it / Too much"
+  ],
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-hubtown-3d-website",
+    "provider": "r2",
+    "at": "2026-10-28T21:49:38",
+    "uploaded": 16
+  },
+  "week": "2026-W45",
+  "plan_item": "2026-w45-5",
+  "approved_at": "2026-10-28T21:58:44"
+}

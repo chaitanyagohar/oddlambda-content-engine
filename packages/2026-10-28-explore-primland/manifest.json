@@ -1,0 +1,119 @@
+{
+  "project": "Explore Primland: a resort you fly through by scrolling",
+  "slug": "explore-primland",
+  "created": "2026-10-28T21:51:47",
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-reel",
+      "platform": "instagram",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "cover": "covers\\cover-9x16.jpg",
+      "caption": "POV: you book a resort by flying over it 🏔️ Website inspiration #04\n\nPrimland is a mountain resort in the Blue Ridge Mountains, Virginia (USA). Its “Explore” site is a 3D flight over the real terrain: you scroll, the clouds part, and the camera glides over the mountains.\n\n5 ideas for hotels, resorts and homestays:\n→ Lead with the place, not the room list\n→ Let scrolling move the camera\n→ One clear promise on screen\n→ One button: explore\n→ Sound is optional (“Start without audio”)\n\nRun a hotel or homestay? Send this to whoever handles your website 👇\n\nWant a website like this? DM us “WEBSITE” 💬\n\n#OddLambda #WebsiteInspiration #3DWebsite #HotelWebsite #ResortLife #Homestay #HospitalityMarketing #WebDesign #UIUX #Delhi #DelhiNCR",
+      "share_to_feed": true,
+      "collaborators": [],
+      "schedule": "2026-11-07T19:30"
+    },
+    {
+      "id": "fb-reel",
+      "platform": "facebook",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "description": "POV: you book a resort by flying over it.\n\nWebsite inspiration #04: Primland's Explore site (explore.ownprimland.com), a 3D flight over the Blue Ridge Mountains. Lead with the place, let scrolling move the camera, one promise, one button, and sound left to the guest.\n\nWant a website like this for your hotel or homestay? Message us or visit oddlambda.com.\n\n#OddLambda #WebsiteInspiration #HotelWebsite",
+      "schedule": "2026-11-07T19:30"
+    },
+    {
+      "id": "li-video",
+      "platform": "linkedin",
+      "kind": "video",
+      "video": "reel.mp4",
+      "title": "Explore Primland: a resort you fly through by scrolling",
+      "text": "Primland's Explore site (explore.ownprimland.com) turns a resort website into a 3D flight over real terrain. Five ideas for hotels and homestays: lead with the place, scroll-driven camera, one promise, one button, sound optional.\n\n#OddLambda #WebsiteInspiration #HotelWebsite",
+      "optional": true,
+      "enabled": true,
+      "schedule": "2026-11-07T19:30"
+    },
+    {
+      "id": "ig-stories",
+      "platform": "instagram",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories\\story-primland.mp4",
+          "type": "video"
+        },
+        {
+          "file": "stories\\story-poll.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2026-11-07T10:30"
+    },
+    {
+      "id": "fb-stories",
+      "platform": "facebook",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories\\story-primland.mp4",
+          "type": "video"
+        },
+        {
+          "file": "stories\\story-poll.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2026-11-07T10:30"
+    }
+  ],
+  "files": {
+    "reel": "reel.mp4",
+    "reel_preview": "preview/reel-720.mp4",
+    "srt": "reel.srt",
+    "nomusic": [
+      "no-music\\reel-nomusic.mp4"
+    ],
+    "extras": [
+      "no-music\\reel-nomusic.mp4"
+    ],
+    "covers": [
+      {
+        "file": "covers\\cover-9x16.jpg",
+        "alt": "Website inspiration #04: a resort website you fly through"
+      },
+      {
+        "file": "covers\\cover-4x5.jpg",
+        "alt": "Website inspiration #04: a resort website you fly through"
+      }
+    ],
+    "stories": [
+      {
+        "file": "stories\\story-primland.mp4",
+        "type": "video",
+        "poster": "stories\\story-primland.jpg"
+      },
+      {
+        "file": "stories\\story-poll.jpg",
+        "type": "image"
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "Site: explore.ownprimland.com (Primland, Blue Ridge Mountains, Virginia). Hotels and homestays in India: ask us how this works for you 👇",
+  "story_texts": [
+    "Website inspiration #04: a resort site you fly through → new reel",
+    "Poll: Would this make you book faster? Yes / I just want prices"
+  ],
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-explore-primland",
+    "provider": "r2",
+    "at": "2026-10-28T21:51:59",
+    "uploaded": 12
+  },
+  "week": "2026-W45",
+  "plan_item": "2026-w45-7",
+  "approved_at": "2026-10-28T21:59:47"
+}

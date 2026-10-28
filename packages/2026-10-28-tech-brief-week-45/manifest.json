@@ -2,8 +2,8 @@
   "project": "Tech brief · Week 45: 3 updates for your business",
   "slug": "tech-brief-week-45",
   "created": "2026-10-28T21:41:46",
-  "approved": false,
-  "approved_by": null,
+  "approved": true,
+  "approved_by": "Chaitanya",
   "items": [
     {
       "id": "ig-carousel",
@@ -158,5 +158,6 @@
     "uploaded": 16
   },
   "week": "2026-W45",
-  "plan_item": "2026-w45-1"
+  "plan_item": "2026-w45-1",
+  "approved_at": "2026-10-28T21:57:23"
 }

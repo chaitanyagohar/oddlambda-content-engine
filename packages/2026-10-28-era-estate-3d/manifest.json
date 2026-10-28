@@ -1,0 +1,177 @@
+{
+  "project": "ERA: a home you discover through a glowing 3D city",
+  "slug": "era-estate-3d",
+  "created": "2026-10-28T21:44:04",
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-carousel",
+      "platform": "instagram",
+      "kind": "carousel",
+      "images": [
+        "carousel\\slide-01.jpg",
+        "carousel\\slide-02.jpg",
+        "carousel\\slide-03.jpg",
+        "carousel\\slide-04.jpg",
+        "carousel\\slide-05.jpg",
+        "carousel\\slide-06.jpg",
+        "carousel\\slide-07.jpg",
+        "carousel\\slide-08.jpg",
+        "carousel\\slide-09.jpg"
+      ],
+      "alt_texts": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "caption": "5 ideas to steal from a housing website 🏙️ Website inspiration #02\n\nERA (era.estate) is an Art Deco residential project in Russia. Its site, made by the studio Vide Infra, sells a feeling first and floor plans second, and every idea works for a builder in India:\n\n01 · Open with a feeling (“Place of Art”), not a price list\n02 · Show the towers at golden hour, full screen\n03 · Name your style and own one word (Art Deco)\n04 · Filters and floor plans on the page, not a PDF\n05 · Let buyers pick a home by tapping pins on the real skyline\n\nWhich one would sell your project? 👇\n\nBuilding something? Send this to your marketing team. Want a website like this? DM us “WEBSITE” 💬\n\n#OddLambda #WebsiteInspiration #RealEstateWebsite #RealEstateMarketing #WebDesign #UIUX #ArtDeco #PropertyDevelopers #WebDesignInspiration #Delhi #DelhiNCR #Gurgaon #Noida",
+      "schedule": "2026-11-03T13:30"
+    },
+    {
+      "id": "fb-photos",
+      "platform": "facebook",
+      "kind": "photos",
+      "images": [
+        "carousel\\slide-01.jpg",
+        "carousel\\slide-02.jpg",
+        "carousel\\slide-03.jpg",
+        "carousel\\slide-04.jpg",
+        "carousel\\slide-05.jpg",
+        "carousel\\slide-06.jpg",
+        "carousel\\slide-07.jpg",
+        "carousel\\slide-08.jpg",
+        "carousel\\slide-09.jpg"
+      ],
+      "message": "5 ideas to steal from a housing website 🏙️\n\nERA (era.estate), an Art Deco residential project in Russia: a feeling first, golden-hour renders, one style word, filters and floor plans on the page, and homes picked by tapping the real skyline. Swipe through.\n\nWant a website like this for your project? Message us or visit oddlambda.com.\n\n#OddLambda #WebsiteInspiration #RealEstateWebsite",
+      "schedule": "2026-11-03T13:30"
+    },
+    {
+      "id": "li-document",
+      "platform": "linkedin",
+      "kind": "document",
+      "document": "carousel.pdf",
+      "title": "5 ideas to steal from a housing website",
+      "text": "Website inspiration #02: era.estate (by Vide Infra). Five ideas Indian real estate developers can borrow for their project websites.",
+      "optional": true,
+      "enabled": true,
+      "schedule": "2026-11-03T13:30"
+    },
+    {
+      "id": "ig-stories",
+      "platform": "instagram",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories\\story-era.mp4",
+          "type": "video"
+        },
+        {
+          "file": "stories\\story-poll.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2026-11-03T10:30"
+    },
+    {
+      "id": "fb-stories",
+      "platform": "facebook",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories\\story-era.mp4",
+          "type": "video"
+        },
+        {
+          "file": "stories\\story-poll.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2026-11-03T10:30"
+    }
+  ],
+  "files": {
+    "covers": [
+      {
+        "file": "covers\\cover-9x16.jpg",
+        "alt": "Website inspiration #02: 5 ideas to steal from a housing website"
+      },
+      {
+        "file": "covers\\cover-4x5.jpg",
+        "alt": "Website inspiration #02: 5 ideas to steal from a housing website"
+      }
+    ],
+    "carousel": [
+      {
+        "file": "carousel\\slide-01.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-02.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-03.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-04.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-05.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-06.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-07.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-08.jpg",
+        "alt": ""
+      },
+      {
+        "file": "carousel\\slide-09.jpg",
+        "alt": ""
+      }
+    ],
+    "stories": [
+      {
+        "file": "stories\\story-era.mp4",
+        "type": "video",
+        "poster": "stories\\story-era.jpg"
+      },
+      {
+        "file": "stories\\story-poll.jpg",
+        "type": "image"
+      }
+    ],
+    "carousel_pdf": "carousel.pdf"
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "Site: era.estate · design and development by Vide Infra (Site of the Day at Awwwards, FWA and CSS Design Awards, per videinfra.com). Real estate developers in Delhi NCR: ask us how this works for your project 👇",
+  "story_texts": [
+    "Website inspiration #02 → swipe the post",
+    "Poll: Pick your flat on a skyline? Yes / Just show me plans"
+  ],
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-era-estate-3d",
+    "provider": "r2",
+    "at": "2026-10-28T21:44:16",
+    "uploaded": 18
+  },
+  "week": "2026-W45",
+  "plan_item": "2026-w45-3",
+  "approved_at": "2026-10-28T21:57:28"
+}

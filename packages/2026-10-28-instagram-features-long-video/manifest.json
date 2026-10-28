@@ -2,8 +2,8 @@
   "project": "Instagram now wants 90-minute videos",
   "slug": "instagram-features-long-video",
   "created": "2026-10-28T21:42:41",
-  "approved": false,
-  "approved_by": null,
+  "approved": true,
+  "approved_by": "Chaitanya",
   "items": [
     {
       "id": "ig-reel",
@@ -13,14 +13,16 @@
       "cover": "covers\\cover-9x16.jpg",
       "caption": "Instagram now wants 90-minute videos 🚨\n\nWhat it means for you: Reels still bring new customers; Instagram is now testing long videos too, so record one longer walkthrough of your best service now.\n\nSource: 9to5Google (26 Oct 2026) · https://9to5google.com/2026/10/26/instagram-features-long-form-video-test/\n\nFollow for the weekly tech brief. Want a free website check? DM us “AUDIT” 💬\n\n#OddLambda #WebDesign #WebDevelopment #WebsiteDesign #UIUX #MotionDesign #TechNews #AINews #AIForBusiness #Breaking",
       "share_to_feed": true,
-      "collaborators": []
+      "collaborators": [],
+      "schedule": "2026-11-02T19:30"
     },
     {
       "id": "fb-reel",
       "platform": "facebook",
       "kind": "reel",
       "video": "reel.mp4",
-      "description": "Instagram now wants 90-minute videos\n\nWhat it means for you: Reels still bring new customers; Instagram is now testing long videos too, so record one longer walkthrough of your best service now.\n\nSource: 9to5Google, 26 Oct 2026: https://9to5google.com/2026/10/26/instagram-features-long-form-video-test/\n\n#OddLambda #TechNews #AIForBusiness"
+      "description": "Instagram now wants 90-minute videos\n\nWhat it means for you: Reels still bring new customers; Instagram is now testing long videos too, so record one longer walkthrough of your best service now.\n\nSource: 9to5Google, 26 Oct 2026: https://9to5google.com/2026/10/26/instagram-features-long-form-video-test/\n\n#OddLambda #TechNews #AIForBusiness",
+      "schedule": "2026-11-02T19:30"
     },
     {
       "id": "li-video",
@@ -30,7 +32,8 @@
       "title": "Instagram now wants 90-minute videos",
       "text": "Instagram now wants 90-minute videos\n\nWhat it means for you: Reels still bring new customers; Instagram is now testing long videos too, so record one longer walkthrough of your best service now.\n\nSource: 9to5Google, 26 Oct 2026: https://9to5google.com/2026/10/26/instagram-features-long-form-video-test/\n\n#OddLambda #TechNews #AIForBusiness",
       "optional": true,
-      "enabled": true
+      "enabled": true,
+      "schedule": "2026-11-02T19:30"
     },
     {
       "id": "ig-stories",
@@ -45,7 +48,8 @@
           "file": "stories\\story-poll.jpg",
           "type": "image"
         }
-      ]
+      ],
+      "schedule": "2026-11-02T10:30"
     },
     {
       "id": "fb-stories",
@@ -60,7 +64,8 @@
           "file": "stories\\story-poll.jpg",
           "type": "image"
         }
-      ]
+      ],
+      "schedule": "2026-11-02T10:30"
     }
   ],
   "files": {
@@ -101,5 +106,14 @@
   "story_texts": [
     "Breaking 🚨 Link sticker → the post",
     "Poll: Useful / Not for me"
-  ]
+  ],
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-instagram-features-long-video",
+    "provider": "r2",
+    "at": "2026-10-28T21:42:51",
+    "uploaded": 12
+  },
+  "week": "2026-W45",
+  "plan_item": "2026-w45-2",
+  "approved_at": "2026-10-28T21:57:27"
 }

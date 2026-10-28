@@ -1,0 +1,119 @@
+{
+  "project": "Dhanteras is Friday: 5 website fixes before the rush",
+  "slug": "diwali-website-checklist",
+  "created": "2026-10-28T21:45:28",
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-reel",
+      "platform": "instagram",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "cover": "covers\\cover-9x16.jpg",
+      "caption": "Dhanteras is Friday. Is your website ready? 🪔\n\n5 fixes to do by Thursday:\n01 · A WhatsApp button on every page, not just Contact\n02 · Your Diwali hours on Google (Business Profile → Special hours)\n03 · Open your site on a phone, on mobile data. Slow? Fix it today\n04 · One clear offer with an end date\n05 · Pay yourself ₹1 to test every payment link\n\nSave this for Thursday 📌 Not sure where you stand? DM us “AUDIT” and we'll check your website free.\n\n#OddLambda #Diwali2026 #Dhanteras #DiwaliSale #SmallBusinessIndia #WebsiteTips #GoogleBusinessProfile #WhatsAppBusiness #Delhi #DelhiNCR",
+      "share_to_feed": true,
+      "collaborators": [],
+      "schedule": "2026-11-03T19:30"
+    },
+    {
+      "id": "fb-reel",
+      "platform": "facebook",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "description": "Dhanteras is Friday. Is your website ready?\n\n5 fixes before the rush: WhatsApp on every page, Diwali hours on Google, test on mobile data, one clear offer with an end date, and test every payment link.\n\nMessage us “AUDIT” for a free website check before Diwali.\n\n#OddLambda #Diwali2026 #WebsiteTips",
+      "schedule": "2026-11-03T19:30"
+    },
+    {
+      "id": "li-video",
+      "platform": "linkedin",
+      "kind": "video",
+      "video": "reel.mp4",
+      "title": "Dhanteras is Friday: 5 website fixes before the rush",
+      "text": "Dhanteras is Friday. Five website fixes every shop can do by Thursday: WhatsApp on every page, Diwali hours on Google, a mobile-data speed test, one clear offer with an end date, and tested payment links.\n\n#OddLambda #Diwali2026 #WebsiteTips",
+      "optional": true,
+      "enabled": true,
+      "schedule": "2026-11-03T19:30"
+    },
+    {
+      "id": "ig-stories",
+      "platform": "instagram",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories\\story-diwali.mp4",
+          "type": "video"
+        },
+        {
+          "file": "stories\\story-poll.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2026-11-03T10:30"
+    },
+    {
+      "id": "fb-stories",
+      "platform": "facebook",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories\\story-diwali.mp4",
+          "type": "video"
+        },
+        {
+          "file": "stories\\story-poll.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2026-11-03T10:30"
+    }
+  ],
+  "files": {
+    "reel": "reel.mp4",
+    "reel_preview": "preview/reel-720.mp4",
+    "srt": "reel.srt",
+    "nomusic": [
+      "no-music\\reel-nomusic.mp4"
+    ],
+    "extras": [
+      "no-music\\reel-nomusic.mp4"
+    ],
+    "covers": [
+      {
+        "file": "covers\\cover-9x16.jpg",
+        "alt": "Dhanteras is Friday: 5 website fixes before the rush"
+      },
+      {
+        "file": "covers\\cover-4x5.jpg",
+        "alt": "Dhanteras is Friday: 5 website fixes before the rush"
+      }
+    ],
+    "stories": [
+      {
+        "file": "stories\\story-diwali.mp4",
+        "type": "video",
+        "poster": "stories\\story-diwali.jpg"
+      },
+      {
+        "file": "stories\\story-poll.jpg",
+        "type": "image"
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "Free website check before Diwali: comment or DM “AUDIT” 👇",
+  "story_texts": [
+    "Is your website Diwali-ready? New reel →",
+    "Poll: Diwali hours set on Google? Done / Not yet"
+  ],
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-diwali-website-checklist",
+    "provider": "r2",
+    "at": "2026-10-28T21:45:37",
+    "uploaded": 12
+  },
+  "week": "2026-W45",
+  "plan_item": "2026-w45-4",
+  "approved_at": "2026-10-28T21:57:30"
+}

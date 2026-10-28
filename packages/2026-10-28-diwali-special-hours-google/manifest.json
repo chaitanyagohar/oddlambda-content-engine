@@ -1,0 +1,56 @@
+{
+  "project": "Closed on Diwali? Tell Google first",
+  "slug": "diwali-special-hours-google",
+  "created": "2026-10-28T21:49:42",
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-image",
+      "platform": "instagram",
+      "kind": "image",
+      "image": "carousel\\slide-01.jpg",
+      "alt": "",
+      "caption": "Closed on Diwali? Tell Google first 🪔\n\nCustomers check Google before they drive over. If your shop is closed or open late this week, set Special hours on your Google Business Profile:\n\n1 · Open your Business Profile\n2 · Edit profile → Hours\n3 · Special hours → add the dates and times\n\nTakes two minutes. Saves angry calls. Save this for every festival 📌\n\n#OddLambda #Diwali2026 #Dhanteras #GoogleBusinessProfile #GoogleMaps #SmallBusinessIndia #LocalBusiness #Delhi",
+      "schedule": "2026-11-06T13:30"
+    },
+    {
+      "id": "fb-photo",
+      "platform": "facebook",
+      "kind": "photo",
+      "image": "carousel\\slide-01.jpg",
+      "message": "Closed on Diwali? Tell Google first.\n\nSet Special hours on your Google Business Profile: open your profile, Edit profile → Hours → Special hours, and add the dates. Two minutes, and nobody drives to a closed shutter.\n\nGoogle's guide: support.google.com/business/answer/6303076\n\n#OddLambda #Diwali2026 #GoogleBusinessProfile",
+      "schedule": "2026-11-06T13:30"
+    }
+  ],
+  "files": {
+    "covers": [
+      {
+        "file": "covers\\cover-4x5.jpg",
+        "alt": "Closed on Diwali? Tell Google first"
+      }
+    ],
+    "carousel": [
+      {
+        "file": "carousel\\slide-01.jpg",
+        "alt": ""
+      }
+    ],
+    "carousel_pdf": "carousel.pdf"
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "Google's guide: support.google.com/business/answer/6303076 (How to set Special hours)",
+  "story_texts": [
+    "Diwali hours set on Google? Two-minute fix →"
+  ],
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-diwali-special-hours-google",
+    "provider": "r2",
+    "at": "2026-10-28T21:49:46",
+    "uploaded": 6
+  },
+  "week": "2026-W45",
+  "plan_item": "2026-w45-6",
+  "approved_at": "2026-10-28T21:59:45"
+}
