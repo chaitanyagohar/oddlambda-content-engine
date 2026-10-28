@@ -1,0 +1,45 @@
+{
+  "base": {
+    "hud": false
+  },
+  "items": [
+    {
+      "name": "cover-9x16",
+      "size": [
+        1080,
+        1920
+      ],
+      "alt": "Dedica",
+      "scene": {
+        "type": "cover",
+        "bg": "accent",
+        "fx": "stripes",
+        "kicker": "Breaking · 27 Oct 2026",
+        "lines": [
+          "*Dedica*"
+        ],
+        "size": 20,
+        "chip": "Product Hunt"
+      }
+    },
+    {
+      "name": "cover-4x5",
+      "size": [
+        1080,
+        1350
+      ],
+      "alt": "Dedica",
+      "scene": {
+        "type": "cover",
+        "bg": "accent",
+        "fx": "stripes",
+        "kicker": "Breaking · 27 Oct 2026",
+        "lines": [
+          "*Dedica*"
+        ],
+        "size": 16,
+        "chip": "Product Hunt"
+      }
+    }
+  ]
+}

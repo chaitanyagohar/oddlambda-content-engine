@@ -7,6 +7,69 @@
     "wheel": true
   },
   {
+    "file": "d-home-1.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 600,
+    "wheel": true
+  },
+  {
+    "file": "d-home-2.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 1200,
+    "wheel": true
+  },
+  {
+    "file": "d-home-3.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 1800,
+    "wheel": true
+  },
+  {
+    "file": "d-home-4.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 2400,
+    "wheel": true
+  },
+  {
+    "file": "d-home-5.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 3000,
+    "wheel": true
+  },
+  {
+    "file": "d-home-6.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 3600,
+    "wheel": true
+  },
+  {
+    "file": "d-home-7.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 4200,
+    "wheel": true
+  },
+  {
+    "file": "d-home-8.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 4800,
+    "wheel": true
+  },
+  {
+    "file": "d-home-9.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 5400,
+    "wheel": true
+  },
+  {
     "file": "df-home.jpg",
     "page": "home",
     "device": "df"
@@ -48,13 +111,72 @@
     "y": 7839
   },
   {
-    "file": "t-home-0.jpg",
-    "page": "home",
-    "device": "t"
+    "file": "d-visual-search-0.jpg",
+    "page": "visual-search",
+    "device": "d",
+    "y": 0,
+    "wheel": true
+  },
+  {
+    "file": "df-visual-search.jpg",
+    "page": "visual-search",
+    "device": "df"
+  },
+  {
+    "file": "m-visual-search-0.jpg",
+    "page": "visual-search",
+    "device": "m",
+    "y": 0
+  },
+  {
+    "file": "m-visual-search-1.jpg",
+    "page": "visual-search",
+    "device": "m",
+    "y": 492
+  },
+  {
+    "file": "m-visual-search-2.jpg",
+    "page": "visual-search",
+    "device": "m",
+    "y": 1025
+  },
+  {
+    "file": "m-visual-search-3.jpg",
+    "page": "visual-search",
+    "device": "m",
+    "y": 1640
+  },
+  {
+    "file": "m-visual-search-4.jpg",
+    "page": "visual-search",
+    "device": "m",
+    "y": 2255
+  },
+  {
+    "file": "m-visual-search-5.jpg",
+    "page": "visual-search",
+    "device": "m",
+    "y": 2870
+  },
+  {
+    "file": "m-visual-search-6.jpg",
+    "page": "visual-search",
+    "device": "m",
+    "y": 3485
+  },
+  {
+    "file": "mf-visual-search.jpg",
+    "page": "visual-search",
+    "device": "mf"
   },
   {
     "file": "ms-home.jpg",
     "page": "home",
+    "device": "ms"
+  },
+  {
+    "file": "ms-visual-search.jpg",
+    "page": "visual-search",
     "device": "ms"
   }
 ]
