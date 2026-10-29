@@ -48,14 +48,15 @@ jobs:
         run: |
           if [ "$PROSPECT_VIDEOS" = "1" ]; then
             sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji >/dev/null
-            pip install playwright requests boto3 numpy scipy pillow
+            pip install playwright requests boto3 numpy scipy pillow static-ffmpeg
           else
-            pip install playwright requests boto3
+            pip install playwright requests boto3 pillow
           fi
           python -m playwright install --with-deps chromium
       - name: Find, check, prepare
         if: env.SKIP != '1'
         run: |
           STEP="${{ inputs.step }}"; STEP="${STEP:-run}"
+          export PYTHONUNBUFFERED=1
           python -m engine prospect $STEP
           python -m engine prospect report

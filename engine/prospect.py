@@ -44,7 +44,8 @@ DEFAULT_CFG = {
     "niches": ["restaurant", "cafe", "dentist", "clinic", "salon", "gym", "real_estate", "hotel", "jewellery", "coaching"],
     "discover_per_run": 60,          # new businesses added per night (all searches together)
     "searches_per_run": 6,           # city × business-type searches per night
-    "per_query": 1500,               # OpenStreetMap results read per search (already-known businesses are skipped)
+    "per_query": 1500,
+    "discover_minutes": 8,           # stop searching after this long (the free map servers can be slow)               # OpenStreetMap results read per search (already-known businesses are skipped)
     "qualify_per_run": 20,           # website checks per night (~30 s each)
     "good_score": 75,                # a site scoring this or more with no serious problem is left alone
     "tier_a_per_run": 3,             # how many get a personal video (PROSPECT_VIDEOS=1 or --videos)
@@ -230,23 +231,30 @@ def r2_put(key: str, data: bytes | Path, ctype: str, cache="public, max-age=300"
 
 
 # ------------------------------------------------------------------ 1 · discover
+OVERPASS = ("https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
+            "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
+
+
 def _overpass(city: str, niche: str, limit: int) -> list[dict]:
-    """city may be "Bengaluru|Bangalore". Only administrative areas inside India match (no Hyderabad, Pakistan)."""
-    names = "|".join(re.escape(x.strip()) for x in city.split("|") if x.strip()).replace('"', "")
-    parts = []
-    for tag in NICHE_TAGS[niche]:
-        k, v = tag.split("=")
-        parts.append(f'nwr(area.a)["{k}"="{v}"]["name"];')
-    q = (f'[out:json][timeout:170];area["ISO3166-1"="IN"][admin_level=2]->.in;'
-         f'rel(area.in)["boundary"="administrative"][~"^name(:en)?$"~"^({names})$"];map_to_area->.a;'
-         f'({"".join(parts)});out tags center {int(limit)};')
-    for host in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"):
+    """city may be "Bengaluru|Bangalore". Only administrative areas inside India match (no Hyderabad, Pakistan).
+    Exact name filters (indexed, fast); the India check runs only on those few candidates."""
+    names = [x.strip().replace('"', "") for x in city.split("|") if x.strip()]
+    rels = "".join(f'rel["boundary"="administrative"]["{k}"="{n}"](area.in);' for n in names for k in ("name", "name:en"))
+    parts = "".join(f'nwr(area.a)["{k}"="{v}"]["name"];' for k, v in (t.split("=") for t in NICHE_TAGS[niche]))
+    q = (f'[out:json][timeout:90];area["ISO3166-1"="IN"][admin_level=2]->.in;'
+         f'({rels})->.r;.r map_to_area->.a;({parts});out tags center {int(limit)};')
+    errs = []
+    for host in OVERPASS:
         try:
-            r = requests.post(host, data={"data": q}, headers={"User-Agent": UA}, timeout=200)
-            if r.status_code == 200: return r.json().get("elements", [])
-        except Exception:
-            continue
-    raise RuntimeError("OpenStreetMap (Overpass) didn't answer; try again later")
+            r = requests.post(host, data={"data": q}, headers={"User-Agent": UA}, timeout=120)
+            if r.status_code == 200 and r.text.lstrip().startswith("{"):
+                d = r.json()
+                if "runtime error" in (d.get("remark") or "") and not d.get("elements"): errs.append(f"{host.split('/')[2]}: {d['remark'][:80]}"); continue
+                return d.get("elements", [])
+            errs.append(f"{host.split('/')[2]}: HTTP {r.status_code}")
+        except Exception as ex:
+            errs.append(f"{host.split('/')[2]}: {type(ex).__name__}")
+    raise RuntimeError("OpenStreetMap (Overpass) didn't answer (" + "; ".join(errs) + ")")
 
 
 def _places(city: str, niche: str, key: str) -> list[dict]:
@@ -291,9 +299,11 @@ def discover(cities: list[str] | None = None, niches: list[str] | None = None, l
     combos = _pick_searches(c, cities, niches)
     quota = max(5, math.ceil(limit / max(1, len(combos))))
     added = 0
+    deadline = time.time() + 60 * float(c.get("discover_minutes", 8))
     for city_q, niche in combos:
         city = city_q.split("|")[0].strip()
         if added >= limit: break
+        if time.time() > deadline: log("discovery time budget used; the rest tomorrow"); break
         if not gkey and niche not in NICHE_TAGS:
             log(f"{city} · {niche}: unknown niche for OpenStreetMap (add it to NICHE_TAGS)"); continue
         try:
