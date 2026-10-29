@@ -32,7 +32,18 @@ FRACS = [0, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85]
 # Intro gates ("ENTER", "Explore", cookie "Accept") that hide the real site until clicked
 GATE_RE = r"^\s*(enter|enter site|enter the site|enter experience|explore|start|begin|discover|continue|accept|accept all|allow all|agree|i agree|got it|ok)\s*[→›>]*\s*$"
 SKIP_PAGES = re.compile(r"/(cookies?|cookie-policy|privacy|privacy-policy|terms|terms-and-conditions|legal|sitemap|imprint|disclaimer)(/|$)", re.I)
-LAUNCH_ARGS = ["--ignore-gpu-blocklist", "--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--enable-webgl"]
+LAUNCH_ARGS = ["--ignore-gpu-blocklist", "--enable-unsafe-swiftshader", "--use-angle=swiftshader", "--enable-webgl"]   # software 3D (servers)
+GPU_ARGS = ["--ignore-gpu-blocklist", "--enable-gpu-rasterization", "--enable-webgl"]                                       # your graphics card
+
+
+def launch_args(software: bool | None = None) -> list[str]:
+    """3D sites render many times faster (and recordings play smoother) on the PC's graphics card.
+    CAPTURE_GPU=0 (default): software 3D, slower but reliable; 1 or auto = graphics card (auto: not on Linux servers)."""
+    import os, sys
+    if software is None:
+        mode = os.environ.get("CAPTURE_GPU", "0")          # graphics card is opt-in: headless Chromium on some PCs hangs on WebGL
+        software = mode == "0" or (mode == "auto" and sys.platform.startswith("linux"))
+    return LAUNCH_ARGS if software else GPU_ARGS
 
 
 async def _discover(page, url: str, limit: int) -> list[str]:
@@ -102,7 +113,7 @@ async def _pass_gate(page, cfg) -> list[str]:
 
 async def _settle(page, cfg: dict):
     try:
-        await page.wait_for_load_state("networkidle", timeout=15000)
+        await page.wait_for_load_state("networkidle", timeout=cfg.get("idle", 8000))   # 3D sites keep streaming: don't wait forever
     except Exception:
         pass
     clicked = await _pass_gate(page, cfg)
@@ -110,7 +121,7 @@ async def _settle(page, cfg: dict):
     await page.keyboard.press("Escape")
     await page.wait_for_timeout(cfg.get("wait", 4000 if clicked else 1500))
     if clicked:
-        try: await page.wait_for_load_state("networkidle", timeout=12000)
+        try: await page.wait_for_load_state("networkidle", timeout=cfg.get("idle", 8000))
         except Exception: pass
     # trigger lazy content / scroll animations once through the page
     h = await page.evaluate("document.documentElement.scrollHeight")
@@ -155,7 +166,7 @@ async def _shoot(ctx, url, name, kind, out: Path, cfg, index):
                 if i:
                     for _ in range(4): await page.mouse.wheel(0, step / 4); await page.wait_for_timeout(110)
                 await page.wait_for_timeout(cfg.get("frame_wait", 1400))
-                p = out / f"{kind}-{name}-{k}.png"; await page.screenshot(path=str(p))
+                p = out / f"{kind}-{name}-{k}.png"; await page.screenshot(path=str(p), timeout=45000)
                 im = Image.open(p).convert("L").resize((64, 40))
                 if prev is not None and sum(abs(a - b) for a, b in zip(im.getdata(), prev.getdata())) / 2560 < 1.5:
                     p.unlink(); same += 1
@@ -167,14 +178,14 @@ async def _shoot(ctx, url, name, kind, out: Path, cfg, index):
             for i, f in enumerate(cfg.get("fracs", FRACS)):
                 y = int(f * max(0, H - vh)) if f <= 1 else int(f)
                 await page.evaluate(f"window.scrollTo(0,{y})"); await page.wait_for_timeout(cfg.get("frame_wait", 900))
-                p = out / f"{kind}-{name}-{i}.png"; await page.screenshot(path=str(p))
+                p = out / f"{kind}-{name}-{i}.png"; await page.screenshot(path=str(p), timeout=45000)
                 index.append({"file": _jpg(p, 1440 if kind == "d" else 780), "page": name, "device": kind, "y": y})
         await page.evaluate("window.scrollTo(0,0)"); await page.wait_for_timeout(500)
         p = out / f"{kind}f-{name}.png"
-        await page.screenshot(path=str(p), full_page=True)
+        await page.screenshot(path=str(p), full_page=True, timeout=45000)
         index.append({"file": _jpg(p, 1200 if kind == "d" else 600, q=84), "page": name, "device": kind + "f"})
     else:
-        p = out / f"t-{name}-0.png"; await page.screenshot(path=str(p))
+        p = out / f"t-{name}-0.png"; await page.screenshot(path=str(p), timeout=45000)
         index.append({"file": _jpg(p, 768), "page": name, "device": "t"})
     content = None
     if kind == "d":
@@ -235,7 +246,7 @@ def capture(url: str, pdir: Path, pages: list[str] | None = None, limit=8, cfg: 
         from playwright.async_api import async_playwright
         index, content = [], []
         async with async_playwright() as pw:
-            b = await pw.chromium.launch(args=LAUNCH_ARGS, headless=not cfg.get("headed"))
+            b = await pw.chromium.launch(args=launch_args(cfg.get("software")), headless=not cfg.get("headed"))
             ver = b.version.split(".")[0]   # look like a normal browser: some sites hold back 3D for "HeadlessChrome"
             ua_d = f"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{ver}.0.0.0 Safari/537.36"
             ua_m = f"Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/{ver}.0.0.0 Mobile Safari/537.36"
@@ -248,15 +259,25 @@ def capture(url: str, pdir: Path, pages: list[str] | None = None, limit=8, cfg: 
             await _pass_gate(probe, cfg); await probe.wait_for_timeout(1500)
             urls = [urljoin(url, p) for p in pages] if pages else await _discover(probe, url, limit)
             await probe.close()
-            for u in urls:
+            hung = []
+
+            async def one(ctx, u, n, kind):
+                if hung: return                    # the site already froze once: don't burn minutes on its other pages
+                try:
+                    c = await asyncio.wait_for(_shoot(ctx, u, n, kind, out, cfg, index), cfg.get("page_timeout", 150))
+                    if c: content.append(c)
+                except asyncio.TimeoutError:
+                    hung.append(n); print(f"  skipped {n} ({kind}): the page took too long (heavy 3D?) · skipping the rest of this site")
+                    for pg in list(ctx.pages):
+                        try: await pg.close()
+                        except Exception: pass
+                except Exception as ex:
+                    print(f"  skipped {n} ({kind}): {str(ex).splitlines()[0]}")
+            for u in urls:                 # one screen size at a time: heavy 3D sites freeze if drawn three times at once
                 n = _name(u)
                 for ctx, kind in ((d, "d"), (m, "m"), (t, "t")):
                     if kind == "t" and not (n == "home" or u == urls[0]): continue
-                    try:
-                        c = await _shoot(ctx, u, n, kind, out, cfg, index)
-                        if c: content.append(c)
-                    except Exception as ex:
-                        print(f"  skipped {n} ({kind}): {str(ex).splitlines()[0]}")
+                    await one(ctx, u, n, kind)
             await b.close()
         return index, content
 
@@ -282,8 +303,17 @@ def capture(url: str, pdir: Path, pages: list[str] | None = None, limit=8, cfg: 
     for f in frames:
         if ImageStat.Stat(Image.open(out / f).convert("L")).mean[0] < 14: dark += 1
     res = {"pages": len(content), "files": len(index), "dark_frames": f"{dark}/{len(frames)}"}
+    if not frames:
+        res["warning"] = "Nothing could be captured: every page timed out or failed (a very heavy 3D site, or it blocks automated browsers)."
+        if not cfg.get("software") and launch_args() is GPU_ARGS:      # graphics card hung: try software 3D once
+            print("  retrying with software 3D rendering…")
+            return capture(url, pdir, pages, limit, {**cfg, "software": True}, prefix)
+        print("WARNING:", res["warning"]); return res
     if frames and dark / len(frames) > 0.6:
         res["warning"] = ("Most captures are almost black: the site is probably stuck behind an intro (ENTER) screen or its 3D scene didn't load. "
                           "Try:  capture <slug> --click \"ENTER\" --wait 8000   (use the exact button text), and open captures/sheet-desktop.jpg to check.")
+        if not cfg.get("software") and launch_args() is GPU_ARGS:      # graphics card couldn't draw it: try software 3D once
+            print("  retrying with software 3D rendering…")
+            return capture(url, pdir, pages, limit, {**cfg, "software": True}, prefix)
         print("WARNING:", res["warning"])
     return res

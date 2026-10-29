@@ -75,10 +75,10 @@
       "at": "2026-10-28T00:23"
     },
     "fb-reel": {
-      "post_video_avg_time_watched": 1536,
+      "post_video_avg_time_watched": 1257,
       "post_video_social_actions": {},
-      "blue_reels_play_count": 1,
-      "at": "2026-10-28T00:23"
+      "blue_reels_play_count": 3,
+      "at": "2026-10-28T22:04"
     },
     "ig-reel": {
       "reach": 27,
@@ -88,19 +88,19 @@
       "saved": 3,
       "total_interactions": 8,
       "views": 37,
-      "at": "2026-10-28T00:23"
+      "at": "2026-10-28T22:04"
     },
     "ig-carousel": {
-      "reach": 8,
+      "reach": 9,
       "likes": 6,
       "comments": 0,
       "shares": 0,
       "saved": 1,
       "total_interactions": 7,
-      "views": 24,
+      "views": 26,
       "follows": 0,
       "profile_visits": 0,
-      "at": "2026-10-28T00:23"
+      "at": "2026-10-28T22:04"
     }
   },
   "created": "2026-10-26T20:20:31",

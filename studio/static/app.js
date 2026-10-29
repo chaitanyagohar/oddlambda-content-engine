@@ -292,7 +292,7 @@ function tabOverview(T, slug, pj) {
   </section>
   <section class="card"><h3>Add a real post or article</h3><p class="small muted">Paste a link to a post on X, Threads, Instagram, LinkedIn or YouTube, or a news article. The Studio captures it as an image with its author and date, adds it to the sources, and Claude can show it with the <code>post</code> scene.</p>
     <div class="row"><input id="gurl" placeholder="https://x.com/…/status/…" style="flex:1;min-width:240px"><button class="btn sm" id="gbtn">Grab</button></div>
-    ${(PROJ.media || []).length ? `<div class="gallery wide" style="margin-top:12px">${PROJ.media.map((m) => `<figure style="margin:0"><img src="${P(slug, m.file)}" title="${esc(m.url)}" style="aspect-ratio:auto;object-fit:contain;background:#fff"><figcaption class="small muted">${esc(m.credit)}${m.date ? " · " + esc(m.date) : ""}</figcaption></figure>`).join("")}</div>` : ""}</section>
+    ${(PROJ.grabbed || []).length ? `<div class="gallery wide" style="margin-top:12px">${PROJ.grabbed.map((m) => `<figure style="margin:0"><img src="${P(slug, m.file)}" title="${esc(m.url)}" style="aspect-ratio:auto;object-fit:contain;background:#fff"><figcaption class="small muted">${esc(m.credit)}${m.date ? " · " + esc(m.date) : ""}</figcaption></figure>`).join("")}</div>` : ""}</section>
   <section><div class="spread"><h2>Assets</h2><label class="btn sm ghost" style="margin:0">Upload<input type="file" id="up" multiple hidden></label></div>
     <p class="small muted" style="margin-top:-6px">Logos, photos, client videos. Use them in scenes as <code>assets/&lt;file&gt;</code>.</p>
     ${PROJ.assets.length ? `<div class="gallery wide">${PROJ.assets.map((f) => /\.(mp4|mov|webm)$/i.test(f) ? `<video src="${P(slug, "assets/" + f)}" style="width:100%;border-radius:8px" muted controls></video>` : `<img loading="lazy" src="${P(slug, "assets/" + f)}" title="${esc(f)}">`).join("")}</div>` : ""}
@@ -744,7 +744,7 @@ async function resultsView() {
 
 async function settingsView() {
   const st = await api("/api/settings");
-  const SECRET = ["R2_SECRET_ACCESS_KEY", "META_PAGE_TOKEN", "META_APP_SECRET", "VERCEL_TOKEN", "ANTHROPIC_API_KEY", "GOOGLE_TTS_KEY", "AZURE_SPEECH_KEY", "ELEVENLABS_API_KEY", "LINKEDIN_CLIENT_SECRET", "LINKEDIN_TOKEN"];
+  const SECRET = ["R2_SECRET_ACCESS_KEY", "META_PAGE_TOKEN", "META_APP_SECRET", "VERCEL_TOKEN", "ANTHROPIC_API_KEY", "GOOGLE_TTS_KEY", "AZURE_SPEECH_KEY", "ELEVENLABS_API_KEY", "LINKEDIN_CLIENT_SECRET", "LINKEDIN_TOKEN", "SUPABASE_SERVICE_ROLE_KEY", "GEMINI_API_KEY", "GOOGLE_PLACES_API_KEY"];
   const inp = (k, label, hint = "", ph = "") => SECRET.includes(k)
     ? `<label>${label} ${hint ? `<span class="hint">${hint}</span>` : ""}</label><input type="password" name="${k}" autocomplete="off" placeholder="${st[k] ? "saved " + esc(st[k]) + " — type to replace" : esc(ph || "not set")}">`
     : `<label>${label} ${hint ? `<span class="hint">${hint}</span>` : ""}</label><input name="${k}" value="${esc(st[k] || "")}" placeholder="${esc(ph)}">`;
@@ -785,6 +785,12 @@ async function settingsView() {
       <div class="cols"><div>${inp("LINKEDIN_CLIENT_ID", "Client ID")}</div><div>${inp("LINKEDIN_CLIENT_SECRET", "Client secret")}</div></div>
       ${inp("LINKEDIN_ORG_ID", "Company Page ID", "(optional; needs LinkedIn approval)")}
       <div class="row" style="margin-top:10px"><button type="button" class="btn sm" id="liconn">${st.LINKEDIN_TOKEN ? "Reconnect" : "Connect"} LinkedIn</button><span class="small muted">Save settings first.</span></div></div>
+    <div class="card" style="margin-bottom:20px"><h3>Prospects (sales engine)</h3><p class="small muted">Finds businesses with no or weak websites, checks them and drafts a pitch for your approval on the sales dashboard's /outreach page. Nothing is sent from here. Setup: OUTREACH.md.</p>
+      ${inp("SUPABASE_URL", "Supabase project URL", "", "https://xxxx.supabase.co")}
+      ${inp("SUPABASE_SERVICE_ROLE_KEY", "Service role key", "(server key: never put it in a web page)")}
+      ${inp("SUPABASE_ANON_KEY", "Anon (public) key", "(review pages use it only to log views and opt-outs)")}
+      <div class="cols"><div>${inp("GEMINI_API_KEY", "Gemini API key", "(free tier; optional)")}</div><div>${inp("GOOGLE_PLACES_API_KEY", "Google Places key", "(optional, needs billing)")}</div></div>
+      <div class="cols"><div>${inp("OUTREACH_SENDER_NAME", "Your name in pitches", "", "Chaitanya Gohar")}</div><div><label>Personal videos for tier A</label><select name="PROSPECT_VIDEOS"><option value="0" ${st.PROSPECT_VIDEOS !== "1" ? "selected" : ""}>Off (make them on this PC)</option><option value="1" ${st.PROSPECT_VIDEOS === "1" ? "selected" : ""}>On</option></select></div></div></div>
     <div class="card"><h3>WhatsApp</h3>${inp("WHATSAPP_NUMBER", "Business WhatsApp number", "(with country code)", "+91 98xxxxxxx")}<p class="small muted">Used in offer reels, captions and landing pages.</p></div></div>
   </div><div class="row" style="margin-top:20px"><button class="btn red">Save settings</button></div></form>`;
   const vkeys = () => {

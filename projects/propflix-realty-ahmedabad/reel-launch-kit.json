@@ -1,0 +1,87 @@
+{
+  "bpm": 118,
+  "music": {
+    "preset": "house",
+    "seed": 960,
+    "key": "C"
+  },
+  "hud": {
+    "label": "Propflix Realty Ahmedabad",
+    "counter": false,
+    "progress": true
+  },
+  "brand": {
+    "markLight": null,
+    "mark": null
+  },
+  "meta": {
+    "hook": "Propflix Realty Ahmedabad is live",
+    "for_client": true
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "beats": 5,
+      "bg": "ink",
+      "kicker": "New website",
+      "lines": [
+        "Propflix Realty Ahmedabad",
+        "is *live.*"
+      ],
+      "size": 20,
+      "textFx": "blur"
+    },
+    {
+      "type": "browser",
+      "beats": 7,
+      "bg": "paper",
+      "in": "iris",
+      "drop": true,
+      "image": "captures/d-home-0.jpg",
+      "url": "propflixrealty.com",
+      "titlePos": "bottom",
+      "lines": [
+        "Smart Property Deals Start Here"
+      ],
+      "size": 11
+    },
+    {
+      "type": "phone",
+      "beats": 7,
+      "bg": "accent2",
+      "in": "pushUp",
+      "image": "captures/mf-home.jpg",
+      "lines": [
+        "On your",
+        "*phone, too.*"
+      ],
+      "size": 14,
+      "scroll": 0.3
+    },
+    {
+      "type": "rows",
+      "beats": 8,
+      "bg": "ink",
+      "in": "wipeLeft",
+      "items": [
+        {
+          "label": "Welcome to Propflix Realty",
+          "image": "captures/d-about-us-1.jpg"
+        }
+      ],
+      "size": 14
+    },
+    {
+      "type": "clientOutro",
+      "beats": 8,
+      "bg": "paper",
+      "in": "circle",
+      "impact": true,
+      "logo": null,
+      "lines": [
+        "Visit us"
+      ],
+      "url": "propflixrealty.com"
+    }
+  ]
+}

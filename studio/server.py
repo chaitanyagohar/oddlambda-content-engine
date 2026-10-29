@@ -233,8 +233,8 @@ def project(slug: str):
              "hooks": [{"variant": h["variant"], "hook": h["hook"], "video": rel(h["video"])} for h in outs.get("hooks") or [] if h.get("video") and rel(h["video"])]}
     pkgs = [p.name for p in PACKAGES.glob(f"*-{pdir.name}") if (p / "manifest.json").exists()]
     audit = load(pdir / "captures" / "audit.json") if (pdir / "captures" / "audit.json").exists() else None
-    media = load(pdir / "assets" / "media.json") if (pdir / "assets" / "media.json").exists() else []
-    return {"summary": _project_summary(pdir), "files": files, "captures": caps, "assets": assets, "qa": qa, "media": media, "packages": sorted(pkgs), "audit": audit, "media": media,
+    grabbed = load(pdir / "assets" / "media.json") if (pdir / "assets" / "media.json").exists() else []    # real posts grabbed from links
+    return {"summary": _project_summary(pdir), "files": files, "captures": caps, "assets": assets, "qa": qa, "media": media, "packages": sorted(pkgs), "audit": audit, "grabbed": grabbed,
             "bundle": (pdir / "build" / f"claude-bundle-{pdir.name}.zip").exists()}
 
 
@@ -590,6 +590,11 @@ def scheduler():
 
 def serve(port: int = 8765, open_browser: bool = True):
     import uvicorn
+    try:
+        from engine.gitsync import repair
+        repair(lambda m: print("Fixed files left half-merged by git:", m))
+    except Exception as ex:
+        print("Couldn't check files:", ex)
     threading.Thread(target=scheduler, daemon=True).start()
     url = f"http://127.0.0.1:{port}"
     print(f"OddLambda Studio is running at {url}  (keep this window open; Ctrl+C to stop)")

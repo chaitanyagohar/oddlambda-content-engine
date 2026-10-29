@@ -16,7 +16,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from .capture import HIDE_CSS, LAUNCH_ARGS, _pass_gate
+from .capture import HIDE_CSS, _pass_gate, launch_args
 from .util import FFMPEG, load, save
 
 SIZES = {"desktop": {"viewport": {"width": 1440, "height": 900}, "mobile": False},
@@ -33,7 +33,7 @@ async def _record_one(b, url: str, kind: str, tmp: Path, cfg: dict, seconds: flo
     t0 = time.monotonic()
     page = await ctx.new_page()
     await page.goto(url, wait_until="domcontentloaded", timeout=60000)
-    try: await page.wait_for_load_state("networkidle", timeout=15000)
+    try: await page.wait_for_load_state("networkidle", timeout=cfg.get("idle", 8000))
     except Exception: pass
     clicked = await _pass_gate(page, cfg)
     try: await page.add_style_tag(content=HIDE_CSS + (cfg.get("css") or ""))
@@ -46,7 +46,9 @@ async def _record_one(b, url: str, kind: str, tmp: Path, cfg: dict, seconds: flo
     step, every = 40 * speed, 50
     end = time.monotonic() + seconds - 0.8
     while time.monotonic() < end:
-        await page.mouse.wheel(0, step)
+        try: await asyncio.wait_for(page.mouse.wheel(0, step), 5)
+        except asyncio.TimeoutError:
+            log(f"  {kind}: the page stopped responding, keeping what was recorded"); break
         await page.wait_for_timeout(every)
     stop = time.monotonic() - t0
     video = page.video
@@ -66,10 +68,12 @@ def record(url: str, pdir: Path, seconds: float = 14, cfg: dict | None = None, o
         from playwright.async_api import async_playwright
         res = {}
         async with async_playwright() as pw:
-            b = await pw.chromium.launch(args=LAUNCH_ARGS, headless=not cfg.get("headed"))
-            for k in kinds:
-                try: res[k] = await _record_one(b, url, k, tmp, cfg, seconds, speed, log)
+            b = await pw.chromium.launch(args=launch_args(cfg.get("software")), headless=not cfg.get("headed"))
+            async def one(k):
+                try: res[k] = await asyncio.wait_for(_record_one(b, url, k, tmp, cfg, seconds, speed, log), seconds + 120)
+                except asyncio.TimeoutError: log(f"  {k}: gave up, the site didn't respond (too heavy)")
                 except Exception as ex: log(f"  {k}: could not record ({str(ex).splitlines()[0]})")
+            for k in kinds: await one(k)          # one at a time: smooth motion, and heavy 3D sites don't freeze
             await b.close()
         return res
 

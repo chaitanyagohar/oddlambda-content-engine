@@ -1,0 +1,36 @@
+{
+  "name": "Propflix Realty Ahmedabad",
+  "slug": "propflix-realty-ahmedabad",
+  "brand": "oddlambda",
+  "url": "https://propflixrealty.com/",
+  "kind": "client",
+  "facts": [
+    "Observed 28 Oct 2026 on propflixrealty.com (desktop and mobile captures):",
+    "Home: clear headline 'Smart Property Deals Start Here' with a search bar, and a WhatsApp button on every page.",
+    "Property page: 2 results, both showing grey placeholder images (no photos).",
+    "Contact us page: only the banner and footer; no form, phone, map or address.",
+    "Blog page: only the banner and footer.",
+    "Header menu shows a theme demo button: 'NEED MORE FEATURES ?'. Footer: 'Theme Designed by IndiThemes'.",
+    "No page has a meta description; the home page has no share (Open Graph) image.",
+    "The same stock house banner appears at the top of every page."
+  ],
+  "style": {
+    "palette": {
+      "ink": "#1C2B33",
+      "paper": "#F5F4F0",
+      "accent": "#13A48E",
+      "accent2": "#2E6D87"
+    },
+    "type": {
+      "display": "space",
+      "text": "Geist"
+    }
+  },
+  "client": {
+    "name": "Propflix Realty Ahmedabad",
+    "instagram": "@propflix_ahmedabad",
+    "city": "Ahmedabad",
+    "about": "Propflix Realty Ahmedabad is a specialized real estate firm providing buying, selling, leasing, and investment advisory services for premium residential properties, luxury apartments, and commercial spaces in Ahmedabad."
+  },
+  "kit": true
+}

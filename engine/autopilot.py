@@ -27,6 +27,7 @@ import hashlib
 import json
 import os
 import re
+import time
 import traceback
 from pathlib import Path
 
@@ -199,11 +200,20 @@ def brief(wid: str | None = None, refresh_trends: bool = True) -> dict:
     cal = load(BRANDS / "oddlambda" / "calendar.json") if (BRANDS / "oddlambda" / "calendar.json").exists() else {"events": []}
     s, e = week_start(wid), week_start(wid) + dt.timedelta(days=7)
     events = [x for x in cal["events"] if s.isoformat() <= x["date"] < e.isoformat()]
+    pins = {}
+    if os.environ.get("SUPABASE_SERVICE_ROLE_KEY"):
+        try:
+            from .prospect import insights
+            pins = insights()
+        except Exception:
+            pass
+    if not pins and (BRANDS / "oddlambda" / "prospect-insights.json").exists(): pins = load(BRANDS / "oddlambda" / "prospect-insights.json")
     learn = (BRANDS / "oddlambda" / "LEARNINGS.md").read_text(encoding="utf-8") if (BRANDS / "oddlambda" / "LEARNINGS.md").exists() else ""
     b = {"week": wid, "from": s.isoformat(), "to": (e - dt.timedelta(days=1)).isoformat(), "mix": mix, "plan": get_plan(wid)["items"],
          "trends": [{k: t.get(k) for k in ("title", "url", "source", "format", "rank", "context", "age_hours")} for t in tr.get("items", [])[:20]],
          "last_week": {k: rep.get(k) for k in ("week", "totals", "best", "by_format", "by_kind", "suggestions", "hook_tests", "removed")} if rep else None,
          "calendar": events, "used_inspiration_sites": used_sites(), "recent_posts": ledger.summary("oddlambda"), "learnings": learn,
+         "prospect_insights": pins or None,
          "rules": ["Fill every item with status 'open': title, slug (lowercase-hyphen, unique), kind, brief; showcase: url of a real, impressive, "
                    "working website (not one in used_inspiration_sites; prefer ones relevant to Indian small businesses: restaurants, clinics, "
                    "real estate, salons, D2C brands, studios); trending: url of the real post/article + take (one sentence: what it means for a business owner); "
@@ -217,6 +227,13 @@ def brief(wid: str | None = None, refresh_trends: bool = True) -> dict:
     md += ["", "## Trending now"] + [f"- [{t['source']}] {t['title']} ({t['format']}) {t.get('url') or ''}" for t in b["trends"][:15]]
     if b["last_week"]: md += ["", "## Last week"] + [f"- {x}" for x in (b["last_week"].get("suggestions") or [])]
     if events: md += ["", "## Calendar this week"] + [f"- {x['date']} {x['name']}" for x in events]
+    if pins.get("websites_checked"):
+        md += ["", "## Our own website checks (anonymised, for insight posts)",
+               f"- {pins['websites_checked']} local business websites checked, {pins['no_website']} businesses with no website, {pins['site_down']} sites down (as of {pins['date']})",
+               f"- slow on mobile (4 s+): {pins.get('pct_slow_mobile_over_4s')}% · not mobile-friendly: {pins.get('pct_not_mobile_friendly')}% · no HTTPS: {pins.get('pct_no_https')}% · "
+               f"missing Google basics: {pins.get('pct_missing_google_basics')}% · no WhatsApp/call button: {pins.get('pct_no_whatsapp_or_call_button')}% · median score {pins.get('median_score')}/100",
+               *[f"- {k}: {v['businesses']} businesses, {v['no_website']} without a website, {v['weak']} of {v['checked']} sites weak" for k, v in list(pins.get("by_niche_city", {}).items())[:8]],
+               f"- Rule: {pins['rules']}"]
     md += ["", "## Rules"] + [f"- {r}" for r in b["rules"]]
     (d / "brief.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     return b
@@ -240,12 +257,23 @@ def _project_for(it: dict, mix: dict) -> dict:
 
 
 def materialize(wid: str, log=print) -> dict:
+    """Create the projects, capture the sites, record the scroll videos and grab the posts.
+    Two sites are captured at a time (AUTOPILOT_PARALLEL); scroll recordings run one at a time so their motion stays smooth.
+    Each finished post is saved straight away, so a stuck site never blocks the others."""
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
     from .capture import capture
     from .grab import grab
     from .templates import breaking
-    plan = get_plan(wid); mix = plan.get("mix") or get_mix(wid); changed = False
-    for it in plan["items"]:
-        if it.get("status") != "planned": continue
+    plan = get_plan(wid); mix = plan.get("mix") or get_mix(wid)
+    todo = [it for it in plan["items"] if it.get("status") == "planned"]
+    if not todo: return plan
+    rec_lock, log_lock = threading.Lock(), threading.Lock()
+
+    def say(msg):
+        with log_lock: log(msg)
+
+    def work(it):
         try:
             if not it.get("slug"): it["slug"] = slugify(it.get("title") or it["id"])[:48]
             pdir = PROJECTS / it["slug"]
@@ -253,26 +281,36 @@ def materialize(wid: str, log=print) -> dict:
             pj = _project_for(it, mix); pj["autopilot"]["week"] = wid
             if (pdir / "project.json").exists(): pj = {**load(pdir / "project.json"), **{k: pj[k] for k in ("formats", "autopilot")}}
             save(pdir / "project.json", pj)
+            cfg = load(pdir / "project.json").get("capture", {})
             if it["kind"] == "showcase" and it.get("url"):
-                log(f"capture {it['slug']} {it['url']}")
-                res = capture(it["url"], pdir, None, 3, load(pdir / "project.json").get("capture", {}))
-                if res.get("warning"): raise RuntimeError("Capture came out blank (intro screen or 3D didn't load). Pick another site or recapture with --click.")
-                try:                                        # real motion for the reel (3D, scroll animation, transitions)
-                    from .record import record
-                    log(f"record {it['slug']}"); record(it["url"], pdir, 14, load(pdir / "project.json").get("capture", {}), log=log)
-                except BaseException as ex: log(f"  no scroll recording: {ex}")
+                t = time.monotonic(); say(f"capture {it['slug']} {it['url']}")
+                res = capture(it["url"], pdir, None, 3, cfg)
+                if res.get("warning"): raise RuntimeError(res["warning"] if "Nothing could" in res["warning"] else "Capture came out blank (intro screen or 3D didn't load). Pick another site or recapture with --click.")
+                say(f"  {it['slug']}: captured in {time.monotonic() - t:.0f}s")
+                with rec_lock:                              # real motion for the reel; one recording at a time
+                    try:
+                        from .record import record
+                        t = time.monotonic(); say(f"record {it['slug']}"); record(it["url"], pdir, 14, cfg, log=say)
+                        say(f"  {it['slug']}: recorded in {time.monotonic() - t:.0f}s")
+                    except BaseException as ex: say(f"  no scroll recording for {it['slug']}: {ex}")
             for link in [l for l in ([it.get("url")] if it["kind"] == "trending" else []) + list(it.get("links") or []) if l]:
-                try: log(f"grab {link}"); grab(pdir, link)
-                except BaseException as ex: log(f"  could not grab {link}: {ex}")
+                try: say(f"grab {link}"); grab(pdir, link)
+                except BaseException as ex: say(f"  could not grab {link}: {ex}")
             if it["kind"] == "trending" and it["format"] == "reel":
                 breaking(pdir, True); it["status"] = "written"           # template: ready to render without the planner
             else:
                 it["status"] = "captured"
             it.pop("error", None)
         except BaseException as ex:
-            it["status"] = "failed"; it["error"] = str(ex)[:400]; log(f"  failed: {ex}")
-        changed = True
-    if changed: save_plan(plan)
+            it["status"] = "failed"; it["error"] = str(ex)[:400]; say(f"  {it.get('slug')}: failed: {ex}")
+        with log_lock: save_plan(plan)              # progress survives a stop or a crash
+
+    n = max(1, int(os.environ.get("AUTOPILOT_PARALLEL", "2") or 2))
+    t0 = time.monotonic()
+    with ThreadPoolExecutor(max_workers=n) as ex:
+        list(ex.map(work, todo))
+    save_plan(plan)
+    log(f"done: {len(todo)} posts in {(time.monotonic() - t0) / 60:.1f} min")
     return plan
 
 

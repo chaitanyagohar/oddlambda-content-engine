@@ -70,9 +70,51 @@ async def _measure(url: str, mobile: bool) -> dict:
     return m
 
 
-def run(url: str, pdir: Path) -> dict:
-    mob = asyncio.run(_measure(url, True))
-    desk = asyncio.run(_measure(url, False))
+async def measure_both(url: str, shots_dir: Path | None = None, launch_args: list[str] | None = None, timeout_ms=60000) -> tuple[dict, dict, str]:
+    """Mobile + desktop measurements in ONE browser (lighter, used by the nightly prospect run).
+    Optionally saves viewport screenshots as shots_dir/m-home-0.jpg and d-home-0.jpg. Returns (mobile, desktop, html)."""
+    from playwright.async_api import async_playwright
+    out, html = {}, ""
+    async with async_playwright() as pw:
+        b = await pw.chromium.launch(args=launch_args or [])
+        try:
+            for mobile in (True, False):
+                ctx = await b.new_context(viewport={"width": 390, "height": 844} if mobile else {"width": 1440, "height": 900}, device_scale_factor=2 if mobile else 1,
+                                          is_mobile=mobile, has_touch=mobile, ignore_https_errors=True)
+                page = await ctx.new_page(); await page.add_init_script(LCP_JS)
+                sizes = {"bytes": 0, "requests": 0, "img_bytes": 0, "biggest_img": 0, "js_bytes": 0}
+                async def fin(req, sizes=sizes):
+                    try:
+                        s = await req.sizes(); n = s.get("responseBodySize", 0) + s.get("responseHeadersSize", 0)
+                        sizes["bytes"] += n; sizes["requests"] += 1
+                        if req.resource_type == "image": sizes["img_bytes"] += n; sizes["biggest_img"] = max(sizes["biggest_img"], n)
+                        if req.resource_type == "script": sizes["js_bytes"] += n
+                    except Exception: pass
+                page.on("requestfinished", lambda r: asyncio.ensure_future(fin(r)))
+                t0 = asyncio.get_event_loop().time()
+                resp = await page.goto(url, wait_until="load", timeout=timeout_ms)
+                try: await page.wait_for_load_state("networkidle", timeout=10000)
+                except Exception: pass
+                await page.wait_for_timeout(2000)
+                m = await page.evaluate(PAGE_JS)
+                m.update(sizes); m["status"] = resp.status if resp else None; m["final_url"] = page.url
+                m["wall"] = asyncio.get_event_loop().time() - t0
+                if not mobile:
+                    try: html = await page.content()
+                    except Exception: html = ""
+                if shots_dir:
+                    shots_dir.mkdir(parents=True, exist_ok=True)
+                    try: await page.screenshot(path=str(shots_dir / ("m-home-0.jpg" if mobile else "d-home-0.jpg")), type="jpeg", quality=78, timeout=20000)
+                    except Exception: pass
+                out["m" if mobile else "d"] = m
+                await ctx.close()
+        finally:
+            await b.close()
+    return out["m"], out["d"], html
+
+
+def analyse(url: str, mob: dict, desk: dict) -> dict:
+    """Plain-language findings + a 0–100 score from the two measurements."""
     https = urlparse(mob.get("final_url") or url).scheme == "https"
     F = []
     def add(sev, title, short, fix, view="mobile", metric=None, unit=None):
@@ -95,5 +137,12 @@ def run(url: str, pdir: Path) -> dict:
     penalty = sum({"high": 18, "medium": 9, "low": 4}[f["severity"]] for f in F)
     rep = {"url": url, "date": dt.date.today().isoformat(), "score": max(5, 100 - penalty), "metrics": {"mobile": mob, "desktop": desk, "https": https},
            "findings": F, "note": "Measured once from this computer's connection; real-world numbers vary. Share privately with the business only."}
+    return rep
+
+
+def run(url: str, pdir: Path) -> dict:
+    mob = asyncio.run(_measure(url, True))
+    desk = asyncio.run(_measure(url, False))
+    rep = analyse(url, mob, desk)
     save(pdir / "captures" / "audit.json", rep)
     return rep

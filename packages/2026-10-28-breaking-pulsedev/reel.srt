@@ -1,0 +1,15 @@
+1
+00:00:00,200 --> 00:00:02,853
+PulseDev
+
+2
+00:00:03,103 --> 00:00:07,208
+Source: Product Hunt
+
+3
+00:00:07,458 --> 00:00:13,498
+Click any UI bug on localhost and your AI agent fixes it Discussion
+
+4
+00:00:13,748 --> 00:00:16,402
+Follow for the weekly tech brief.

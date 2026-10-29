@@ -117,6 +117,16 @@ Only you (the repo owner) can run these. The bot replies with what it did and re
   the best posts, what worked by format/topic/day/hour/voice, hook-test winners, and what to change. The planner reads it.
 - The Studio on your PC doesn't post autopilot weeks (the cloud does, so nothing posts twice). Change that in Settings → Weekly autopilot.
 
+## Speed of capturing (your PC)
+Capturing takes a few minutes per inspiration site (pages × desktop/phone/tablet, then 14-second scroll recordings).
+- Sites are captured 2 at a time (`AUTOPILOT_PARALLEL=2` in `.env`; 1 on a slow PC, 3 on a strong one). Each finished site is saved straight away.
+- 3D is drawn in software by default (`CAPTURE_GPU=0`): reliable on every PC. `CAPTURE_GPU=1` uses the graphics card (faster on some PCs; if a site hangs or comes out black it retries in software). A site whose page hangs is skipped after 2.5 minutes instead of trying every page.
+
+## Prospects (sales engine, v2.4)
+`prospects-nightly` (02:30 India time) finds local businesses with no or weak websites, checks them, puts a private review page for each
+on R2 and drafts a pitch into your sales dashboard (/outreach) for approval. Nothing is sent automatically. Setup and daily routine: **OUTREACH.md**.
+The Sunday planner brief also gets anonymised totals from these checks for insight posts (never naming a business).
+
 ## 8. If something goes wrong
 
 | What you see | Do this |

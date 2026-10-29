@@ -21,3 +21,6 @@ packages/**/*.wav
 venv/
 claude-bundle-*.zip
 claude-files-*.zip
+
+# prospect engine: screenshots, concept pages, private videos (they live on R2 and in Supabase)
+prospects/

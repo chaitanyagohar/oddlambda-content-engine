@@ -98,6 +98,7 @@ def commit(msg: str) -> None:
 def pull(log=print) -> str:
     if not (ROOT / ".git").exists(): raise RuntimeError("This folder isn't linked to GitHub yet. See AUTOPILOT.md, step 1.")
     if _rebasing(): _finish_rebase(log)
+    repair(log)
     commit("Studio: local changes")
     r = subprocess.run(["git", "pull", "--rebase", "--autostash"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
     out = (r.stdout + r.stderr).strip()
@@ -120,3 +121,40 @@ def check_json(log=print) -> list[str]:
             try: json.loads(f.read_text(encoding="utf-8"))
             except Exception: bad.append(str(f.relative_to(ROOT)))
     return bad
+
+
+def _split_markers(text: str) -> tuple[str, str, str]:
+    """Undo git conflict marks left inside a file: returns (first side, base if any, second side)."""
+    a, base, b, mode = [], [], [], None
+    for line in text.splitlines(keepends=True):
+        if line.startswith("<<<<<<< "): mode = "a"; continue
+        if line.startswith("||||||| ") and mode: mode = "base"; continue
+        if line.startswith("=======") and mode: mode = "b"; continue
+        if line.startswith(">>>>>>> ") and mode: mode = None; continue
+        if mode is None: a.append(line); b.append(line); base.append(line)
+        elif mode == "a": a.append(line)
+        elif mode == "b": b.append(line)
+        else: base.append(line)
+    return "".join(a), "".join(base), "".join(b)
+
+
+def repair(log=print) -> list[str]:
+    """Fix JSON files that contain leftover conflict marks (<<<<<<< ======= >>>>>>>): both sides are merged field by field
+    (the second side, usually this PC's change, wins; results and posting logs from both are kept)."""
+    fixed, failed = [], []
+    for d in DIRS:
+        for f in (ROOT / d).rglob("*.json") if (ROOT / d).exists() else []:
+            txt = f.read_text(encoding="utf-8", errors="replace")
+            if "<<<<<<< " not in txt: continue
+            first, base, second = _split_markers(txt)
+            try:
+                A, B = json.loads(first), json.loads(second)
+                try: BASE = json.loads(base)
+                except Exception: BASE = None
+                f.write_text(json.dumps(merge(BASE, A, B), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                fixed.append(str(f.relative_to(ROOT)))
+            except Exception as ex:
+                failed.append(f"{f.relative_to(ROOT)} ({ex})")
+    if fixed: log("repaired: " + ", ".join(fixed))
+    if failed: log("could not repair: " + ", ".join(failed))
+    return fixed

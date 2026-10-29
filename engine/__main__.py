@@ -73,6 +73,10 @@ def main(argv=None):
     a.add_argument("--item", default=None); a.add_argument("--do", default=None, help="approve|unapprove|drop|move|redo|restore|rebuild"); a.add_argument("--note", default="")
     a.add_argument("--set", default=None, help="mix JSON to save, e.g. '{\"reels\":5}'"); a.add_argument("--default", action="store_true", help="also save the mix as the default")
     a.add_argument("--by", default="owner"); a.add_argument("--limit", type=int, default=None); a.add_argument("--body-file", default=None); a.add_argument("--comment-file", default=None); a.add_argument("--file", default=None, help="zip/json from Claude (import)")
+    a = sp.add_parser("prospect", help="find businesses with no/weak websites, check them, make review pages and draft pitches (never sends)")
+    a.add_argument("step", choices=["run", "discover", "qualify", "video", "page", "draft", "report", "insights"])
+    a.add_argument("--city", nargs="*"); a.add_argument("--niche", nargs="*"); a.add_argument("--limit", type=int); a.add_argument("--id", type=int, nargs="*")
+    a.add_argument("--videos", action="store_true", help="with run: also make videos for tier A")
     a = sp.add_parser("record", help="record the site scrolling (real 3D/animation motion) for the clip scene"); a.add_argument("project"); a.add_argument("--url"); a.add_argument("--seconds", type=float, default=14); a.add_argument("--click", nargs="*", default=None); a.add_argument("--wait", type=int); a.add_argument("--speed", type=float, default=1.0); a.add_argument("--only", choices=["desktop", "mobile"])
     a = sp.add_parser("sync", help="get the latest from GitHub (and with --send, send your changes); merges result files safely"); a.add_argument("--send", action="store_true")
     a = sp.add_parser("studio", help="open OddLambda Studio in your browser"); a.add_argument("--port", type=int, default=int(__import__("os").environ.get("STUDIO_PORT", 8765))); a.add_argument("--no-browser", action="store_true")
@@ -276,9 +280,21 @@ def main(argv=None):
         url = args.url or pj.get("url")
         if not url: sys.exit("No URL: pass --url or set it on the project.")
         print(json.dumps(record(url, pdir, args.seconds, cfg, [args.only] if args.only else None, args.speed), indent=2))
+    elif args.cmd == "prospect":
+        from . import prospect as P
+        st = args.step
+        if st == "run": P.run(videos=True if args.videos else None)
+        elif st == "discover": print(P.discover(args.city, args.niche, args.limit), "new")
+        elif st == "qualify": print(P.qualify(args.limit, args.id), "qualified")
+        elif st == "video": print(P.video(args.limit, args.id), "videos")
+        elif st == "page": print(P.pages(args.limit, args.id), "pages")
+        elif st == "draft": print(P.draft(args.limit, args.id), "drafted")
+        elif st == "report": P.report()
+        else: print(json.dumps(P.insights(), indent=2, ensure_ascii=False))
     elif args.cmd == "sync":
         from . import gitsync
         try:
+            gitsync.repair()
             print(gitsync.pull())
             if args.send: gitsync.commit("Studio: changes"); print(gitsync.push())
             bad = gitsync.check_json()

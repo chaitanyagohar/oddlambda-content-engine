@@ -1,0 +1,142 @@
+{
+  "project": "PulseDev",
+  "slug": "breaking-pulsedev",
+  "created": "2026-10-28T22:14:20",
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-reel",
+      "platform": "instagram",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "cover": "covers\\cover-9x16.jpg",
+      "caption": "PulseDev 🚨\n\nWhat it means for you: Click any UI bug on localhost and your AI agent fixes it Discussion\n\nSource: Product Hunt (26 Oct 2026) · https://www.producthunt.com/products/pulsedev\n\nFollow for the weekly tech brief. Want a free website check? DM us “AUDIT” 💬\n\n#OddLambda #WebDesign #WebDevelopment #WebsiteDesign #UIUX #MotionDesign #TechNews #AINews #AIForBusiness #Breaking",
+      "share_to_feed": true,
+      "collaborators": [],
+      "schedule": "2026-10-29T19:30"
+    },
+    {
+      "id": "fb-reel",
+      "platform": "facebook",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "description": "PulseDev\n\nWhat it means for you: Click any UI bug on localhost and your AI agent fixes it Discussion\n\nSource: Product Hunt, 26 Oct 2026: https://www.producthunt.com/products/pulsedev\n\n#OddLambda #TechNews #AIForBusiness",
+      "schedule": "2026-10-29T19:30"
+    },
+    {
+      "id": "li-video",
+      "platform": "linkedin",
+      "kind": "video",
+      "video": "reel.mp4",
+      "title": "PulseDev",
+      "text": "PulseDev\n\nWhat it means for you: Click any UI bug on localhost and your AI agent fixes it Discussion\n\nSource: Product Hunt, 26 Oct 2026: https://www.producthunt.com/products/pulsedev\n\n#OddLambda #TechNews #AIForBusiness",
+      "optional": true,
+      "enabled": true,
+      "schedule": "2026-11-03T19:30"
+    },
+    {
+      "id": "ig-stories",
+      "platform": "instagram",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories\\story-breaking.mp4",
+          "type": "video"
+        },
+        {
+          "file": "stories\\story-poll.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2026-10-29T10:00"
+    },
+    {
+      "id": "fb-stories",
+      "platform": "facebook",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories\\story-breaking.mp4",
+          "type": "video"
+        },
+        {
+          "file": "stories\\story-poll.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2026-10-29T10:00"
+    }
+  ],
+  "files": {
+    "reel": "reel.mp4",
+    "reel_preview": "preview/reel-720.mp4",
+    "srt": "reel.srt",
+    "extras": [
+      "reel.hi.mp4",
+      "no-music\\reel-nomusic.mp4"
+    ],
+    "nomusic": [
+      "no-music\\reel-nomusic.mp4"
+    ],
+    "covers": [
+      {
+        "file": "covers\\cover-9x16.jpg",
+        "alt": "PulseDev"
+      },
+      {
+        "file": "covers\\cover-4x5.jpg",
+        "alt": "PulseDev"
+      }
+    ],
+    "stories": [
+      {
+        "file": "stories\\story-breaking.mp4",
+        "type": "video",
+        "poster": "stories\\story-breaking.jpg"
+      },
+      {
+        "file": "stories\\story-poll.jpg",
+        "type": "image"
+      }
+    ]
+  },
+  "qa": {
+    "errors": [],
+    "warnings": [],
+    "video": {
+      "file": "C:\\Users\\Chait\\Downloads\\oddlambda-content-engine-v1\\oddlambda-content-engine\\projects\\breaking-pulsedev\\build\\reel.mp4",
+      "duration": 16.451604,
+      "fps": 30.0,
+      "size_mb": 4.2,
+      "loudness": {
+        "lufs": -14.4,
+        "true_peak": -1.9
+      },
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "published": {
+    "ig-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "18118441229107599"
+      },
+      "at": "2026-10-28T22:17:06"
+    }
+  },
+  "first_comment": "Source: https://www.producthunt.com/products/pulsedev",
+  "story_texts": [
+    "Breaking 🚨 Link sticker → the post",
+    "Poll: Useful / Not for me"
+  ],
+  "approved_at": "2026-10-28T22:15:30",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-breaking-pulsedev",
+    "provider": "r2",
+    "at": "2026-10-28T22:17:10",
+    "uploaded": 2
+  }
+}

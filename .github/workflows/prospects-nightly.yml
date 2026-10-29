@@ -1,0 +1,61 @@
+name: Prospects · nightly
+
+# 02:30 India time: find new local businesses (OpenStreetMap), check their websites, put a private review page
+# for each on R2 and draft a pitch. Everything waits on the sales dashboard's /outreach page for your approval.
+# Nothing is sent from here. Uses ~8–12 minutes a night (≈300 of the 2,000 free minutes a month).
+# Also keeps the free Supabase project awake (it pauses after 7 days without activity).
+on:
+  schedule:
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+    inputs:
+      step: { description: "run | discover | qualify | page | draft | report", required: false, default: "run" }
+      videos: { description: "Also make tier-A videos (adds ~3 min each)", type: boolean, required: false, default: false }
+
+permissions:
+  contents: read
+
+concurrency: { group: prospects, cancel-in-progress: false }
+
+jobs:
+  prospects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: ${{ secrets.R2_BUCKET }}
+      R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
+      WHATSAPP_NUMBER: ${{ vars.WHATSAPP_NUMBER }}
+      OUTREACH_SENDER_NAME: ${{ vars.OUTREACH_SENDER_NAME }}
+      PROSPECT_VIDEOS: ${{ (inputs.videos && '1') || vars.PROSPECT_VIDEOS || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the secrets
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE_KEY" ]; then echo "::warning::Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY secrets (OUTREACH.md). Skipping."; echo "SKIP=1" >> $GITHUB_ENV; fi
+      - uses: actions/setup-python@v5
+        if: env.SKIP != '1'
+        with: { python-version: "3.12", cache: pip }
+      - name: Install
+        if: env.SKIP != '1'
+        run: |
+          if [ "$PROSPECT_VIDEOS" = "1" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji >/dev/null
+            pip install playwright requests boto3 numpy scipy pillow
+          else
+            pip install playwright requests boto3
+          fi
+          python -m playwright install --with-deps chromium
+      - name: Find, check, prepare
+        if: env.SKIP != '1'
+        run: |
+          STEP="${{ inputs.step }}"; STEP="${STEP:-run}"
+          python -m engine prospect $STEP
+          python -m engine prospect report
