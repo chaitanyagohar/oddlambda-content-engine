@@ -125,6 +125,25 @@
         "id": "18118441229107599"
       },
       "at": "2026-10-28T22:17:06"
+    },
+    "ig-stories": {
+      "ok": true,
+      "dry": false,
+      "result": [
+        {
+          "id": "17892091761459271"
+        },
+        {
+          "id": "18117523496088631"
+        }
+      ],
+      "at": "2026-10-29T10:42:30"
+    },
+    "fb-stories": {
+      "ok": false,
+      "error": "404 Client Error: Not Found for url: https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-breaking-pulsedev/stories%5Cstory-breaking.mp4",
+      "attempts": 1,
+      "at": "2026-10-29T10:42:30"
     }
   },
   "first_comment": "Source: https://www.producthunt.com/products/pulsedev",
