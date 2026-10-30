@@ -289,7 +289,7 @@ def _overpass(city: str, niche: str, limit: int) -> list[dict]:
     parts = "".join(f'nwr(area.a)["{k}"="{v}"]["name"];' for k, v in (t.split("=") for t in NICHE_TAGS[niche]))
     rid = _area_id(city)
     if rid:
-        head = f'[out:json][timeout:90];area(id:{3600000000 + rid})->.a;'
+        head = f'[out:json][timeout:60];area(id:{3600000000 + rid})->.a;'
     else:
         names = [x.strip().replace('"', "") for x in city.split("|") if x.strip()]
         rels = "".join(f'rel["boundary"="administrative"]["name"="{n}"](area.in);' for n in names)
@@ -298,7 +298,7 @@ def _overpass(city: str, niche: str, limit: int) -> list[dict]:
     errs = []
     for host in OVERPASS:
         try:
-            r = requests.post(host, data={"data": q}, headers={"User-Agent": UA, "Accept": "application/json,*/*"}, timeout=100)
+            r = requests.post(host, data={"data": q}, headers={"User-Agent": UA, "Accept": "application/json,*/*"}, timeout=75)
             if r.status_code == 200 and r.text.lstrip().startswith("{"):
                 d = r.json()
                 if "runtime error" in (d.get("remark") or "") and not d.get("elements"): errs.append(f"{host.split('/')[2]}: {d['remark'][:80]}"); continue
@@ -552,15 +552,25 @@ def qualify(limit: int | None = None, ids: list[int] | None = None, log=print) -
     else: params["outreach_status"] = "eq.new"
     rows = db.select(TABLE, params)
     done = 0
+
+    def upd(lead: dict, patch: dict) -> bool:
+        """Save; a website already used by another lead means a branch of a chain or a duplicate: skip it."""
+        try:
+            db.update(TABLE, {"id": lead["id"]}, patch); return True
+        except RuntimeError as ex:
+            if "lead_key" not in str(ex) or "lead_key" not in patch: raise
+            p2 = {k: v for k, v in patch.items() if k not in ("lead_key",)}
+            p2.update({"outreach_status": "skipped", "error": "Same website as another lead in your list (a branch of a chain, or a duplicate)"})
+            db.update(TABLE, {"id": lead["id"]}, p2); log(f"{lead['business_name']}: same website as another lead, skipped"); return False
     for lead in rows:
         name = lead["business_name"]; patch: dict = {"qualified_at": now(), "error": None}
         if clean_name(name).lower() in JUNK_NAMES or len(clean_name(name)) < 2:
-            db.update(TABLE, {"id": lead["id"]}, dict(patch, outreach_status="skipped", error="Not a business name (the scraper picked up page text)")); continue
+            upd(lead, dict(patch, outreach_status="skipped", error="Not a business name (the scraper picked up page text)")); continue
         try:
             if not lead.get("token"): patch["token"] = lead["token"] = secrets.token_urlsafe(16)
             if not lead.get("lead_key"): patch["lead_key"] = lead_key(name, lead.get("city"), lead.get("website_url"))
             if db.suppressed(lead.get("email"), lead.get("whatsapp_number") or lead.get("phone")):
-                db.update(TABLE, {"id": lead["id"]}, dict(patch, outreach_status="opted_out", opted_out=True)); continue
+                upd(lead, dict(patch, outreach_status="opted_out", opted_out=True)); continue
             work = WORK / lead["token"]; work.mkdir(parents=True, exist_ok=True)
             url = norm_url(lead.get("website_url")); dom = domain_of(url) if url else ""
             segment, score, findings, metrics, email = None, None, [], None, lead.get("email")
@@ -570,7 +580,7 @@ def qualify(limit: int | None = None, ids: list[int] | None = None, log=print) -
                     if st in (401, 403, 406, 429, 999):
                         raise PermissionError("site blocks automated checks")
                 except PermissionError:
-                    db.update(TABLE, {"id": lead["id"]}, dict(patch, outreach_status="skipped", error="Their site blocks automated checks; review it by hand."))
+                    upd(lead, dict(patch, outreach_status="skipped", error="Their site blocks automated checks; review it by hand."))
                     log(f"{name}: site blocks checks, skipped"); continue
                 except Exception:
                     st, html0, final = 0, "", url
@@ -595,19 +605,22 @@ def qualify(limit: int | None = None, ids: list[int] | None = None, log=print) -
             patch.update({"segment": segment, "score": score, "findings": findings, "metrics": metrics, "email": email,
                           "website_available": segment in ("weak_site", "good_site")})
             if segment == "good_site":
-                db.update(TABLE, {"id": lead["id"]}, dict(patch, outreach_status="skipped_good_site")); log(f"{name}: good site ({score}), left alone"); continue
+                upd(lead, dict(patch, outreach_status="skipped_good_site")); log(f"{name}: good site ({score}), left alone"); continue
             if not (email or wa_number(lead.get("whatsapp_number") or lead.get("phone"))):
-                db.update(TABLE, {"id": lead["id"]}, dict(patch, outreach_status="no_contact")); log(f"{name}: {segment}, but no email or mobile number"); continue
+                upd(lead, dict(patch, outreach_status="no_contact")); log(f"{name}: {segment}, but no email or mobile number"); continue
             shots = {}
             for k, f in (("desktop", "d-home-0.jpg"), ("mobile", "m-home-0.jpg")):
                 if (work / f).exists(): shots[k] = r2_put(f"p/{lead['token']}/{k}.jpg", work / f, "image/jpeg", "public, max-age=604800")
             if segment not in ("weak_site",): shots["concept"] = True
             patch.update({"shots": shots, "tier": _tier(segment, score, dict(lead, email=email)), "outreach_status": "qualified"})
-            db.update(TABLE, {"id": lead["id"]}, patch); db.event(lead["id"], "qualified", {"segment": segment, "score": score})
+            if not upd(lead, patch): continue
+            db.event(lead["id"], "qualified", {"segment": segment, "score": score})
             done += 1
             log(f"{name}: {segment}" + (f" · score {score}" if score is not None else "") + f" · tier {patch['tier']}")
         except Exception as ex:
-            db.update(TABLE, {"id": lead["id"]}, dict(patch, outreach_status="failed", error=str(ex)[:500])); log(f"{name}: failed: {ex}")
+            log(f"{name}: failed: {ex}")
+            try: db.update(TABLE, {"id": lead["id"]}, {"outreach_status": "failed", "error": str(ex)[:500], "qualified_at": now()})
+            except Exception as ex2: log(f"{name}: couldn't save the failure: {ex2}")
     return done
 
 
