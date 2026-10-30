@@ -116,11 +116,28 @@
   "good_score": 75,
   "tier_a_per_run": 3,
   "services": "websites, web apps and custom business software (booking, billing, CRM, inventory), Google visibility (SEO) and WhatsApp-first enquiry flows",
-  "proof_points": [],
   "gemini_models": [
     "gemini-flash-latest",
     "gemini-2.5-flash",
     "gemini-2.5-flash-lite"
   ],
-  "language_note": "Write in simple, friendly Indian English."
+  "language_note": "Write in simple, friendly Indian English.",
+  "portfolio": [
+    {
+      "name": "Blissfull Vastu",
+      "url": "https://blissfull-vastu-3d-version-jade.vercel.app/",
+      "what": "Vastu and numerology consultant"
+    },
+    {
+      "name": "Crew Commune",
+      "url": "https://crew-commune-redesign-2.vercel.app/",
+      "what": "Sports events, Pune"
+    },
+    {
+      "name": "Lords",
+      "url": "https://lords.company",
+      "what": ""
+    }
+  ],
+  "proof_points": []
 }
