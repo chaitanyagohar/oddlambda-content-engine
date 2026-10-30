@@ -32,7 +32,7 @@ from .util import BRANDS, ROOT, load, save, slugify
 
 CFG_PATH = BRANDS / "oddlambda" / "prospects.json"
 WORK = ROOT / "prospects"                      # local working folder (gitignored): screenshots, concept pages, videos
-UA = "Mozilla/5.0 (compatible; OddLambdaCheck/1.0; +https://oddlambda.com)"
+UA = "OddLambdaProspects/1.1 (+https://oddlambda.com; hello@oddlambda.com)"
 TABLE = "multi_business_leads"
 
 DEFAULT_CFG = {
@@ -46,7 +46,7 @@ DEFAULT_CFG = {
     "searches_per_run": 6,           # city × business-type searches per night
     "per_query": 1500,
     "discover_minutes": 8,           # stop searching after this long (the free map servers can be slow)               # OpenStreetMap results read per search (already-known businesses are skipped)
-    "qualify_per_run": 20,           # website checks per night (~30 s each)
+    "qualify_per_run": 40,           # website checks per night (~15-30 s each)
     "good_score": 75,                # a site scoring this or more with no serious problem is left alone
     "tier_a_per_run": 3,             # how many get a personal video (PROSPECT_VIDEOS=1 or --videos)
     "services": "websites, web apps and custom business software (booking, billing, CRM, inventory), Google visibility (SEO) and WhatsApp-first enquiry flows",
@@ -166,6 +166,25 @@ def lead_key(name: str, city: str | None, website: str | None) -> str:
     return re.sub(r"\W+", "-", (name or "").lower()).strip("-") + "|" + (city or "").lower()
 
 
+JUNK_NAMES = {"sponsored", "results", "ad", "ads", "map", "directions", "website", "more", "", "unnamed"}
+
+
+def clean_name(raw: str | None) -> str:
+    """'PULSE FITNESS | BEST GYM IN TILAK NAGAR' → 'Pulse Fitness'. Listing titles often carry SEO text after a separator."""
+    n = re.sub(r"\s+", " ", (raw or "")).strip()
+    first = re.split(r"\s*(?:\|\||\||–|—|:)\s*|\s+-\s*|\s*-\s+", n)[0].strip(" ,.-")
+    if len(first) >= 3: n = first
+    n = re.sub(r"\s+near\s+.*$", "", n, flags=re.I).strip(" ,.-")
+    letters = [ch for ch in n if ch.isalpha()]
+    if letters and sum(ch.isupper() for ch in letters) / len(letters) > 0.8 and len(letters) > 4:
+        n = " ".join(w if (len(re.sub(r"\W", "", w)) <= 3 and w.isupper() and w not in ("THE", "AND", "GYM", "SPA", "PRO", "NEW", "TOP", "ONE", "FOR", "OF", "BEST", "BAR", "CAR", "ART")) else w.capitalize() for w in n.split(" "))
+    return n
+
+
+def biz(lead: dict) -> str:
+    return clean_name(lead.get("business_name")) or (lead.get("business_name") or "").strip()
+
+
 def niche_label(n: str | None) -> str:
     n = (n or "business").lower()
     return NICHE_LABEL.get(n, n.replace("_", " ") + ("s" if not n.endswith("s") else ""))
@@ -235,18 +254,51 @@ OVERPASS = ("https://overpass-api.de/api/interpreter", "https://overpass.private
             "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
 
 
+_AREA: dict = {}
+
+
+def _area_id(city: str) -> int | None:
+    """OpenStreetMap relation of the city, found once with Nominatim (free, 1 request/second), cached in prospects/osm-areas.json."""
+    cache_f = WORK / "osm-areas.json"
+    if not _AREA and cache_f.exists():
+        try: _AREA.update(load(cache_f))
+        except Exception: pass
+    if city in _AREA: return _AREA[city]
+    found = None
+    for n in [x.strip() for x in city.split("|") if x.strip()]:
+        try:
+            r = requests.get("https://nominatim.openstreetmap.org/search", params={"q": f"{n}, India", "format": "jsonv2", "limit": 5, "countrycodes": "in"},
+                             headers={"User-Agent": UA, "Accept-Language": "en"}, timeout=30)
+            for hit in (r.json() if r.status_code == 200 else []):
+                if hit.get("osm_type") == "relation" and hit.get("category") in ("boundary", "place"):
+                    found = int(hit["osm_id"]); break
+        except Exception:
+            pass
+        time.sleep(1.1)
+        if found: break
+    if found:
+        _AREA[city] = found
+        try: WORK.mkdir(exist_ok=True); save(cache_f, _AREA)
+        except Exception: pass
+    return found
+
+
 def _overpass(city: str, niche: str, limit: int) -> list[dict]:
-    """city may be "Bengaluru|Bangalore". Only administrative areas inside India match (no Hyderabad, Pakistan).
-    Exact name filters (indexed, fast); the India check runs only on those few candidates."""
-    names = [x.strip().replace('"', "") for x in city.split("|") if x.strip()]
-    rels = "".join(f'rel["boundary"="administrative"]["{k}"="{n}"](area.in);' for n in names for k in ("name", "name:en"))
+    """city may be "Bengaluru|Bangalore". The city's area comes from Nominatim (fast, India only); if that fails,
+    an exact-name search inside India is used."""
     parts = "".join(f'nwr(area.a)["{k}"="{v}"]["name"];' for k, v in (t.split("=") for t in NICHE_TAGS[niche]))
-    q = (f'[out:json][timeout:90];area["ISO3166-1"="IN"][admin_level=2]->.in;'
-         f'({rels})->.r;.r map_to_area->.a;({parts});out tags center {int(limit)};')
+    rid = _area_id(city)
+    if rid:
+        head = f'[out:json][timeout:90];area(id:{3600000000 + rid})->.a;'
+    else:
+        names = [x.strip().replace('"', "") for x in city.split("|") if x.strip()]
+        rels = "".join(f'rel["boundary"="administrative"]["name"="{n}"](area.in);' for n in names)
+        head = f'[out:json][timeout:120];area["ISO3166-1"="IN"][admin_level=2]->.in;({rels})->.r;.r map_to_area->.a;'
+    q = head + f'({parts});out tags center {int(limit)};'
     errs = []
     for host in OVERPASS:
         try:
-            r = requests.post(host, data={"data": q}, headers={"User-Agent": UA}, timeout=120)
+            r = requests.post(host, data={"data": q}, headers={"User-Agent": UA, "Accept": "application/json,*/*"}, timeout=100)
             if r.status_code == 200 and r.text.lstrip().startswith("{"):
                 d = r.json()
                 if "runtime error" in (d.get("remark") or "") and not d.get("elements"): errs.append(f"{host.split('/')[2]}: {d['remark'][:80]}"); continue
@@ -254,7 +306,7 @@ def _overpass(city: str, niche: str, limit: int) -> list[dict]:
             errs.append(f"{host.split('/')[2]}: HTTP {r.status_code}")
         except Exception as ex:
             errs.append(f"{host.split('/')[2]}: {type(ex).__name__}")
-    raise RuntimeError("OpenStreetMap (Overpass) didn't answer (" + "; ".join(errs) + ")")
+    raise RuntimeError("OpenStreetMap (Overpass) didn't answer (" + "; ".join(errs) + ")" + ("" if rid else " · city not found on Nominatim"))
 
 
 def _places(city: str, niche: str, key: str) -> list[dict]:
@@ -291,6 +343,31 @@ def _pick_searches(c: dict, cities: list[str] | None, niches: list[str]) -> list
     return out
 
 
+def _nkey(name: str | None) -> str:
+    """Same business, differently written: 'PULSE FITNESS | Best gym…' and 'Pulse Fitness' match."""
+    return re.sub(r"[^a-z0-9]", "", clean_name(name).lower())
+
+
+def _pkey(phone: str | None) -> str:
+    d = re.sub(r"\D", "", phone or "")
+    return d[-10:] if len(d) >= 10 else ""
+
+
+def _known_contacts(db: "DB") -> set:
+    """Phone numbers (last 10 digits) and website domains of every lead you already have, including the Maps scraper's."""
+    known: set = set()
+    last = 0
+    while True:
+        rows = db.select(TABLE, {"select": "id,phone,whatsapp_number,website_url", "id": f"gt.{last}", "order": "id.asc", "limit": 1000})
+        for r in rows:
+            for p in (r.get("phone"), r.get("whatsapp_number")):
+                if _pkey(p): known.add(_pkey(p))
+            d = domain_of(norm_url(r.get("website_url")))
+            if d and not is_social(d): known.add(d)
+        if len(rows) < 1000: return known
+        last = rows[-1]["id"]
+
+
 def discover(cities: list[str] | None = None, niches: list[str] | None = None, limit: int | None = None, log=print) -> int:
     c = cfg(); db = DB()
     limit = limit or c["discover_per_run"]
@@ -298,7 +375,7 @@ def discover(cities: list[str] | None = None, niches: list[str] | None = None, l
     niches = niches or c["niches"]
     combos = _pick_searches(c, cities, niches)
     quota = max(5, math.ceil(limit / max(1, len(combos))))
-    added = 0
+    added, known = 0, None
     deadline = time.time() + 60 * float(c.get("discover_minutes", 8))
     for city_q, niche in combos:
         city = city_q.split("|")[0].strip()
@@ -321,14 +398,17 @@ def discover(cities: list[str] | None = None, niches: list[str] | None = None, l
                                  "email": t.get("email") or t.get("contact:email"), "address": addr or None,
                                  "social": t.get("contact:instagram") or t.get("contact:facebook"),
                                  "maps_url": f"https://www.openstreetmap.org/{el.get('type')}/{el.get('id')}", "source": "OpenStreetMap"})
-            existing = {(r.get("business_name") or "").strip().lower() for r in db.select(TABLE, {"select": "business_name", "city": f"eq.{city}", "limit": 10000})}
+            existing = {_nkey(r.get("business_name")) for r in db.select(TABLE, {"select": "business_name", "city": f"ilike.*{city}*", "limit": 20000})}
+            if known is None: known = _known_contacts(db)
             batch = []
             for r in rows:
                 name = (r.get("name") or "").strip()
-                if not name or name.lower() in existing: continue
+                if not name or _nkey(name) in existing: continue
                 site = norm_url(r.get("website"))
                 dom = domain_of(site) if site else ""
                 if dom and dom.endswith(SKIP_SUFFIX): continue
+                ph = _pkey(r.get("phone"))
+                if (ph and ph in known) or (dom and not is_social(dom) and dom in known): continue      # already in your list (any source, any city)
                 if not (site or r.get("phone") or r.get("email") or r.get("social")): continue      # no way to reach them
                 email = (r.get("email") or "").split(";")[0].strip().lower() or None
                 batch.append({"business_name": name, "category": niche, "city": city, "address": r.get("address"), "phone": r.get("phone"),
@@ -336,7 +416,7 @@ def discover(cities: list[str] | None = None, niches: list[str] | None = None, l
                               "website_url": site or norm_url(r.get("social")), "website_available": bool(site and not is_social(dom)),
                               "rating": r.get("rating"), "reviews": r.get("reviews"), "maps_url": r.get("maps_url"), "source": r["source"],
                               "status": "New Lead", "outreach_status": "new", "lead_key": lead_key(name, city, site), "token": secrets.token_urlsafe(16)})
-                existing.add(name.lower())
+                existing.add(_nkey(name)); known.update(x for x in (ph, dom if dom and not is_social(dom) else "") if x)
                 if len(batch) >= quota or added + len(batch) >= limit: break
             got = db.insert(TABLE, batch, upsert_on="lead_key", ignore=True) if batch else []
             added += len(got)
@@ -392,7 +472,7 @@ def concept_html(lead: dict) -> str:
     """A first sketch of a homepage for a business without a website. Clearly labelled as a concept; no invented facts."""
     n = (lead.get("category") or "").lower()
     ink, paper, acc, nav = CONCEPT_THEMES.get(n, ("#16181D", "#F4F3EF", "#FF5A36", ["Services", "About", "Gallery", "Contact"]))
-    name = htmllib.escape(lead["business_name"]); city = htmllib.escape(lead.get("city") or "")
+    name = htmllib.escape(biz(lead)); city = htmllib.escape(lead.get("city") or "")
     what = htmllib.escape(niche_label(n)[:-1] if niche_label(n).endswith("s") else niche_label(n))
     rating = f'<div class="rate">★ {lead["rating"]} · {lead.get("reviews") or 0} Google reviews</div>' if lead.get("rating") else ""
     addr = htmllib.escape(lead.get("address") or city)
@@ -474,6 +554,8 @@ def qualify(limit: int | None = None, ids: list[int] | None = None, log=print) -
     done = 0
     for lead in rows:
         name = lead["business_name"]; patch: dict = {"qualified_at": now(), "error": None}
+        if clean_name(name).lower() in JUNK_NAMES or len(clean_name(name)) < 2:
+            db.update(TABLE, {"id": lead["id"]}, dict(patch, outreach_status="skipped", error="Not a business name (the scraper picked up page text)")); continue
         try:
             if not lead.get("token"): patch["token"] = lead["token"] = secrets.token_urlsafe(16)
             if not lead.get("lead_key"): patch["lead_key"] = lead_key(name, lead.get("city"), lead.get("website_url"))
@@ -535,27 +617,27 @@ def nosite_reel(pdir: Path, lead: dict) -> dict:
     from .templates import _brand, _wa
     import zlib
     pj = load(pdir / "project.json"); brand = _brand(pj); num, _ = _wa(brand)
-    biz = lead["business_name"]; cat = niche_label(lead.get("category")); city = lead.get("city") or "your city"
-    scenes = [{"type": "hook", "beats": 6, "bg": "ink", "fx": "grid", "kicker": "Made just for you", "lines": [f"Hi {biz},", "we made you", "^a first sketch.^"], "size": 18, "textFx": "blur"},
+    bname = biz(lead); cat = niche_label(lead.get("category")); city = lead.get("city") or "your city"
+    scenes = [{"type": "hook", "beats": 6, "bg": "ink", "fx": "grid", "kicker": "Made just for you", "lines": [f"Hi {bname},", "we made you", "^a first sketch.^"], "size": 18, "textFx": "blur"},
               {"type": "search", "beats": 8, "bg": "paper", "in": "iris", "chip": "Every day on Google", "query": f"{cat} in {city}",
-               "result": {"url": "your-website.in", "title": f"{biz} · {city}", "desc": "Services, prices, photos, timings and a WhatsApp button.", "links": ["Services", "Book", "Contact"]},
+               "result": {"url": "your-website.in", "title": f"{bname} · {city}", "desc": "Services, prices, photos, timings and a WhatsApp button.", "links": ["Services", "Book", "Contact"]},
                "lines": ["Customers search", "*before they visit.*"], "size": 12}]
     if lead.get("rating") and (lead.get("reviews") or 0) >= 10:
         scenes.append({"type": "bigNumber", "beats": 7, "bg": "accent2", "in": "push", "chip": "Your Google rating", "value": float(lead["rating"]), "decimals": 1, "suffix": "★",
                        "lines": [f"from {lead['reviews']} reviews"], "body": "Customers already love you. A website puts that in front of new ones."})
     scenes += [{"type": "browser", "beats": 8, "bg": "paper", "in": "circle", "drop": True, "image": "captures/d-home-0.jpg", "url": "concept sketch", "titlePos": "bottom",
-                "chip": "Concept · not live", "lines": ["A first look at", f"*{biz}* online."], "size": 12},
+                "chip": "Concept · not live", "lines": ["A first look at", f"*{bname}* online."], "size": 12},
                {"type": "split", "beats": 7, "bg": "ink", "in": "wipeUp", "device": "phone", "image": "captures/m-home-0.jpg", "chip": "On a phone",
                 "lines": ["One tap to", "*WhatsApp you.*"], "size": 12},
                {"type": "checklist", "beats": 8, "bg": "accent2", "in": "diag", "icon": "spark", "lines": ["What it", "*does for you*"],
                 "items": ["Shows up when people search", "Services, prices, timings", "WhatsApp and call buttons", "Your reviews, front and centre"]},
                {"type": "waCta", "beats": 9, "bg": "paper", "in": "pushUp", "chip": "Free, no obligation", "lines": ["Want the", "*full plan?*"],
-                "message": f"Hi OddLambda, can you share the plan for {biz}?", "reply": "Of course! Sending it today.", "number": num or None, "size": 12},
+                "message": f"Hi OddLambda, can you share the plan for {bname}?", "reply": "Of course! Sending it today.", "number": num or None, "size": 12},
                {"type": "outro", "beats": 7, "bg": "paper", "in": "circle", "impact": True, "chip": "Reply to this message", "url": brand.get("website", "oddlambda.com")}]
     pal = {"ink": "#101114", "paper": "#F5F4F0", "accent": "#FF5A36", "accent2": "#23262E"}
     pj.setdefault("style", {}).setdefault("palette", pal); pj["style"].setdefault("type", {"display": "space", "text": "Geist"}); save(pdir / "project.json", pj)
     reel = {"bpm": 112, "music": {"preset": "minimal", "seed": 500 + (zlib.crc32(pdir.name.encode()) % 400), "key": "E"},
-            "hud": {"label": f"For {biz}", "counter": False, "progress": True}, "meta": {"hook": f"Hi {biz}", "private": True}, "scenes": scenes}
+            "hud": {"label": f"For {bname}", "counter": False, "progress": True}, "meta": {"hook": f"Hi {bname}", "private": True}, "scenes": scenes}
     save(pdir / "reel.json", reel)
     return reel
 
@@ -579,7 +661,7 @@ def video(limit: int | None = None, ids: list[int] | None = None, log=print) -> 
                     work.mkdir(parents=True, exist_ok=True)
                     src.write_bytes(requests.get(lead["shots"]["desktop" if f[0] == "d" else "mobile"], timeout=60).content)
                 if src.exists(): shutil.copy(src, pdir / "captures" / f)
-            save(pdir / "project.json", {"name": lead["business_name"], "slug": pdir.name, "brand": "oddlambda", "url": lead.get("website_url") or "",
+            save(pdir / "project.json", {"name": biz(lead), "slug": pdir.name, "brand": "oddlambda", "url": lead.get("website_url") or "",
                                          "kind": "audit", "private": True, "facts": []})
             if lead.get("segment") == "weak_site":
                 save(pdir / "captures" / "audit.json", {"url": lead.get("website_url"), "score": lead.get("score"), "findings": lead.get("findings") or []})
@@ -600,9 +682,9 @@ def page_html(lead: dict, brand: dict) -> str:
     e = htmllib.escape
     sb_url = (os.environ.get("SUPABASE_URL") or os.environ.get("NEXT_PUBLIC_SUPABASE_URL") or "").rstrip("/")
     anon = os.environ.get("SUPABASE_ANON_KEY") or os.environ.get("NEXT_PUBLIC_SUPABASE_ANON_KEY") or ""
-    biz = e(lead["business_name"]); seg = lead.get("segment") or ""; shots = lead.get("shots") or {}
+    bn = e(biz(lead)); seg = lead.get("segment") or ""; shots = lead.get("shots") or {}
     num = re.sub(r"\D", "", (brand.get("contact") or {}).get("whatsapp", "") or os.environ.get("WHATSAPP_NUMBER", ""))
-    wa_text = urllib.parse.quote(f"Hi OddLambda, I saw the review for {lead['business_name']}. Can we talk?")
+    wa_text = urllib.parse.quote(f"Hi OddLambda, I saw the review for {biz(lead)}. Can we talk?")
     wa = f"https://wa.me/{num}?text={wa_text}" if num else "https://oddlambda.com"
     site = brand.get("website", "oddlambda.com")
     sev_col = {"high": "#E5482E", "medium": "#E8A33D", "low": "#8C8F98"}
@@ -614,14 +696,14 @@ def page_html(lead: dict, brand: dict) -> str:
     if seg == "weak_site":
         intro = (f"We opened your website on a phone and on a laptop and measured what a visitor experiences. "
                  f"Here is what we found, in plain words, with how to fix each one.")
-        head = f"A quick check of <em>{biz}</em>’s website"
+        head = f"A quick check of <em>{bn}</em>’s website"
         score = lead.get("score")
         score_html = f'<div class="score"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" pathLength="100" class="bg"/><circle cx="18" cy="18" r="15.9" pathLength="100" class="fg" style="stroke-dasharray:{score} 100"/></svg><b>{score}<small>/100</small></b></div>' if score is not None else ""
         shots_title = "What visitors see today"
     else:
         intro = (f"People in {e(lead.get('city') or 'your city')} search for {e(niche_label(lead.get('category')))} on Google every day. "
-                 f"We sketched what {biz} could look like online: a first idea, made only for you.")
-        head = f"<em>{biz}</em>, online" if seg != "unreachable" else f"<em>{biz}</em>’s website didn’t open"
+                 f"We sketched what {bn} could look like online: a first idea, made only for you.")
+        head = f"<em>{bn}</em>, online" if seg != "unreachable" else f"<em>{bn}</em>’s website didn’t open"
         score_html = ""
         shots_title = "A first sketch (concept, not live)"
     imgs = "".join(f'<img src="{e(shots[k])}" alt="" class="{k}">' for k in ("desktop", "mobile") if isinstance(shots.get(k), str))
@@ -630,8 +712,8 @@ def page_html(lead: dict, brand: dict) -> str:
     proof_html = f'<section><h2>Recent work</h2><ul class="proof">{proof}</ul></section>' if proof else ""
     date = dt.date.today().strftime("%d %b %Y")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive"><title>For {biz} · OddLambda</title>
-<meta property="og:title" content="A quick review for {biz}"><meta property="og:description" content="Prepared by OddLambda">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>For {bn} · OddLambda</title>
+<meta property="og:title" content="A quick review for {bn}"><meta property="og:description" content="Prepared by OddLambda">
 {f'<meta property="og:image" content="{e(shots["desktop"])}">' if isinstance(shots.get("desktop"), str) else ""}
 <style>
 :root{{--ink:#15161A;--paper:#F5F4F0;--card:#fff;--acc:#FF5A36;--mute:#6B6E76;--line:#E3E1DA}}
@@ -651,7 +733,7 @@ video{{width:100%;max-width:380px;border-radius:16px;background:#000}}.steps{{di
 .proof{{padding-left:18px}}footer{{margin-top:50px;font-size:13px;color:var(--mute)}}#optout button{{font:inherit;background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:8px 12px;cursor:pointer}}
 @media(max-width:640px){{.shots{{flex-direction:column}}.shots .desktop,.shots .mobile{{width:100%}}.shots .mobile{{max-width:260px}}.steps{{grid-template-columns:1fr}}}}
 </style></head><body><div class="w">
-<header><b>OddLambda</b><span>Prepared for {biz} · {date}</span></header>
+<header><b>OddLambda</b><span>Prepared for {bn} · {date}</span></header>
 <h1>{head}</h1><p class="lead">{intro}</p>{score_html}
 {f'<section><h2>{shots_title}</h2><div class="shots">{imgs}</div></section>' if imgs else ""}
 <section><h2>{"What we found" if seg == "weak_site" else "Why it matters"}</h2><ul class="f">{items}</ul></section>
@@ -662,7 +744,7 @@ video{{width:100%;max-width:380px;border-radius:16px;background:#000}}.steps{{di
 {proof_html}
 <section class="cta"><h2>Want the full plan?</h2><p>Free and no obligation. Message us and we'll send it over.</p>
 <a class="btn" href="{wa}" id="wa">WhatsApp OddLambda</a><a class="btn o" href="https://{e(site)}">{e(site)}</a></section>
-<footer><p>{"Measured once from our connection; real-world numbers vary. " if seg == "weak_site" else ""}This page is private and made only for {biz}. It is not listed on search engines.</p>
+<footer><p>{"Measured once from our connection; real-world numbers vary. " if seg == "weak_site" else ""}This page is private and made only for {bn}. It is not listed on search engines.</p>
 <p id="optout">Not interested? <button type="button" onclick="optOut()">Don't contact me again</button> <span id="oo"></span></p></footer>
 </div>
 <script>
@@ -679,7 +761,7 @@ def pages(limit: int | None = None, ids: list[int] | None = None, log=print) -> 
     db = DB(); brand = _brand({"brand": "oddlambda"})
     params = {"select": "*", "order": "qualified_at.desc", "limit": limit or 200}
     if ids: params["id"] = f"in.({','.join(map(str, ids))})"
-    else: params.update({"outreach_status": "eq.qualified", "page_url": "is.null"})
+    else: params["outreach_status"] = "eq.qualified"
     n = 0
     for lead in db.select(TABLE, params):
         try:
@@ -695,7 +777,8 @@ def pages(limit: int | None = None, ids: list[int] | None = None, log=print) -> 
 def _gemini(prompt: str, models: list[str]) -> dict | None:
     key = os.environ.get("GEMINI_API_KEY")
     if not key: return None
-    for m in [os.environ["GEMINI_MODEL"]] * bool(os.environ.get("GEMINI_MODEL")) + models:
+    first = [os.environ["GEMINI_MODEL"]] if os.environ.get("GEMINI_MODEL") else []
+    for m in first + [x for x in models if x not in first]:
         try:
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", params={"key": key}, timeout=90,
                               json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.6, "responseMimeType": "application/json"}})
@@ -722,25 +805,25 @@ def _plain(f: dict) -> str:
 
 
 def template_draft(lead: dict, sender: str) -> dict:
-    biz = lead["business_name"]; seg = lead.get("segment"); first = sender.split(" ")[0]
+    bn = biz(lead); seg = lead.get("segment"); first = sender.split(" ")[0]
     fs = [_plain(f) for f in (lead.get("findings") or []) if f.get("severity") in ("high", "medium")][:2]
     if seg == "weak_site":
-        sub = f"A quick website check for {biz}"
-        body = (f"Hi {biz} team,\n\nI'm {first} from OddLambda, a web studio. I opened your website on a phone and noticed "
+        sub = f"A quick website check for {bn}"
+        body = (f"Hi {bn} team,\n\nI'm {first} from OddLambda, a web studio. I opened your website on a phone and noticed "
                 f"{' and that '.join(fs) if fs else 'a few things that could be smoother'}.\n\nI put the details and how to fix each one on a short page made just for you. "
                 f"If it's useful, I'm happy to share a free plan. No pressure either way.\n\n{first}")
-        wa = f"Hi! I'm {first} from OddLambda. I checked {biz}'s website on a phone and spotted {fs[0] if fs else 'a couple of quick fixes'}. I made you a short free review:"
+        wa = f"Hi! I'm {first} from OddLambda. I checked {bn}'s website on a phone and spotted {fs[0] if fs else 'a couple of quick fixes'}. I made you a short free review:"
     elif seg == "unreachable":
-        sub = f"{biz}: your website isn't opening"
-        body = (f"Hi {biz} team,\n\nI'm {first} from OddLambda. I tried to open your website today and it didn't load, so anyone who searches for you hits a dead end.\n\n"
+        sub = f"{bn}: your website isn't opening"
+        body = (f"Hi {bn} team,\n\nI'm {first} from OddLambda. I tried to open your website today and it didn't load, so anyone who searches for you hits a dead end.\n\n"
                 f"I made a short page with what we found and a first sketch of a fresh site. Happy to help get it back up.\n\n{first}")
-        wa = f"Hi! I'm {first} from OddLambda. I tried to open {biz}'s website today and it didn't load. I made you a short page with a quick sketch of a fresh one:"
+        wa = f"Hi! I'm {first} from OddLambda. I tried to open {bn}'s website today and it didn't load. I made you a short page with a quick sketch of a fresh one:"
     else:
         where = f"in {lead.get('city')}" if lead.get("city") else "near you"
-        sub = f"A website sketch for {biz}"
-        have = (f"I could only find {biz}'s {social_name(domain_of(lead.get('website_url')))} page, not a website of your own"
-                if seg == "social_only" else f"I couldn't find a website for {biz}")
-        body = (f"Hi {biz} team,\n\nI'm {first} from OddLambda, a web studio. People {where} search for {niche_label(lead.get('category'))} on Google every day. "
+        sub = f"A website sketch for {bn}"
+        have = (f"I could only find {bn}'s {social_name(domain_of(lead.get('website_url')))} page, not a website of your own"
+                if seg == "social_only" else f"I couldn't find a website for {bn}")
+        body = (f"Hi {bn} team,\n\nI'm {first} from OddLambda, a web studio. People {where} search for {niche_label(lead.get('category'))} on Google every day. "
                 f"{have}, so I sketched what one could look like.\n\nIt's on a short page made just for you. "
                 f"If you like it, I'm happy to share a free plan. No pressure either way.\n\n{first}")
         wa = f"Hi! I'm {first} from OddLambda. {have}, so I sketched what one could look like. Have a look:"
@@ -755,7 +838,7 @@ def draft(limit: int | None = None, ids: list[int] | None = None, log=print) -> 
     else: params["outreach_status"] = "eq.qualified"
     n = 0
     for lead in db.select(TABLE, params):
-        facts = {"business": lead["business_name"], "category": niche_label(lead.get("category")), "city": lead.get("city"),
+        facts = {"business": biz(lead), "category": niche_label(lead.get("category")), "city": lead.get("city"),
                  "situation": {"no_website": "has no website of its own", "social_only": "only has a social/listing page, no website",
                                "unreachable": "has a website that did not load when we tried", "weak_site": "has a website with problems we measured"}.get(lead.get("segment"), ""),
                  "findings": [{k: f.get(k) for k in ("severity", "title", "metric", "unit", "fix")} for f in (lead.get("findings") or [])[:4]],
