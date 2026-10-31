@@ -280,7 +280,110 @@
       "warnings": []
     }
   },
-  "published": {},
+  "published": {
+    "ig-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "18141484804622037"
+      },
+      "at": "2026-11-01T01:23:59"
+    },
+    "fb-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "video_id": "1351121166955491",
+        "success": true,
+        "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+        "post_id": "122113473441509562"
+      },
+      "at": "2026-11-01T01:24:14"
+    },
+    "ig-trial-A": {
+      "ok": false,
+      "error": "POST 17841447805349944/media failed: {'message': 'Application does not have permission for this action', 'type': 'OAuthException', 'code': 10, 'error_subcode': 2207081, 'is_transient': False, 'error_user_title': 'Trial Reel Not Enough Followers', 'error_user_msg': 'The instagram account does not meet the trial reel follower requirement to create trial reels.', 'fbtrace_id': 'AYI-g3Od0faFOoLsQqluF61'}",
+      "attempts": 1,
+      "at": "2026-11-01T01:24:16"
+    },
+    "ig-trial-B": {
+      "ok": false,
+      "error": "POST 17841447805349944/media failed: {'message': 'Application does not have permission for this action', 'type': 'OAuthException', 'code': 10, 'error_subcode': 2207081, 'is_transient': False, 'error_user_title': 'Trial Reel Not Enough Followers', 'error_user_msg': 'The instagram account does not meet the trial reel follower requirement to create trial reels.', 'fbtrace_id': 'AsVD26TinUlCUQjU82yzwN1'}",
+      "attempts": 1,
+      "at": "2026-11-01T01:24:17"
+    },
+    "ig-trial-C": {
+      "ok": false,
+      "error": "POST 17841447805349944/media failed: {'message': 'Application does not have permission for this action', 'type': 'OAuthException', 'code': 10, 'error_subcode': 2207081, 'is_transient': False, 'error_user_title': 'Trial Reel Not Enough Followers', 'error_user_msg': 'The instagram account does not meet the trial reel follower requirement to create trial reels.', 'fbtrace_id': 'A_IZv5eP5MOrwR337iY7tLP'}",
+      "attempts": 1,
+      "at": "2026-11-01T01:24:19"
+    },
+    "ig-carousel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "18134536990786330"
+      },
+      "at": "2026-11-01T01:25:31"
+    },
+    "fb-photos": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "1275461755659883_122113474215509562",
+        "post_supports_client_mutation_id": true
+      },
+      "at": "2026-11-01T01:25:59"
+    },
+    "li-video": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "urn:li:ugcPost:7522386076188073984",
+        "author": "urn:li:person:nOuhsfIYEE"
+      },
+      "at": "2026-11-01T01:26:15"
+    },
+    "li-document": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "urn:li:ugcPost:7522386096559935488",
+        "author": "urn:li:person:nOuhsfIYEE"
+      },
+      "at": "2026-11-01T01:26:19"
+    },
+    "ig-stories": {
+      "ok": true,
+      "dry": false,
+      "result": [
+        {
+          "id": "18350384980266652"
+        },
+        {
+          "id": "17892435456455558"
+        }
+      ],
+      "at": "2026-11-01T01:27:39"
+    },
+    "fb-stories": {
+      "ok": true,
+      "dry": false,
+      "result": [
+        {
+          "video_id": "1157072403526426",
+          "success": true,
+          "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/page-stories-api.",
+          "post_id": "1475941944404470"
+        },
+        {
+          "success": true,
+          "post_id": "2331774757623481"
+        }
+      ],
+      "at": "2026-11-01T01:27:59"
+    }
+  },
   "first_comment": "Site: bright-avenue.jp (in Japanese). Figures on screen are as shown on their homepage. Renovators, interior designers and builders in Delhi NCR: ask us how this works for your business 👇",
   "story_texts": [
     "Website inspiration: selling what nobody can see → new reel",
@@ -290,7 +393,7 @@
   "hosted": {
     "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-31-bright-avenue",
     "provider": "r2",
-    "at": "2026-10-31T02:22:08",
-    "uploaded": 26
+    "at": "2026-11-01T01:19:03",
+    "uploaded": 2
   }
 }
