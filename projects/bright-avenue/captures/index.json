@@ -1,0 +1,44 @@
+[
+  {
+    "file": "d-home-0.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 0
+  },
+  {
+    "file": "d-home-1.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 1304
+  },
+  {
+    "file": "d-home-2.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 2716
+  },
+  {
+    "file": "d-home-3.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 4346
+  },
+  {
+    "file": "d-home-4.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 5976
+  },
+  {
+    "file": "d-home-5.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 7606
+  },
+  {
+    "file": "d-home-6.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 9236
+  }
+]

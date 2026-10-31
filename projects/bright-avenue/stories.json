@@ -1,0 +1,82 @@
+{
+  "base": {
+    "size": [
+      1080,
+      1920
+    ],
+    "bpm": 108,
+    "safe": {
+      "t": 25,
+      "b": 34,
+      "x": 8
+    },
+    "hud": false,
+    "palette": {
+      "ink": "#1E262B",
+      "paper": "#F4F4F2",
+      "accent": "#5A93A9",
+      "accent2": "#2F4651"
+    },
+    "type": {
+      "display": "geist",
+      "text": "Geist"
+    }
+  },
+  "items": [
+    {
+      "name": "story-bright-avenue",
+      "music": {
+        "preset": "minimal",
+        "seed": 451,
+        "key": "D",
+        "mode": "major"
+      },
+      "scenes": [
+        {
+          "type": "browser",
+          "beats": 9,
+          "bg": "ink",
+          "in": "none",
+          "image": "captures/d-home-0.jpg",
+          "url": "bright-avenue.jp",
+          "titlePos": "bottom",
+          "motion": "dolly",
+          "chip": "Website inspiration",
+          "lines": [
+            "Selling what",
+            "^nobody can see.^"
+          ],
+          "size": 12
+        },
+        {
+          "type": "statement",
+          "beats": 6,
+          "bg": "paper",
+          "in": "wipeUp",
+          "chip": "New reel",
+          "lines": [
+            "5 ideas to steal.",
+            "*Watch the reel.*"
+          ],
+          "size": 15
+        }
+      ]
+    },
+    {
+      "name": "story-poll",
+      "still": true,
+      "scenes": [
+        {
+          "type": "statement",
+          "bg": "accent2",
+          "chip": "Quick poll",
+          "lines": [
+            "Does your website",
+            "show ^the hidden work?^"
+          ],
+          "size": 14
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "size": [
+    1080,
+    1920
+  ],
+  "bpm": 108,
+  "music": {
+    "preset": "minimal",
+    "seed": 418,
+    "key": "F",
+    "mode": "major"
+  },
+  "palette": {
+    "ink": "#1E262B",
+    "paper": "#F4F4F2",
+    "accent": "#5A93A9",
+    "accent2": "#2F4651"
+  },
+  "type": {
+    "display": "geist",
+    "text": "Geist"
+  },
+  "hud": {
+    "label": "OddLambda / Inspiration",
+    "counter": true,
+    "progress": true
+  },
+  "meta": {
+    "hook": "How do you sell what nobody can see?",
+    "angle": "Website inspiration: a Tokyo condo-renovation site that sells something invisible (insulation), and 5 ideas Indian renovators, interior and real-estate firms can borrow",
+    "arc": "listicle: question hook → site reveal → 5 ideas → your industry → recap → send → CTA",
+    "newTechniques": [
+      "question hook (last post was a bold claim)",
+      "two-tone _muted_ headlines echoing the site's own typography",
+      "stats scene with the site's numbers, labelled as theirs",
+      "send ending (ask) before the outro",
+      "minimal preset in F major at 108 bpm",
+      "Geist display with the site's steel-blue palette"
+    ]
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "beats": 6,
+      "bg": "paper",
+      "fx": "grid",
+      "in": "none",
+      "kicker": "Website inspiration",
+      "lines": [
+        "How do you sell",
+        "what nobody",
+        "*can see?*"
+      ],
+      "size": 20,
+      "textFx": "blur",
+      "caption": "How do you sell what nobody can see?"
+    },
+    {
+      "type": "browser",
+      "beats": 9,
+      "bg": "ink",
+      "in": "zoom",
+      "drop": true,
+      "image": "captures/d-home-0.jpg",
+      "url": "bright-avenue.jp",
+      "titlePos": "bottom",
+      "motion": "dolly",
+      "chip": "A Tokyo condo renovator",
+      "lines": [
+        "Their selling point",
+        "^is inside the walls.^"
+      ],
+      "size": 12,
+      "caption": "A Tokyo company that renovates and resells pre-owned condos. Its selling point is inside the walls."
+    },
+    {
+      "type": "statement",
+      "beats": 8,
+      "bg": "paper",
+      "in": "diag",
+      "chip": "01 · Say the invisible out loud",
+      "lines": [
+        "_Insulation is_",
+        "_invisible._",
+        "Comfort *isn't.*"
+      ],
+      "size": 17,
+      "textFx": "beat",
+      "caption": "Their message: you can't see insulation, but you feel it every day."
+    },
+    {
+      "type": "browser",
+      "beats": 8,
+      "bg": "accent2",
+      "in": "wipeUp",
+      "image": "captures/d-home-1.jpg",
+      "url": "bright-avenue.jp",
+      "titlePos": "top",
+      "chip": "02 · Two-tone headlines",
+      "lines": [
+        "Grey for the setup.",
+        "^Bold for the point.^"
+      ],
+      "size": 11,
+      "caption": "Two-tone headlines: grey for the setup, bold for the point."
+    },
+    {
+      "type": "stats",
+      "beats": 9,
+      "bg": "accent",
+      "in": "circle",
+      "chip": "03 · Proof, as shown on their site",
+      "lines": [
+        "Numbers,",
+        "^not adjectives.^"
+      ],
+      "size": 13,
+      "items": [
+        {
+          "value": 43,
+          "label": "homes sold in 2025"
+        },
+        {
+          "value": 60,
+          "suffix": "%",
+          "ring": 0.6,
+          "label": "of resales insulated"
+        },
+        {
+          "value": 35,
+          "prefix": "¥",
+          "suffix": "k",
+          "label": "avg yearly energy saving"
+        }
+      ],
+      "caption": "Three numbers from their homepage: 43 homes sold in 2025, 60% insulated, ¥35k average yearly saving."
+    },
+    {
+      "type": "callouts",
+      "beats": 10,
+      "bg": "paper",
+      "in": "blinds",
+      "image": "captures/d-home-5.jpg",
+      "chip": "04 · Filter by the problem solved",
+      "lines": [
+        "Shop by",
+        "*problem solved.*"
+      ],
+      "size": 12,
+      "pins": [
+        {
+          "x": 0.185,
+          "y": 0.445,
+          "label": "Search by problem",
+          "zoom": 1.8
+        },
+        {
+          "x": 0.07,
+          "y": 0.63,
+          "label": "Insulation · ZEH · tax benefit",
+          "zoom": 1.9
+        },
+        {
+          "x": 0.37,
+          "y": 0.7,
+          "label": "Each renovation listed",
+          "zoom": 1.7
+        }
+      ],
+      "caption": "Listings you can filter by the problem each renovation solves."
+    },
+    {
+      "type": "browser",
+      "beats": 7,
+      "bg": "ink",
+      "in": "push",
+      "image": "captures/d-home-3.jpg",
+      "url": "bright-avenue.jp",
+      "titlePos": "bottom",
+      "motion": "tilt",
+      "chip": "05 · Show the hidden work",
+      "lines": [
+        "Show the walls",
+        "^before they close.^"
+      ],
+      "size": 12,
+      "caption": "Show the hidden work before the walls close."
+    },
+    {
+      "type": "statement",
+      "beats": 8,
+      "bg": "paper",
+      "in": "iris",
+      "energy": "low",
+      "chip": "Your business?",
+      "lines": [
+        "Waterproofing.",
+        "Wiring.",
+        "*Solar.*"
+      ],
+      "size": 17,
+      "body": "Every hidden upgrade deserves this.",
+      "caption": "Waterproofing, wiring, solar: every hidden upgrade deserves this."
+    },
+    {
+      "type": "checklist",
+      "beats": 9,
+      "bg": "accent2",
+      "in": "wipeLeft",
+      "icon": "spark",
+      "lines": [
+        "Steal these."
+      ],
+      "size": 15,
+      "items": [
+        "Say the invisible out loud",
+        "Two-tone headlines",
+        "Three real numbers",
+        "Filter by problem solved",
+        "Show the hidden work"
+      ],
+      "caption": "Five ideas to steal."
+    },
+    {
+      "type": "ask",
+      "beats": 6,
+      "bg": "accent",
+      "in": "slab",
+      "action": "send",
+      "lines": [
+        "Send this to",
+        "someone who",
+        "^renovates homes.^"
+      ],
+      "size": 14,
+      "caption": "Send this to someone who renovates homes."
+    },
+    {
+      "type": "outro",
+      "beats": 7,
+      "bg": "paper",
+      "in": "circle",
+      "impact": true,
+      "chip": "DM us “WEBSITE”",
+      "url": "oddlambda.com",
+      "caption": "Want a website like this? DM us WEBSITE."
+    }
+  ]
+}

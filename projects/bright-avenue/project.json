@@ -1,0 +1,33 @@
+{
+  "name": "Bright Avenue",
+  "slug": "bright-avenue",
+  "brand": "oddlambda",
+  "url": "https://bright-avenue.jp/",
+  "kind": "showcase",
+  "facts": [
+    "Bright Avenue (Shibuya, Tokyo) buys pre-owned condos, renovates them with high-performance insulation and resells them (site hero and services section)",
+    "Hero headline (Japanese): insulation renovation repaints the value of pre-owned condos; brand name runs in giant letters cut through the hero photo",
+    "Message section: insulation is invisible once finished, yet it shapes residents' comfort; the less visible the part, the more care they take",
+    "Headlines use two tones: muted grey-mauve words for the setup, dark words for the point",
+    "Homepage numbers: 43 homes sold cumulatively in 2025; 60% of their resale properties had insulation retrofits; ¥35,000 average yearly energy-cost saving from insulation retrofits",
+    "Sales listings can be filtered by problem (insulation/energy renovation, ZEH level, energy standard, inner windows only, loan tax benefit), property type or area",
+    "Features section photo shows a room with insulation panels exposed on the walls"
+  ],
+  "style": {
+    "palette": {
+      "ink": "#1E262B",
+      "paper": "#F4F4F2",
+      "accent": "#5A93A9",
+      "accent2": "#2F4651"
+    },
+    "type": {
+      "display": "geist",
+      "text": "Geist"
+    }
+  },
+  "showcase": {
+    "subject": "Bright Avenue",
+    "credit": "",
+    "why": "A Tokyo condo-renovation site that makes an invisible upgrade (insulation) feel tangible: one clear message, two-tone headlines, three real numbers, problem-based listing filters, photos of hidden work. Borrowable by Indian renovation, interiors, waterproofing, solar and real-estate firms."
+  }
+}

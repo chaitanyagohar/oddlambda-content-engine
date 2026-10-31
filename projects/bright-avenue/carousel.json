@@ -1,0 +1,150 @@
+{
+  "base": {
+    "size": [
+      1080,
+      1350
+    ],
+    "palette": {
+      "ink": "#1E262B",
+      "paper": "#F4F4F2",
+      "accent": "#5A93A9",
+      "accent2": "#2F4651"
+    },
+    "type": {
+      "display": "geist",
+      "text": "Geist"
+    },
+    "hud": {
+      "label": "OddLambda / Inspiration",
+      "counter": false,
+      "progress": false
+    }
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "bg": "paper",
+      "fx": "grid",
+      "kicker": "Website inspiration · Swipe →",
+      "lines": [
+        "6 ideas from a site",
+        "that sells ^the invisible.^"
+      ],
+      "size": 13,
+      "chip": "bright-avenue.jp",
+      "image": "captures/d-home-0.jpg",
+      "device": "browser",
+      "url": "bright-avenue.jp",
+      "tilt": 8,
+      "alt": "Cover: 6 ideas from a website that sells the invisible"
+    },
+    {
+      "type": "browser",
+      "bg": "ink",
+      "image": "captures/d-home-0.jpg",
+      "url": "bright-avenue.jp",
+      "titlePos": "bottom",
+      "chip": "01 · Steal this",
+      "lines": [
+        "One promise",
+        "^on the first screen.^"
+      ],
+      "size": 11,
+      "alt": "Hero: a dining room photo with the brand name cut through it in giant letters; the headline says insulation renovation raises the value of pre-owned condos"
+    },
+    {
+      "type": "browser",
+      "bg": "paper",
+      "image": "captures/d-home-1.jpg",
+      "url": "bright-avenue.jp",
+      "titlePos": "bottom",
+      "chip": "02 · Steal this",
+      "lines": [
+        "Say the invisible",
+        "^out loud.^"
+      ],
+      "size": 11,
+      "alt": "Message section: 'Insulation is invisible even when finished, yet it shapes the comfort of the people who live there'"
+    },
+    {
+      "type": "browser",
+      "bg": "accent2",
+      "image": "captures/d-home-2.jpg",
+      "url": "bright-avenue.jp",
+      "titlePos": "top",
+      "chip": "03 · Steal this",
+      "lines": [
+        "Grey for the setup.",
+        "^Bold for the point.^"
+      ],
+      "size": 11,
+      "alt": "Services section with a two-tone headline: muted grey words for the setup, dark words for the key point"
+    },
+    {
+      "type": "browser",
+      "bg": "paper",
+      "image": "captures/d-home-4.jpg",
+      "url": "bright-avenue.jp",
+      "titlePos": "bottom",
+      "chip": "04 · Steal this",
+      "lines": [
+        "Three real numbers,",
+        "^not adjectives.^"
+      ],
+      "size": 11,
+      "alt": "Numbers section: 43 homes sold in 2025, 60% of resales insulated, ¥35,000 average yearly energy saving"
+    },
+    {
+      "type": "browser",
+      "bg": "ink",
+      "image": "captures/d-home-5.jpg",
+      "url": "bright-avenue.jp",
+      "titlePos": "top",
+      "chip": "05 · Steal this",
+      "lines": [
+        "Let buyers filter",
+        "^by problem solved.^"
+      ],
+      "size": 11,
+      "alt": "Listings with filters by problem: insulation renovation, ZEH level, energy standard, inner windows, loan tax benefit"
+    },
+    {
+      "type": "browser",
+      "bg": "paper",
+      "image": "captures/d-home-3.jpg",
+      "url": "bright-avenue.jp",
+      "titlePos": "bottom",
+      "chip": "06 · Steal this",
+      "lines": [
+        "Show the work",
+        "^before walls close.^"
+      ],
+      "size": 11,
+      "alt": "Photo of a room with insulation panels exposed on the walls, next to a finished living room"
+    },
+    {
+      "type": "statement",
+      "bg": "accent",
+      "chip": "Works for",
+      "lines": [
+        "Waterproofing. Wiring.",
+        "Interiors. Solar.",
+        "^Any hidden upgrade.^"
+      ],
+      "size": 12,
+      "alt": "Works for waterproofing, wiring, interiors, solar: any hidden upgrade"
+    },
+    {
+      "type": "ask",
+      "bg": "ink",
+      "action": "save",
+      "lines": [
+        "Save this",
+        "^for your website brief.^"
+      ],
+      "size": 14,
+      "body": "Want a website like this? DM us “WEBSITE”.",
+      "alt": "Save this for your website brief. DM us WEBSITE"
+    }
+  ]
+}

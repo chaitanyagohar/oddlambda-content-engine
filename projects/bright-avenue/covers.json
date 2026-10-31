@@ -1,0 +1,65 @@
+{
+  "base": {
+    "hud": false,
+    "palette": {
+      "ink": "#1E262B",
+      "paper": "#F4F4F2",
+      "accent": "#5A93A9",
+      "accent2": "#2F4651"
+    },
+    "type": {
+      "display": "geist",
+      "text": "Geist"
+    }
+  },
+  "items": [
+    {
+      "name": "cover-9x16",
+      "size": [
+        1080,
+        1920
+      ],
+      "alt": "Website inspiration: a Tokyo renovation website that sells something nobody can see",
+      "scene": {
+        "type": "cover",
+        "bg": "paper",
+        "fx": "grid",
+        "kicker": "Website inspiration",
+        "lines": [
+          "Selling what",
+          "^nobody can see.^"
+        ],
+        "size": 18,
+        "chip": "Renovators, steal this",
+        "image": "captures/d-home-0.jpg",
+        "device": "browser",
+        "url": "bright-avenue.jp",
+        "tilt": 8
+      }
+    },
+    {
+      "name": "cover-4x5",
+      "size": [
+        1080,
+        1350
+      ],
+      "alt": "Website inspiration: a Tokyo renovation website that sells something nobody can see",
+      "scene": {
+        "type": "cover",
+        "bg": "paper",
+        "fx": "grid",
+        "kicker": "Website inspiration",
+        "lines": [
+          "Selling what",
+          "^nobody can see.^"
+        ],
+        "size": 14,
+        "chip": "Renovators, steal this",
+        "image": "captures/d-home-0.jpg",
+        "device": "browser",
+        "url": "bright-avenue.jp",
+        "tilt": 8
+      }
+    }
+  ]
+}

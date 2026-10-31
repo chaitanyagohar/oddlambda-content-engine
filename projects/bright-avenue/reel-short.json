@@ -1,0 +1,187 @@
+{
+  "size": [
+    1080,
+    1920
+  ],
+  "bpm": 108,
+  "music": {
+    "preset": "minimal",
+    "seed": 433,
+    "key": "A",
+    "mode": "minor"
+  },
+  "palette": {
+    "ink": "#1E262B",
+    "paper": "#F4F4F2",
+    "accent": "#5A93A9",
+    "accent2": "#2F4651"
+  },
+  "type": {
+    "display": "geist",
+    "text": "Geist"
+  },
+  "hud": {
+    "label": "OddLambda / Inspiration",
+    "counter": true,
+    "progress": true
+  },
+  "meta": {
+    "hook": "How do you sell what nobody can see?",
+    "angle": "short cut",
+    "newTechniques": [
+      "hook test: question vs POV vs number-first"
+    ]
+  },
+  "hooks": [
+    {
+      "type": "pov",
+      "beats": 6,
+      "bg": "ink",
+      "in": "none",
+      "tag": "POV:",
+      "lines": [
+        "Your website sells",
+        "what ^nobody can see.^"
+      ],
+      "size": 13,
+      "image": "captures/d-home-3.jpg",
+      "device": "browser",
+      "caption": "POV: your website sells what nobody can see."
+    },
+    {
+      "type": "hook",
+      "beats": 6,
+      "bg": "accent",
+      "in": "none",
+      "kicker": "Website inspiration",
+      "lines": [
+        "43 homes.",
+        "60% insulated.",
+        "^One clear story.^"
+      ],
+      "size": 18,
+      "textFx": "stamp",
+      "caption": "43 homes. 60% insulated. One clear story."
+    }
+  ],
+  "scenes": [
+    {
+      "type": "hook",
+      "beats": 5,
+      "bg": "paper",
+      "fx": "grid",
+      "in": "none",
+      "kicker": "Website inspiration",
+      "lines": [
+        "How do you sell",
+        "what nobody",
+        "*can see?*"
+      ],
+      "size": 20,
+      "textFx": "blur",
+      "caption": "How do you sell what nobody can see?"
+    },
+    {
+      "type": "browser",
+      "beats": 8,
+      "bg": "ink",
+      "in": "zoom",
+      "drop": true,
+      "image": "captures/d-home-0.jpg",
+      "url": "bright-avenue.jp",
+      "titlePos": "bottom",
+      "motion": "dolly",
+      "chip": "A Tokyo condo renovator",
+      "lines": [
+        "Their selling point",
+        "^is inside the walls.^"
+      ],
+      "size": 12,
+      "caption": "A Tokyo company that renovates and resells pre-owned condos. Its selling point is inside the walls."
+    },
+    {
+      "type": "statement",
+      "beats": 6,
+      "bg": "paper",
+      "in": "diag",
+      "chip": "01 · Say the invisible out loud",
+      "lines": [
+        "_Insulation is_",
+        "_invisible._",
+        "Comfort *isn't.*"
+      ],
+      "size": 17,
+      "textFx": "beat",
+      "caption": "Their message: you can't see insulation, but you feel it every day."
+    },
+    {
+      "type": "stats",
+      "beats": 8,
+      "bg": "accent",
+      "in": "circle",
+      "chip": "03 · Proof, as shown on their site",
+      "lines": [
+        "Numbers,",
+        "^not adjectives.^"
+      ],
+      "size": 13,
+      "items": [
+        {
+          "value": 43,
+          "label": "homes sold in 2025"
+        },
+        {
+          "value": 60,
+          "suffix": "%",
+          "ring": 0.6,
+          "label": "of resales insulated"
+        },
+        {
+          "value": 35,
+          "prefix": "¥",
+          "suffix": "k",
+          "label": "avg yearly energy saving"
+        }
+      ],
+      "caption": "Three numbers from their homepage: 43 homes sold in 2025, 60% insulated, ¥35k average yearly saving."
+    },
+    {
+      "type": "callouts",
+      "beats": 8,
+      "bg": "paper",
+      "in": "blinds",
+      "image": "captures/d-home-5.jpg",
+      "chip": "04 · Filter by the problem solved",
+      "lines": [
+        "Shop by",
+        "*problem solved.*"
+      ],
+      "size": 12,
+      "pins": [
+        {
+          "x": 0.185,
+          "y": 0.445,
+          "label": "Search by problem",
+          "zoom": 1.8
+        },
+        {
+          "x": 0.07,
+          "y": 0.63,
+          "label": "Insulation · ZEH · tax benefit",
+          "zoom": 1.9
+        }
+      ],
+      "caption": "Listings you can filter by the problem each renovation solves."
+    },
+    {
+      "type": "outro",
+      "beats": 6,
+      "bg": "paper",
+      "in": "iris",
+      "impact": true,
+      "chip": "DM us “WEBSITE”",
+      "url": "oddlambda.com",
+      "caption": "Want a website like this? DM us WEBSITE."
+    }
+  ]
+}
