@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{{NAME}} · demo website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+:root{--night:#0E1114;--stone:#EDEAE3;--clay:#B5603D;--sage:#5E6B5A;--ash:#8D8A83;--line:rgba(237,234,227,.18)}
+*{box-sizing:border-box;margin:0}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto}
+body{background:var(--night);color:var(--stone);font:16px/1.6 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.02em;text-transform:uppercase}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+
+/* fixed chrome */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;mix-blend-mode:difference;color:#fff}
+.nav .brand{font:400 26px/1 "Instrument Serif",serif;text-decoration:none}
+.nav nav{display:flex;gap:28px}
+.nav nav a{text-decoration:none}
+.nav .cta{border:1px solid currentColor;padding:9px 14px;border-radius:999px;text-decoration:none}
+
+/* preloader: the name splits open, the house appears between the letters */
+.pre{position:fixed;inset:0;z-index:30;background:var(--night);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.pre .half{font:400 clamp(64px,13vw,220px)/.9 "Instrument Serif",serif;letter-spacing:-.03em;white-space:nowrap;transition:transform 1.4s cubic-bezier(.7,0,.2,1)}
+.pre.open{background:transparent;transition:background .6s .9s}
+.pre.open .l{transform:translateX(-120vw)}.pre.open .r{transform:translateX(120vw)}
+
+/* hero: sticky 3D scene driven by scroll */
+.hero{height:340vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .word{position:absolute;left:0;right:0;bottom:-1vh;text-align:center;width:max-content;margin:0 auto;font:400 clamp(80px,19vw,340px)/.8 "Instrument Serif",serif;letter-spacing:-.04em;color:var(--stone);white-space:nowrap;pointer-events:none;will-change:transform,opacity}
+.hero .cap{position:absolute;left:28px;top:84px;max-width:320px;opacity:.9}
+.hero .cap2{position:absolute;right:28px;top:84px;text-align:right}
+.hero .chapter{position:absolute;left:28px;top:50%;transform:translateY(-50%);max-width:420px;opacity:0;transition:opacity .5s}
+.hero .chapter h2{font:400 clamp(40px,5vw,72px)/.95 "Instrument Serif",serif;margin:10px 0 14px}
+.hero .chapter p{color:#CFCBC2;max-width:30em}
+.hero .chapter.on{opacity:1}
+.scrollhint{position:absolute;left:50%;top:84px;transform:translateX(-50%);opacity:.7}
+
+/* shards */
+.shards{position:relative;background:#000;min-height:110vh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:120px 28px}
+.shards .field{position:absolute;inset:0;perspective:900px;pointer-events:none}
+.shard{position:absolute;width:var(--s);height:var(--s);background:#D9D6CE;opacity:.9;transform-style:preserve-3d}
+.shards .txt{grid-column:2;position:relative;display:grid;grid-template-columns:1fr 1fr;gap:28px;color:#D6D2C9;font-size:15px}
+.shards h2{grid-column:1/-1;font:400 clamp(40px,4.6vw,76px)/1 "Instrument Serif",serif;color:var(--stone);margin-bottom:12px}
+
+/* expertise rows with live 3D renders */
+.light{background:var(--stone);color:var(--night)}
+.exp{padding:140px 28px 120px}
+.exp .head{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:end;margin-bottom:60px}
+.exp h2{font:400 clamp(48px,6.6vw,110px)/.92 "Instrument Serif",serif;letter-spacing:-.02em}
+.exp .head p{max-width:30em;color:#4B4A46}
+.row{display:grid;grid-template-columns:120px 1fr 1.1fr 220px;gap:24px;align-items:center;border-top:1px solid #CFCAC0;padding:22px 0;cursor:default}
+.row:last-child{border-bottom:1px solid #CFCAC0}
+.row .k{color:var(--ash)}
+.row h3{font:400 clamp(30px,3.4vw,52px)/1 "Instrument Serif",serif}
+.row p{color:#4B4A46;max-width:34em}
+.row .thumb{height:130px;overflow:hidden;clip-path:inset(0 0 0 100%);transition:clip-path .7s cubic-bezier(.6,0,.2,1)}
+.row .thumb img{width:100%;height:100%;object-fit:cover}
+.row:hover .thumb,.row.seen .thumb{clip-path:inset(0)}
+
+/* index of homes with sliding band */
+.index{padding:120px 28px;display:grid;grid-template-columns:1fr 1.2fr;gap:48px;background:var(--stone);color:var(--night)}
+.index h2{font:400 clamp(40px,4.4vw,72px)/.95 "Instrument Serif",serif;margin-bottom:16px}
+.index .note{color:#4B4A46;max-width:26em}
+.index .pv{margin-top:36px;aspect-ratio:4/3;background:#D8D3C8;overflow:hidden}
+.index .pv img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.list{position:relative;list-style:none;padding:0}
+.list li{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:16px;padding:12px 10px;font:400 clamp(24px,2.6vw,38px)/1.1 "Instrument Serif",serif;cursor:pointer}
+.list li .mono{align-self:center;color:#5C5A54}
+.band{position:absolute;left:0;right:0;height:0;background:#C9B98F;transition:top .45s cubic-bezier(.6,0,.2,1),height .45s;z-index:0}
+
+/* contact as a form you can read */
+.contact{background:var(--night);padding:130px 28px 80px;display:grid;grid-template-columns:1fr 1.1fr;gap:48px}
+.contact h2{font:400 clamp(52px,7vw,120px)/.9 "Instrument Serif",serif}
+.contact dl{margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;color:#CFCBC2}
+.contact dt{color:var(--ash)}
+form .f{display:grid;grid-template-columns:50px 1fr;gap:16px;border-bottom:1px solid var(--line);padding:20px 0}
+form label{display:block;color:var(--ash);margin-bottom:6px}
+form input,form select{width:100%;background:transparent;border:0;color:var(--stone);font:400 22px/1.3 "Instrument Serif",serif;padding:4px 0;outline:none}
+form select option{color:#000}
+form button{margin-top:28px;background:var(--stone);color:var(--night);border:0;border-radius:999px;padding:15px 26px;font:500 15px "Inter Tight";cursor:pointer}
+.formmsg{margin-top:14px;color:#CFCBC2;min-height:1.5em}
+.rating{display:inline-block;margin-top:22px;color:var(--stone)}
+
+.foot{background:var(--clay);color:#F6EFE6;overflow:hidden;padding:60px 28px 0}
+.foot .cols{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.foot .big{width:max-content;font:400 clamp(90px,21vw,380px)/.78 "Instrument Serif",serif;letter-spacing:-.04em;white-space:nowrap;margin-top:40px;transform:translateY(12%)}
+.note{font-size:12px;color:#F6EFE6;opacity:.8;padding:16px 0 70px}
+
+.demo-bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:25;display:flex;gap:10px;align-items:center;background:rgba(14,17,20,.86);backdrop-filter:blur(8px);color:var(--stone);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;font-size:13px;white-space:nowrap;max-width:calc(100vw - 24px)}
+.demo-bar span{overflow:hidden;text-overflow:ellipsis}
+.demo-bar a{background:#25D366;color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:8px 14px}
+
+@media (max-width:860px){
+  .nav nav{display:none}.nav{padding:14px 16px}
+  .hero{height:300vh}
+  .hero .cap,.hero .cap2,.scrollhint{display:none}
+  .hero .chapter{left:16px;right:16px;top:auto;bottom:110px;transform:none}
+  .shards{grid-template-columns:1fr;padding:100px 16px}.shards .txt{grid-column:1;grid-template-columns:1fr}
+  .exp,.index,.contact{padding-left:16px;padding-right:16px}
+  .exp .head,.index,.contact{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:8px}.row .thumb{height:180px;clip-path:inset(0)}
+  .foot{padding:50px 16px 0}
+}
+@media (prefers-reduced-motion:reduce){.pre{display:none}.row .thumb{clip-path:inset(0)!important}}
+</style>
+</head>
+<body>
+<div class="pre" id="pre" aria-hidden="true"><span class="half l">{{NAME_L1}}&nbsp;</span><span class="half r">{{NAME_L2}}</span></div>
+
+<header class="nav"><a class="brand" href="#top">{{NAME}}</a>
+  <nav class="mono"><a href="#homes">Homes</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <a class="cta mono" href="#contact">Book a site visit</a></header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="stage">
+    <canvas id="gl" aria-label="A 3D view of a modern home at dusk"></canvas>
+    <div class="scrollhint mono">Scroll to walk in</div>
+    <div class="chapter" data-at="0.34"><span class="mono">Arrive</span><h2>Homes worth coming back to</h2><p>Apartments, villas, plots and offices across {{CITY}}, shortlisted for how you actually live.</p></div>
+    <div class="chapter" data-at="0.62"><span class="mono">Look closer</span><h2>Every detail checked</h2><p>Light, ventilation, approvals and paperwork: we go through it with you before you decide.</p></div>
+    <div class="chapter" data-at="0.86"><span class="mono">Step inside</span><h2>Visit when it suits you</h2><p>Weekday evenings or weekends. One trip, several homes, no pressure.</p></div>
+    <p class="cap mono">Real estate in {{AREA}}, {{CITY}}. Buy, sell, rent and invest with people who know the neighbourhood.</p>
+    <p class="cap2 mono">{{PHONE}}</p>
+    <div class="word" id="word">{{NAME}}</div>
+  </div>
+</section>
+
+<section class="shards" aria-label="About">
+  <div class="field" id="field"></div>
+  <div class="txt">
+    <h2>We believe buying a home should feel calm.</h2>
+    <p>Most people buy a home once or twice in their life. We slow it down: clear options, honest numbers and no surprises at registration.</p>
+    <p>From first enquiry to handing over the keys, {{NAME}} stays with you, including loans, documents and possession.</p>
+  </div>
+</section>
+
+<section class="light exp" id="services">
+  <div class="head"><h2>What we help with</h2><p>Residential and commercial property across {{CITY}}, for families, first-time buyers and investors.</p></div>
+  <div class="row"><span class="k mono">Buy</span><h3>Ready homes</h3><p>Apartments and villas you can move into, shortlisted to your budget and commute.</p><div class="thumb"><img data-shot="0" alt=""></div></div>
+  <div class="row"><span class="k mono">New</span><h3>New launches</h3><p>Under-construction projects explained clearly: builder track record, timelines and payment plans.</p><div class="thumb"><img data-shot="1" alt=""></div></div>
+  <div class="row"><span class="k mono">Rent</span><h3>Rentals</h3><p>Homes and offices to rent, with agreements and verification handled for you.</p><div class="thumb"><img data-shot="2" alt=""></div></div>
+  <div class="row"><span class="k mono">Invest</span><h3>Plots and commercial</h3><p>Land, shops and office space with the numbers laid out before you commit.</p><div class="thumb"><img data-shot="3" alt=""></div></div>
+</section>
+
+<section class="index" id="homes">
+  <div><h2>Homes we're showing this week</h2><p class="note">Sample listings for this demo. Your real projects, photos and prices go here, and you can update them yourself.</p>
+    <div class="pv"><img id="pv" alt=""></div></div>
+  <ul class="list" id="list">
+    <div class="band" id="band"></div>
+    <li data-shot="0">3 BHK apartment <span class="mono">Ready</span></li>
+    <li data-shot="1">4 BHK villa with garden <span class="mono">Ready</span></li>
+    <li data-shot="2">2 BHK in a new tower <span class="mono">New launch</span></li>
+    <li data-shot="3">Penthouse with terrace <span class="mono">New launch</span></li>
+    <li data-shot="0">Office floor, 2,400 sq ft <span class="mono">Commercial</span></li>
+    <li data-shot="2">Corner plot <span class="mono">Plot</span></li>
+    <li data-shot="1">Retail shop on main road <span class="mono">Commercial</span></li>
+  </ul>
+</section>
+
+<section class="contact" id="contact">
+  <div><h2>Start a conversation</h2>{{RATING}}
+    <dl class="mono"><dt>Office</dt><dd>{{ADDRESS}}</dd><dt>Call</dt><dd>{{PHONE}}</dd><dt>Hours</dt><dd>Mon–Sun, 10:00–20:00</dd></dl></div>
+  <form id="form" class="mono">
+    <div class="f"><span>01</span><div><label for="q1">Looking for</label><select id="q1"><option>A home to buy</option><option>A home to rent</option><option>Commercial space</option><option>Selling my property</option></select></div></div>
+    <div class="f"><span>02</span><div><label for="q2">Area</label><input id="q2" placeholder="Near {{AREA}}"></div></div>
+    <div class="f"><span>03</span><div><label for="q3">Budget</label><input id="q3" placeholder="Approximate"></div></div>
+    <div class="f"><span>04</span><div><label for="q4">Your name and number</label><input id="q4" placeholder="So we can call you back"></div></div>
+    <button type="submit">Send on WhatsApp</button><p class="formmsg" id="formmsg" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer class="foot"><div class="cols mono"><span>{{ADDRESS}}</span><span>{{PHONE}}</span><a href="#top">Back to top</a></div>
+  <div class="big">{{NAME}}</div></footer>
+<p class="note mono" style="background:var(--clay);padding:16px 28px 80px">Sample text, listings and 3D illustration for this demo. Your real projects, photos and prices go here.</p>
+<div class="demo-bar"><span>Demo website for <b>{{NAME}}</b> by OddLambda</span><a href="{{WA}}">Get this website</a></div>
+
+<script>
+// smooth scrolling (Lenis) when available
+window.__lenis = null;
+try { if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches) { const l = new Lenis({ lerp: .09 }); window.__lenis = l; const raf = t => { l.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); } } catch (e) {}
+document.getElementById("form").addEventListener("submit", e => { e.preventDefault(); document.getElementById("formmsg").textContent = "This is a demo. On your website, this sends the enquiry to your WhatsApp."; });
+</script>
+<script type="module">
+import * as THREE from "three";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+
+// dusk sky
+const skyGeo = new THREE.SphereGeometry(400, 32, 16);
+const skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { top: { value: new THREE.Color("#1A2638") }, mid: { value: new THREE.Color("#6E7C8E") }, low: { value: new THREE.Color("#E9A36C") } },
+  vertexShader: "varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+  fragmentShader: "uniform vec3 top,mid,low; varying vec3 p; void main(){ float h = p.y; vec3 c = mix(low, mid, smoothstep(-.02,.18,h)); c = mix(c, top, smoothstep(.18,.6,h)); gl_FragColor = vec4(c,1.); }" });
+scene.add(new THREE.Mesh(skyGeo, skyMat));
+{ const envScene = new THREE.Scene(); envScene.add(new THREE.Mesh(skyGeo, skyMat)); scene.environment = pm.fromScene(envScene, .02).texture; }
+scene.fog = new THREE.Fog("#B88C70", 40, 140);
+
+scene.add(new THREE.HemisphereLight("#AFC2D6", "#3A372F", .9));
+const sun = new THREE.DirectionalLight("#FFB979", 2.4); sun.position.set(-30, 14, 18); sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, far: 90 }); scene.add(sun);
+
+const M = {
+  concrete: new THREE.MeshStandardMaterial({ color: "#D9D4CB", roughness: .85 }),
+  dark: new THREE.MeshStandardMaterial({ color: "#2B2C2E", roughness: .6 }),
+  wood: new THREE.MeshStandardMaterial({ color: "#8B5E3C", roughness: .7 }),
+  glass: new THREE.MeshStandardMaterial({ color: "#22313A", metalness: .55, roughness: .04, envMapIntensity: 1.6, transparent: true, opacity: .42 }),
+  wall: new THREE.MeshStandardMaterial({ color: "#E8D2B0", emissive: "#FFB36B", emissiveIntensity: .35, roughness: .9 }),
+  floor: new THREE.MeshStandardMaterial({ color: "#9C6B45", roughness: .6 }),
+  sofa: new THREE.MeshStandardMaterial({ color: "#CDBFA8", roughness: 1 }),
+  warm: new THREE.MeshStandardMaterial({ color: "#FFD9A0", emissive: "#FFB765", emissiveIntensity: 1.6 }),
+  grass: new THREE.MeshStandardMaterial({ color: "#4A5640", roughness: 1 }),
+  stoneDeck: new THREE.MeshStandardMaterial({ color: "#BDB6AA", roughness: .9 }),
+  water: new THREE.MeshStandardMaterial({ color: "#2F6F86", metalness: .3, roughness: .05, emissive: "#14465A", emissiveIntensity: .6 }),
+  leaf: new THREE.MeshStandardMaterial({ color: "#34432B", roughness: .95 }),
+  far: new THREE.MeshStandardMaterial({ color: "#262A24", roughness: 1 }),
+  trunk: new THREE.MeshStandardMaterial({ color: "#3A2E25", roughness: 1 }),
+};
+const box = (w, h, d, m, x, y, z, cast = true) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = cast; o.receiveShadow = true; scene.add(o); return o; };
+
+// ground, deck and pool
+const g = new THREE.Mesh(new THREE.CircleGeometry(120, 64), M.grass); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; scene.add(g);
+box(16, .2, 9, M.stoneDeck, 1, .1, 5.2, false);
+box(7, .05, 3.2, M.water, 3.5, .23, 7.4, false);
+
+// the house: stacked, offset volumes (ground floor glass, wooden first floor, concrete slab roofs)
+box(12, .35, 7, M.concrete, 0, .45, 0);                       // plinth
+box(10.4, 3, .06, M.glass, -.4, 2.1, 3.0, false);              // ground floor glazing (front)
+box(.06, 3, 6, M.glass, 4.8, 2.1, 0, false);                   // side glazing
+// a warm, furnished interior seen through the glass
+box(10, .1, 5.6, M.floor, -.4, .66, 0, false);
+box(10, 2.8, .2, M.wall, -.4, 2.1, -2.7, false);
+box(.2, 2.8, 5.6, M.wall, -5.4, 2.1, 0, false);
+box(3.2, .55, 1.1, M.sofa, -2.5, 1.0, -1.6); box(.9, .8, 1.1, M.sofa, -4.3, 1.1, -1.6);
+box(1.6, .08, .9, M.floor, -2.5, 1.15, -.2); box(2.2, .9, .9, M.dark, 2.4, 1.1, -2.1);
+for (const x of [-2.5, 2.4]) { const l = new THREE.Mesh(new THREE.SphereGeometry(.22, 16, 12), M.warm); l.position.set(x, 3.1, -.6); scene.add(l); }
+const inL = new THREE.PointLight("#FFB56A", 18, 9, 1.6); inL.position.set(-1, 2.6, -.5); scene.add(inL);
+for (let i = -5.5; i <= 4.8; i += 2.6) box(.1, 3, .1, M.dark, i, 2.1, 3.02);  // mullions
+box(13, .4, 7.6, M.concrete, .4, 3.8, 0);                      // first slab, cantilevered
+box(8.6, 2.8, 6.2, M.wood, 2, 5.4, -.2);                       // wooden upper volume
+box(8.7, 1.6, .1, M.glass, 2, 5.5, 2.95);                      // ribbon window
+box(7.8, 1.3, .05, M.warm, 2, 5.5, 2.88, false);
+for (let i = -2.2; i <= 6.2; i += .5) box(.08, 2.8, .12, M.dark, i, 5.4, 3.0, false);   // wooden battens
+box(9.6, .35, 7.2, M.concrete, 2, 7, -.2);                     // roof slab
+box(3.4, 2.4, 3, M.concrete, -4.4, 5.2, -1.2);                 // stair core
+box(2.2, 1.6, .05, M.warm, -4.4, 5.3, .32, false);
+box(.1, 1.1, 7.4, M.glass, -6.2, 4.6, 0, false);               // balcony glass
+
+// trees
+const tree = (x, z, s) => { const t = new THREE.Group(); const tr = new THREE.Mesh(new THREE.CylinderGeometry(.12 * s, .18 * s, 2.4 * s, 6), M.trunk); tr.position.y = 1.2 * s; tr.castShadow = true; t.add(tr);
+  for (let k = 0; k < 3; k++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry((1.3 - k * .25) * s, 2), M.leaf); c.scale.y = 1.25; c.position.set((Math.random() - .5) * .6 * s, (2.5 + k * .9) * s, (Math.random() - .5) * .6 * s); c.castShadow = true; t.add(c); }
+  t.position.set(x, 0, z); scene.add(t); };
+[[-12, -6, 1.6], [-14, 2, 1.2], [11, -7, 1.8], [14, -1, 1.3], [-9, -12, 2.2], [6, -13, 2], [18, 6, 1.4], [-18, 8, 1.7], [-6, 13, 1], [22, -10, 2.4], [-24, -4, 2.1]].forEach(a => tree(...a));
+// a soft treeline far away, fading into the haze
+for (let a = 0; a < Math.PI * 2; a += .09) { const r = 85 + Math.random() * 25, c = new THREE.Mesh(new THREE.IcosahedronGeometry(2.2 + Math.random() * 2.4, 1), M.far);
+  c.position.set(Math.cos(a) * r, 1.5 + Math.random() * 2, Math.sin(a) * r); c.scale.y = 1.5; scene.add(c); }
+// garden lights
+for (let i = -4; i <= 6; i += 2.5) { const l = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .5, 8), M.warm); l.position.set(i, .45, 10.2); scene.add(l); }
+
+const camera = new THREE.PerspectiveCamera(36, 1, .1, 900);
+// camera path: wide establishing shot → closer at an angle → eye level at the glass
+const P = [ { p: [30, 11, 34], t: [0, 3, 0] }, { p: [16, 5, 20], t: [1, 3.4, 0] }, { p: [6, 3.6, 14], t: [1, 3.4, 0] }, { p: [.6, 2.1, 6.2], t: [-1.8, 1.6, -1.6] } ];
+const v = new THREE.Vector3(), tv = new THREE.Vector3();
+function at(k) { k = Math.max(0, Math.min(1, k)) * (P.length - 1); const i = Math.min(P.length - 2, Math.floor(k)), f = k - i, e = f * f * (3 - 2 * f);
+  v.set(...P[i].p).lerp(tv.set(...P[i + 1].p), e); const a = v.clone(); v.set(...P[i].t).lerp(tv.set(...P[i + 1].t), e); return [a, v.clone()]; }
+
+const hero = document.getElementById("hero"), word = document.getElementById("word"), chapters = [...document.querySelectorAll(".chapter")];
+let prog = 0, mx = 0, my = 0;
+addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+function fitWord(el) { el.style.fontSize = "200px"; const k = (innerWidth * .96) / Math.max(1, el.scrollWidth); el.style.fontSize = Math.min(200 * k, innerHeight * .34) + "px"; }
+function size() { fitWord(word); fitWord(document.querySelector(".foot .big")); const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < 800 ? 50 : 36; camera.updateProjectionMatrix(); }
+size(); addEventListener("resize", size);
+function progress() { const r = hero.getBoundingClientRect(); return Math.max(0, Math.min(1, -r.top / (r.height - innerHeight))); }
+let last = "";
+function frame(now) {
+  const target = progress(); prog += (target - prog) * (reduce ? 1 : .08);
+  if (Math.abs(target - prog) < .0004) prog = target;
+  const key = prog.toFixed(4) + "|" + mx.toFixed(3) + "|" + my.toFixed(3) + "|" + innerWidth;
+  if (key !== last) {                       // draw only when something moved (light on phones and laptops)
+    last = key;
+    const [p, t] = at(prog);
+    camera.position.set(p.x + mx * 1.2, p.y - my * .6, p.z); camera.lookAt(t);
+    word.style.transform = `translateY(${prog * -30}vh) scale(${1 - prog * .15})`; word.style.opacity = String(Math.max(0, 1 - prog * 2.4));
+    chapters.forEach(c => { const a = +c.dataset.at; c.classList.toggle("on", Math.abs(prog - a) < .12); });
+    renderer.render(scene, camera);
+  }
+  requestAnimationFrame(frame);
+}
+// four "photographs" of the house, rendered once for the lists below
+function shots() {
+  const views = [ { p: [16, 5, 20], t: [1, 3.4, 0] }, { p: [-20, 8, 16], t: [0, 3, 0] }, { p: [3, 22, 26], t: [0, 2, 0] }, { p: [5, 2.2, 9], t: [0, 3, 0] } ];
+  const urls = views.map(s => { camera.position.set(...s.p); camera.lookAt(...s.t); renderer.render(scene, camera); return canvas.toDataURL("image/jpeg", .82); });
+  document.querySelectorAll("img[data-shot]").forEach(i => i.src = urls[+i.dataset.shot]);
+  const pv = document.getElementById("pv"); pv.src = urls[0];
+  const list = document.getElementById("list"), band = document.getElementById("band");
+  const pick = li => { band.style.top = li.offsetTop + "px"; band.style.height = li.offsetHeight + "px"; pv.src = urls[+li.dataset.shot]; };
+  list.querySelectorAll("li").forEach(li => { li.addEventListener("pointerenter", () => pick(li)); li.addEventListener("click", () => pick(li)); });
+  pick(list.querySelector("li"));
+}
+shots(); requestAnimationFrame(frame);
+
+// opening: the name splits and the house is revealed
+const pre = document.getElementById("pre");
+setTimeout(() => pre.classList.add("open"), reduce ? 0 : 500); setTimeout(() => pre.remove(), 2600);
+
+// shards: floating tiles that drift and turn with scroll
+const field = document.getElementById("field"); const tiles = [];
+for (let i = 0; i < 22; i++) { const d = document.createElement("i"); d.className = "shard"; const s = 14 + Math.random() * 70; d.style.setProperty("--s", s + "px");
+  d.style.left = (Math.random() * 55) + "%"; d.style.top = (Math.random() * 100) + "%"; field.appendChild(d);
+  tiles.push({ d, rx: Math.random() * 360, ry: Math.random() * 360, sp: .4 + Math.random() * 1.4, z: -200 + Math.random() * 400 }); }
+function tilesFrame() { const r = field.getBoundingClientRect(), k = (innerHeight - r.top) / (innerHeight + r.height);
+  tiles.forEach(o => { o.d.style.transform = `translate3d(0, ${(.5 - k) * 300 * o.sp}px, ${o.z}px) rotateX(${o.rx + k * 220 * o.sp}deg) rotateY(${o.ry + k * 160}deg)`; });
+  requestAnimationFrame(tilesFrame); }
+if (!reduce) tilesFrame(); else tiles.forEach(o => o.d.style.transform = `rotateX(${o.rx}deg) rotateY(${o.ry}deg)`);
+// reveal the service images once each row is on screen (phones have no hover)
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("seen")), { threshold: .6 });
+if (matchMedia("(hover: none)").matches) document.querySelectorAll(".row").forEach(r => io.observe(r));
+</script>
+</body>
+</html>

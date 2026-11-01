@@ -86,7 +86,7 @@ async function loadState() {
 const ROUTES = [
   [/^#?\/?$/, home], [/^#\/new(?:\?(.*))?$/, newView], [/^#\/p\/([^/?]+)(?:\/(\w+))?(?:\?(.*))?$/, projectView],
   [/^#\/pkg\/([^/?]+)$/, packageView], [/^#\/calendar$/, calendarView], [/^#\/results$/, resultsView], [/^#\/settings$/, settingsView], [/^#\/trending$/, trendingView],
-  [/^#\/week(?:\?w=([\d-W]+))?$/, weekView], [/^#\/mix(?:\?w=([\d-W]+))?$/, mixView],
+  [/^#\/week(?:\?w=([\d-W]+))?$/, weekView], [/^#\/mix(?:\?w=([\d-W]+))?$/, mixView], [/^#\/demos$/, demosView],
 ];
 let ROUTE_ID = 0;
 async function route() {
@@ -669,8 +669,8 @@ async function packageView(name) {
       <div class="row" style="margin-top:12px"><button class="btn ghost sm" id="host">${m.hosted ? "Re-upload online" : "Put online"}</button>
         ${m.slug && STATE.projects.find((p) => p.slug === m.slug)?.kind === "promo" ? `<button class="btn ghost sm" id="land">${r.landing ? "Rebuild landing page" : "Build landing page"}</button>` : ""}
         ${r.landing ? `<a class="btn ghost sm" href="${base}landing/index.html" target="_blank">Preview landing</a>` : ""}
-        ${m.hosted ? `<a class="small" href="${esc(m.hosted.url || "")}${r.landing ? "/landing/" : ""}" target="_blank">${esc(m.hosted.url || "")}</a>` : ""}</div>
-      ${r.landing && m.hosted ? `<p class="small muted">Put <code>${esc(m.hosted.url)}/landing/?src=ig-bio</code> in your bio. Each link's <code>src</code> shows up in the WhatsApp message.</p>` : ""}
+        ${m.hosted ? `<a class="small" href="${esc(m.hosted.url || "")}${r.landing ? "/landing/index.html" : "/index.html"}" target="_blank">${esc(m.hosted.url || "")}${r.landing ? "/landing/index.html" : "/index.html"}</a>` : ""}</div>
+      ${r.landing && m.hosted ? `<p class="small muted">Put <code>${esc(m.hosted.url)}/landing/index.html?src=ig-bio</code> in your bio. Each link's <code>src</code> shows up in the WhatsApp message.</p>` : ""}
     </div></div>
   <div id="hooktest"></div>
   <h2>Posts</h2><div class="card">${m.items.map((i) => {
@@ -998,3 +998,50 @@ async function mixView(w) {
   try { for (const j of await api("/api/jobs")) if (j.status === "running" || j.status === "queued") watch(j.id); } catch { }
   route();
 })();
+
+
+/* ------------------------------------------------------------------ demo websites (sent to prospects) */
+async function demosView() {
+  const { kinds } = await api("/api/demos");
+  const refFile = (k, f) => `/files/brands/oddlambda/demo-refs/${k}/${encodeURIComponent(f)}`;
+  const refHTML = (k, r) => {
+    const img = (r.files || []).find((f) => /\.(jpe?g|png|webp|gif)$/i.test(f)); const vid = (r.files || []).find((f) => /\.(mp4|mov|webm|mkv)$/i.test(f));
+    return `<div class="dref">${img ? `<div class="gallery"><img src="${refFile(k, img)}" alt=""></div>` : `<div class="dref-ph">${vid ? "video" : "link"}</div>`}
+      <div><div>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>` : "<i>No link</i>"}</div>
+      <div class="small muted">${esc(r.note || "")}</div>${vid ? `<a class="small" href="${refFile(k, vid)}" target="_blank">Play recording</a>` : ""}</div>
+      <button class="btn sm ghost" data-delref="${k}/${r.id}" title="Remove">✕</button></div>`;
+  };
+  VIEW.innerHTML = `<div class="head"><div><h1>Demo websites</h1><p>Every business without a website (or with a weak one) gets a personal demo site with its own name on it. Build each template from references you like.</p></div></div>
+  <div class="note small"><b>How to make a template better:</b> 1. Add 2–4 reference sites below with a short screen recording and one line on what you like.
+  2. <b>Download the design pack</b> and attach it in a new Claude chat with “Follow PROMPT.md in this zip”. 3. <b>Import</b> the zip Claude sends back and check the preview.
+  4. <b>↑ Send to cloud</b> (This week page). New leads get the new design; Actions → Prospects · nightly → step <code>refresh</code> updates leads you haven't contacted yet.</div>
+  ${kinds.map((k) => `<div class="card demo-card" id="k-${k.kind}">
+    <div class="demo-top"><div><h3>${esc(k.label)}</h3><div class="small muted">Used for: ${esc(k.match.replace(/\\b|\[|\]|\\|\?/g, "").split("|").join(", "))}</div>
+      <div class="small">${k.template ? `Template updated ${esc(k.updated)} · ${k.size_kb} KB${k.assets.length ? ` · ${k.assets.length} photo/asset files` : ""}` : "<b>No template yet</b>: these businesses get the review page without a demo."}</div></div>
+      <div class="row">${k.template ? `<a class="btn sm ghost" href="/demo-preview/${k.kind}" target="_blank">Open preview</a>` : ""}
+        <a class="btn sm" href="/api/demos/${k.kind}/pack">↓ Design pack for Claude</a>
+        <label class="btn sm ghost">Import template<input type="file" accept=".zip,.html" data-import="${k.kind}" hidden></label>
+        <label class="btn sm ghost">Add photos<input type="file" multiple accept="image/*,video/*,.glb,.gltf" data-assets="${k.kind}" hidden></label></div></div>
+    <div class="demo-body">
+      ${k.template ? `<div class="demo-prev"><div class="phone-frame"><iframe loading="lazy" src="/demo-preview/${k.kind}" title="${esc(k.label)} demo"></iframe></div>
+        <input class="small" placeholder="Try a business name" data-tryname="${k.kind}"></div>` : ""}
+      <div class="demo-refs"><b>References</b>${k.refs.length ? k.refs.map((r) => refHTML(k.kind, r)).join("") : `<p class="small muted">None yet. Add sites whose look and motion you want this template to reach.</p>`}
+        <form class="dref-add" data-addref="${k.kind}"><input name="url" placeholder="https://reference-site.com"><input name="note" placeholder="What you like, e.g. the name splits open on load">
+          <label class="btn sm ghost">Recording / screenshots<input type="file" name="files" multiple accept="video/*,image/*" hidden></label><span class="small muted" data-fcount></span>
+          <button class="btn sm">Add reference</button></form></div>
+    </div></div>`).join("")}
+  <div class="card"><h3>Add a business type</h3><p class="small muted">e.g. salons, dentists or schools. Matching uses the lead's category, then its name.</p>
+    <form id="addkind" class="row"><input name="key" placeholder="salon" style="max-width:160px"><input name="label" placeholder="Salons and spas"><input name="match" placeholder="salon|beauty|spa|parlour"><button class="btn sm">Add</button></form></div>`;
+  $$("[data-delref]").forEach((b) => b.onclick = async () => { if (!confirm("Remove this reference?")) return; const [k, id] = b.dataset.delref.split("/"); await api(`/api/demos/${k}/refs/${id}`, { method: "DELETE" }); route(); });
+  $$("form[data-addref]").forEach((f) => {
+    const fi = f.querySelector("input[type=file]"); fi.onchange = () => f.querySelector("[data-fcount]").textContent = fi.files.length ? `${fi.files.length} file(s)` : "";
+    f.onsubmit = async (e) => { e.preventDefault(); const fd = new FormData(f); const b = f.querySelector("button"); b.disabled = true; b.textContent = "Uploading…";
+      try { await api(`/api/demos/${f.dataset.addref}/refs`, { method: "POST", body: fd }); toast("Reference added"); route(); } catch { b.disabled = false; b.textContent = "Add reference"; } };
+  });
+  $$("[data-import]").forEach((i) => i.onchange = async () => { const fd = new FormData(); fd.append("file", i.files[0]);
+    try { const r = await api(`/api/demos/${i.dataset.import}/template`, { method: "POST", body: fd }); toast(`Imported (${r.size_kb} KB${r.assets ? `, ${r.assets} assets` : ""}). Check the preview, then ↑ Send to cloud.`); route(); } catch {} });
+  $$("[data-assets]").forEach((i) => i.onchange = async () => { const fd = new FormData(); [...i.files].forEach((f) => fd.append("files", f));
+    const r = await api(`/api/demos/${i.dataset.assets}/assets`, { method: "POST", body: fd }); toast(`Saved ${r.saved.length} file(s). They go into the next design pack.`); route(); });
+  $$("[data-tryname]").forEach((i) => i.onchange = () => { const fr = i.closest(".demo-prev").querySelector("iframe"); fr.src = `/demo-preview/${i.dataset.tryname}?name=${encodeURIComponent(i.value)}`; });
+  $("#addkind").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); await api("/api/demos/kind", { json: d }); toast("Added. Now add references and import a template for it."); route(); };
+}

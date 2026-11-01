@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{{NAME}} · demo website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--chalk:#F1F0EC;--plate:#1D2024;--rubber:#3A3D42;--cobalt:#2B4BFF;--steel:#9A9EA6;--line:#D6D4CE}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--chalk);color:var(--plate);font:17px/1.55 Barlow,system-ui,sans-serif;padding-bottom:64px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.disp{font-family:"Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em;line-height:.86}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;max-width:1240px;margin:0 auto}
+.top .mark{font:800 22px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase}
+.top nav{display:flex;gap:28px;font-weight:500}
+.top nav a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--cobalt);color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:4px}
+.btn.ghost{background:transparent;color:var(--plate);box-shadow:inset 0 0 0 2px var(--plate)}
+
+/* hero: the name is the hero */
+.hero{padding:2vh 0 0;overflow:hidden}
+.name{font-weight:900;color:var(--plate);white-space:nowrap;display:block;transform-origin:left bottom;will-change:transform}
+.name span{display:inline-block;white-space:nowrap}
+.name .l2{color:var(--cobalt)}
+.hero-foot{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;padding:28px 0 36px;border-bottom:2px solid var(--plate)}
+.hero-foot p{font-size:20px;max-width:30em}
+.hero-foot .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+
+/* timetable strip */
+.today{background:var(--plate);color:var(--chalk)}
+.today .wrap{display:grid;grid-template-columns:180px 1fr;align-items:stretch}
+.today h2{font:800 28px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;padding:26px 0;border-right:1px solid var(--rubber)}
+.slots{display:flex;overflow-x:auto;scrollbar-width:none}
+.slot{flex:1 0 150px;padding:22px 20px;border-right:1px solid var(--rubber)}
+.slot b{display:block;font:700 30px/1 "Big Shoulders Display",sans-serif}
+.slot span{color:var(--steel);font-size:15px}
+.slot.now{background:var(--cobalt)}
+.slot.now span{color:#DDE3FF}
+
+/* programs as big rows */
+section{padding:96px 0}
+h2.sec{font-size:clamp(44px,7vw,92px);margin-bottom:36px}
+.rows{border-top:2px solid var(--plate)}
+.row{display:grid;grid-template-columns:110px 1fr 1.2fr;gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line)}
+.row .k{font:700 18px/1 Barlow;color:var(--steel)}
+.row h3{font:800 clamp(36px,4.6vw,60px)/.9 "Big Shoulders Display",sans-serif;text-transform:uppercase}
+.row p{color:#4A4E55}
+
+/* membership */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--plate)}
+.plan{padding:32px 28px;border-right:2px solid var(--plate)}
+.plan:last-child{border-right:0}
+.plan.pick{background:var(--plate);color:var(--chalk)}
+.plan h3{font:800 40px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase}
+.plan .price{font:700 22px/1.2 Barlow;margin:14px 0 18px}
+.plan ul{padding-left:18px;display:grid;gap:6px}
+
+/* visit */
+.visit{background:var(--cobalt);color:#fff}
+.visit .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end}
+.visit h2{font-size:clamp(56px,9vw,130px)}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:18px}
+.visit dt{opacity:.75}
+.visit .btn{background:#fff;color:var(--cobalt);margin-top:26px}
+.rating{display:inline-block;margin-top:14px;font-weight:600}
+
+.note{font-size:14px;color:var(--steel);padding:26px 24px;text-align:center}
+.demo-bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;
+  background:#fff;border-top:1px solid var(--line);padding:10px 16px;font-size:14px}
+.demo-bar a{background:#25D366;color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:8px 14px}
+
+@media (max-width:820px){
+  .top nav{display:none}
+  .hero-foot,.visit .wrap{grid-template-columns:1fr}
+  .hero-foot .cta{justify-content:flex-start}
+  .today .wrap{grid-template-columns:1fr}.today h2{border-right:0;padding:20px 0 6px}
+  .row{grid-template-columns:1fr;gap:6px}
+  .plans{grid-template-columns:1fr}.plan{border-right:0;border-bottom:2px solid var(--plate)}.plan:last-child{border-bottom:0}
+  section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){.name{transform:none!important}}
+@media (max-width:520px){header .btn,.top .btn{padding:10px 14px;font-size:14px;white-space:nowrap}header .mark,.top .mark{font-size:18px;max-width:55vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.demo-bar{font-size:12px;padding:8px 10px;flex-wrap:nowrap;gap:8px}.demo-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.demo-bar a{white-space:nowrap;padding:7px 12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="mark">{{NAME}}</div>
+  <nav><a href="#train">Training</a><a href="#plans">Membership</a><a href="#visit">Visit</a></nav>
+  <a class="btn" href="#visit">Book a free trial</a></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <h1 class="name disp" id="name"><span class="l1">{{NAME_L1}}</span><br><span class="l2">{{NAME_L2}}</span></h1>
+  <div class="hero-foot">
+    <p>Strength, conditioning and coaching in {{AREA}}. Come in for a free trial session and we'll build your first month's plan with you.</p>
+    <div class="cta"><a class="btn" href="#visit">Book a free trial</a><a class="btn ghost" href="#plans">See memberships</a></div>
+  </div>
+</div></div>
+
+<div class="today" aria-label="Sample class timetable"><div class="wrap">
+  <h2>Today</h2>
+  <div class="slots">
+    <div class="slot"><b>6:00</b><span>Strength</span></div>
+    <div class="slot now"><b>7:30</b><span>HIIT · on now</span></div>
+    <div class="slot"><b>9:00</b><span>Mobility</span></div>
+    <div class="slot"><b>17:30</b><span>Functional</span></div>
+    <div class="slot"><b>19:00</b><span>Boxing</span></div>
+    <div class="slot"><b>20:30</b><span>Open gym</span></div>
+  </div>
+</div></div>
+
+<section id="train"><div class="wrap">
+  <h2 class="sec disp">Ways to train</h2>
+  <div class="rows">
+    <div class="row"><span class="k">Floor</span><h3>Strength</h3><p>Racks, free weights and plate-loaded machines, with trainers on the floor at peak hours.</p></div>
+    <div class="row"><span class="k">Classes</span><h3>Group sessions</h3><p>HIIT, functional and boxing classes through the day. Book your spot on WhatsApp.</p></div>
+    <div class="row"><span class="k">1 to 1</span><h3>Personal training</h3><p>A coach, a plan and weekly check-ins for fat loss, muscle gain or getting back in shape.</p></div>
+    <div class="row"><span class="k">Recover</span><h3>Mobility</h3><p>Stretching and mobility work so you train more and hurt less.</p></div>
+  </div>
+</div></section>
+
+<section id="plans" style="padding-top:0"><div class="wrap">
+  <h2 class="sec disp">Membership</h2>
+  <div class="plans">
+    <div class="plan"><h3>Monthly</h3><div class="price">Price at the desk</div><ul><li>Full gym floor</li><li>Locker and showers</li></ul></div>
+    <div class="plan pick"><h3>Quarterly</h3><div class="price">Most members pick this</div><ul><li>Everything in monthly</li><li>All group classes</li><li>Body composition check</li></ul></div>
+    <div class="plan"><h3>Annual</h3><div class="price">Best value</div><ul><li>Everything in quarterly</li><li>2 personal training sessions</li></ul></div>
+  </div>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap">
+  <div><h2 class="disp">Come train with us</h2>{{RATING}}</div>
+  <div><dl><dt>Where</dt><dd>{{ADDRESS}}</dd><dt>Hours</dt><dd>Mon–Sat 5:30–22:30, Sun 7:00–13:00</dd><dt>Call</dt><dd>{{PHONE}}</dd></dl>
+  <a class="btn" href="#visit">Book a free trial on WhatsApp</a></div>
+</div></section>
+</main>
+<p class="note">Sample text and timetable for this demo. Your real classes, prices and photos go here.</p>
+<div class="demo-bar"><span>Demo website for <b>{{NAME}}</b> by OddLambda</span><a href="{{WA}}">Get this website</a></div>
+
+<script>
+// Fit each line of the name to the full width, then let it squash slightly as you scroll: one deliberate moment.
+const h = document.getElementById("name");
+function fit(){ for (const s of h.querySelectorAll("span")){ s.style.fontSize = "100px"; const w = s.scrollWidth || 1; s.style.fontSize = Math.min(100 * h.clientWidth / w, Math.max(window.innerHeight * 0.34, 90)) + "px"; } }
+fit(); addEventListener("resize", fit); document.fonts && document.fonts.ready.then(fit);
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  addEventListener("scroll", () => { const k = Math.min(1, scrollY / 600); h.style.transform = `scaleY(${1 - k * 0.35})`; }, {passive:true});
+}
+</script>
+</body>
+</html>

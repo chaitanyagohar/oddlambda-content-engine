@@ -45,6 +45,16 @@ def host_r2(pkg: Path) -> str:
         if existing.get(key) == f.stat().st_size and f.suffix not in (".html",): continue
         s3.upload_file(str(f), bucket, key, ExtraArgs={"ContentType": TYPES.get(f.suffix.lower(), "application/octet-stream"), "CacheControl": "public, max-age=86400"})
         n += 1
+    # R2 has no "index.html for folders": /packages/<name> and /packages/<name>/ would be 404. Small redirect pages fix
+    # both forms (keeping ?src=… for landing links), for the package and every sub-folder with an index.html.
+    for idx in sorted(pkg.rglob("index.html")):
+        rel = idx.parent.relative_to(pkg).as_posix()
+        folder = prefix + ("" if rel == "." else "/" + rel)
+        leaf = folder.rsplit("/", 1)[-1]
+        for key, target in ((folder, f"{leaf}/index.html"), (folder + "/", "index.html")):
+            page = (f'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url={target}">'
+                    f'<script>location.replace("{target}"+location.search+location.hash)</script><a href="{target}">Open</a>')
+            s3.put_object(Bucket=bucket, Key=key, Body=page.encode(), ContentType="text/html; charset=utf-8", CacheControl="public, max-age=300")
     url = os.environ["R2_PUBLIC_URL"].rstrip("/") + "/" + prefix
     m = load(pkg / "manifest.json")
     m["hosted"] = {"url": url, "provider": "r2", "at": dt.datetime.now().isoformat(timespec="seconds"), "uploaded": n}

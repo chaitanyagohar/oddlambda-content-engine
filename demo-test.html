@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Pulse Fitness · demo website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--chili:#A8231B;--deep:#6E120D;--saffron:#F2B33D;--leaf:#2E5E3A;--rice:#FFF7EA;--char:#2A1A15}
+*{box-sizing:border-box;margin:0}
+body{background:var(--rice);color:var(--char);font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif;padding-bottom:64px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.btn{display:inline-block;background:var(--saffron);color:var(--char);text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px}
+.btn.line{background:transparent;color:var(--rice);box-shadow:inset 0 0 0 2px var(--rice)}
+
+/* hero on chili red with a turning plate */
+.hero{background:var(--chili);color:var(--rice);overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;max-width:1200px;margin:0 auto}
+.top .mark{font:800 22px/1 "Bricolage Grotesque";letter-spacing:-.02em}
+.top nav{display:flex;gap:26px;font-weight:600}.top nav a{text-decoration:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;padding-top:30px;padding-bottom:80px}
+.hero h1{font:800 clamp(52px,7.2vw,108px)/.92 "Bricolage Grotesque";letter-spacing:-.04em}
+.hero h1 .it{display:block;font-size:.78em;letter-spacing:-.01em;color:var(--saffron);margin-top:6px}
+.hero p{font-size:19px;max-width:27em;margin:24px 0 30px;opacity:.9}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.plate-wrap{position:relative;aspect-ratio:1}
+.plate{position:absolute;inset:4%;border-radius:50%;background:radial-gradient(circle,#FBF2E2 0 52%,#F0E2CB 53% 60%,#FBF2E2 61% 100%);box-shadow:0 40px 80px rgba(60,6,4,.45)}
+.plate .k{position:absolute;border-radius:50%;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08)}
+.k1{left:22%;top:20%;width:26%;height:26%;background:radial-gradient(circle,#D9831F 0 55%,#B5651A 56%)}
+.k2{right:20%;top:22%;width:24%;height:24%;background:radial-gradient(circle,#F3E2A8 0 50%,#E2C877 51%)}
+.k3{left:24%;bottom:20%;width:24%;height:24%;background:radial-gradient(circle,#7A3B1D 0 55%,#5E2C14 56%)}
+.k4{right:22%;bottom:22%;width:26%;height:26%;background:radial-gradient(circle,#4F7D3A 0 50%,#3B6230 51%)}
+.k5{left:40%;top:40%;width:20%;height:20%;background:radial-gradient(circle,#FFFDF7 0 60%,#EDE3CC 61%)}
+.ring{position:absolute;inset:0;animation:spin 60s linear infinite}
+.ring text{font:600 15px "Bricolage Grotesque";letter-spacing:.18em;fill:var(--saffron)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* menu */
+section{padding:96px 0}
+h2{font:800 clamp(40px,5vw,72px)/1 "Bricolage Grotesque";letter-spacing:-.03em;margin-bottom:12px}
+.sub{color:#7A5C4F;margin-bottom:40px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px}
+.menu h3{font:400 34px/1.1 "Instrument Serif";font-style:italic;color:var(--chili);border-bottom:2px solid var(--char);padding-bottom:8px;margin:18px 0 8px}
+.dish{display:flex;align-items:baseline;gap:10px;padding:10px 0}
+.dish b{font-weight:600}
+.dish i{flex:1;border-bottom:2px dotted #CDB9A3;transform:translateY(-4px)}
+.dish span{color:#7A5C4F;font-size:15px}
+.dish small{display:block;color:#7A5C4F;font-size:14px;font-weight:400}
+.veg{display:inline-block;width:12px;height:12px;border:2px solid var(--leaf);margin-right:8px;position:relative;top:1px}
+.veg:after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--leaf)}
+
+/* order band */
+.order{background:var(--leaf);color:var(--rice)}
+.order .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.order h2{margin:0}
+.order p{opacity:.85;max-width:30em}
+
+.visit .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:10px 22px}
+.visit dt{color:#7A5C4F}
+.rating{display:inline-block;margin-top:16px;background:var(--saffron);padding:6px 12px;border-radius:999px;font-weight:700}
+.note{font-size:13px;color:#7A5C4F;text-align:center;padding:24px}
+.demo-bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;background:#fff;border-top:1px solid #EADFCF;padding:10px 16px;font-size:14px}
+.demo-bar a{background:#25D366;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:8px 14px}
+@media (max-width:860px){
+  .top nav{display:none}
+  .hero .wrap{grid-template-columns:1fr;padding-top:0}
+  .plate-wrap{max-width:360px;width:100%;justify-self:center}
+  .menu{grid-template-columns:1fr}
+  .visit .wrap{grid-template-columns:1fr}
+  section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}}
+@media (max-width:520px){header .btn,.top .btn{padding:10px 14px;font-size:14px;white-space:nowrap}header .mark,.top .mark{font-size:18px;max-width:55vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.demo-bar{font-size:12px;padding:8px 10px;flex-wrap:nowrap;gap:8px}.demo-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.demo-bar a{white-space:nowrap;padding:7px 12px}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <header class="top"><div class="mark">Pulse Fitness</div><nav><a href="#menu">Menu</a><a href="#order">Order</a><a href="#visit">Visit</a></nav><a class="btn" href="#visit">Reserve a table</a></header>
+  <div class="wrap">
+    <div>
+      <h1>Pulse Fitness<span class="it">fresh from our kitchen in Tilak Nagar</span></h1>
+      <p>Cooked fresh every day. Come in, order on WhatsApp, or pick up on your way home.</p>
+      <div class="ctas"><a class="btn" href="#menu">See the menu</a><a class="btn line" href="#order">Order on WhatsApp</a></div>
+      <span class="rating">★ 4.6 on Google, 212 reviews</span>
+    </div>
+    <div class="plate-wrap" aria-hidden="true">
+      <svg class="ring" viewBox="0 0 400 400"><defs><path id="c" d="M200,200 m-186,0 a186,186 0 1,1 372,0 a186,186 0 1,1 -372,0"/></defs>
+        <text><textPath href="#c">FRESH EVERY DAY  ✦  MADE TO ORDER  ✦  PULSE FITNESS  ✦  DELHI  ✦</textPath></text></svg>
+      <div class="plate"><div class="k k1"></div><div class="k k2"></div><div class="k k3"></div><div class="k k4"></div><div class="k k5"></div></div>
+    </div>
+  </div>
+</div>
+<main>
+<section id="menu"><div class="wrap">
+  <h2>Menu</h2><p class="sub">A sample menu for this demo. Your dishes, photos and prices go here.</p>
+  <div class="menu">
+    <div><h3>To start</h3>
+      <div class="dish"><b><span class="veg"></span>House special starter</b><i></i><span>Ask us</span></div>
+      <div class="dish"><b><span class="veg"></span>Chef's seasonal platter</b><i></i><span>Ask us</span></div>
+      <div class="dish"><b>Grill of the day</b><i></i><span>Ask us</span></div></div>
+    <div><h3>Mains</h3>
+      <div class="dish"><b><span class="veg"></span>Signature curry</b><i></i><span>Ask us</span></div>
+      <div class="dish"><b>House biryani</b><i></i><span>Ask us</span></div>
+      <div class="dish"><b><span class="veg"></span>Breads from the tandoor</b><i></i><span>Ask us</span></div></div>
+    <div><h3>Drinks</h3>
+      <div class="dish"><b><span class="veg"></span>Fresh coolers</b><i></i><span>Ask us</span></div>
+      <div class="dish"><b><span class="veg"></span>Hot beverages</b><i></i><span>Ask us</span></div></div>
+    <div><h3>Something sweet</h3>
+      <div class="dish"><b><span class="veg"></span>Dessert of the day</b><i></i><span>Ask us</span></div>
+      <div class="dish"><b><span class="veg"></span>Seasonal special</b><i></i><span>Ask us</span></div></div>
+  </div>
+</div></section>
+<section class="order" id="order"><div class="wrap">
+  <div><h2>Hungry already?</h2><p>Send your order on WhatsApp and we'll have it ready for pickup, or tell us where to deliver.</p></div>
+  <a class="btn" href="#order">Order on WhatsApp</a>
+</div></section>
+<section class="visit" id="visit"><div class="wrap">
+  <div><h2>Come and eat with us</h2><p class="sub">Walk-ins welcome. For groups, reserve a table first.</p><a class="btn" href="#visit" style="background:var(--chili);color:var(--rice)">Reserve a table</a></div>
+  <dl><dt>Find us</dt><dd>Tilak Nagar, New Delhi</dd><dt>Call</dt><dd>98100 12345</dd><dt>Open</dt><dd>Every day, 11:00–23:00</dd></dl>
+</div></section>
+</main>
+<p class="note">Sample text, menu and timings for this demo. Your real menu, prices and photos go here.</p>
+<div class="demo-bar"><span>Demo website for <b>Pulse Fitness</b> by OddLambda</span><a href="https://wa.me/918800633353?text=Hi%20OddLambda%2C%20I%20saw%20the%20demo%20website%20for%20Pulse%20Fitness.%20Can%20we%20talk%3F">Get this website</a></div>
+</body>
+</html>

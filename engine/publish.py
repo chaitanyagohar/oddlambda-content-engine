@@ -218,6 +218,9 @@ def publish(pkg: Path, only: list[str] | None = None, dry=False, yes=False, now=
     api.base = base.rstrip("/")
     results = m.setdefault("published", {})
     for it in todo:
+        if it.get("trial") and _trials_blocked():
+            results[it["id"]] = {"ok": False, "skipped": True, "error": TRIAL_MSG, "attempts": 99, "at": dt.datetime.now().isoformat(timespec="seconds")}
+            continue
         try:
             if host_error and it["platform"] == "instagram": raise RuntimeError(host_error)
             if it["platform"] == "linkedin":
@@ -233,11 +236,42 @@ def publish(pkg: Path, only: list[str] | None = None, dry=False, yes=False, now=
             results[it["id"]] = {"ok": not dry, "dry": dry, "result": r, "at": dt.datetime.now().isoformat(timespec="seconds")}
         except BaseException as ex:  # keep going; report per item (attempts stop the scheduler retrying forever)
             if isinstance(ex, KeyboardInterrupt): raise
+            if it.get("trial") and any(x in str(ex) for x in TRIAL_BLOCK):
+                if not dry: _block_trials()
+                results[it["id"]] = {"ok": False, "skipped": True, "error": TRIAL_MSG, "attempts": 99, "at": dt.datetime.now().isoformat(timespec="seconds")}
+                continue
             prev = results.get(it["id"], {}).get("attempts", 0)
             results[it["id"]] = {"ok": False, "error": str(ex), "attempts": prev + 1, "at": dt.datetime.now().isoformat(timespec="seconds")}
     if not dry: save(pkg / "manifest.json", m)
     pending = [it["id"] for it in m["items"] if not results.get(it["id"], {}).get("ok") and it not in todo]
     return {"results": {it["id"]: results.get(it["id"]) for it in todo}, "pending": pending, "log": api.log + li.log}
+
+
+TRIAL_BLOCK = ("2207081", "Trial Reel Not Enough Followers", "trial reel follower requirement")
+TRIAL_MSG = ("Skipped: Instagram only allows trial reels once the account has more followers. "
+             "Hook tests are now off in the Weekly mix; turn them back on there when the account grows.")
+
+
+def _trials_blocked() -> bool:
+    try:
+        from .autopilot import CFG
+        return bool(load(CFG).get("trial_reels_blocked")) if CFG.exists() else False
+    except Exception:
+        return False
+
+
+def _block_trials():
+    """Remember that this account can't post trial reels yet and stop planning hook tests (this and future weeks)."""
+    try:
+        from .autopilot import CFG, WEEKS, week_id, today
+        c = load(CFG) if CFG.exists() else {}
+        c.update({"hook_tests": 0, "trial_reels_blocked": dt.date.today().isoformat()}); save(CFG, c)
+        this = week_id(today())
+        for mf in WEEKS.glob("*/mix.json"):
+            if mf.parent.name >= this:
+                mx = load(mf); mx["hook_tests"] = 0; save(mf, mx)
+    except Exception:
+        pass
 
 
 def publish_due(skip_autopilot: bool = False) -> dict:

@@ -17,8 +17,8 @@ import uuid
 import webbrowser
 from pathlib import Path
 
-from fastapi import Body, FastAPI, File, HTTPException, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi import Body, FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from engine import settings
@@ -565,6 +565,65 @@ def git_push():
 def index():
     return (STATIC / "index.html").read_text(encoding="utf-8")
 
+
+
+# ------------------------------------------------------------------ demo websites: references, templates, design pack
+@app.get("/api/demos")
+def demos_list():
+    from engine import demo_refs as D
+    return {"kinds": D.kinds()}
+
+
+@app.post("/api/demos/kind")
+def demos_add_kind(body: dict = Body(...)):
+    from engine import demo_refs as D
+    try: return D.add_kind(body.get("key", ""), body.get("label", ""), body.get("match", ""))
+    except Exception as ex: raise HTTPException(400, str(ex))
+
+
+@app.post("/api/demos/{kind}/refs")
+async def demos_add_ref(kind: str, url: str = Form(""), note: str = Form(""), files: list[UploadFile] = File(default=[])):
+    from engine import demo_refs as D
+    if not (url or files): raise HTTPException(400, "Add a link or a recording")
+    return D.add_ref(kind, url, note, [(f.filename, await f.read()) for f in files])
+
+
+@app.delete("/api/demos/{kind}/refs/{rid}")
+def demos_del_ref(kind: str, rid: str):
+    from engine import demo_refs as D
+    D.delete_ref(kind, rid); return {"ok": True}
+
+
+@app.get("/api/demos/{kind}/pack")
+def demos_pack(kind: str):
+    from engine import demo_refs as D
+    try: data = D.pack(kind)
+    except Exception as ex: raise HTTPException(400, str(ex))
+    return Response(data, media_type="application/zip", headers={"Content-Disposition": f'attachment; filename="demo-design-pack-{kind}.zip"'})
+
+
+@app.post("/api/demos/{kind}/template")
+async def demos_import(kind: str, file: UploadFile = File(...)):
+    from engine import demo_refs as D
+    try: return D.import_template(kind, file.filename or "", await file.read())
+    except Exception as ex: raise HTTPException(400, str(ex))
+
+
+@app.post("/api/demos/{kind}/assets")
+async def demos_assets(kind: str, files: list[UploadFile] = File(...)):
+    from engine import demo_refs as D
+    return {"saved": D.upload_assets(kind, [(f.filename, await f.read()) for f in files])}
+
+
+@app.get("/demo-preview/{kind}", response_class=HTMLResponse)
+def demos_preview(kind: str, name: str = "", category: str = "", city: str = "", address: str = "", phone: str = "", rating: str = "", reviews: str = ""):
+    from engine import demo_refs as D
+    lead = dict(D.SAMPLE.get(kind) or {"business_name": "Sample Business", "category": kind, "city": "Delhi"})
+    for k, v in (("business_name", name), ("category", category), ("city", city), ("address", address), ("phone", phone)):
+        if v: lead[k] = v
+    if rating: lead["rating"] = float(rating); lead["reviews"] = int(reviews or 0)
+    try: return HTMLResponse(D.preview_html(kind, lead))
+    except FileNotFoundError as ex: raise HTTPException(404, str(ex))
 
 def scheduler():
     """Post due items every minute and refresh results every 6 hours while the Studio is open."""

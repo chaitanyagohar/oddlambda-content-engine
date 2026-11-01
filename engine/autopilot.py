@@ -87,7 +87,10 @@ def set_mix(wid: str | None, mix: dict, as_default: bool = False) -> dict:
     clean = {k: v for k, v in mix.items() if k in DEFAULT_MIX}
     for k in ("reels", "carousels", "images", "stories_per_day", "hook_tests"):
         if k in clean: clean[k] = max(0, min(14, int(clean[k])))
-    if as_default: save(CFG, {**default_mix(), **clean})
+    if as_default:
+        base = load(CFG) if CFG.exists() else {}
+        if clean.get("hook_tests"): base.pop("trial_reels_blocked", None)          # you turned hook tests back on
+        save(CFG, {**base, **default_mix(), **clean} if not base else {**base, **clean})
     if wid: save(wdir(wid) / "mix.json", {**get_mix(wid), **clean})
     return get_mix(wid) if wid else default_mix()
 

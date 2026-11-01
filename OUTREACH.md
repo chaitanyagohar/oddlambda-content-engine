@@ -89,6 +89,24 @@ e.g. `python -m engine prospect video --id 123` makes the video for one lead.
 Free-tier budget: the nightly job takes ~8–12 minutes (≈300 of 2,000 GitHub minutes a month; the autopilot uses 800–1,200).
 Videos add ~3 minutes each in the cloud, so they're off by default: make them on the PC (`prospect video`) or set `PROSPECT_VIDEOS=1` and keep `tier_a_per_run` at 3.
 
+## Demo websites (v2.5)
+
+Gyms, interior designers, restaurants/cafés and real estate businesses get a **live demo website** with their name, area, phone and Google rating
+(`engine/demos/*.html`), hosted privately next to their review page. Review pages lead with it, emails and WhatsApp messages mention it,
+and an opened demo counts as a view. Content in the demos is clearly marked as sample (no invented prices, reviews or projects).
+Other business types get the review page with findings and your work, without a demo.
+
+**Make the templates better: Studio → Demo websites.** Add reference sites (link, screen recording, one line on what you like), download the
+*design pack*, attach it in a Claude chat ("Follow PROMPT.md in this zip"), import the zip Claude sends back, check the preview and send to cloud.
+You can also add new business types (salons, dentists …) there. Real estate and cafés already have 3D templates built from your first references.
+
+**Your work** on every review page comes from `portfolio` in `brands/oddlambda/prospects.json` (name, url, short description). The nightly
+job screenshots each site once; after a redesign run `python -m engine prospect portfolio --force`.
+
+**Refresh leads you haven't contacted yet** (after this update, or after editing a template): Actions → Prospects · nightly → Run workflow → step `refresh`,
+or `python -m engine prospect refresh`. It rebuilds demos and review pages and re-drafts messages that should now mention the demo.
+Links you open from /outreach add `?preview=1`, so your own clicks don't count as their views.
+
 ## 4 · Email replies and bounces (optional, free)
 
 Resend → Webhooks → add `http://<public URL>/api/webhook/resend?token=<RESEND_WEBHOOK_TOKEN>` with `email.bounced`, `email.complained`

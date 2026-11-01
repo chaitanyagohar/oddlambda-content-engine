@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{{NAME}} · demo website</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#253025;--moss:#3A473A;--lime:#DCD6C8;--brass:#C39A56;--oak:#A9794A;--ink:#1C221C}
+*{box-sizing:border-box;margin:0}
+body{background:var(--olive);color:var(--lime);font:16px/1.65 Manrope,system-ui,sans-serif;padding-bottom:64px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.02em}
+header{display:flex;justify-content:space-between;align-items:center;padding:24px;max-width:1200px;margin:0 auto}
+header .mark{font:400 24px/1 Fraunces,serif}
+header nav{display:flex;gap:30px;font-size:15px}
+header nav a{text-decoration:none;opacity:.8}
+.btn{display:inline-block;border:1px solid var(--brass);color:var(--lime);text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:500}
+.btn.fill{background:var(--brass);color:var(--ink);border-color:var(--brass)}
+
+/* hero: a room drawn in light, the one memorable thing */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding:40px 24px 80px;max-width:1200px;margin:0 auto}
+.hero h1{font-size:clamp(48px,6.4vw,92px);line-height:.98}
+.hero p{font-size:19px;max-width:28em;margin:26px 0 32px;opacity:.85}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.room{position:relative;aspect-ratio:4/4.4;border-radius:240px 240px 6px 6px;overflow:hidden;
+  background:linear-gradient(180deg,#56634F 0%,#46523F 58%,#6F5A42 58%,#5E4B37 100%)}
+.room .window{position:absolute;left:18%;right:18%;top:9%;height:44%;border-radius:200px 200px 4px 4px;
+  background:radial-gradient(120% 80% at 50% 100%,#F3E6C9 0%,#E2CFA6 40%,#BFA77A 100%);box-shadow:0 0 120px 30px rgba(243,224,180,.28)}
+.room .window:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:#46523F}
+.room .beam{position:absolute;left:12%;right:-10%;bottom:0;height:42%;background:linear-gradient(170deg,rgba(243,226,186,.32),rgba(243,226,186,0) 70%);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+.room .sofa{position:absolute;left:10%;right:10%;bottom:12%;height:17%;background:#C9B79A;border-radius:22px 22px 10px 10px;box-shadow:inset 0 -18px 0 #B4A283}
+.room .sofa:before,.room .sofa:after{content:"";position:absolute;bottom:0;width:13%;height:120%;background:#BBA98B;border-radius:18px}
+.room .sofa:before{left:-4%}.room .sofa:after{right:-4%}
+.room .lamp{position:absolute;right:22%;top:0;width:2px;height:30%;background:#2A2F27}
+.room .lamp:after{content:"";position:absolute;left:-26px;bottom:-30px;width:54px;height:30px;border-radius:54px 54px 0 0;background:var(--brass);box-shadow:0 30px 60px 20px rgba(195,154,86,.35)}
+.room .plant{position:absolute;left:6%;bottom:12%;width:12%;height:30%;background:radial-gradient(circle at 50% 30%,#5F7A4E 0 40%,transparent 41%),radial-gradient(circle at 30% 60%,#4E6A40 0 34%,transparent 35%),radial-gradient(circle at 72% 62%,#56744A 0 32%,transparent 33%)}
+.room .rug{position:absolute;left:20%;right:20%;bottom:3%;height:7%;border-radius:50%;background:#8C6E4E;opacity:.7}
+.room{transition:transform .2s ease-out}
+
+/* services */
+section{padding:96px 0}
+h2{font-size:clamp(38px,4.6vw,64px);line-height:1.02;margin-bottom:40px;max-width:16ch}
+.svc{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid rgba(220,214,200,.25)}
+.svc div{padding:28px 28px 28px 0;border-bottom:1px solid rgba(220,214,200,.25)}
+.svc div:nth-child(odd){border-right:1px solid rgba(220,214,200,.25)}
+.svc div:nth-child(even){padding-left:28px}
+.svc h3{font:400 28px/1.15 Fraunces,serif;margin-bottom:8px;color:#F1ECE0}
+.svc p{opacity:.75;max-width:34em}
+
+/* materials */
+.mat{background:var(--lime);color:var(--ink)}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.sw{aspect-ratio:3/4;border-radius:4px;position:relative;overflow:hidden}
+.sw span{position:absolute;left:12px;bottom:10px;font-weight:600;font-size:14px;background:rgba(255,255,255,.85);padding:3px 8px;border-radius:999px}
+.oak{background:repeating-linear-gradient(92deg,#B88A5A 0 7px,#A97B4C 7px 11px,#C29467 11px 19px,#A37547 19px 22px)}
+.terrazzo{background:radial-gradient(circle at 20% 30%,#9C8F7E 0 6px,transparent 7px),radial-gradient(circle at 70% 20%,#6E7A6A 0 4px,transparent 5px),radial-gradient(circle at 40% 70%,#B9A58C 0 8px,transparent 9px),radial-gradient(circle at 80% 75%,#7D6D5E 0 5px,transparent 6px),radial-gradient(circle at 15% 85%,#A7998A 0 3px,transparent 4px),#E7E1D6;background-size:90px 90px}
+.linen{background:repeating-linear-gradient(0deg,rgba(0,0,0,.04) 0 2px,transparent 2px 4px),repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 2px,transparent 2px 4px),#D8CFBF}
+.brass{background:linear-gradient(135deg,#8C6A33,#D9B46E 40%,#A57F3F 60%,#E3C489 80%,#8C6A33)}
+.moss{background:linear-gradient(180deg,#3E4C3B,#2D392C)}
+.mat p.lede{max-width:40em;margin:-20px 0 34px;color:#4B5249}
+
+/* process (a real sequence) */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;counter-reset:s}
+.steps div{border-top:1px solid var(--brass);padding-top:16px;counter-increment:s}
+.steps div:before{content:counter(s);font:300 44px/1 Fraunces,serif;color:var(--brass);display:block;margin-bottom:10px}
+.steps h3{font:600 17px/1.3 Manrope;margin-bottom:6px;color:#F1ECE0}
+.steps p{opacity:.72;font-size:15px}
+
+.visit{border-top:1px solid rgba(220,214,200,.2)}
+.visit .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:end}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:10px 24px}
+.visit dt{opacity:.6}
+.rating{display:block;margin-top:18px;color:var(--brass);font-weight:600}
+.note{font-size:13px;opacity:.6;text-align:center;padding:24px}
+.demo-bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;background:#F4F1EA;color:#1C221C;padding:10px 16px;font-size:14px}
+.demo-bar a{background:#25D366;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:8px 14px}
+@media (max-width:860px){
+  header nav{display:none}
+  .hero{grid-template-columns:1fr;padding-top:10px}
+  .room{max-width:420px;width:100%;justify-self:center}
+  .svc{grid-template-columns:1fr}.svc div,.svc div:nth-child(even){padding:22px 0;border-right:0}
+  .swatches{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:1fr 1fr}
+  .visit .wrap{grid-template-columns:1fr}
+  section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){.room{transform:none!important;transition:none}}
+@media (max-width:520px){header .btn,.top .btn{padding:10px 14px;font-size:14px;white-space:nowrap}header .mark,.top .mark{font-size:18px;max-width:55vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.demo-bar{font-size:12px;padding:8px 10px;flex-wrap:nowrap;gap:8px}.demo-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.demo-bar a{white-space:nowrap;padding:7px 12px}}
+</style>
+</head>
+<body>
+<header><div class="mark">{{NAME}}</div><nav><a href="#work">What we do</a><a href="#materials">Materials</a><a href="#process">Process</a><a href="#visit">Contact</a></nav><a class="btn" href="#visit">Book a consultation</a></header>
+<main>
+<div class="hero">
+  <div>
+    <h1 class="serif">Rooms that feel calm, warm and completely yours.</h1>
+    <p>{{NAME}} designs and builds homes, kitchens and workspaces in {{CITY}}, from the first sketch to the day you move in.</p>
+    <div class="ctas"><a class="btn fill" href="#visit">Book a free consultation</a><a class="btn" href="#process">How we work</a></div>
+  </div>
+  <div class="room" id="room" aria-hidden="true"><div class="window"></div><div class="beam"></div><div class="lamp"></div><div class="plant"></div><div class="sofa"></div><div class="rug"></div></div>
+</div>
+
+<section id="work"><div class="wrap">
+  <h2 class="serif">What we design and build</h2>
+  <div class="svc">
+    <div><h3>Homes</h3><p>Full-home interiors for apartments and villas: layout, lighting, furniture and finishes.</p></div>
+    <div><h3>Modular kitchens</h3><p>Kitchens planned around how you cook, with storage that keeps the counters clear.</p></div>
+    <div><h3>Wardrobes and storage</h3><p>Built-ins measured to the millimetre, in finishes that match the rest of the room.</p></div>
+    <div><h3>Offices and shops</h3><p>Workspaces and showrooms that look like your brand and work for your team.</p></div>
+  </div>
+</div></section>
+
+<section class="mat" id="materials"><div class="wrap">
+  <h2 class="serif">Materials we love working with</h2>
+  <p class="lede">Every project starts with a material board you can touch. These are a few of the finishes we reach for.</p>
+  <div class="swatches"><div class="sw oak"><span>Oak</span></div><div class="sw terrazzo"><span>Terrazzo</span></div><div class="sw linen"><span>Linen</span></div><div class="sw brass"><span>Brass</span></div><div class="sw moss"><span>Moss green</span></div></div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <h2 class="serif">From first visit to handover</h2>
+  <div class="steps">
+    <div><h3>Consultation</h3><p>We visit, measure and listen to how you live.</p></div>
+    <div><h3>Concept</h3><p>Layouts, a mood board and a clear budget.</p></div>
+    <div><h3>3D views</h3><p>See every room before anything is built.</p></div>
+    <div><h3>Build</h3><p>Our team executes with weekly updates.</p></div>
+    <div><h3>Handover</h3><p>A final walkthrough, styled and ready.</p></div>
+  </div>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap">
+  <div><h2 class="serif">Tell us about your space</h2><a class="btn fill" href="#visit">Book a free consultation on WhatsApp</a>{{RATING}}</div>
+  <dl><dt>Studio</dt><dd>{{ADDRESS}}</dd><dt>Call</dt><dd>{{PHONE}}</dd><dt>Hours</dt><dd>Mon–Sat, 10:00–19:00</dd></dl>
+</div></section>
+</main>
+<p class="note">Sample text and illustration for this demo. Your real projects and photos go here.</p>
+<div class="demo-bar"><span>Demo website for <b>{{NAME}}</b> by OddLambda</span><a href="{{WA}}">Get this website</a></div>
+<script>
+// The room tilts gently with the pointer and the scroll: the page's one moving moment.
+const room = document.getElementById("room");
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let mx = 0;
+  addEventListener("pointermove", e => { mx = (e.clientX / innerWidth - .5); upd(); });
+  addEventListener("scroll", upd, {passive:true});
+  function upd(){ const y = Math.min(1, scrollY / 700); room.style.transform = `perspective(900px) rotateY(${mx * -6}deg) translateY(${y * 40}px) scale(${1 - y * .05})`; }
+}
+</script>
+</body>
+</html>

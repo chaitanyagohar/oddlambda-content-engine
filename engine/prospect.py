@@ -45,11 +45,13 @@ DEFAULT_CFG = {
     "discover_per_run": 60,          # new businesses added per night (all searches together)
     "searches_per_run": 6,           # city × business-type searches per night
     "per_query": 1500,
-    "discover_minutes": 8,           # stop searching after this long (the free map servers can be slow)               # OpenStreetMap results read per search (already-known businesses are skipped)
+    "discover_minutes": 8,
+    "draft_minutes": 12,             # stop drafting after this long; the rest wait for tomorrow           # stop searching after this long (the free map servers can be slow)               # OpenStreetMap results read per search (already-known businesses are skipped)
     "qualify_per_run": 40,           # website checks per night (~15-30 s each)
     "good_score": 75,                # a site scoring this or more with no serious problem is left alone
     "tier_a_per_run": 3,             # how many get a personal video (PROSPECT_VIDEOS=1 or --videos)
     "services": "websites, web apps and custom business software (booking, billing, CRM, inventory), Google visibility (SEO) and WhatsApp-first enquiry flows",
+    "portfolio": [],                 # your real client sites, shown on every review page: {"name", "url", "what"}
     "proof_points": [],              # ONLY real, checkable facts, e.g. "Built the website for <real client>"
     "gemini_models": ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite"],
     "language_note": "Write in simple, friendly Indian English.",
@@ -452,70 +454,6 @@ def _contact_email(html: str, url: str) -> str | None:
     return None
 
 
-CONCEPT_THEMES = {
-    "restaurant": ("#1F1A17", "#F6EFE6", "#D9502F", ["Menu", "Reserve a table", "Order on WhatsApp", "Find us"]),
-    "cafe": ("#2A2320", "#F4EDE4", "#C7843E", ["Menu", "Our coffee", "Order on WhatsApp", "Find us"]),
-    "bakery": ("#3A2A20", "#FBF4EA", "#D98C5F", ["Cakes", "Custom orders", "Order on WhatsApp", "Find us"]),
-    "dentist": ("#0F2A3A", "#F2F7FA", "#2AA3B8", ["Treatments", "Book an appointment", "Our clinic", "Find us"]),
-    "clinic": ("#0F2A3A", "#F2F7FA", "#2F8F6A", ["Services", "Book an appointment", "Doctors", "Find us"]),
-    "salon": ("#231A22", "#F8F1F2", "#C2577A", ["Services & prices", "Book a slot", "Gallery", "Find us"]),
-    "spa": ("#1E2622", "#F3F2EC", "#7A9A7E", ["Treatments", "Book a slot", "Packages", "Find us"]),
-    "gym": ("#111111", "#F2F2F2", "#E5482E", ["Memberships", "Free trial", "Trainers", "Find us"]),
-    "real_estate": ("#14202E", "#F3F1EC", "#B8894A", ["Projects", "Book a site visit", "Enquire", "About us"]),
-    "hotel": ("#1B2430", "#F5F1EA", "#B58A5A", ["Rooms", "Book direct", "Gallery", "Location"]),
-    "jewellery": ("#1C1712", "#F7F2EA", "#B8944A", ["Collections", "Bridal", "Visit the store", "Enquire"]),
-    "coaching": ("#13213A", "#F3F5FA", "#3F6FE0", ["Courses", "Results", "Book a demo class", "Contact"]),
-}
-
-
-def concept_html(lead: dict) -> str:
-    """A first sketch of a homepage for a business without a website. Clearly labelled as a concept; no invented facts."""
-    n = (lead.get("category") or "").lower()
-    ink, paper, acc, nav = CONCEPT_THEMES.get(n, ("#16181D", "#F4F3EF", "#FF5A36", ["Services", "About", "Gallery", "Contact"]))
-    name = htmllib.escape(biz(lead)); city = htmllib.escape(lead.get("city") or "")
-    what = htmllib.escape(niche_label(n)[:-1] if niche_label(n).endswith("s") else niche_label(n))
-    rating = f'<div class="rate">★ {lead["rating"]} · {lead.get("reviews") or 0} Google reviews</div>' if lead.get("rating") else ""
-    addr = htmllib.escape(lead.get("address") or city)
-    cards = "".join(f'<div class="card"><div class="ph"></div><b>{htmllib.escape(x)}</b><span>Short line about this</span></div>' for x in nav[:3])
-    return f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-*{{box-sizing:border-box;margin:0}}body{{font-family:Inter,Segoe UI,Arial,sans-serif;background:{paper};color:{ink}}}
-.top{{display:flex;align-items:center;justify-content:space-between;padding:22px 5vw}}.logo{{font-weight:800;font-size:22px;letter-spacing:-.02em}}
-.nav{{display:flex;gap:26px;font-size:14px;opacity:.75}}.btn{{background:{acc};color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;font-size:14px;display:inline-block}}
-.hero{{padding:6vh 5vw 5vh;display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:center}}
-h1{{font-size:clamp(34px,5.4vw,76px);line-height:1;letter-spacing:-.035em;font-weight:800}}h1 em{{font-style:normal;color:{acc}}}
-.sub{{margin:18px 0 26px;font-size:18px;opacity:.75;max-width:30em}}.rate{{margin-top:18px;font-size:14px;font-weight:600}}
-.art{{aspect-ratio:4/3.4;border-radius:28px;background:linear-gradient(135deg,{acc},{ink});position:relative;overflow:hidden}}
-.art:after{{content:"";position:absolute;inset:18% 14%;border-radius:20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}}
-.cards{{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:0 5vw 6vh}}.card{{background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 10px 30px rgba(0,0,0,.06)}}
-.card .ph{{height:110px;border-radius:14px;background:{acc}22}}.card span{{font-size:13px;opacity:.6}}
-.wa{{position:fixed;right:22px;bottom:22px;background:#25D366;color:#fff;border-radius:999px;padding:13px 18px;font-weight:700;font-size:14px}}
-.tag{{position:fixed;left:16px;bottom:16px;background:{ink};color:{paper};font:600 11px monospace;padding:6px 10px;border-radius:6px;opacity:.85}}
-@media(max-width:700px){{.nav{{display:none}}.hero{{grid-template-columns:1fr}}.art{{aspect-ratio:16/10}}.cards{{grid-template-columns:1fr}}.top .btn{{padding:9px 14px;font-size:12px}}}}
-</style></head><body>
-<div class="top"><div class="logo">{name}</div><div class="nav">{''.join(f'<span>{htmllib.escape(x)}</span>' for x in nav)}</div><span class="btn">{htmllib.escape(nav[1])}</span></div>
-<div class="hero"><div><h1>{name}<br><em>{what.capitalize()}</em> in {city}</h1>
-<p class="sub">{htmllib.escape(nav[0])}, prices and timings in one place, with a one-tap WhatsApp button so customers can reach you in seconds.</p>
-<span class="btn">{htmllib.escape(nav[1])}</span>{rating}<div class="rate" style="font-weight:400;opacity:.6">{addr}</div></div><div class="art"></div></div>
-<div class="cards">{cards}</div>
-<div class="wa">WhatsApp us</div><div class="tag">CONCEPT SKETCH BY ODDLAMBDA · NOT A LIVE SITE</div>
-</body></html>"""
-
-
-async def _concept_shots(html_path: Path, out: Path, launch_args: list[str]):
-    from playwright.async_api import async_playwright
-    async with async_playwright() as pw:
-        b = await pw.chromium.launch(args=launch_args)
-        try:
-            for mobile in (False, True):
-                ctx = await b.new_context(viewport={"width": 390, "height": 844} if mobile else {"width": 1440, "height": 900}, device_scale_factor=2 if mobile else 1)
-                p = await ctx.new_page(); await p.goto(html_path.as_uri()); await p.wait_for_timeout(300)
-                await p.screenshot(path=str(out / ("m-home-0.jpg" if mobile else "d-home-0.jpg")), type="jpeg", quality=80)
-                await ctx.close()
-        finally:
-            await b.close()
-
-
 def _no_site_findings(lead: dict, segment: str, social_dom: str = "") -> list[dict]:
     cat = niche_label(lead.get("category")); city = lead.get("city") or "your city"
     F = []
@@ -532,9 +470,9 @@ def _no_site_findings(lead: dict, segment: str, social_dom: str = "") -> list[di
     return F
 
 
-def _tier(segment: str, score: int | None, lead: dict) -> str:
+def _tier(segment: str, score: int | None, lead: dict, demo: bool = False) -> str:
     rev = lead.get("reviews") or 0
-    if segment in ("no_website", "social_only") and (rev >= 20 or lead.get("email")): return "A"
+    if segment in ("no_website", "social_only") and demo and (rev >= 20 or lead.get("email") or wa_number(lead.get("whatsapp_number") or lead.get("phone"))): return "A"
     if segment == "weak_site" and (score or 100) <= 50: return "A"
     if segment == "weak_site" and (score or 100) >= 65: return "C"
     return "B"
@@ -600,8 +538,6 @@ def qualify(limit: int | None = None, ids: list[int] | None = None, log=print) -
                 segment = "social_only" if dom else "no_website"
             if segment != "weak_site" and segment != "good_site":
                 findings = _no_site_findings(lead, segment, dom)
-                (work / "concept.html").write_text(concept_html(lead), encoding="utf-8")
-                asyncio.run(_concept_shots(work / "concept.html", work, la))
             patch.update({"segment": segment, "score": score, "findings": findings, "metrics": metrics, "email": email,
                           "website_available": segment in ("weak_site", "good_site")})
             if segment == "good_site":
@@ -611,8 +547,9 @@ def qualify(limit: int | None = None, ids: list[int] | None = None, log=print) -
             shots = {}
             for k, f in (("desktop", "d-home-0.jpg"), ("mobile", "m-home-0.jpg")):
                 if (work / f).exists(): shots[k] = r2_put(f"p/{lead['token']}/{k}.jpg", work / f, "image/jpeg", "public, max-age=604800")
-            if segment not in ("weak_site",): shots["concept"] = True
-            patch.update({"shots": shots, "tier": _tier(segment, score, dict(lead, email=email)), "outreach_status": "qualified"})
+            try: shots.update(build_demo(lead, work, la))
+            except Exception as ex: log(f"{name}: demo website failed: {ex}")
+            patch.update({"shots": shots, "tier": _tier(segment, score, dict(lead, email=email), bool(shots.get("demo"))), "outreach_status": "qualified"})
             if not upd(lead, patch): continue
             db.event(lead["id"], "qualified", {"segment": segment, "score": score})
             done += 1
@@ -631,15 +568,15 @@ def nosite_reel(pdir: Path, lead: dict) -> dict:
     import zlib
     pj = load(pdir / "project.json"); brand = _brand(pj); num, _ = _wa(brand)
     bname = biz(lead); cat = niche_label(lead.get("category")); city = lead.get("city") or "your city"
-    scenes = [{"type": "hook", "beats": 6, "bg": "ink", "fx": "grid", "kicker": "Made just for you", "lines": [f"Hi {bname},", "we made you", "^a first sketch.^"], "size": 18, "textFx": "blur"},
+    scenes = [{"type": "hook", "beats": 6, "bg": "ink", "fx": "grid", "kicker": "Made just for you", "lines": [f"Hi {bname},", "we made you", "^a demo website.^"], "size": 18, "textFx": "blur"},
               {"type": "search", "beats": 8, "bg": "paper", "in": "iris", "chip": "Every day on Google", "query": f"{cat} in {city}",
                "result": {"url": "your-website.in", "title": f"{bname} · {city}", "desc": "Services, prices, photos, timings and a WhatsApp button.", "links": ["Services", "Book", "Contact"]},
                "lines": ["Customers search", "*before they visit.*"], "size": 12}]
     if lead.get("rating") and (lead.get("reviews") or 0) >= 10:
         scenes.append({"type": "bigNumber", "beats": 7, "bg": "accent2", "in": "push", "chip": "Your Google rating", "value": float(lead["rating"]), "decimals": 1, "suffix": "★",
                        "lines": [f"from {lead['reviews']} reviews"], "body": "Customers already love you. A website puts that in front of new ones."})
-    scenes += [{"type": "browser", "beats": 8, "bg": "paper", "in": "circle", "drop": True, "image": "captures/d-home-0.jpg", "url": "concept sketch", "titlePos": "bottom",
-                "chip": "Concept · not live", "lines": ["A first look at", f"*{bname}* online."], "size": 12},
+    scenes += [{"type": "browser", "beats": 8, "bg": "paper", "in": "circle", "drop": True, "image": "captures/d-home-0.jpg", "url": "demo website", "titlePos": "bottom",
+                "chip": "Demo · not live yet", "lines": ["Here's", f"*{bname}* online."], "size": 12},
                {"type": "split", "beats": 7, "bg": "ink", "in": "wipeUp", "device": "phone", "image": "captures/m-home-0.jpg", "chip": "On a phone",
                 "lines": ["One tap to", "*WhatsApp you.*"], "size": 12},
                {"type": "checklist", "beats": 8, "bg": "accent2", "in": "diag", "icon": "spark", "lines": ["What it", "*does for you*"],
@@ -668,15 +605,19 @@ def video(limit: int | None = None, ids: list[int] | None = None, log=print) -> 
             work = WORK / lead["token"]
             pdir = WORK / "_videos" / (slugify(lead["business_name"])[:40] + "-" + lead["token"][:6])
             (pdir / "captures").mkdir(parents=True, exist_ok=True); (pdir / "assets").mkdir(exist_ok=True)
-            for f in ("d-home-0.jpg", "m-home-0.jpg"):
-                src = work / f
-                if not src.exists() and (lead.get("shots") or {}).get("desktop" if f[0] == "d" else "mobile"):
+            sh = lead.get("shots") or {}
+            weak = lead.get("segment") == "weak_site"
+            if not weak and not sh.get("demo_desktop"): raise RuntimeError("no demo website for this business type, so no video")
+            for f, key, local in (("d-home-0.jpg", "desktop" if weak else "demo_desktop", "d-home-0.jpg" if weak else "demo-d.jpg"),
+                                  ("m-home-0.jpg", "mobile" if weak else "demo_mobile", "m-home-0.jpg" if weak else "demo-m.jpg")):
+                src = work / local
+                if not src.exists() and sh.get(key):
                     work.mkdir(parents=True, exist_ok=True)
-                    src.write_bytes(requests.get(lead["shots"]["desktop" if f[0] == "d" else "mobile"], timeout=60).content)
+                    src.write_bytes(requests.get(sh[key], timeout=60).content)
                 if src.exists(): shutil.copy(src, pdir / "captures" / f)
             save(pdir / "project.json", {"name": biz(lead), "slug": pdir.name, "brand": "oddlambda", "url": lead.get("website_url") or "",
                                          "kind": "audit", "private": True, "facts": []})
-            if lead.get("segment") == "weak_site":
+            if weak:
                 save(pdir / "captures" / "audit.json", {"url": lead.get("website_url"), "score": lead.get("score"), "findings": lead.get("findings") or []})
                 audit_tpl(pdir, True)
             else:
@@ -690,7 +631,188 @@ def video(limit: int | None = None, ids: list[int] | None = None, log=print) -> 
     return n
 
 
+def _beacon(token: str) -> str:
+    sb_url = (os.environ.get("SUPABASE_URL") or os.environ.get("NEXT_PUBLIC_SUPABASE_URL") or "").rstrip("/")
+    anon = os.environ.get("SUPABASE_ANON_KEY") or os.environ.get("NEXT_PUBLIC_SUPABASE_ANON_KEY") or ""
+    if not (sb_url and anon): return ""
+    return ("<script>try{if(!navigator.webdriver&&!/[?&]preview/.test(location.search))setTimeout(function(){fetch(%s+'/rest/v1/rpc/log_view',"
+            "{method:'POST',headers:{apikey:%s,Authorization:'Bearer '+%s,'Content-Type':'application/json'},body:JSON.stringify({p_token:%s})})},1500)}catch(e){}</script>"
+            % (json.dumps(sb_url), json.dumps(anon), json.dumps(anon), json.dumps(token)))
+
+
+async def _shoot_html(html_path: Path, out: Path, launch_args: list[str]):
+    from playwright.async_api import async_playwright
+    async with async_playwright() as pw:
+        b = await pw.chromium.launch(args=launch_args)
+        try:
+            for mobile in (False, True):
+                ctx = await b.new_context(viewport={"width": 390, "height": 844} if mobile else {"width": 1440, "height": 900}, device_scale_factor=2 if mobile else 1)
+                pg = await ctx.new_page(); await pg.goto(html_path.as_uri() + "?preview=1", wait_until="load", timeout=60000)
+                await pg.wait_for_timeout(4500)                      # 3D templates need a moment to load and draw
+                await pg.screenshot(path=str(out / ("demo-m.jpg" if mobile else "demo-d.jpg")), type="jpeg", quality=82)
+                await ctx.close()
+        finally:
+            await b.close()
+
+
+def build_demo(lead: dict, work: Path, launch_args: list[str]) -> dict:
+    """Personalised live demo website (gym, interior, restaurant/café, real estate). Returns {demo, demo_desktop, demo_mobile} URLs."""
+    src = demo_html(lead)
+    if not src: return {}
+    try: sync_demo_assets(demo_kind(lead))
+    except Exception: pass
+    work.mkdir(parents=True, exist_ok=True)
+    src = src.replace("</body>", _beacon(lead["token"]) + "</body>")
+    f = work / "demo.html"; f.write_text(src, encoding="utf-8")
+    asyncio.run(_shoot_html(f, work, launch_args))
+    out = {"demo": r2_put(f"p/{lead['token']}/demo/index.html", src.encode("utf-8"), "text/html; charset=utf-8"),
+           "demo_kind": demo_kind(lead)}
+    for k, fn in (("demo_desktop", "demo-d.jpg"), ("demo_mobile", "demo-m.jpg")):
+        if (work / fn).exists(): out[k] = r2_put(f"p/{lead['token']}/{fn}", work / fn, "image/jpeg", "public, max-age=604800")
+    return out
+
+
+def _pslug(item: dict) -> str:
+    return slugify(item.get("name") or domain_of(norm_url(item.get("url"))))[:40]
+
+
+def portfolio_url(item: dict) -> str:
+    return os.environ.get("R2_PUBLIC_URL", "").rstrip("/") + f"/portfolio/{_pslug(item)}.jpg"
+
+
+def portfolio(force=False, log=print) -> int:
+    """Screenshot your own client sites once (they appear on every review page). Re-shoot with --force after a redesign."""
+    from .capture import launch_args
+    items = cfg().get("portfolio") or []
+    todo = []
+    for it in items:
+        if not it.get("url"): continue
+        if not force:
+            try:
+                if requests.head(portfolio_url(it), timeout=15).status_code == 200: continue
+            except Exception:
+                pass
+        todo.append(it)
+    if not todo: return 0
+
+    async def shoot():
+        from playwright.async_api import async_playwright
+        async with async_playwright() as pw:
+            b = await pw.chromium.launch(args=launch_args())
+            for it in todo:
+                try:
+                    ctx = await b.new_context(viewport={"width": 1440, "height": 900})
+                    pg = await ctx.new_page()
+                    await pg.goto(norm_url(it["url"]), wait_until="load", timeout=60000)
+                    await pg.wait_for_timeout(int(it.get("wait", 7000)))          # 3D sites need a moment
+                    f = WORK / "_portfolio" / f"{_pslug(it)}.jpg"; f.parent.mkdir(parents=True, exist_ok=True)
+                    await pg.screenshot(path=str(f), type="jpeg", quality=84)
+                    r2_put(f"portfolio/{_pslug(it)}.jpg", f, "image/jpeg", "public, max-age=86400")
+                    log(f"portfolio: {it.get('name')} captured")
+                    await ctx.close()
+                except Exception as ex:
+                    log(f"portfolio: {it.get('name')} failed: {ex}")
+            await b.close()
+    asyncio.run(shoot())
+    return len(todo)
+
+
 # ------------------------------------------------------------------ 4 · the private review page
+# ------------------------------------------------------------------ live demo websites (premium templates, personalised per lead)
+DEMOS = Path(__file__).resolve().parent / "demos"
+DEMO_KINDS = {
+    "gym": r"\bgym|fitness|crossfit|yoga|pilates|zumba|martial|mma|boxing|workout|dance_yoga",
+    "interior": r"interior|architect|furniture|decor|modular|carpent|false ceiling|wallpaper|pvc panel",
+    "cafe": r"\bcaf[eé]|coffee|espresso|roaster|\btea\b|chai|bakery|bake|patisserie|dessert|brew",
+    "restaurant": r"restaurant|dhaba|kitchen|food|eatery|bistro|caterer|sweets|mithai|pizza|biryani|dine|diner|grill|bar\b",
+    "realestate": r"real.?estate|realty|realtor|property|properties|estate agent|builder|developer|homes|housing|infra",
+}
+
+
+DEMO_CFG = BRANDS / "oddlambda" / "demos.json"          # extra demo types added in Studio → Demos: {"kinds": {key: {"label", "match"}}}
+DEMO_ASSETS = BRANDS / "oddlambda" / "demo-assets"       # photos/models a template uses, at {{ASSETS}}/<file>
+
+
+def demo_kinds() -> dict:
+    kinds = dict(DEMO_KINDS)
+    try:
+        for k, v in (load(DEMO_CFG).get("kinds") or {}).items() if DEMO_CFG.exists() else []:
+            if v.get("match"): kinds = {k: v["match"], **{a: b for a, b in kinds.items() if a != k}} if v.get("first") else {**kinds, k: v["match"]}
+    except Exception:
+        pass
+    return {k: v for k, v in kinds.items() if (DEMOS / f"{k}.html").exists()}
+
+
+def demo_kind(lead: dict) -> str | None:
+    text = f"{lead.get('category') or ''} {lead.get('business_name') or ''}".lower()
+    cat = (lead.get("category") or "").lower()
+    kinds = demo_kinds()
+    for k, rx in kinds.items():               # the category decides first, the name only if the category is unknown
+        if re.search(rx, cat): return k
+    for k, rx in kinds.items():
+        if re.search(rx, text): return k
+    return None
+
+
+def demo_assets_url(kind: str, local: bool = False) -> str:
+    if local: return f"/files/brands/oddlambda/demo-assets/{kind}"
+    return os.environ.get("R2_PUBLIC_URL", "").rstrip("/") + f"/demo-assets/{kind}"
+
+
+_ASSETS_SYNCED: set = set()
+def sync_demo_assets(kind: str):
+    """Upload a template's photos/models to R2 once (skips files already there with the same size)."""
+    d = DEMO_ASSETS / kind
+    if kind in _ASSETS_SYNCED or not d.exists(): return
+    for f in sorted(d.rglob("*")):
+        if not f.is_file(): continue
+        url = demo_assets_url(kind) + "/" + f.relative_to(d).as_posix()
+        try:
+            h = requests.head(url, timeout=15)
+            if h.status_code == 200 and int(h.headers.get("content-length", -1)) == f.stat().st_size: continue
+        except Exception:
+            pass
+        from .host import TYPES
+        r2_put(f"demo-assets/{kind}/{f.relative_to(d).as_posix()}", f, TYPES.get(f.suffix.lower(), {".webp": "image/webp", ".glb": "model/gltf-binary", ".webm": "video/webm", ".svg": "image/svg+xml"}.get(f.suffix.lower(), "application/octet-stream")), "public, max-age=604800")
+    _ASSETS_SYNCED.add(kind)
+
+
+def _split_name(name: str, extra: str) -> tuple[str, str]:
+    w = name.split()
+    if len(w) == 1: return name, extra
+    best, cut = 10**9, 1
+    for i in range(1, len(w)):
+        d = abs(len(" ".join(w[:i])) - len(" ".join(w[i:])))
+        if d < best: best, cut = d, i
+    return " ".join(w[:cut]), " ".join(w[cut:])
+
+
+def demo_html(lead: dict, kind: str | None = None, local_assets: bool = False) -> str | None:
+    kind = kind or demo_kind(lead)
+    if not kind or not (DEMOS / f"{kind}.html").exists(): return None
+    e = htmllib.escape
+    name = biz(lead)
+    from .templates import _brand
+    brand = _brand({"brand": "oddlambda"})
+    num = re.sub(r"\D", "", (brand.get("contact") or {}).get("whatsapp", "") or os.environ.get("WHATSAPP_NUMBER", ""))
+    wa = f"https://wa.me/{num}?text=" + urllib.parse.quote(f"Hi OddLambda, I saw the demo website for {name}. Can we talk?") if num else "https://oddlambda.com"
+    cat = f"{lead.get('category') or ''} {lead.get('business_name') or ''}".lower()
+    sub = {"gym": "Gym", "interior": "Interiors", "realestate": "Realty", "cafe": "Café",
+           "restaurant": "Café" if re.search(r"caf[eé]|coffee|tea|chai", cat) else "Bakery" if re.search(r"bak", cat) else "Kitchen"}.get(kind, "")
+    l1, l2 = _split_name(name, sub)
+    city = lead.get("city") or ""
+    addr = (lead.get("address") or "").strip() or city
+    area = addr.split(",")[0].strip() if addr and len(addr.split(",")[0]) > 2 else city
+    rating = (f'<span class="rating">★ {lead["rating"]} on Google, {lead.get("reviews") or 0} reviews</span>'
+              if lead.get("rating") and (lead.get("reviews") or 0) >= 5 else "")
+    vals = {"NAME": e(name), "NAME_L1": e(l1), "NAME_L2": e(l2), "CITY": e(city), "AREA": e(area or city or "your area"), "ADDRESS": e(addr or "Your address here"),
+            "PHONE": e(lead.get("phone") or "Your number here"), "RATING": rating, "WA": e(wa), "KIND": e(sub.lower() if kind == "restaurant" else sub),
+            "YEAR": str(dt.date.today().year), "NAME_UP": e(name.upper()), "CITY_UP": e(city.upper()),
+            "ASSETS": demo_assets_url(kind, local_assets), "CATEGORY": e(niche_label(lead.get("category")))}
+    src = (DEMOS / f"{kind}.html").read_text(encoding="utf-8")
+    return re.sub(r"\{\{([A-Z0-9_]+)\}\}", lambda m: vals.get(m.group(1), ""), src)
+
+
 def page_html(lead: dict, brand: dict) -> str:
     e = htmllib.escape
     sb_url = (os.environ.get("SUPABASE_URL") or os.environ.get("NEXT_PUBLIC_SUPABASE_URL") or "").rstrip("/")
@@ -706,28 +828,42 @@ def page_html(lead: dict, brand: dict) -> str:
         return (f'<li><i style="background:{sev_col.get(f.get("severity"), "#8C8F98")}"></i><div><b>{e(f.get("title", ""))}</b>{metric}'
                 f'<p>{e(f.get("fix") or f.get("text") or "")}</p></div></li>')
     items = "".join(_li(f) for f in (lead.get("findings") or [])[:6])
+    demo = shots.get("demo") if isinstance(shots.get("demo"), str) else None
     if seg == "weak_site":
         intro = (f"We opened your website on a phone and on a laptop and measured what a visitor experiences. "
                  f"Here is what we found, in plain words, with how to fix each one.")
         head = f"A quick check of <em>{bn}</em>’s website"
         score = lead.get("score")
         score_html = f'<div class="score"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.9" pathLength="100" class="bg"/><circle cx="18" cy="18" r="15.9" pathLength="100" class="fg" style="stroke-dasharray:{score} 100"/></svg><b>{score}<small>/100</small></b></div>' if score is not None else ""
-        shots_title = "What visitors see today"
     else:
-        intro = (f"People in {e(lead.get('city') or 'your city')} search for {e(niche_label(lead.get('category')))} on Google every day. "
-                 f"We sketched what {bn} could look like online: a first idea, made only for you.")
+        searched = f"People in {e(lead.get('city') or 'your city')} search for {e(niche_label(lead.get('category')))} on Google every day."
+        intro = (f"{searched} We built a demo website for {bn} so you can see what yours could look like. Open it on your phone."
+                 if demo else f"{searched} Here is what a website of your own would do for {bn}.")
         head = f"<em>{bn}</em>, online" if seg != "unreachable" else f"<em>{bn}</em>’s website didn’t open"
         score_html = ""
-        shots_title = "A first sketch (concept, not live)"
-    imgs = "".join(f'<img src="{e(shots[k])}" alt="" class="{k}">' for k in ("desktop", "mobile") if isinstance(shots.get(k), str))
+    today = "".join(f'<img src="{e(shots[k])}" alt="" class="{k}">' for k in ("desktop", "mobile") if isinstance(shots.get(k), str)) if seg == "weak_site" else ""
+    today_html = f'<section><h2>What visitors see today</h2><div class="shots">{today}</div></section>' if today else ""
+    demo_html_ = ""
+    if demo:
+        dimg = shots.get("demo_mobile") if isinstance(shots.get("demo_mobile"), str) else ""
+        demo_html_ = (f'<section class="demo"><div class="dtext"><h2>{"Your demo website" if seg != "weak_site" else "What a fresh site could look like"}</h2>'
+                      f'<p>A working demo with your name on it, made only for {bn}. Scroll it on your phone: your real photos, services and prices would go in.</p>'
+                      f'<a class="btn dark" href="{e(demo)}">Open your demo website</a></div>'
+                      + (f'<a class="phone" href="{e(demo)}"><img src="{e(dimg)}" alt="Your demo website on a phone"></a>' if dimg else "") + '</section>')
     vid = f'<section><h2>A 30-second walkthrough</h2><video src="{e(lead["video_url"])}" controls playsinline preload="metadata"></video></section>' if lead.get("video_url") else ""
+    port = [it for it in (cfg().get("portfolio") or []) if it.get("url")]
+    work_html = ""
+    if port:
+        cards = "".join(f'<a class="pf" href="{e(norm_url(it["url"]))}"><img src="{e(portfolio_url(it))}" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+                        f'<b>{e(it.get("name", ""))}</b><span>{e(it.get("what", ""))}</span></a>' for it in port[:3])
+        work_html = f'<section><h2>Websites we\'ve built</h2><div class="pfs">{cards}</div></section>'
     proof = "".join(f"<li>{e(p)}</li>" for p in cfg().get("proof_points") or [])
-    proof_html = f'<section><h2>Recent work</h2><ul class="proof">{proof}</ul></section>' if proof else ""
+    proof_html = (f'<section><h2>Recent work</h2><ul class="proof">{proof}</ul></section>' if proof else "") + work_html
     date = dt.date.today().strftime("%d %b %Y")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><title>For {bn} · OddLambda</title>
 <meta property="og:title" content="A quick review for {bn}"><meta property="og:description" content="Prepared by OddLambda">
-{f'<meta property="og:image" content="{e(shots["desktop"])}">' if isinstance(shots.get("desktop"), str) else ""}
+{f'<meta property="og:image" content="{e(shots.get("demo_desktop") or shots["desktop"])}">' if isinstance(shots.get("demo_desktop") or shots.get("desktop"), str) else ""}
 <style>
 :root{{--ink:#15161A;--paper:#F5F4F0;--card:#fff;--acc:#FF5A36;--mute:#6B6E76;--line:#E3E1DA}}
 @media (prefers-color-scheme:dark){{:root{{--ink:#F1F0EC;--paper:#121316;--card:#1B1D21;--mute:#A0A3AA;--line:#2A2D33}}}}
@@ -743,13 +879,20 @@ ul.f i{{flex:none;width:10px;height:10px;border-radius:50%;margin-top:8px}}ul.f 
 video{{width:100%;max-width:380px;border-radius:16px;background:#000}}.steps{{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}}.steps div{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}}.steps b{{display:block;color:var(--acc)}}
 .cta{{background:var(--ink);color:var(--paper);border-radius:22px;padding:28px}}.cta h2{{font-size:26px;margin:0 0 8px}}.cta p{{opacity:.75;margin:0 0 18px}}
 .btn{{display:inline-block;background:#25D366;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 22px;margin:4px 8px 4px 0}}.btn.o{{background:transparent;border:1px solid currentColor;color:inherit}}
+.demo{{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}}
+.demo p{{color:var(--mute);margin:0 0 16px}}.btn.dark{{background:var(--ink);color:var(--paper)}}
+.phone img{{width:100%;max-width:240px;display:block;margin:0 auto;border-radius:28px;border:6px solid var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.18)}}
+.pfs{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}}.pf{{text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}}
+.pf img{{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}}.pf b{{padding:10px 12px 0}}.pf span{{padding:0 12px 12px;color:var(--mute);font-size:14px}}
 .proof{{padding-left:18px}}footer{{margin-top:50px;font-size:13px;color:var(--mute)}}#optout button{{font:inherit;background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:8px 12px;cursor:pointer}}
-@media(max-width:640px){{.shots{{flex-direction:column}}.shots .desktop,.shots .mobile{{width:100%}}.shots .mobile{{max-width:260px}}.steps{{grid-template-columns:1fr}}}}
+@media(max-width:640px){{.demo{{grid-template-columns:1fr}}.pfs{{grid-template-columns:1fr}}.shots{{flex-direction:column}}.shots .desktop,.shots .mobile{{width:100%}}.shots .mobile{{max-width:260px}}.steps{{grid-template-columns:1fr}}}}
 </style></head><body><div class="w">
 <header><b>OddLambda</b><span>Prepared for {bn} · {date}</span></header>
 <h1>{head}</h1><p class="lead">{intro}</p>{score_html}
-{f'<section><h2>{shots_title}</h2><div class="shots">{imgs}</div></section>' if imgs else ""}
+{"" if seg == "weak_site" else demo_html_}
+{today_html}
 <section><h2>{"What we found" if seg == "weak_site" else "Why it matters"}</h2><ul class="f">{items}</ul></section>
+{demo_html_ if seg == "weak_site" else ""}
 {vid}
 <section><h2>How we'd do it</h2><div class="steps"><div><b>1 · Plan</b>A free 15-minute call: your services, customers and what you want people to do.</div>
 <div><b>2 · Build</b>{"A fast, mobile-first site that fixes the points above." if seg == "weak_site" else "A fast, mobile-first site with WhatsApp and call buttons."}</div>
@@ -787,15 +930,21 @@ def pages(limit: int | None = None, ids: list[int] | None = None, log=print) -> 
 
 
 # ------------------------------------------------------------------ 5 · draft the messages (honest, short, specific)
+_GEM_OFF: set = set()          # models that hit the free-tier limit (or don't exist) during this run
+
+
 def _gemini(prompt: str, models: list[str]) -> dict | None:
+    """One try per model; a model that answers 429 (free-tier limit) or 404 is skipped for the rest of the run,
+    so a busy day falls back to the templates in seconds instead of waiting."""
     key = os.environ.get("GEMINI_API_KEY")
     if not key: return None
     first = [os.environ["GEMINI_MODEL"]] if os.environ.get("GEMINI_MODEL") else []
     for m in first + [x for x in models if x not in first]:
+        if m in _GEM_OFF: continue
         try:
-            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", params={"key": key}, timeout=90,
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", params={"key": key}, timeout=35,
                               json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.6, "responseMimeType": "application/json"}})
-            if r.status_code == 429: time.sleep(8); continue
+            if r.status_code in (404, 429, 403): _GEM_OFF.add(m); continue
             if r.status_code != 200: continue
             txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
             d = json.loads(re.sub(r"^```(json)?|```$", "", txt.strip()))
@@ -819,58 +968,99 @@ def _plain(f: dict) -> str:
 
 def template_draft(lead: dict, sender: str) -> dict:
     bn = biz(lead); seg = lead.get("segment"); first = sender.split(" ")[0]
+    demo = bool((lead.get("shots") or {}).get("demo"))
     fs = [_plain(f) for f in (lead.get("findings") or []) if f.get("severity") in ("high", "medium")][:2]
     if seg == "weak_site":
         sub = f"A quick website check for {bn}"
+        extra = " There's also a demo of what a fresh site could look like." if demo else ""
         body = (f"Hi {bn} team,\n\nI'm {first} from OddLambda, a web studio. I opened your website on a phone and noticed "
-                f"{' and that '.join(fs) if fs else 'a few things that could be smoother'}.\n\nI put the details and how to fix each one on a short page made just for you. "
+                f"{' and that '.join(fs) if fs else 'a few things that could be smoother'}.\n\nI put the details and how to fix each one on a short page made just for you.{extra} "
                 f"If it's useful, I'm happy to share a free plan. No pressure either way.\n\n{first}")
         wa = f"Hi! I'm {first} from OddLambda. I checked {bn}'s website on a phone and spotted {fs[0] if fs else 'a couple of quick fixes'}. I made you a short free review:"
     elif seg == "unreachable":
         sub = f"{bn}: your website isn't opening"
+        what = "a demo of a fresh site you can open on your phone" if demo else "what a working site would do for you"
         body = (f"Hi {bn} team,\n\nI'm {first} from OddLambda. I tried to open your website today and it didn't load, so anyone who searches for you hits a dead end.\n\n"
-                f"I made a short page with what we found and a first sketch of a fresh site. Happy to help get it back up.\n\n{first}")
-        wa = f"Hi! I'm {first} from OddLambda. I tried to open {bn}'s website today and it didn't load. I made you a short page with a quick sketch of a fresh one:"
+                f"I made a short page with what we found and {what}. Happy to help get it back up.\n\n{first}")
+        wa = f"Hi! I'm {first} from OddLambda. I tried to open {bn}'s website today and it didn't load. I made you a short page with {what}:"
     else:
         where = f"in {lead.get('city')}" if lead.get("city") else "near you"
-        sub = f"A website sketch for {bn}"
         have = (f"I could only find {bn}'s {social_name(domain_of(lead.get('website_url')))} page, not a website of your own"
                 if seg == "social_only" else f"I couldn't find a website for {bn}")
+        if demo:
+            sub = f"A demo website for {bn}"
+            made = "so I made a demo website with your name on it that you can open on your phone"
+        else:
+            sub = f"A website for {bn}?"
+            made = "so I put together a short page on what a website of your own could do for you"
         body = (f"Hi {bn} team,\n\nI'm {first} from OddLambda, a web studio. People {where} search for {niche_label(lead.get('category'))} on Google every day. "
-                f"{have}, so I sketched what one could look like.\n\nIt's on a short page made just for you. "
-                f"If you like it, I'm happy to share a free plan. No pressure either way.\n\n{first}")
-        wa = f"Hi! I'm {first} from OddLambda. {have}, so I sketched what one could look like. Have a look:"
+                f"{have}, {made}.\n\nIf you like it, I'm happy to share a free plan. No pressure either way.\n\n{first}")
+        wa = f"Hi! I'm {first} from OddLambda. {have}, {made}. Have a look:"
     return {"subject": sub, "email": body, "whatsapp": wa}
 
 
 def draft(limit: int | None = None, ids: list[int] | None = None, log=print) -> int:
     c = cfg(); db = DB()
     sender = os.environ.get("OUTREACH_SENDER_NAME", "Chaitanya Gohar")
-    params = {"select": "*", "order": "qualified_at.desc", "limit": limit or 200}
+    params = {"select": "*", "order": "tier.asc,qualified_at.desc", "limit": limit or 200}
     if ids: params["id"] = f"in.({','.join(map(str, ids))})"
     else: params["outreach_status"] = "eq.qualified"
-    n = 0
+    n, ai = 0, 0
+    deadline = time.time() + 60 * float(c.get("draft_minutes", 12))
     for lead in db.select(TABLE, params):
+        if time.time() > deadline: log("drafting time budget used; the rest are drafted tomorrow"); break
         facts = {"business": biz(lead), "category": niche_label(lead.get("category")), "city": lead.get("city"),
                  "situation": {"no_website": "has no website of its own", "social_only": "only has a social/listing page, no website",
                                "unreachable": "has a website that did not load when we tried", "weak_site": "has a website with problems we measured"}.get(lead.get("segment"), ""),
                  "findings": [{k: f.get(k) for k in ("severity", "title", "metric", "unit", "fix")} for f in (lead.get("findings") or [])[:4]],
-                 "google_rating": lead.get("rating"), "reviews": lead.get("reviews"), "has_review_page": bool(lead.get("page_url")), "has_video": bool(lead.get("video_url"))}
+                 "google_rating": lead.get("rating"), "reviews": lead.get("reviews"), "has_review_page": bool(lead.get("page_url")), "has_video": bool(lead.get("video_url")),
+                 "has_demo_website": bool((lead.get("shots") or {}).get("demo"))}
         prompt = f"""You write first-contact messages for {sender} of OddLambda, a small web studio in India ({c['services']}).
 Write to this local business. Use ONLY these facts; never invent numbers, clients, results, awards or compliments:
 {json.dumps(facts, ensure_ascii=False)}
 Real proof points you may mention (or none): {json.dumps(c.get('proof_points') or [])}
 Rules: {c.get('language_note', '')} Be specific: mention ONE or TWO findings in plain words (no jargon like LCP, CLS, meta). Respectful, no hype, no fake urgency,
 no "I hope this finds you well". Say we made them a short private review page (the link is added automatically, do not write a URL) and offer a free plan.
+If has_demo_website is true, the page includes a working demo website with their name on it: mention it ("a demo website you can open on your phone"); never call it finished or live.
 Email: 60-110 words, greeting "Hi <business> team,", sign off with just "{sender.split(' ')[0]}" (signature and opt-out are added automatically).
 Subject: under 55 characters, specific to them, no clickbait, no emoji. WhatsApp: 1-2 short sentences, friendly, ends with a colon or a question (the link follows).
 Return JSON: {{"subject": "...", "email": "...", "whatsapp": "..."}}"""
-        d = _gemini(prompt, c.get("gemini_models") or []) or template_draft(lead, sender)
+        g = _gemini(prompt, c.get("gemini_models") or [])
+        ai += bool(g)
+        d = g or template_draft(lead, sender)
         db.update(TABLE, {"id": lead["id"]}, {"email_subject": d["subject"][:120], "message_body": d["email"].strip(), "whatsapp_message": d["whatsapp"].strip(),
                                               "outreach_status": "drafted", "status": "Message Drafted"})
         db.event(lead["id"], "drafted"); n += 1
-        if os.environ.get("GEMINI_API_KEY"): time.sleep(4)          # free tier: a few requests a minute
-    log(f"{n} pitches drafted · review them on the dashboard's /outreach page")
+        if g: time.sleep(4)          # free tier: about 10 requests a minute
+    log(f"{n} pitches drafted ({ai} by Gemini, {n - ai} from templates) · review them on the dashboard's /outreach page")
+    return n
+
+
+def refresh(limit: int | None = None, ids: list[int] | None = None, log=print) -> int:
+    """Rebuild demo websites and review pages for leads you haven't contacted yet (after a template update)."""
+    from .capture import launch_args
+    from .templates import _brand
+    db = DB(); la = launch_args(); brand = _brand({"brand": "oddlambda"})
+    params = {"select": "*", "order": "id.asc", "limit": limit or 500}
+    if ids: params["id"] = f"in.({','.join(map(str, ids))})"
+    else: params["outreach_status"] = "in.(qualified,drafted,approved)"
+    n = 0
+    for lead in db.select(TABLE, params):
+        try:
+            shots = {k: v for k, v in (lead.get("shots") or {}).items() if k not in ("concept",)}
+            built = build_demo(lead, WORK / lead["token"], la)
+            shots = {k: v for k, v in shots.items() if not k.startswith("demo")}
+            if lead.get("segment") != "weak_site": shots = {k: v for k, v in shots.items() if k not in ("desktop", "mobile")}   # old concept sketches
+            shots.update(built)
+            lead["shots"] = shots
+            url = r2_put(f"p/{lead['token']}/index.html", page_html(lead, brand).encode("utf-8"), "text/html; charset=utf-8")
+            patch = {"shots": shots, "page_url": url}
+            if lead.get("outreach_status") == "drafted" and built and lead.get("segment") != "weak_site":
+                patch["outreach_status"] = "qualified"            # re-draft so the message mentions the demo
+            db.update(TABLE, {"id": lead["id"]}, patch); n += 1
+            log(f"{biz(lead)}: {'demo + page' if built else 'page'} refreshed")
+        except Exception as ex:
+            log(f"{biz(lead)}: refresh failed: {ex}")
     return n
 
 
@@ -924,6 +1114,8 @@ def run(videos: bool | None = None, log=print) -> dict:
     videos = videos if videos is not None else os.environ.get("PROSPECT_VIDEOS", "0") in ("1", "true", "yes")
     out = {"discovered": discover(log=log), "qualified": qualify(log=log)}
     if videos: out["videos"] = video(log=log)
+    try: portfolio(log=log)
+    except Exception as ex: log(f"portfolio: {ex}")
     out["pages"] = pages(log=log)
     out["drafted"] = draft(log=log)
     try: insights()

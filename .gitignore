@@ -24,3 +24,10 @@ claude-files-*.zip
 
 # prospect engine: screenshots, concept pages, private videos (they live on R2 and in Supabase)
 prospects/
+
+# demo references: big recordings stay on this PC (links, notes and frame sheets are kept)
+brands/oddlambda/demo-refs/**/*.mp4
+brands/oddlambda/demo-refs/**/*.mov
+brands/oddlambda/demo-refs/**/*.webm
+brands/oddlambda/demo-refs/**/*.mkv
+engine/demos/_old/

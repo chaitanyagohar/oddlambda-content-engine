@@ -74,7 +74,8 @@ def main(argv=None):
     a.add_argument("--set", default=None, help="mix JSON to save, e.g. '{\"reels\":5}'"); a.add_argument("--default", action="store_true", help="also save the mix as the default")
     a.add_argument("--by", default="owner"); a.add_argument("--limit", type=int, default=None); a.add_argument("--body-file", default=None); a.add_argument("--comment-file", default=None); a.add_argument("--file", default=None, help="zip/json from Claude (import)")
     a = sp.add_parser("prospect", help="find businesses with no/weak websites, check them, make review pages and draft pitches (never sends)")
-    a.add_argument("step", choices=["run", "discover", "qualify", "video", "page", "draft", "report", "insights"])
+    a.add_argument("step", choices=["run", "discover", "qualify", "video", "page", "draft", "refresh", "portfolio", "report", "insights"])
+    a.add_argument("--force", action="store_true")
     a.add_argument("--city", nargs="*"); a.add_argument("--niche", nargs="*"); a.add_argument("--limit", type=int); a.add_argument("--id", type=int, nargs="*")
     a.add_argument("--videos", action="store_true", help="with run: also make videos for tier A")
     a = sp.add_parser("record", help="record the site scrolling (real 3D/animation motion) for the clip scene"); a.add_argument("project"); a.add_argument("--url"); a.add_argument("--seconds", type=float, default=14); a.add_argument("--click", nargs="*", default=None); a.add_argument("--wait", type=int); a.add_argument("--speed", type=float, default=1.0); a.add_argument("--only", choices=["desktop", "mobile"])
@@ -194,7 +195,7 @@ def main(argv=None):
         pkg = Path(args.package); m = load(pkg / "manifest.json"); print(lb(project_dir(m["slug"]), pkg))
     elif args.cmd == "host":
         from .host import host
-        print(host(Path(args.package)))
+        print(host(Path(args.package)).rstrip("/") + "/index.html")
     elif args.cmd == "voice":
         from .voice import preview
         print(json.dumps(preview(project_dir(args.project), args.file, args.lang), indent=2))
@@ -289,6 +290,8 @@ def main(argv=None):
         elif st == "video": print(P.video(args.limit, args.id), "videos")
         elif st == "page": print(P.pages(args.limit, args.id), "pages")
         elif st == "draft": print(P.draft(args.limit, args.id), "drafted")
+        elif st == "refresh": print(P.refresh(args.limit, args.id), "refreshed")
+        elif st == "portfolio": print(P.portfolio(force=args.force), "portfolio sites captured")
         elif st == "report": P.report()
         else: print(json.dumps(P.insights(), indent=2, ensure_ascii=False))
     elif args.cmd == "sync":
