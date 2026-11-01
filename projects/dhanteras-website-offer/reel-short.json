@@ -1,0 +1,78 @@
+{
+  "bpm": 120,
+  "music": {
+    "preset": "cinematic",
+    "seed": 788,
+    "key": "D"
+  },
+  "meta": {
+    "hook": "This Dhanteras, get a website that ^sells.^"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "beats": 5,
+      "bg": "ink",
+      "fx": "diyas",
+      "kicker": "Dhanteras · OddLambda",
+      "lines": [
+        "This Dhanteras,",
+        "get a website",
+        "that ^sells.^"
+      ],
+      "size": 20,
+      "textFx": "blur",
+      "caption": "This Dhanteras, get a website that ^sells.^"
+    },
+    {
+      "type": "offerCard",
+      "chip": "Dhanteras Website Offer",
+      "lines": [
+        "What you get"
+      ],
+      "currency": "₹",
+      "original": "22999",
+      "price": "17999",
+      "note": "+ GST",
+      "includes": [
+        "5-page custom website",
+        "Mobile-first responsive design",
+        "Premium UI/UX design",
+        "WhatsApp chat integration",
+        "Lead capture forms"
+      ],
+      "ends": "Offer ends 6 Nov",
+      "terms": "Valid for new projects booked by 8 November 2026. Domain and hosting charged separately. 50% advance payment required to start. Remaining 50% payable before launch. Additional features and integrations quoted separately.",
+      "size": 12,
+      "beats": 9,
+      "bg": "ink",
+      "fx": "diyas",
+      "in": "zoom",
+      "drop": true
+    },
+    {
+      "type": "waCta",
+      "chip": "Book in one message",
+      "lines": [
+        "Say hi on",
+        "*WhatsApp.*"
+      ],
+      "message": "Hi OddLambda! I want the Dhanteras Website Offer.",
+      "reply": "Hi! Happy to help. Let's plan your website 🙂",
+      "number": "+91 8800633353",
+      "size": 12,
+      "beats": 8,
+      "bg": "paper",
+      "in": "pushUp"
+    },
+    {
+      "type": "outro",
+      "bg": "paper",
+      "in": "circle",
+      "impact": true,
+      "chip": "Offer ends 6 Nov · DM “DHANTERAS”",
+      "url": "oddlambda.com",
+      "beats": 6
+    }
+  ]
+}

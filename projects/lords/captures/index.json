@@ -1,0 +1,106 @@
+[
+  {
+    "file": "d-home-0.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 0
+  },
+  {
+    "file": "d-home-1.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 1201
+  },
+  {
+    "file": "d-home-2.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 2503
+  },
+  {
+    "file": "d-home-3.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 4005
+  },
+  {
+    "file": "d-home-4.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 5507
+  },
+  {
+    "file": "d-home-5.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 7009
+  },
+  {
+    "file": "d-home-6.jpg",
+    "page": "home",
+    "device": "d",
+    "y": 8511
+  },
+  {
+    "file": "df-home.jpg",
+    "page": "home",
+    "device": "df"
+  },
+  {
+    "file": "m-home-0.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 0
+  },
+  {
+    "file": "m-home-1.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 1269
+  },
+  {
+    "file": "m-home-2.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 2645
+  },
+  {
+    "file": "m-home-3.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 4232
+  },
+  {
+    "file": "m-home-4.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 5820
+  },
+  {
+    "file": "m-home-5.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 7407
+  },
+  {
+    "file": "m-home-6.jpg",
+    "page": "home",
+    "device": "m",
+    "y": 8994
+  },
+  {
+    "file": "mf-home.jpg",
+    "page": "home",
+    "device": "mf"
+  },
+  {
+    "file": "t-home-0.jpg",
+    "page": "home",
+    "device": "t"
+  },
+  {
+    "file": "ms-home.jpg",
+    "page": "home",
+    "device": "ms"
+  }
+]

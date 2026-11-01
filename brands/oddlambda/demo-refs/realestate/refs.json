@@ -1,0 +1,29 @@
+[
+  {
+    "id": "1bcd9f7c",
+    "url": "https://www.casamomo.at/",
+    "note": "Name splits open on load; furniture and objects float around the headline as you scroll; warm, quiet palette",
+    "files": [
+      "1bcd9f7c-frames.jpg"
+    ],
+    "added": "2026-11-01"
+  },
+  {
+    "id": "e996261c",
+    "url": "https://www.storeyarchitecture.co.uk/",
+    "note": "Full-bleed house photography; black section with flying 3D tiles; big numbered areas of expertise; contact form that reads like a letter",
+    "files": [
+      "e996261c-frames.jpg"
+    ],
+    "added": "2026-11-01"
+  },
+  {
+    "id": "ccc48681",
+    "url": "https://www.eleos.la/",
+    "note": "Huge condensed name over the hero photo; mono captions; partner list with a sliding highlight band; giant name in the footer",
+    "files": [
+      "ccc48681-frames.jpg"
+    ],
+    "added": "2026-11-01"
+  }
+]

@@ -1,0 +1,113 @@
+{
+  "bpm": 120,
+  "music": {
+    "preset": "cinematic",
+    "seed": 787,
+    "key": "D"
+  },
+  "meta": {
+    "hook": "This Dhanteras, get a website that ^sells.^",
+    "angle": "Dhanteras offer",
+    "newTechniques": [
+      "promo template · Dhanteras"
+    ]
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "beats": 6,
+      "bg": "ink",
+      "fx": "diyas",
+      "kicker": "Dhanteras · OddLambda",
+      "lines": [
+        "This Dhanteras,",
+        "get a website",
+        "that ^sells.^"
+      ],
+      "size": 20,
+      "textFx": "blur",
+      "caption": "This Dhanteras, get a website that ^sells.^"
+    },
+    {
+      "type": "grid",
+      "beats": 7,
+      "bg": "paper",
+      "in": "iris",
+      "drop": true,
+      "lines": [
+        "Websites that",
+        "look *premium.*"
+      ],
+      "images": [
+        "assets/portfolio-1-blissfull-vastu-d-home-0.jpg",
+        "assets/portfolio-3-crew-commune-d-home-0.jpg",
+        "assets/portfolio-5-crew-commune-2-d-home-0.jpg"
+      ],
+      "cols": 2,
+      "size": 14
+    },
+    {
+      "type": "offerCard",
+      "chip": "Dhanteras Website Offer",
+      "lines": [
+        "What you get"
+      ],
+      "currency": "₹",
+      "original": "22999",
+      "price": "17999",
+      "note": "+ GST",
+      "includes": [
+        "5-page custom website",
+        "Mobile-first responsive design",
+        "Premium UI/UX design",
+        "WhatsApp chat integration",
+        "Lead capture forms"
+      ],
+      "ends": "Offer ends 6 Nov",
+      "terms": "Valid for new projects booked by 8 November 2026. Domain and hosting charged separately. 50% advance payment required to start. Remaining 50% payable before launch. Additional features and integrations quoted separately.",
+      "size": 12,
+      "beats": 10,
+      "bg": "ink",
+      "fx": "diyas",
+      "in": "zoom"
+    },
+    {
+      "type": "slots",
+      "chip": "Limited",
+      "lines": [
+        "Only a few",
+        "*this season.*"
+      ],
+      "total": 15,
+      "left": 6,
+      "label": "slots left at this price",
+      "beats": 6,
+      "bg": "accent",
+      "in": "blinds"
+    },
+    {
+      "type": "waCta",
+      "chip": "Book in one message",
+      "lines": [
+        "Say hi on",
+        "*WhatsApp.*"
+      ],
+      "message": "Hi OddLambda! I want the Dhanteras Website Offer.",
+      "reply": "Hi! Happy to help. Let's plan your website 🙂",
+      "number": "+91 8800633353",
+      "size": 12,
+      "beats": 9,
+      "bg": "paper",
+      "in": "pushUp"
+    },
+    {
+      "type": "outro",
+      "bg": "paper",
+      "in": "circle",
+      "impact": true,
+      "chip": "Offer ends 6 Nov · DM “DHANTERAS”",
+      "url": "oddlambda.com",
+      "beats": 7
+    }
+  ]
+}
