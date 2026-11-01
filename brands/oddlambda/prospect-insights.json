@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-01",
+  "businesses": 151,
+  "websites_checked": 67,
+  "no_website": 76,
+  "site_down": 8,
+  "pct_slow_mobile_over_4s": 12,
+  "pct_not_mobile_friendly": 0,
+  "pct_no_https": 3,
+  "pct_missing_google_basics": 30,
+  "pct_no_whatsapp_or_call_button": 30,
+  "median_score": 74,
+  "by_niche_city": {
+    "Interior Designers · Delhi": {
+      "businesses": 43,
+      "no_website": 14,
+      "checked": 26,
+      "weak": 15
+    },
+    "Real Estate Agencies · Delhi": {
+      "businesses": 38,
+      "no_website": 19,
+      "checked": 15,
+      "weak": 7
+    },
+    "Gyms · Delhi": {
+      "businesses": 32,
+      "no_website": 23,
+      "checked": 9,
+      "weak": 4
+    },
+    "Cafes · Delhi": {
+      "businesses": 27,
+      "no_website": 16,
+      "checked": 10,
+      "weak": 8
+    }
+  },
+  "rules": "Anonymised aggregates from OddLambda's own checks (one measurement each, from one connection). Fine for content like 'We checked N <niche> websites in <city>: X% ...'. Never name, show or hint at a specific business; round the numbers; say how many were checked; use only groups with at least 10 businesses."
+}

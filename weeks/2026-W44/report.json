@@ -2,21 +2,21 @@
   "week": "2026-W44",
   "from": "2026-10-26",
   "to": "2026-11-01",
-  "posted": 13,
-  "measured": 5,
+  "posted": 24,
+  "measured": 8,
   "removed": [
-    "This week in AI and Tech · ig-stories",
     "Forge Automotive · ig-carousel",
     "Forge Automotive · ig-reel-short",
-    "Forge Automotive · ig-reel"
+    "Forge Automotive · ig-reel",
+    "PulseDev · ig-reel"
   ],
   "totals": {
-    "reach": 35,
-    "views": 61,
+    "reach": 73,
+    "views": 143,
     "saves": 4,
     "shares": 0,
-    "comments": 1,
-    "likes": 10,
+    "comments": 2,
+    "likes": 20,
     "follows": 0
   },
   "best": [
@@ -33,14 +33,38 @@
       "day": "Mon",
       "hour": 20,
       "at": "2026-10-26T20:25:20",
-      "reach": 8.0,
-      "views": 24.0,
+      "reach": 9.0,
+      "views": 31.0,
       "saves": 1.0,
       "shares": 0.0,
       "comments": 0.0,
-      "likes": 6.0,
+      "likes": 7.0,
       "follows": 0.0,
-      "score": 112.5,
+      "score": 111.11,
+      "removed": false,
+      "has_data": true
+    },
+    {
+      "package": "2026-10-31-bright-avenue",
+      "project": "Bright Avenue",
+      "item": "ig-carousel",
+      "platform": "ig",
+      "format": "carousel",
+      "kind": "showcase",
+      "hook": "How do you sell what nobody can see?",
+      "variant": null,
+      "voice": false,
+      "day": "Sun",
+      "hour": 1,
+      "at": "2026-11-01T01:25:31",
+      "reach": 6.0,
+      "views": 29.0,
+      "saves": 0.0,
+      "shares": 0.0,
+      "comments": 1.0,
+      "likes": 4.0,
+      "follows": 0.0,
+      "score": 100.0,
       "removed": false,
       "has_data": true
     },
@@ -66,30 +90,6 @@
       "follows": 0.0,
       "score": 55.56,
       "removed": false,
-      "has_data": true
-    },
-    {
-      "package": "2026-10-26-forge-automotive",
-      "project": "Forge Automotive",
-      "item": "ig-carousel",
-      "platform": "ig",
-      "format": "carousel",
-      "kind": "showcase",
-      "hook": "This website makes you press Enter.",
-      "variant": null,
-      "voice": false,
-      "day": "Tue",
-      "hour": 1,
-      "at": "2026-10-27T01:43:17",
-      "reach": 0.0,
-      "views": 0.0,
-      "saves": 0.0,
-      "shares": 0.0,
-      "comments": 0.0,
-      "likes": 0.0,
-      "follows": 0.0,
-      "score": 0.0,
-      "removed": true,
       "has_data": true
     }
   ],
@@ -144,30 +144,40 @@
     }
   ],
   "by_format": {
-    "reel": {
-      "posts": 3,
-      "avg_score": 18.52,
-      "avg_reach": 9
-    },
     "carousel": {
-      "posts": 2,
-      "avg_score": 56.25,
-      "avg_reach": 4
+      "posts": 3,
+      "avg_score": 70.37,
+      "avg_reach": 5
+    },
+    "reel": {
+      "posts": 5,
+      "avg_score": 14.34,
+      "avg_reach": 12
     }
   },
   "by_kind": {
-    "showcase": {
-      "posts": 3,
+    "breaking": {
+      "posts": 1,
       "avg_score": 0.0,
       "avg_reach": 0
     },
     "insight": {
       "posts": 2,
-      "avg_score": 84.03,
+      "avg_score": 83.34,
       "avg_reach": 18
+    },
+    "showcase": {
+      "posts": 5,
+      "avg_score": 23.23,
+      "avg_reach": 7
     }
   },
   "by_day": {
+    "Wed": {
+      "posts": 1,
+      "avg_score": 0.0,
+      "avg_reach": 0
+    },
     "Tue": {
       "posts": 3,
       "avg_score": 0.0,
@@ -175,20 +185,30 @@
     },
     "Mon": {
       "posts": 2,
-      "avg_score": 84.03,
+      "avg_score": 83.34,
+      "avg_reach": 18
+    },
+    "Sun": {
+      "posts": 2,
+      "avg_score": 58.06,
       "avg_reach": 18
     }
   },
   "by_hour": {
-    "1": {
-      "posts": 1,
-      "avg_score": 0.0,
-      "avg_reach": 0
-    },
     "3": {
       "posts": 1,
       "avg_score": 0.0,
       "avg_reach": 0
+    },
+    "22": {
+      "posts": 1,
+      "avg_score": 0.0,
+      "avg_reach": 0
+    },
+    "1": {
+      "posts": 3,
+      "avg_score": 38.71,
+      "avg_reach": 12
     },
     "18": {
       "posts": 1,
@@ -197,24 +217,30 @@
     },
     "20": {
       "posts": 2,
-      "avg_score": 84.03,
+      "avg_score": 83.34,
       "avg_reach": 18
     }
   },
   "by_voice": {
     "False": {
-      "posts": 5,
-      "avg_score": 33.61,
-      "avg_reach": 7
+      "posts": 7,
+      "avg_score": 40.4,
+      "avg_reach": 10
+    },
+    "True": {
+      "posts": 1,
+      "avg_score": 0.0,
+      "avg_reach": 0
     }
   },
   "hook_tests": [],
   "suggestions": [
-    "Carousels scored 56.25 vs 18.52 for reels. Consider one more carousel and one less reel next week (Weekly mix).",
-    "Best topic type: insight (score 84.03). The planner will lean toward it within your mix.",
+    "Carousels scored 70.37 vs 14.34 for reels. Consider one more carousel and one less reel next week (Weekly mix).",
+    "Best topic type: insight (score 83.34). The planner will lean toward it within your mix.",
     "Highest reach around 20:00. Best-time scheduling uses this once enough posts have results.",
-    "Instagram removed: This week in AI and Tech · ig-stories; Forge Automotive · ig-carousel; Forge Automotive · ig-reel-short; Forge Automotive · ig-reel. Check Account status in the Instagram app before reposting.",
-    "Worth boosting with a small ad budget (already strong without ads): This week in AI and Tech (carousel, score 112.5); This week in AI and Tech (reel, score 55.56). Median reach was 0."
+    "Reels without voice-over did better (0.0 vs 40.4).",
+    "Instagram removed: Forge Automotive · ig-carousel; Forge Automotive · ig-reel-short; Forge Automotive · ig-reel; PulseDev · ig-reel. Check Account status in the Instagram app before reposting.",
+    "Worth boosting with a small ad budget (already strong without ads): This week in AI and Tech (carousel, score 111.11); Bright Avenue (carousel, score 100.0). Median reach was 3."
   ],
   "boost": [
     {
@@ -230,38 +256,38 @@
       "day": "Mon",
       "hour": 20,
       "at": "2026-10-26T20:25:20",
-      "reach": 8.0,
-      "views": 24.0,
+      "reach": 9.0,
+      "views": 31.0,
       "saves": 1.0,
       "shares": 0.0,
       "comments": 0.0,
-      "likes": 6.0,
+      "likes": 7.0,
       "follows": 0.0,
-      "score": 112.5,
+      "score": 111.11,
       "removed": false,
       "has_data": true
     },
     {
-      "package": "2026-10-26-this-week-in-ai-and-tech",
-      "project": "This week in AI and Tech",
-      "item": "ig-reel",
+      "package": "2026-10-31-bright-avenue",
+      "project": "Bright Avenue",
+      "item": "ig-carousel",
       "platform": "ig",
-      "format": "reel",
-      "kind": "insight",
-      "hook": "5 AI updates your business can use.",
+      "format": "carousel",
+      "kind": "showcase",
+      "hook": "How do you sell what nobody can see?",
       "variant": null,
       "voice": false,
-      "day": "Mon",
-      "hour": 20,
-      "at": "2026-10-26T20:24:20",
-      "reach": 27.0,
-      "views": 37.0,
-      "saves": 3.0,
+      "day": "Sun",
+      "hour": 1,
+      "at": "2026-11-01T01:25:31",
+      "reach": 6.0,
+      "views": 29.0,
+      "saves": 0.0,
       "shares": 0.0,
       "comments": 1.0,
       "likes": 4.0,
       "follows": 0.0,
-      "score": 55.56,
+      "score": 100.0,
       "removed": false,
       "has_data": true
     }
