@@ -44,7 +44,7 @@
         "id": "18168538261473467"
       },
       "at": "2026-10-27T18:04:10",
-      "removed": "2026-10-29T17:19"
+      "removed": "2026-11-01T17:05"
     },
     "ig-carousel": {
       "ok": true,
@@ -53,7 +53,7 @@
         "id": "17864638230692528"
       },
       "at": "2026-10-27T01:43:17",
-      "removed": "2026-10-29T17:19"
+      "removed": "2026-11-01T17:05"
     },
     "fb-stories": {
       "ok": true,
@@ -85,27 +85,27 @@
         "id": "18117390953100979"
       },
       "at": "2026-10-27T03:29:34",
-      "removed": "2026-10-29T17:19"
+      "removed": "2026-11-01T17:05"
     }
   },
   "results": {
     "fb-reel": {
-      "post_video_avg_time_watched": 6884,
+      "post_video_avg_time_watched": 5128,
       "post_video_social_actions": {},
-      "blue_reels_play_count": 2,
-      "at": "2026-10-29T17:19"
+      "blue_reels_play_count": 3,
+      "at": "2026-11-01T17:05"
     },
     "ig-reel": {
       "removed": true,
-      "at": "2026-10-29T17:19"
+      "at": "2026-11-01T17:05"
     },
     "ig-carousel": {
       "removed": true,
-      "at": "2026-10-29T17:19"
+      "at": "2026-11-01T17:05"
     },
     "ig-reel-short": {
       "removed": true,
-      "at": "2026-10-29T17:19"
+      "at": "2026-11-01T17:05"
     }
   },
   "created": "2026-10-26T18:51:20",
@@ -318,24 +318,42 @@
         "post_video_social_actions": {},
         "blue_reels_play_count": 2,
         "age_h": 28
+      },
+      "3d": {
+        "post_video_avg_time_watched": 5128,
+        "post_video_social_actions": {},
+        "blue_reels_play_count": 3,
+        "age_h": 119
       }
     },
     "ig-reel": {
       "24h": {
         "removed": true,
         "age_h": 28
+      },
+      "3d": {
+        "removed": true,
+        "age_h": 119
       }
     },
     "ig-carousel": {
       "24h": {
         "removed": true,
         "age_h": 44
+      },
+      "3d": {
+        "removed": true,
+        "age_h": 135
       }
     },
     "ig-reel-short": {
       "24h": {
         "removed": true,
         "age_h": 43
+      },
+      "3d": {
+        "removed": true,
+        "age_h": 134
       }
     }
   },

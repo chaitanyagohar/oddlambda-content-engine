@@ -395,5 +395,40 @@
     "provider": "r2",
     "at": "2026-11-01T01:19:03",
     "uploaded": 2
+  },
+  "results": {
+    "ig-reel": {
+      "reach": 31,
+      "likes": 5,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 5,
+      "views": 46,
+      "at": "2026-11-01T17:05"
+    },
+    "fb-reel": {
+      "post_video_avg_time_watched": 1893,
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 2,
+      "at": "2026-11-01T17:05"
+    },
+    "ig-carousel": {
+      "reach": 6,
+      "likes": 4,
+      "comments": 1,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 5,
+      "views": 29,
+      "follows": 0,
+      "profile_visits": 2,
+      "at": "2026-11-01T17:05"
+    }
+  },
+  "history": {
+    "ig-reel": {},
+    "fb-reel": {},
+    "ig-carousel": {}
   }
 }
