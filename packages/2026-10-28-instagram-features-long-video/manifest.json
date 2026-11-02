@@ -120,6 +120,31 @@
       "error": "404 Client Error: Not Found for url: https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-instagram-features-long-video/stories%5Cstory-breaking.mp4",
       "attempts": 1,
       "at": "2026-11-02T12:00:03"
+    },
+    "ig-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "17954360772341547"
+      },
+      "at": "2026-11-02T21:38:20"
+    },
+    "fb-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "video_id": "1796101391616414",
+        "success": true,
+        "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+        "post_id": "122114352507509562"
+      },
+      "at": "2026-11-02T21:38:29"
+    },
+    "li-video": {
+      "ok": false,
+      "error": "Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Bearer AQVi5nAIa_EGdpL1dRofpSFenLaCgCYeEXU5caarAYVRgv4toVAxFtfpx7aq7FCJQCe3owQr_bF2ax6KsHkjPdCSXJzTDq9AyzUyshXx_bU2JHD6xoLSZd87SHVwF4eGCsUOMmvEDe5RLV0hkUKzTv-AVmLoi1Sq2OemmB618W4PvBcFlebEcLwz9MQqge-ZdTqiuD7qkKEwes0TnLSTiSfD_Ne2rUjx_-ws7AH245Za9Z46ZcUVmFRv7pL-MvTbwEUpZ3O3FlE4XNcYZrKvH1nQ-NQcfL2WJZWt-4wvAMQ0DZUrrmQfTgNAkZz0MDf5MgkRzVUAOUcqaaCe_hM7NgxXRqr52w\\n'",
+      "attempts": 1,
+      "at": "2026-11-02T21:38:29"
     }
   },
   "first_comment": "Source: https://9to5google.com/2026/10/26/instagram-features-long-form-video-test/",
