@@ -101,7 +101,27 @@
     ]
   },
   "qa": {},
-  "published": {},
+  "published": {
+    "ig-stories": {
+      "ok": true,
+      "dry": false,
+      "result": [
+        {
+          "id": "18102006527532896"
+        },
+        {
+          "id": "18034082486676750"
+        }
+      ],
+      "at": "2026-11-03T11:36:52"
+    },
+    "fb-stories": {
+      "ok": false,
+      "error": "404 Client Error: Not Found for url: https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-diwali-website-checklist/stories%5Cstory-diwali.mp4",
+      "attempts": 1,
+      "at": "2026-11-03T11:36:52"
+    }
+  },
   "first_comment": "Free website check before Diwali: comment or DM “AUDIT” 👇",
   "story_texts": [
     "Is your website Diwali-ready? New reel →",
