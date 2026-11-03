@@ -156,6 +156,12 @@
         "post_id": "122112442803509562"
       },
       "at": "2026-10-29T17:19:48"
+    },
+    "li-video": {
+      "ok": false,
+      "error": "Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Bearer AQVi5nAIa_EGdpL1dRofpSFenLaCgCYeEXU5caarAYVRgv4toVAxFtfpx7aq7FCJQCe3owQr_bF2ax6KsHkjPdCSXJzTDq9AyzUyshXx_bU2JHD6xoLSZd87SHVwF4eGCsUOMmvEDe5RLV0hkUKzTv-AVmLoi1Sq2OemmB618W4PvBcFlebEcLwz9MQqge-ZdTqiuD7qkKEwes0TnLSTiSfD_Ne2rUjx_-ws7AH245Za9Z46ZcUVmFRv7pL-MvTbwEUpZ3O3FlE4XNcYZrKvH1nQ-NQcfL2WJZWt-4wvAMQ0DZUrrmQfTgNAkZz0MDf5MgkRzVUAOUcqaaCe_hM7NgxXRqr52w\\n'",
+      "attempts": 1,
+      "at": "2026-11-03T19:01:52"
     }
   },
   "first_comment": "Source: https://www.producthunt.com/products/pulsedev",

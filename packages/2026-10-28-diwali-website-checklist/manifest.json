@@ -120,6 +120,25 @@
       "error": "404 Client Error: Not Found for url: https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-diwali-website-checklist/stories%5Cstory-diwali.mp4",
       "attempts": 1,
       "at": "2026-11-03T11:36:52"
+    },
+    "ig-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "18118921772082358"
+      },
+      "at": "2026-11-03T19:02:56"
+    },
+    "fb-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "video_id": "983060341017061",
+        "success": true,
+        "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+        "post_id": "122114783943509562"
+      },
+      "at": "2026-11-03T19:03:05"
     }
   },
   "first_comment": "Free website check before Diwali: comment or DM “AUDIT” 👇",
