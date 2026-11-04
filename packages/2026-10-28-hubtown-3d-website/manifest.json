@@ -168,7 +168,27 @@
     ]
   },
   "qa": {},
-  "published": {},
+  "published": {
+    "ig-stories": {
+      "ok": true,
+      "dry": false,
+      "result": [
+        {
+          "id": "18046157654643518"
+        },
+        {
+          "id": "18114767033230934"
+        }
+      ],
+      "at": "2026-11-04T11:51:39"
+    },
+    "fb-stories": {
+      "ok": false,
+      "error": "404 Client Error: Not Found for url: https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-hubtown-3d-website/stories%5Cstory-hubtown.mp4",
+      "attempts": 1,
+      "at": "2026-11-04T11:51:39"
+    }
+  },
   "first_comment": "Site: hubtown.co.in · Awwwards Site of the Day, June 2026, by Unseen Studio. Developers in Delhi NCR: ask us how this works for your project 👇",
   "story_texts": [
     "Website inspiration #03: a builder's site that glows → new reel",
