@@ -187,6 +187,31 @@
       "error": "404 Client Error: Not Found for url: https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-hubtown-3d-website/stories%5Cstory-hubtown.mp4",
       "attempts": 1,
       "at": "2026-11-04T11:51:39"
+    },
+    "ig-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "18132994397503122"
+      },
+      "at": "2026-11-04T19:19:44"
+    },
+    "fb-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "video_id": "3680187092145887",
+        "success": true,
+        "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+        "post_id": "122115343461509562"
+      },
+      "at": "2026-11-04T19:19:55"
+    },
+    "li-video": {
+      "ok": false,
+      "error": "Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Bearer AQVi5nAIa_EGdpL1dRofpSFenLaCgCYeEXU5caarAYVRgv4toVAxFtfpx7aq7FCJQCe3owQr_bF2ax6KsHkjPdCSXJzTDq9AyzUyshXx_bU2JHD6xoLSZd87SHVwF4eGCsUOMmvEDe5RLV0hkUKzTv-AVmLoi1Sq2OemmB618W4PvBcFlebEcLwz9MQqge-ZdTqiuD7qkKEwes0TnLSTiSfD_Ne2rUjx_-ws7AH245Za9Z46ZcUVmFRv7pL-MvTbwEUpZ3O3FlE4XNcYZrKvH1nQ-NQcfL2WJZWt-4wvAMQ0DZUrrmQfTgNAkZz0MDf5MgkRzVUAOUcqaaCe_hM7NgxXRqr52w\\n'",
+      "attempts": 1,
+      "at": "2026-11-04T19:19:55"
     }
   },
   "first_comment": "Site: hubtown.co.in · Awwwards Site of the Day, June 2026, by Unseen Studio. Developers in Delhi NCR: ask us how this works for your project 👇",
