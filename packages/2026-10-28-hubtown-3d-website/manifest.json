@@ -212,6 +212,13 @@
       "error": "Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Bearer AQVi5nAIa_EGdpL1dRofpSFenLaCgCYeEXU5caarAYVRgv4toVAxFtfpx7aq7FCJQCe3owQr_bF2ax6KsHkjPdCSXJzTDq9AyzUyshXx_bU2JHD6xoLSZd87SHVwF4eGCsUOMmvEDe5RLV0hkUKzTv-AVmLoi1Sq2OemmB618W4PvBcFlebEcLwz9MQqge-ZdTqiuD7qkKEwes0TnLSTiSfD_Ne2rUjx_-ws7AH245Za9Z46ZcUVmFRv7pL-MvTbwEUpZ3O3FlE4XNcYZrKvH1nQ-NQcfL2WJZWt-4wvAMQ0DZUrrmQfTgNAkZz0MDf5MgkRzVUAOUcqaaCe_hM7NgxXRqr52w\\n'",
       "attempts": 1,
       "at": "2026-11-04T19:19:55"
+    },
+    "ig-trial-A": {
+      "ok": false,
+      "skipped": true,
+      "error": "Skipped: Instagram only allows trial reels once the account has more followers. Hook tests are now off in the Weekly mix; turn them back on there when the account grows.",
+      "attempts": 99,
+      "at": "2026-11-05T11:50:09"
     }
   },
   "first_comment": "Site: hubtown.co.in · Awwwards Site of the Day, June 2026, by Unseen Studio. Developers in Delhi NCR: ask us how this works for your project 👇",
