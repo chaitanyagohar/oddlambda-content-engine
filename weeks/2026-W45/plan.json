@@ -218,7 +218,7 @@
       ],
       "brief": "Single image post on Dhanteras. Tip: set Special hours in Google Business Profile for Diwali so customers don't arrive to a closed shutter (Google help: 'How to set Special hours'). 3 short steps on the image: Business Profile → Edit profile → Hours → Special hours.",
       "take": "",
-      "status": "approved",
+      "status": "posted",
       "news": false,
       "package": "2026-10-28-diwali-special-hours-google",
       "rendered_hash": "c5fb59f4dd1a",
@@ -263,7 +263,7 @@
       ]
     }
   ],
-  "updated": "2026-11-06T00:57+05:30",
+  "updated": "2026-11-06T17:16+05:30",
   "status": "approved",
   "start": "2026-11-02"
 }

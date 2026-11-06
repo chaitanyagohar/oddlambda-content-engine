@@ -39,7 +39,25 @@
     "carousel_pdf": "carousel.pdf"
   },
   "qa": {},
-  "published": {},
+  "published": {
+    "ig-image": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "17917507938538171"
+      },
+      "at": "2026-11-06T11:46:38"
+    },
+    "fb-photo": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "122116228551509562",
+        "post_id": "1275461755659883_122116228575509562"
+      },
+      "at": "2026-11-06T11:46:44"
+    }
+  },
   "first_comment": "Google's guide: support.google.com/business/answer/6303076 (How to set Special hours)",
   "story_texts": [
     "Diwali hours set on Google? Two-minute fix →"

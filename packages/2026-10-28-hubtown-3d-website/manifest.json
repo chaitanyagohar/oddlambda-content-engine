@@ -219,6 +219,13 @@
       "error": "Skipped: Instagram only allows trial reels once the account has more followers. Hook tests are now off in the Weekly mix; turn them back on there when the account grows.",
       "attempts": 99,
       "at": "2026-11-05T11:50:09"
+    },
+    "ig-trial-B": {
+      "ok": false,
+      "skipped": true,
+      "error": "Skipped: Instagram only allows trial reels once the account has more followers. Hook tests are now off in the Weekly mix; turn them back on there when the account grows.",
+      "attempts": 99,
+      "at": "2026-11-06T11:46:44"
     }
   },
   "first_comment": "Site: hubtown.co.in · Awwwards Site of the Day, June 2026, by Unseen Studio. Developers in Delhi NCR: ask us how this works for your project 👇",
