@@ -101,7 +101,27 @@
     ]
   },
   "qa": {},
-  "published": {},
+  "published": {
+    "ig-stories": {
+      "ok": true,
+      "dry": false,
+      "result": [
+        {
+          "id": "18107789564626291"
+        },
+        {
+          "id": "18101827682392877"
+        }
+      ],
+      "at": "2026-11-07T10:52:54"
+    },
+    "fb-stories": {
+      "ok": false,
+      "error": "404 Client Error: Not Found for url: https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-explore-primland/stories%5Cstory-primland.mp4",
+      "attempts": 1,
+      "at": "2026-11-07T10:52:54"
+    }
+  },
   "first_comment": "Site: explore.ownprimland.com (Primland, Blue Ridge Mountains, Virginia). Hotels and homestays in India: ask us how this works for you 👇",
   "story_texts": [
     "Website inspiration #04: a resort site you fly through → new reel",
