@@ -182,5 +182,47 @@
   },
   "week": "2026-W45",
   "plan_item": "2026-w45-3",
-  "approved_at": "2026-10-28T21:57:28"
+  "approved_at": "2026-10-28T21:57:28",
+  "results": {
+    "ig-carousel": {
+      "reach": 6,
+      "likes": 3,
+      "comments": 0,
+      "shares": 0,
+      "saved": 1,
+      "total_interactions": 4,
+      "views": 22,
+      "follows": 0,
+      "profile_visits": 0,
+      "at": "2026-11-08T17:34"
+    }
+  },
+  "history": {
+    "ig-carousel": {
+      "24h": {
+        "reach": 6,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0,
+        "saved": 1,
+        "total_interactions": 4,
+        "views": 22,
+        "follows": 0,
+        "profile_visits": 0,
+        "age_h": 126
+      },
+      "3d": {
+        "reach": 6,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0,
+        "saved": 1,
+        "total_interactions": 4,
+        "views": 22,
+        "follows": 0,
+        "profile_visits": 0,
+        "age_h": 126
+      }
+    }
+  }
 }

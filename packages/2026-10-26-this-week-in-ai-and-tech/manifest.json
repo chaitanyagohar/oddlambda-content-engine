@@ -78,7 +78,7 @@
       "post_video_avg_time_watched": 1257,
       "post_video_social_actions": {},
       "blue_reels_play_count": 3,
-      "at": "2026-11-01T18:28"
+      "at": "2026-11-08T17:34"
     },
     "ig-reel": {
       "reach": 27,
@@ -88,7 +88,7 @@
       "saved": 3,
       "total_interactions": 8,
       "views": 37,
-      "at": "2026-11-01T18:28"
+      "at": "2026-11-08T17:34"
     },
     "ig-carousel": {
       "reach": 9,
@@ -100,7 +100,7 @@
       "views": 31,
       "follows": 0,
       "profile_visits": 0,
-      "at": "2026-11-01T18:28"
+      "at": "2026-11-08T17:34"
     }
   },
   "created": "2026-10-26T20:20:31",
@@ -303,6 +303,12 @@
         "post_video_social_actions": {},
         "blue_reels_play_count": 3,
         "age_h": 141
+      },
+      "7d": {
+        "post_video_avg_time_watched": 1257,
+        "post_video_social_actions": {},
+        "blue_reels_play_count": 3,
+        "age_h": 309
       }
     },
     "ig-reel": {
@@ -325,6 +331,16 @@
         "total_interactions": 8,
         "views": 37,
         "age_h": 141
+      },
+      "7d": {
+        "reach": 27,
+        "likes": 4,
+        "comments": 1,
+        "shares": 0,
+        "saved": 3,
+        "total_interactions": 8,
+        "views": 37,
+        "age_h": 309
       }
     },
     "ig-carousel": {
@@ -351,6 +367,18 @@
         "follows": 0,
         "profile_visits": 0,
         "age_h": 141
+      },
+      "7d": {
+        "reach": 9,
+        "likes": 7,
+        "comments": 0,
+        "shares": 0,
+        "saved": 1,
+        "total_interactions": 8,
+        "views": 31,
+        "follows": 0,
+        "profile_visits": 0,
+        "age_h": 309
       }
     }
   },

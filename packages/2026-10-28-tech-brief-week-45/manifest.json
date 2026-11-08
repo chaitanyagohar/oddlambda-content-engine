@@ -168,5 +168,47 @@
   },
   "week": "2026-W45",
   "plan_item": "2026-w45-1",
-  "approved_at": "2026-10-28T21:57:23"
+  "approved_at": "2026-10-28T21:57:23",
+  "results": {
+    "ig-carousel": {
+      "reach": 6,
+      "likes": 3,
+      "comments": 1,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 5,
+      "views": 27,
+      "follows": 0,
+      "profile_visits": 1,
+      "at": "2026-11-08T17:34"
+    }
+  },
+  "history": {
+    "ig-carousel": {
+      "24h": {
+        "reach": 6,
+        "likes": 3,
+        "comments": 1,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 5,
+        "views": 27,
+        "follows": 0,
+        "profile_visits": 1,
+        "age_h": 150
+      },
+      "3d": {
+        "reach": 6,
+        "likes": 3,
+        "comments": 1,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 5,
+        "views": 27,
+        "follows": 0,
+        "profile_visits": 1,
+        "age_h": 150
+      }
+    }
+  }
 }

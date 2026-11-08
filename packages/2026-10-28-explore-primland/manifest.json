@@ -160,5 +160,45 @@
   },
   "week": "2026-W45",
   "plan_item": "2026-w45-7",
-  "approved_at": "2026-10-28T21:59:47"
+  "approved_at": "2026-10-28T21:59:47",
+  "results": {
+    "ig-reel": {
+      "reach": 59,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 2,
+      "views": 69,
+      "at": "2026-11-08T17:34"
+    },
+    "fb-reel": {
+      "post_video_avg_time_watched": 0,
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 0,
+      "at": "2026-11-08T17:34"
+    }
+  },
+  "history": {
+    "ig-reel": {
+      "24h": {
+        "reach": 59,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 2,
+        "views": 69,
+        "age_h": 25
+      }
+    },
+    "fb-reel": {
+      "24h": {
+        "post_video_avg_time_watched": 0,
+        "post_video_social_actions": {},
+        "blue_reels_play_count": 0,
+        "age_h": 25
+      }
+    }
+  }
 }

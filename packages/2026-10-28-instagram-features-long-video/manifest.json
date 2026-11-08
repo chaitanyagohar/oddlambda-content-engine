@@ -160,5 +160,61 @@
   },
   "week": "2026-W45",
   "plan_item": "2026-w45-2",
-  "approved_at": "2026-10-28T21:57:27"
+  "approved_at": "2026-10-28T21:57:27",
+  "results": {
+    "ig-reel": {
+      "reach": 19,
+      "likes": 4,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "total_interactions": 5,
+      "views": 30,
+      "at": "2026-11-08T17:34"
+    },
+    "fb-reel": {
+      "post_video_avg_time_watched": 2912,
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 1,
+      "at": "2026-11-08T17:34"
+    }
+  },
+  "history": {
+    "ig-reel": {
+      "24h": {
+        "reach": 19,
+        "likes": 4,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 5,
+        "views": 30,
+        "age_h": 140
+      },
+      "3d": {
+        "reach": 19,
+        "likes": 4,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 5,
+        "views": 30,
+        "age_h": 140
+      }
+    },
+    "fb-reel": {
+      "24h": {
+        "post_video_avg_time_watched": 2912,
+        "post_video_social_actions": {},
+        "blue_reels_play_count": 1,
+        "age_h": 140
+      },
+      "3d": {
+        "post_video_avg_time_watched": 2912,
+        "post_video_social_actions": {},
+        "blue_reels_play_count": 1,
+        "age_h": 140
+      }
+    }
+  }
 }

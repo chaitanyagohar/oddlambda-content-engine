@@ -404,14 +404,14 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 5,
-      "views": 46,
-      "at": "2026-11-01T18:29"
+      "views": 49,
+      "at": "2026-11-08T17:34"
     },
     "fb-reel": {
-      "post_video_avg_time_watched": 1893,
+      "post_video_avg_time_watched": 1565,
       "post_video_social_actions": {},
-      "blue_reels_play_count": 2,
-      "at": "2026-11-01T18:29"
+      "blue_reels_play_count": 3,
+      "at": "2026-11-08T17:35"
     },
     "ig-carousel": {
       "reach": 6,
@@ -420,15 +420,102 @@
       "shares": 0,
       "saved": 0,
       "total_interactions": 5,
-      "views": 29,
+      "views": 33,
       "follows": 0,
       "profile_visits": 2,
-      "at": "2026-11-01T18:29"
+      "at": "2026-11-08T17:35"
     }
   },
   "history": {
-    "ig-reel": {},
-    "fb-reel": {},
-    "ig-carousel": {}
+    "ig-reel": {
+      "24h": {
+        "reach": 31,
+        "likes": 5,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 5,
+        "views": 49,
+        "age_h": 184
+      },
+      "3d": {
+        "reach": 31,
+        "likes": 5,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 5,
+        "views": 49,
+        "age_h": 184
+      },
+      "7d": {
+        "reach": 31,
+        "likes": 5,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 5,
+        "views": 49,
+        "age_h": 184
+      }
+    },
+    "fb-reel": {
+      "24h": {
+        "post_video_avg_time_watched": 1565,
+        "post_video_social_actions": {},
+        "blue_reels_play_count": 3,
+        "age_h": 184
+      },
+      "3d": {
+        "post_video_avg_time_watched": 1565,
+        "post_video_social_actions": {},
+        "blue_reels_play_count": 3,
+        "age_h": 184
+      },
+      "7d": {
+        "post_video_avg_time_watched": 1565,
+        "post_video_social_actions": {},
+        "blue_reels_play_count": 3,
+        "age_h": 184
+      }
+    },
+    "ig-carousel": {
+      "24h": {
+        "reach": 6,
+        "likes": 4,
+        "comments": 1,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 5,
+        "views": 33,
+        "follows": 0,
+        "profile_visits": 2,
+        "age_h": 184
+      },
+      "3d": {
+        "reach": 6,
+        "likes": 4,
+        "comments": 1,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 5,
+        "views": 33,
+        "follows": 0,
+        "profile_visits": 2,
+        "age_h": 184
+      },
+      "7d": {
+        "reach": 6,
+        "likes": 4,
+        "comments": 1,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 5,
+        "views": 33,
+        "follows": 0,
+        "profile_visits": 2,
+        "age_h": 184
+      }
+    }
   }
 }

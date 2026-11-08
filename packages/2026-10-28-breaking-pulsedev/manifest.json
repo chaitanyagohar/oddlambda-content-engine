@@ -125,7 +125,7 @@
         "id": "18118441229107599"
       },
       "at": "2026-10-28T22:17:06",
-      "removed": "2026-11-01T18:28"
+      "removed": "2026-11-08T17:34"
     },
     "ig-stories": {
       "ok": true,
@@ -179,13 +179,13 @@
   "results": {
     "ig-reel": {
       "removed": true,
-      "at": "2026-11-01T18:28"
+      "at": "2026-11-08T17:34"
     },
     "fb-reel": {
-      "post_video_avg_time_watched": 1364,
+      "post_video_avg_time_watched": 1063,
       "post_video_social_actions": {},
-      "blue_reels_play_count": 2,
-      "at": "2026-11-01T18:29"
+      "blue_reels_play_count": 3,
+      "at": "2026-11-08T17:34"
     }
   },
   "history": {
@@ -197,6 +197,10 @@
       "3d": {
         "removed": true,
         "age_h": 91
+      },
+      "7d": {
+        "removed": true,
+        "age_h": 259
       }
     },
     "fb-reel": {
@@ -211,6 +215,12 @@
         "post_video_social_actions": {},
         "blue_reels_play_count": 2,
         "age_h": 73
+      },
+      "7d": {
+        "post_video_avg_time_watched": 1063,
+        "post_video_social_actions": {},
+        "blue_reels_play_count": 3,
+        "age_h": 240
       }
     }
   }
