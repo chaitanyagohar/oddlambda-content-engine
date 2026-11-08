@@ -1,0 +1,293 @@
+{
+  "week": "2026-W45",
+  "from": "2026-11-02",
+  "to": "2026-11-08",
+  "posted": 16,
+  "measured": 7,
+  "removed": [],
+  "totals": {
+    "reach": 187,
+    "views": 275,
+    "saves": 1,
+    "shares": 0,
+    "comments": 1,
+    "likes": 21,
+    "follows": 0
+  },
+  "best": [
+    {
+      "package": "2026-10-28-era-estate-3d",
+      "project": "ERA: a home you discover through a glowing 3D city",
+      "item": "ig-carousel",
+      "platform": "ig",
+      "format": "carousel",
+      "kind": "showcase",
+      "hook": "",
+      "variant": null,
+      "voice": false,
+      "day": "Tue",
+      "hour": 11,
+      "at": "2026-11-03T11:38:01",
+      "reach": 6.0,
+      "views": 22.0,
+      "saves": 1.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "likes": 3.0,
+      "follows": 0.0,
+      "score": 100.0,
+      "removed": false,
+      "has_data": true
+    },
+    {
+      "package": "2026-10-28-tech-brief-week-45",
+      "project": "Tech brief · Week 45: 3 updates for your business",
+      "item": "ig-carousel",
+      "platform": "ig",
+      "format": "carousel",
+      "kind": "insight",
+      "hook": "",
+      "variant": null,
+      "voice": false,
+      "day": "Mon",
+      "hour": 12,
+      "at": "2026-11-02T12:00:46",
+      "reach": 6.0,
+      "views": 27.0,
+      "saves": 0.0,
+      "shares": 0.0,
+      "comments": 1.0,
+      "likes": 3.0,
+      "follows": 0.0,
+      "score": 83.33,
+      "removed": false,
+      "has_data": true
+    },
+    {
+      "package": "2026-10-28-diwali-special-hours-google",
+      "project": "Closed on Diwali? Tell Google first",
+      "item": "ig-image",
+      "platform": "ig",
+      "format": "image",
+      "kind": "insight",
+      "hook": "",
+      "variant": null,
+      "voice": false,
+      "day": "Fri",
+      "hour": 11,
+      "at": "2026-11-06T11:46:38",
+      "reach": 6.0,
+      "views": 12.0,
+      "saves": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "likes": 2.0,
+      "follows": 0.0,
+      "score": 33.33,
+      "removed": false,
+      "has_data": true
+    }
+  ],
+  "worst": [
+    {
+      "package": "2026-10-28-explore-primland",
+      "project": "Explore Primland: a resort you fly through by scrolling",
+      "item": "ig-reel",
+      "platform": "ig",
+      "format": "reel",
+      "kind": "showcase",
+      "hook": "POV: you book a resort by flying over it.",
+      "variant": null,
+      "voice": false,
+      "day": "Sat",
+      "hour": 16,
+      "at": "2026-11-07T16:44:54",
+      "reach": 59.0,
+      "views": 69.0,
+      "saves": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "likes": 2.0,
+      "follows": 0.0,
+      "score": 3.39,
+      "removed": false,
+      "has_data": true
+    },
+    {
+      "package": "2026-10-28-hubtown-3d-website",
+      "project": "Hubtown: an Indian real-estate site in 3D",
+      "item": "ig-reel",
+      "platform": "ig",
+      "format": "reel",
+      "kind": "showcase",
+      "hook": "Real estate websites look like brochures.",
+      "variant": null,
+      "voice": false,
+      "day": "Wed",
+      "hour": 19,
+      "at": "2026-11-04T19:19:44",
+      "reach": 67.0,
+      "views": 86.0,
+      "saves": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "likes": 4.0,
+      "follows": 0.0,
+      "score": 5.97,
+      "removed": false,
+      "has_data": true
+    }
+  ],
+  "by_format": {
+    "carousel": {
+      "posts": 2,
+      "avg_score": 91.66,
+      "avg_reach": 6
+    },
+    "reel": {
+      "posts": 4,
+      "avg_score": 10.73,
+      "avg_reach": 42
+    },
+    "image": {
+      "posts": 1,
+      "avg_score": 33.33,
+      "avg_reach": 6
+    }
+  },
+  "by_kind": {
+    "insight": {
+      "posts": 3,
+      "avg_score": 43.05,
+      "avg_reach": 12
+    },
+    "breaking": {
+      "posts": 1,
+      "avg_score": 21.05,
+      "avg_reach": 19
+    },
+    "showcase": {
+      "posts": 3,
+      "avg_score": 36.45,
+      "avg_reach": 44
+    }
+  },
+  "by_day": {
+    "Mon": {
+      "posts": 2,
+      "avg_score": 52.19,
+      "avg_reach": 12
+    },
+    "Wed": {
+      "posts": 1,
+      "avg_score": 5.97,
+      "avg_reach": 67
+    },
+    "Sat": {
+      "posts": 1,
+      "avg_score": 3.39,
+      "avg_reach": 59
+    },
+    "Tue": {
+      "posts": 2,
+      "avg_score": 56.25,
+      "avg_reach": 15
+    },
+    "Fri": {
+      "posts": 1,
+      "avg_score": 33.33,
+      "avg_reach": 6
+    }
+  },
+  "by_hour": {
+    "12": {
+      "posts": 1,
+      "avg_score": 83.33,
+      "avg_reach": 6
+    },
+    "19": {
+      "posts": 2,
+      "avg_score": 9.23,
+      "avg_reach": 46
+    },
+    "11": {
+      "posts": 2,
+      "avg_score": 66.66,
+      "avg_reach": 6
+    },
+    "21": {
+      "posts": 1,
+      "avg_score": 21.05,
+      "avg_reach": 19
+    },
+    "16": {
+      "posts": 1,
+      "avg_score": 3.39,
+      "avg_reach": 59
+    }
+  },
+  "by_voice": {
+    "False": {
+      "posts": 7,
+      "avg_score": 37.08,
+      "avg_reach": 27
+    }
+  },
+  "hook_tests": [],
+  "suggestions": [
+    "Carousels scored 91.66 vs 10.73 for reels. Consider one more carousel and one less reel next week (Weekly mix).",
+    "Best topic type: insight (score 43.05). The planner will lean toward it within your mix.",
+    "Highest reach around 16:00. Best-time scheduling uses this once enough posts have results.",
+    "Worth boosting with a small ad budget (already strong without ads): ERA: a home you discover through a glowing 3D city (carousel, score 100.0); Tech brief · Week 45: 3 updates for your business (carousel, score 83.33). Median reach was 19."
+  ],
+  "boost": [
+    {
+      "package": "2026-10-28-era-estate-3d",
+      "project": "ERA: a home you discover through a glowing 3D city",
+      "item": "ig-carousel",
+      "platform": "ig",
+      "format": "carousel",
+      "kind": "showcase",
+      "hook": "",
+      "variant": null,
+      "voice": false,
+      "day": "Tue",
+      "hour": 11,
+      "at": "2026-11-03T11:38:01",
+      "reach": 6.0,
+      "views": 22.0,
+      "saves": 1.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "likes": 3.0,
+      "follows": 0.0,
+      "score": 100.0,
+      "removed": false,
+      "has_data": true
+    },
+    {
+      "package": "2026-10-28-tech-brief-week-45",
+      "project": "Tech brief · Week 45: 3 updates for your business",
+      "item": "ig-carousel",
+      "platform": "ig",
+      "format": "carousel",
+      "kind": "insight",
+      "hook": "",
+      "variant": null,
+      "voice": false,
+      "day": "Mon",
+      "hour": 12,
+      "at": "2026-11-02T12:00:46",
+      "reach": 6.0,
+      "views": 27.0,
+      "saves": 0.0,
+      "shares": 0.0,
+      "comments": 1.0,
+      "likes": 3.0,
+      "follows": 0.0,
+      "score": 83.33,
+      "removed": false,
+      "has_data": true
+    }
+  ]
+}

@@ -1,27 +1,57 @@
 {
-  "date": "2026-11-01",
-  "businesses": 151,
-  "websites_checked": 67,
-  "no_website": 76,
-  "site_down": 8,
-  "pct_slow_mobile_over_4s": 12,
-  "pct_not_mobile_friendly": 0,
-  "pct_no_https": 3,
+  "date": "2026-11-08",
+  "businesses": 427,
+  "websites_checked": 240,
+  "no_website": 163,
+  "site_down": 24,
+  "pct_slow_mobile_over_4s": 13,
+  "pct_not_mobile_friendly": 3,
+  "pct_no_https": 7,
   "pct_missing_google_basics": 30,
-  "pct_no_whatsapp_or_call_button": 30,
+  "pct_no_whatsapp_or_call_button": 36,
   "median_score": 74,
   "by_niche_city": {
     "Interior Designers · Delhi": {
-      "businesses": 43,
-      "no_website": 14,
-      "checked": 26,
-      "weak": 15
+      "businesses": 60,
+      "no_website": 18,
+      "checked": 38,
+      "weak": 24
     },
     "Real Estate Agencies · Delhi": {
-      "businesses": 38,
-      "no_website": 19,
-      "checked": 15,
+      "businesses": 54,
+      "no_website": 29,
+      "checked": 21,
+      "weak": 12
+    },
+    "Builders · Gurgaon": {
+      "businesses": 45,
+      "no_website": 6,
+      "checked": 35,
+      "weak": 19
+    },
+    "Real Estate Agencies · Mumbai": {
+      "businesses": 45,
+      "no_website": 9,
+      "checked": 32,
+      "weak": 22
+    },
+    "Real Estate Agencies · Jaipur": {
+      "businesses": 37,
+      "no_website": 17,
+      "checked": 16,
       "weak": 7
+    },
+    "Cafes · Delhi": {
+      "businesses": 36,
+      "no_website": 23,
+      "checked": 12,
+      "weak": 8
+    },
+    "Restaurants · Delhi": {
+      "businesses": 32,
+      "no_website": 14,
+      "checked": 18,
+      "weak": 13
     },
     "Gyms · Delhi": {
       "businesses": 32,
@@ -29,11 +59,29 @@
       "checked": 9,
       "weak": 4
     },
-    "Cafes · Delhi": {
-      "businesses": 27,
-      "no_website": 16,
-      "checked": 10,
+    "Cafes · ontario": {
+      "businesses": 28,
+      "no_website": 6,
+      "checked": 21,
+      "weak": 9
+    },
+    "Cafes · Lucknow": {
+      "businesses": 26,
+      "no_website": 13,
+      "checked": 13,
       "weak": 8
+    },
+    "Real Estate Agencies · bhopal": {
+      "businesses": 19,
+      "no_website": 4,
+      "checked": 14,
+      "weak": 8
+    },
+    "Real Estate Agencies · Brasília": {
+      "businesses": 10,
+      "no_website": 1,
+      "checked": 8,
+      "weak": 5
     }
   },
   "rules": "Anonymised aggregates from OddLambda's own checks (one measurement each, from one connection). Fine for content like 'We checked N <niche> websites in <city>: X% ...'. Never name, show or hint at a specific business; round the numbers; say how many were checked; use only groups with at least 10 businesses."
