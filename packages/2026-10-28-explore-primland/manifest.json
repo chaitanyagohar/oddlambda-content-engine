@@ -163,20 +163,20 @@
   "approved_at": "2026-10-28T21:59:47",
   "results": {
     "ig-reel": {
-      "reach": 59,
+      "reach": 63,
       "likes": 2,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 2,
-      "views": 69,
-      "at": "2026-11-08T18:25"
+      "views": 82,
+      "at": "2026-11-14T17:38"
     },
     "fb-reel": {
       "post_video_avg_time_watched": 0,
       "post_video_social_actions": {},
       "blue_reels_play_count": 0,
-      "at": "2026-11-08T18:25"
+      "at": "2026-11-14T17:38"
     }
   },
   "history": {
@@ -190,6 +190,26 @@
         "total_interactions": 2,
         "views": 69,
         "age_h": 25
+      },
+      "3d": {
+        "reach": 63,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 2,
+        "views": 82,
+        "age_h": 169
+      },
+      "7d": {
+        "reach": 63,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 2,
+        "views": 82,
+        "age_h": 169
       }
     },
     "fb-reel": {
@@ -198,6 +218,18 @@
         "post_video_social_actions": {},
         "blue_reels_play_count": 0,
         "age_h": 25
+      },
+      "3d": {
+        "post_video_avg_time_watched": 0,
+        "post_video_social_actions": {},
+        "blue_reels_play_count": 0,
+        "age_h": 169
+      },
+      "7d": {
+        "post_video_avg_time_watched": 0,
+        "post_video_social_actions": {},
+        "blue_reels_play_count": 0,
+        "age_h": 169
       }
     }
   }

@@ -251,20 +251,20 @@
   "approved_at": "2026-10-28T21:58:44",
   "results": {
     "ig-reel": {
-      "reach": 67,
+      "reach": 68,
       "likes": 4,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 4,
-      "views": 86,
-      "at": "2026-11-08T18:25"
+      "views": 88,
+      "at": "2026-11-14T17:38"
     },
     "fb-reel": {
       "post_video_avg_time_watched": 0,
       "post_video_social_actions": {},
       "blue_reels_play_count": 0,
-      "at": "2026-11-08T18:25"
+      "at": "2026-11-14T17:38"
     }
   },
   "history": {
@@ -288,6 +288,16 @@
         "total_interactions": 4,
         "views": 86,
         "age_h": 94
+      },
+      "7d": {
+        "reach": 68,
+        "likes": 4,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 4,
+        "views": 88,
+        "age_h": 238
       }
     },
     "fb-reel": {
@@ -302,6 +312,12 @@
         "post_video_social_actions": {},
         "blue_reels_play_count": 0,
         "age_h": 94
+      },
+      "7d": {
+        "post_video_avg_time_watched": 0,
+        "post_video_social_actions": {},
+        "blue_reels_play_count": 0,
+        "age_h": 238
       }
     }
   }

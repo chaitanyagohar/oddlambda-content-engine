@@ -180,7 +180,7 @@
       "views": 27,
       "follows": 0,
       "profile_visits": 1,
-      "at": "2026-11-08T18:25"
+      "at": "2026-11-14T17:38"
     }
   },
   "history": {
@@ -208,6 +208,18 @@
         "follows": 0,
         "profile_visits": 1,
         "age_h": 150
+      },
+      "7d": {
+        "reach": 6,
+        "likes": 3,
+        "comments": 1,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 5,
+        "views": 27,
+        "follows": 0,
+        "profile_visits": 1,
+        "age_h": 294
       }
     }
   }

@@ -73,16 +73,16 @@
   "approved_at": "2026-10-28T21:59:45",
   "results": {
     "ig-image": {
-      "reach": 6,
+      "reach": 7,
       "likes": 2,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "total_interactions": 2,
-      "views": 12,
+      "views": 22,
       "follows": 0,
       "profile_visits": 0,
-      "at": "2026-11-08T18:25"
+      "at": "2026-11-14T17:38"
     }
   },
   "history": {
@@ -98,6 +98,30 @@
         "follows": 0,
         "profile_visits": 0,
         "age_h": 54
+      },
+      "3d": {
+        "reach": 7,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 2,
+        "views": 22,
+        "follows": 0,
+        "profile_visits": 0,
+        "age_h": 198
+      },
+      "7d": {
+        "reach": 7,
+        "likes": 2,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "total_interactions": 2,
+        "views": 22,
+        "follows": 0,
+        "profile_visits": 0,
+        "age_h": 198
       }
     }
   }
