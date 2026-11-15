@@ -1,0 +1,29 @@
+{
+  "week": "2026-W46",
+  "from": "2026-11-09",
+  "to": "2026-11-15",
+  "posted": 0,
+  "measured": 0,
+  "removed": [],
+  "totals": {
+    "reach": 0,
+    "views": 0,
+    "saves": 0,
+    "shares": 0,
+    "comments": 0,
+    "likes": 0,
+    "follows": 0
+  },
+  "best": [],
+  "worst": [],
+  "by_format": {},
+  "by_kind": {},
+  "by_day": {},
+  "by_hour": {},
+  "by_voice": {},
+  "hook_tests": [],
+  "suggestions": [
+    "No measured posts yet. Results arrive a few hours after posting; the next report will have numbers."
+  ],
+  "boost": []
+}
