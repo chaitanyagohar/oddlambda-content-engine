@@ -1,0 +1,536 @@
+{
+  "week": "2026-W49",
+  "from": "2026-11-30",
+  "to": "2026-12-06",
+  "mix": {
+    "enabled": true,
+    "reels": 4,
+    "carousels": 2,
+    "images": 1,
+    "stories_per_day": 2,
+    "split": {
+      "insight": 40,
+      "showcase": 40,
+      "trending": 20
+    },
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "your_slots": [
+      {
+        "day": "Thu",
+        "note": "Your slot: client work / offer / testimonial"
+      }
+    ],
+    "times": {
+      "reel": "19:30",
+      "carousel": "13:30",
+      "image": "13:30",
+      "stories": "10:30",
+      "alt": "12:30"
+    },
+    "linkedin": true,
+    "voice": false,
+    "hook_tests": 0,
+    "series": {
+      "insight": "Tech brief",
+      "showcase": "Website inspiration",
+      "trending": "Breaking"
+    },
+    "trial_reels_blocked": "2026-11-05"
+  },
+  "plan": [
+    {
+      "id": "2026-w49-1",
+      "n": 1,
+      "day": "Mon",
+      "date": "2026-11-30",
+      "time": "13:30",
+      "format": "carousel",
+      "kind": "insight",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w49-2",
+      "n": 2,
+      "day": "Mon",
+      "date": "2026-11-30",
+      "time": "19:30",
+      "format": "reel",
+      "kind": "trending",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w49-3",
+      "n": 3,
+      "day": "Tue",
+      "date": "2026-12-01",
+      "time": "13:30",
+      "format": "carousel",
+      "kind": "showcase",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w49-4",
+      "n": 4,
+      "day": "Tue",
+      "date": "2026-12-01",
+      "time": "19:30",
+      "format": "reel",
+      "kind": "insight",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w49-5",
+      "n": 5,
+      "day": "Wed",
+      "date": "2026-12-02",
+      "time": "19:30",
+      "format": "reel",
+      "kind": "showcase",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w49-you-thu",
+      "day": "Thu",
+      "date": "2026-12-03",
+      "time": "19:30",
+      "format": "reel",
+      "kind": "yours",
+      "title": "Your slot: client work / offer / testimonial",
+      "status": "yours",
+      "your_slot": true
+    },
+    {
+      "id": "2026-w49-6",
+      "n": 6,
+      "day": "Fri",
+      "date": "2026-12-04",
+      "time": "13:30",
+      "format": "image",
+      "kind": "insight",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w49-7",
+      "n": 7,
+      "day": "Sat",
+      "date": "2026-12-05",
+      "time": "19:30",
+      "format": "reel",
+      "kind": "showcase",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    }
+  ],
+  "trends": [
+    {
+      "title": "87% of the Anthropic power will come from gas and 11% from coal in 2028",
+      "url": "https://betterdatacenterproject.com/2026/11/16/how-ai-is-powered-a-breakdown-of-byop-and-grid-power/",
+      "source": "Hacker News",
+      "format": "Breaking reel",
+      "rank": 8.07,
+      "context": "",
+      "age_hours": 11.5
+    },
+    {
+      "title": "Perplexity and Intelligence",
+      "url": "https://openai.com/index/perplexity-and-intelligence/",
+      "source": "Hacker News",
+      "format": "Breaking reel",
+      "rank": 6.84,
+      "context": "",
+      "age_hours": 3.3
+    },
+    {
+      "title": "Muru – AI-assisted Rust server for Python apps by mod_WSGI's creator",
+      "url": "https://simonwillison.net/2026/Nov/21/muru/",
+      "source": "Hacker News",
+      "format": "Breaking reel",
+      "rank": 6.32,
+      "context": "",
+      "age_hours": 10.5
+    },
+    {
+      "title": "Stitch Loop",
+      "url": "https://www.producthunt.com/products/stitch-loop",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 6.0,
+      "context": "Google’s AI agent that ships fixes and watches the metric Discussion | Link",
+      "age_hours": 48.8
+    },
+    {
+      "title": "Show HN: I built a game where you are an LLM's subagent",
+      "url": "https://github.com/gulivan/worker755",
+      "source": "Hacker News",
+      "format": "Breaking reel",
+      "rank": 5.96,
+      "context": "",
+      "age_hours": 6.5
+    },
+    {
+      "title": "acc emerging asia cup",
+      "url": "https://www.bcci.tv/videos/s-game-face-on-india-a-ready-for-rising-stars-asia-cup-0jvz2h",
+      "source": "Google Trends India",
+      "format": "Breaking reel",
+      "rank": 5.75,
+      "context": "Game Face On: India A ready for Rising Stars Asia Cup · Excitel becomes Global Sponsor of DP World Asia Cup Rising Stars 2026",
+      "age_hours": 1.6
+    },
+    {
+      "title": "Omi CLI",
+      "url": "https://www.producthunt.com/products/omi-cli",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 5.29,
+      "context": "AI coding agents that work while you're away. Discussion | Link",
+      "age_hours": 36.3
+    },
+    {
+      "title": "Publicit",
+      "url": "https://www.producthunt.com/products/publicit",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 4.8,
+      "context": "Omnichannel ad infrastructure for marketers and AI agents Discussion | Link",
+      "age_hours": 101.1
+    },
+    {
+      "title": "AI Context Flow MCP",
+      "url": "https://www.producthunt.com/products/ai-context-flow",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 4.8,
+      "context": "Memory you control, synced to every agent, tool and team Discussion | Link",
+      "age_hours": 317.7
+    },
+    {
+      "title": "gitroots",
+      "url": "https://www.producthunt.com/products/gitroots",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 4.8,
+      "context": "Path-level GitHub access for developers and AI agents Discussion | Link",
+      "age_hours": 55.1
+    },
+    {
+      "title": "OpenVorld",
+      "url": "https://www.producthunt.com/products/openvorld",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 4.8,
+      "context": "Give your AI agents a home and a Vorld. Discussion | Link",
+      "age_hours": 145.2
+    },
+    {
+      "title": "Veryfi Thinking Mode",
+      "url": "https://www.producthunt.com/products/veryfi",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 4.8,
+      "context": "AI agents review and correct receipt and invoice data. Discussion | Link",
+      "age_hours": 70.9
+    },
+    {
+      "title": "Backblaze customers worried of personal data sale/sharing after policy update",
+      "url": "https://www.neowin.net/news/backblaze-customers-worried-of-personal-data-salesharing-after-policy-update/",
+      "source": "Hacker News",
+      "format": "Breaking reel",
+      "rank": 4.49,
+      "context": "",
+      "age_hours": 5.2
+    },
+    {
+      "title": "Glassmail",
+      "url": "https://www.producthunt.com/products/glassmail",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 4.2,
+      "context": "A fast Mac email app with AI that never leaves your Mac Discussion | Link",
+      "age_hours": 196.5
+    },
+    {
+      "title": "oovi",
+      "url": "https://www.producthunt.com/products/oovi",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 3.98,
+      "context": "Your own team of AI on your desktop Discussion | Link",
+      "age_hours": 24.4
+    },
+    {
+      "title": "Ask HN: Tips for transitioning from web development to embedded/firmware?",
+      "url": "https://news.ycombinator.com/item?id=50555002",
+      "source": "Hacker News",
+      "format": "Tip reel",
+      "rank": 3.86,
+      "context": "",
+      "age_hours": 90.8
+    },
+    {
+      "title": "TeaserKit",
+      "url": "https://www.producthunt.com/products/teaserkit",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 3.6,
+      "context": "your coding agent directs your launch video Discussion | Link",
+      "age_hours": 77.3
+    },
+    {
+      "title": "WaitFeed",
+      "url": "https://www.producthunt.com/products/waitfeed-2",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 3.6,
+      "context": "Tech feed inside agent wait time Discussion | Link",
+      "age_hours": 48.4
+    },
+    {
+      "title": "AnyProfile",
+      "url": "https://www.producthunt.com/products/anyprofile",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 3.6,
+      "context": "Free open-source antidetect browser for Mac & Windows Discussion | Link",
+      "age_hours": 197.7
+    },
+    {
+      "title": "Webless Agents",
+      "url": "https://www.producthunt.com/products/webless",
+      "source": "Product Hunt",
+      "format": "Tool pick",
+      "rank": 3.0,
+      "context": "Agents you want to put in front of customers Discussion | Link",
+      "age_hours": 377.6
+    }
+  ],
+  "last_week": {
+    "week": "2026-W48",
+    "totals": {
+      "reach": 0,
+      "views": 0,
+      "saves": 0,
+      "shares": 0,
+      "comments": 0,
+      "likes": 0,
+      "follows": 0
+    },
+    "best": [],
+    "by_format": {},
+    "by_kind": {},
+    "suggestions": [
+      "No measured posts yet. Results arrive a few hours after posting; the next report will have numbers."
+    ],
+    "hook_tests": [],
+    "removed": []
+  },
+  "calendar": [
+    {
+      "id": "cyber-monday-2026",
+      "name": "Cyber Monday",
+      "date": "2026-11-30",
+      "type": "business",
+      "theme": "blackfriday",
+      "lead_days": 14
+    }
+  ],
+  "used_inspiration_sites": [
+    "https://forgeautomotive.co.uk/",
+    "https://explore.ownprimland.com/",
+    "https://bright-avenue.jp/",
+    "https://era.estate/",
+    "https://hubtown.co.in/",
+    "https://landonorris.com/"
+  ],
+  "recent_posts": "- 2026-10-25 · Crew Commune · hook “We built a website that moves.” · music drive/7 · avg score 8.6 · feedback: Owner loved the original Crew Commune reel; engine test package, not yet posted",
+  "learnings": "# OddLambda content: learnings\nApply every line on every new piece. Add a line whenever the owner gives feedback or QA catches something new.\n\n- Owner loved the Crew Commune reel (Oct 2026): bold condensed type, client palette, a scene counter top-right, real site captures in devices, beat-synced transitions, and an original soundtrack. That reel is the minimum bar.\n- Keep headlines to 2–3 short lines; the engine auto-fits, but fewer words still read better.\n- More than ~5.5 words per second of scene is too much; split the scene or cut the copy.\n- Never put two identical transitions back to back. Diagonal, circle and blinds feel best on section changes.\n- Put the drop on the first big website reveal (scene 4 in the Crew reel). It feels like the \"wow\" moment.\n- Only state numbers from the facts list. Accessibility was 96–97, so the reel says 96.\n- When the capture environment can't load stock photos and videos, the site shows its own colour panels. Either allow those domains (claude.ai Settings → Capabilities → allowed domains: *.vercel.app, images.unsplash.com, assets.mixkit.co, …) or capture from the user's computer, so reels show the real imagery.\n- Covers: headline in the middle 3:4 band (the profile grid crops 9:16 to 3:4), phone tilted about 8°, accent chip with the client name.\n- 4:5 slides need the corner label close to the top (the engine handles this); check carousel slide 1 reads as a cover.\n- If a Vercel site is blocked from the capture environment, build it from its GitHub repo and capture the local server (worked for Blissfull Vastu, including WebGL/three.js scenes).\n- 3D / fixed-canvas sites: full-page screenshots come out blank. Use the stacked mobile frames (`ms-<page>.jpg`) for phone-scroll scenes.\n- Use the client's own display face when it's free (Marcellus for Blissfull Vastu): the reel immediately feels like their brand.\n- `callouts` zoom: keep the image filling the frame and let labels pick their side automatically; check each pin moment, not only the scene's last frame.\n- Sites at proposal stage (placeholder contacts or handles): never show the contact page, don't tag unconfirmed handles, and get the client's OK before posting.\n",
+  "prospect_insights": {
+    "date": "2026-11-22",
+    "businesses": 707,
+    "websites_checked": 355,
+    "no_website": 288,
+    "site_down": 64,
+    "pct_slow_mobile_over_4s": 13,
+    "pct_not_mobile_friendly": 5,
+    "pct_no_https": 8,
+    "pct_missing_google_basics": 30,
+    "pct_no_whatsapp_or_call_button": 36,
+    "median_score": 74,
+    "by_niche_city": {
+      "Interior Designers · Delhi": {
+        "businesses": 60,
+        "no_website": 18,
+        "checked": 38,
+        "weak": 24
+      },
+      "Real Estate Agencies · Delhi": {
+        "businesses": 54,
+        "no_website": 29,
+        "checked": 21,
+        "weak": 12
+      },
+      "Restaurants · Delhi": {
+        "businesses": 45,
+        "no_website": 23,
+        "checked": 22,
+        "weak": 16
+      },
+      "Builders · Gurgaon": {
+        "businesses": 45,
+        "no_website": 6,
+        "checked": 35,
+        "weak": 19
+      },
+      "Real Estate Agencies · Mumbai": {
+        "businesses": 45,
+        "no_website": 9,
+        "checked": 32,
+        "weak": 22
+      },
+      "Real Estate Agencies · bhopal": {
+        "businesses": 45,
+        "no_website": 18,
+        "checked": 22,
+        "weak": 14
+      },
+      "Real Estate Agencies · indore": {
+        "businesses": 44,
+        "no_website": 17,
+        "checked": 20,
+        "weak": 12
+      },
+      "Real Estate Agencies · Ahmedabad": {
+        "businesses": 38,
+        "no_website": 11,
+        "checked": 25,
+        "weak": 14
+      },
+      "Real Estate Agencies · Jaipur": {
+        "businesses": 37,
+        "no_website": 17,
+        "checked": 16,
+        "weak": 7
+      },
+      "Cafes · Delhi": {
+        "businesses": 36,
+        "no_website": 23,
+        "checked": 12,
+        "weak": 8
+      },
+      "Gyms · Delhi": {
+        "businesses": 32,
+        "no_website": 23,
+        "checked": 9,
+        "weak": 4
+      },
+      "Cafes · ontario": {
+        "businesses": 28,
+        "no_website": 6,
+        "checked": 21,
+        "weak": 9
+      },
+      "Cafes · Lucknow": {
+        "businesses": 26,
+        "no_website": 13,
+        "checked": 13,
+        "weak": 8
+      },
+      "Real Estate Agencies · Brasília": {
+        "businesses": 10,
+        "no_website": 1,
+        "checked": 8,
+        "weak": 5
+      },
+      "bakery · Pune": {
+        "businesses": 10,
+        "no_website": 7,
+        "checked": 0,
+        "weak": 0
+      },
+      "cosmetics · Delhi": {
+        "businesses": 10,
+        "no_website": 7,
+        "checked": 2,
+        "weak": 2
+      },
+      "restaurant · Thane": {
+        "businesses": 10,
+        "no_website": 8,
+        "checked": 2,
+        "weak": 2
+      },
+      "hostel · Delhi": {
+        "businesses": 10,
+        "no_website": 5,
+        "checked": 3,
+        "weak": 2
+      },
+      "clinic · Ahmedabad": {
+        "businesses": 10,
+        "no_website": 8,
+        "checked": 0,
+        "weak": 0
+      },
+      "bakery · Chennai": {
+        "businesses": 10,
+        "no_website": 5,
+        "checked": 3,
+        "weak": 2
+      }
+    },
+    "rules": "Anonymised aggregates from OddLambda's own checks (one measurement each, from one connection). Fine for content like 'We checked N <niche> websites in <city>: X% ...'. Never name, show or hint at a specific business; round the numbers; say how many were checked; use only groups with at least 10 businesses."
+  },
+  "rules": [
+    "Fill every item with status 'open': title, slug (lowercase-hyphen, unique), kind, brief; showcase: url of a real, impressive, working website (not one in used_inspiration_sites; prefer ones relevant to Indian small businesses: restaurants, clinics, real estate, salons, D2C brands, studios); trending: url of the real post/article + take (one sentence: what it means for a business owner); insight: links (real post/article URLs to grab, optional) + sources in brief. Set status to 'planned'.",
+    "Only real, checkable things: dated sources ≤ 14 days for news; never invent posts, numbers or quotes.",
+    "Keep the format, day and time of each slot (the owner's weekly mix). Don't touch 'yours' slots.",
+    "Vary hooks and formats; use last_week suggestions; use one hook test (hooks on reel-short.json) per week when hook_tests > 0."
+  ]
+}

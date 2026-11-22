@@ -1,12 +1,12 @@
 {
-  "date": "2026-11-15",
-  "businesses": 679,
-  "websites_checked": 344,
-  "no_website": 274,
-  "site_down": 61,
+  "date": "2026-11-22",
+  "businesses": 707,
+  "websites_checked": 355,
+  "no_website": 288,
+  "site_down": 64,
   "pct_slow_mobile_over_4s": 13,
   "pct_not_mobile_friendly": 5,
-  "pct_no_https": 7,
+  "pct_no_https": 8,
   "pct_missing_google_basics": 30,
   "pct_no_whatsapp_or_call_button": 36,
   "median_score": 74,
@@ -118,6 +118,12 @@
       "no_website": 5,
       "checked": 3,
       "weak": 2
+    },
+    "clinic · Ahmedabad": {
+      "businesses": 10,
+      "no_website": 8,
+      "checked": 0,
+      "weak": 0
     },
     "bakery · Chennai": {
       "businesses": 10,
