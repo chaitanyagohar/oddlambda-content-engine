@@ -1,14 +1,14 @@
 {
-  "date": "2026-11-29",
-  "businesses": 752,
-  "websites_checked": 369,
-  "no_website": 316,
-  "site_down": 67,
+  "date": "2026-12-06",
+  "businesses": 818,
+  "websites_checked": 382,
+  "no_website": 363,
+  "site_down": 73,
   "pct_slow_mobile_over_4s": 13,
   "pct_not_mobile_friendly": 5,
   "pct_no_https": 7,
   "pct_missing_google_basics": 31,
-  "pct_no_whatsapp_or_call_button": 37,
+  "pct_no_whatsapp_or_call_button": 38,
   "median_score": 74,
   "by_niche_city": {
     "Interior Designers · Delhi": {
@@ -89,29 +89,35 @@
       "checked": 13,
       "weak": 8
     },
+    "bakery · Pune": {
+      "businesses": 20,
+      "no_website": 16,
+      "checked": 0,
+      "weak": 0
+    },
+    "cosmetics · Delhi": {
+      "businesses": 13,
+      "no_website": 10,
+      "checked": 2,
+      "weak": 2
+    },
     "Real Estate Agencies · Brasília": {
       "businesses": 10,
       "no_website": 1,
       "checked": 8,
       "weak": 5
     },
-    "bakery · Pune": {
-      "businesses": 10,
-      "no_website": 7,
-      "checked": 0,
-      "weak": 0
-    },
-    "cosmetics · Delhi": {
-      "businesses": 10,
-      "no_website": 7,
-      "checked": 2,
-      "weak": 2
-    },
     "restaurant · Thane": {
       "businesses": 10,
       "no_website": 8,
       "checked": 2,
       "weak": 2
+    },
+    "travel · Delhi": {
+      "businesses": 10,
+      "no_website": 7,
+      "checked": 2,
+      "weak": 1
     },
     "clinic · Hyderabad": {
       "businesses": 10,
@@ -125,11 +131,23 @@
       "checked": 3,
       "weak": 2
     },
+    "restaurant · Hyderabad": {
+      "businesses": 10,
+      "no_website": 7,
+      "checked": 2,
+      "weak": 2
+    },
     "clinic · Ahmedabad": {
       "businesses": 10,
       "no_website": 8,
       "checked": 0,
       "weak": 0
+    },
+    "preschool · Delhi": {
+      "businesses": 10,
+      "no_website": 7,
+      "checked": 3,
+      "weak": 3
     },
     "bakery · Chennai": {
       "businesses": 10,
