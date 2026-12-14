@@ -163,20 +163,18 @@
   "approved_at": "2026-10-28T21:59:47",
   "results": {
     "ig-reel": {
-      "reach": 66,
+      "reach": 0,
       "likes": 2,
       "comments": 0,
       "shares": 0,
       "saved": 0,
-      "total_interactions": 2,
-      "views": 85,
-      "at": "2026-12-09T17:36"
+      "total_interactions": 0,
+      "views": 86,
+      "at": "2026-12-14T04:31"
     },
     "fb-reel": {
-      "post_video_avg_time_watched": 0,
-      "post_video_social_actions": {},
-      "blue_reels_play_count": 0,
-      "at": "2026-12-09T17:36"
+      "error": "An unexpected error has occurred. Please retry your request later.",
+      "at": "2026-12-14T04:31"
     }
   },
   "history": {

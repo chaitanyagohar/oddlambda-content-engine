@@ -1,0 +1,173 @@
+{
+  "week": "2026-W52",
+  "start": "2026-12-21",
+  "mix": {
+    "enabled": true,
+    "reels": 4,
+    "carousels": 2,
+    "images": 1,
+    "stories_per_day": 2,
+    "split": {
+      "insight": 40,
+      "showcase": 40,
+      "trending": 20
+    },
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "your_slots": [
+      {
+        "day": "Thu",
+        "note": "Your slot: client work / offer / testimonial"
+      }
+    ],
+    "times": {
+      "reel": "19:30",
+      "carousel": "13:30",
+      "image": "13:30",
+      "stories": "10:30",
+      "alt": "12:30"
+    },
+    "linkedin": true,
+    "voice": false,
+    "hook_tests": 0,
+    "series": {
+      "insight": "Tech brief",
+      "showcase": "Website inspiration",
+      "trending": "Breaking"
+    },
+    "trial_reels_blocked": "2026-11-05"
+  },
+  "items": [
+    {
+      "id": "2026-w52-1",
+      "n": 1,
+      "day": "Mon",
+      "date": "2026-12-21",
+      "time": "13:30",
+      "format": "carousel",
+      "kind": "insight",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w52-2",
+      "n": 2,
+      "day": "Mon",
+      "date": "2026-12-21",
+      "time": "19:30",
+      "format": "reel",
+      "kind": "trending",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w52-3",
+      "n": 3,
+      "day": "Tue",
+      "date": "2026-12-22",
+      "time": "13:30",
+      "format": "carousel",
+      "kind": "showcase",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w52-4",
+      "n": 4,
+      "day": "Tue",
+      "date": "2026-12-22",
+      "time": "19:30",
+      "format": "reel",
+      "kind": "insight",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w52-5",
+      "n": 5,
+      "day": "Wed",
+      "date": "2026-12-23",
+      "time": "19:30",
+      "format": "reel",
+      "kind": "showcase",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w52-you-thu",
+      "day": "Thu",
+      "date": "2026-12-24",
+      "time": "19:30",
+      "format": "reel",
+      "kind": "yours",
+      "title": "Your slot: client work / offer / testimonial",
+      "status": "yours",
+      "your_slot": true
+    },
+    {
+      "id": "2026-w52-6",
+      "n": 6,
+      "day": "Fri",
+      "date": "2026-12-25",
+      "time": "13:30",
+      "format": "image",
+      "kind": "insight",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    },
+    {
+      "id": "2026-w52-7",
+      "n": 7,
+      "day": "Sat",
+      "date": "2026-12-26",
+      "time": "19:30",
+      "format": "reel",
+      "kind": "showcase",
+      "title": "",
+      "slug": "",
+      "url": "",
+      "links": [],
+      "brief": "",
+      "take": "",
+      "status": "open"
+    }
+  ],
+  "updated": "2026-12-14T10:02+05:30",
+  "status": "in progress"
+}

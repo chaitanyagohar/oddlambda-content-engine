@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-06",
-  "businesses": 818,
-  "websites_checked": 382,
-  "no_website": 363,
-  "site_down": 73,
+  "date": "2026-12-14",
+  "businesses": 918,
+  "websites_checked": 416,
+  "no_website": 418,
+  "site_down": 84,
   "pct_slow_mobile_over_4s": 13,
-  "pct_not_mobile_friendly": 5,
+  "pct_not_mobile_friendly": 7,
   "pct_no_https": 7,
   "pct_missing_google_basics": 31,
-  "pct_no_whatsapp_or_call_button": 38,
+  "pct_no_whatsapp_or_call_button": 39,
   "median_score": 74,
   "by_niche_city": {
     "Interior Designers · Delhi": {
@@ -137,6 +137,12 @@
       "checked": 2,
       "weak": 2
     },
+    "wholesale · Delhi": {
+      "businesses": 10,
+      "no_website": 10,
+      "checked": 0,
+      "weak": 0
+    },
     "clinic · Ahmedabad": {
       "businesses": 10,
       "no_website": 8,
@@ -155,6 +161,12 @@
       "checked": 3,
       "weak": 2
     },
+    "lawyer · Delhi": {
+      "businesses": 10,
+      "no_website": 9,
+      "checked": 0,
+      "weak": 0
+    },
     "furniture · Pune": {
       "businesses": 10,
       "no_website": 8,
@@ -172,6 +184,18 @@
       "no_website": 3,
       "checked": 5,
       "weak": 4
+    },
+    "bakery · Bengaluru": {
+      "businesses": 10,
+      "no_website": 3,
+      "checked": 5,
+      "weak": 5
+    },
+    "hostel · Bengaluru": {
+      "businesses": 10,
+      "no_website": 9,
+      "checked": 0,
+      "weak": 0
     }
   },
   "rules": "Anonymised aggregates from OddLambda's own checks (one measurement each, from one connection). Fine for content like 'We checked N <niche> websites in <city>: X% ...'. Never name, show or hint at a specific business; round the numbers; say how many were checked; use only groups with at least 10 businesses."
