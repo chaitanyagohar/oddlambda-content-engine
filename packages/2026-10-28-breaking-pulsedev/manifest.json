@@ -125,7 +125,7 @@
         "id": "18118441229107599"
       },
       "at": "2026-10-28T22:17:06",
-      "removed": "2026-12-14T04:30"
+      "removed": "2026-12-17T17:03"
     },
     "ig-stories": {
       "ok": true,
@@ -179,11 +179,13 @@
   "results": {
     "ig-reel": {
       "removed": true,
-      "at": "2026-12-14T04:30"
+      "at": "2026-12-17T17:03"
     },
     "fb-reel": {
-      "error": "An unexpected error has occurred. Please retry your request later.",
-      "at": "2026-12-14T04:30"
+      "post_video_avg_time_watched": 1063,
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 3,
+      "at": "2026-12-17T17:03"
     }
   },
   "history": {

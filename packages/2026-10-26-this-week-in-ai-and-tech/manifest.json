@@ -75,30 +75,32 @@
       "at": "2026-10-28T00:23"
     },
     "fb-reel": {
-      "error": "An unexpected error has occurred. Please retry your request later.",
-      "at": "2026-12-14T04:30"
+      "post_video_avg_time_watched": 1257,
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 3,
+      "at": "2026-12-17T17:03"
     },
     "ig-reel": {
-      "reach": 0,
+      "reach": 28,
       "likes": 4,
       "comments": 1,
       "shares": 0,
       "saved": 3,
-      "total_interactions": 0,
-      "views": 0,
-      "at": "2026-12-14T04:30"
+      "total_interactions": 8,
+      "views": 38,
+      "at": "2026-12-17T17:03"
     },
     "ig-carousel": {
-      "reach": 0,
+      "reach": 10,
       "likes": 7,
       "comments": 0,
       "shares": 0,
       "saved": 1,
-      "total_interactions": 0,
-      "views": 0,
+      "total_interactions": 8,
+      "views": 34,
       "follows": 0,
       "profile_visits": 0,
-      "at": "2026-12-14T04:30"
+      "at": "2026-12-17T17:03"
     }
   },
   "created": "2026-10-26T20:20:31",

@@ -171,16 +171,16 @@
   "approved_at": "2026-10-28T21:57:23",
   "results": {
     "ig-carousel": {
-      "reach": 0,
+      "reach": 8,
       "likes": 4,
       "comments": 1,
       "shares": 0,
       "saved": 0,
-      "total_interactions": 0,
-      "views": 0,
+      "total_interactions": 6,
+      "views": 35,
       "follows": 0,
-      "profile_visits": 0,
-      "at": "2026-12-14T04:31"
+      "profile_visits": 1,
+      "at": "2026-12-17T17:03"
     }
   },
   "history": {
