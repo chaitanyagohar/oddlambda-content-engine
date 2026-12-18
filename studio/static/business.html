@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OddLambda · Business</title>
+<style>
+*{box-sizing:border-box}
+:root{--red:#ca2631;--muted:#686761;--line:#deddd5;--ink:#191917;--paper:#f6f5f0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#fff;border-bottom:1px solid var(--line)}
+main,.wrap{max-width:1160px;margin:auto;padding:0 28px}
+main{padding-top:28px;padding-bottom:52px}
+.row,nav,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.brand{font-size:20px;letter-spacing:-.9px;font-weight:750;gap:8px}
+.brand img{height:30px;width:30px;object-fit:contain}
+.brand span{font-weight:400;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;margin-left:6px;letter-spacing:-.5px}
+header .between{padding:18px 0 10px}
+button,.link{font:inherit;font-weight:600;text-decoration:none;background:var(--ink);color:white;cursor:pointer;border:0;border-radius:7px;padding:10px 15px;line-height:1.3}
+button:hover,.link:hover{filter:brightness(1.16)}
+button:disabled{opacity:.5;cursor:progress}
+button.sub,.link.sub{background:white;color:var(--ink);border:1px solid var(--line)}
+button.sub:hover{background:var(--paper)}
+.red{background:var(--red)}
+button:focus-visible,a:focus-visible{outline:3px solid #ce7312;outline-offset:2px}
+nav{gap:25px}
+nav button{border-radius:0;padding:15px 0 12px;background:none;color:var(--muted);border-bottom:3px solid transparent;font-weight:500}
+nav button.active{color:#171715;border-color:var(--red);font-weight:700}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(33px,4.2vw,54px);line-height:1.02;letter-spacing:-.055em;max-width:710px;margin:16px 0 18px;font-weight:650}
+h2{font-size:23px;line-height:1.16;letter-spacing:-.7px;margin:0 0 14px}
+h3{font-size:17px;line-height:1.3;letter-spacing:-.35px;margin:8px 0}
+p+p,.gap{margin-top:12px}
+small,.muted,footer{font-size:13px;color:var(--muted)}
+.tag{font:600 11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:1.15px;text-transform:uppercase;color:var(--red)}
+.grid,.duo,.stats{display:grid;gap:18px;grid-template-columns:1.45fr 1fr}
+.duo{grid-template-columns:1fr 1fr}
+.stats{grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;background:white;gap:0;overflow:hidden}
+.stats div{padding:16px 22px;border-right:1px solid var(--line)}
+.stats div:last-child{border:none}
+.stats b{display:block;font-size:30px;letter-spacing:-1px;line-height:1.3;overflow-wrap:anywhere}
+article,section{background:white;border:1px solid var(--line);padding:24px;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.grid,.stats,.duo,section,.block{margin-bottom:18px}
+.hero{background:#191918;color:#fbfaf5;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:30px;border-color:#191918}
+.hero p{color:#dcdad3;font-size:16px;max-width:56ch;margin-bottom:22px}
+.hero .tag{color:#ff817d}
+hr{border:0;border-bottom:1px solid var(--line);margin:19px 0}
+label{display:block;font-size:13px;font-weight:600}
+input,select,textarea{font:inherit;color:inherit;width:100%;min-width:0;margin-top:5px;background:#f9f9f6;box-shadow:none;border:1px solid #cecfc6;border-radius:6px;padding:10px;font-size:15px}
+select{max-width:100%;text-overflow:ellipsis}
+input[type=checkbox]{accent-color:var(--red);width:17px;height:17px;flex:none;margin:1px 0 0}
+.check{display:flex;align-items:flex-start;gap:12px;color:var(--ink);font-size:15px;font-weight:400;cursor:pointer;padding:12px 0;border-bottom:1px solid #eee}
+.check:last-child{border:0}
+.check:has(:checked){color:#617562;text-decoration:line-through}
+.chart{display:grid;gap:16px;margin:20px 0}
+.bar{height:10px;margin-top:6px;display:flex;border-radius:2px;background:#edece6;overflow:hidden}
+.bar span{background:var(--red)}.bar i{background:#242420}
+.chart .row{font-size:13px;gap:5px}
+.key{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--red);margin-right:5px}
+.key.dark{background:var(--ink)}
+.note{padding:14px 16px;border-radius:6px;background:#f5f2e9;color:#4d493e;font-size:14px}
+a{color:var(--red)}
+.slab{margin:16px 0;padding:18px;border-left:3px solid var(--red);background:var(--paper);font-size:16px}
+.margin{margin-top:18px}
+.accent{color:var(--red)}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 16px}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+summary{cursor:pointer;font-weight:600}
+footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-top:16px}
+footer button.sub{font-size:12px}
+#status:not(:empty){padding:12px 20px;background:#fce3d4;margin-bottom:16px;border-radius:8px}
+#notify{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#191917;color:white;border-radius:8px;max-width:90%;padding:10px 18px}
+#notify:empty{display:none}
+table{width:100%;font-size:14px;border-collapse:collapse;text-align:left}
+td,th{padding:10px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow:auto}
+th{font-size:12px;color:var(--muted)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.full{grid-column:1/-1}
+#backup{display:none}
+@media(max-width:780px){
+  .grid,.duo{grid-template-columns:minmax(0,1fr);gap:14px}
+  main,.wrap{padding-left:15px;padding-right:15px}
+  main{padding-top:16px}
+  section,article,.hero{padding:18px}
+  .stats{grid-template-columns:repeat(2,1fr)}.stats div{padding:12px 16px}
+  .stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}.stats b{font-size:25px}
+  nav{flex-wrap:nowrap;gap:19px;overflow:auto}
+  nav button{white-space:nowrap;font-size:14px}
+  .brand{font-size:18px}
+  .form{gap:10px} .row button{font-size:14px}
+  header .between{gap:6px} .hero p{font-size:15px}
+  .chart .row{font-size:12px}
+}
+@media print{header nav,button,footer{display:none}article,section{break-inside:avoid}.hero,.hero p{background:white;color:black}}
+</style>
+<header><div class="wrap">
+<div class="row between"><div class="brand"><img alt="" src="data:image/png;base64,__ODD_LOGO__">OddLambda <span>Business</span></div><div id="tools" class="row"></div></div>
+<nav aria-label="Business sections" id="tabs"></nav></div></header>
+<main>
+<noscript>Open this file in a browser with JavaScript enabled to use the dashboard.</noscript>
+<div id="status" role="alert"></div><div id="view"></div>
+<footer><span>Notes and outcomes stay in this browser. Keep a backup and use aliases.</span>
+<button class="sub" id="save">Export log</button><button class="sub" id="load">Import log</button>
+<input type="file" id="backup" accept="application/json,.json"></footer>
+</main><div id="notify" role="status"></div>
+<script>
+"use strict"
+let D = __ODD_DATA__
+const $ = id => document.getElementById(id)
+const esc = x => String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
+const rupees = n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(n)
+const fmt = d=>d ? new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}) : 'Unknown'
+const date = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
+const storage = "oddlambda.business.v1"
+let S={version:1,deals:[],checks:{},tests:[],goal:0,cost:0}, tab='Today', chosen=0, edit=-1
+let timer
+function notify(t){$('notify').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('notify').textContent="",3500)}
+function persist(){try{localStorage.setItem(storage,JSON.stringify(S))}catch{$('status').textContent="Storage is unavailable. Export your log before closing."}}
+const stages=['Enquiry','Call booked','Proposal','Won','Delivered','Lost']
+const tests=['Interview','Competitor offer','Feature request','Client feedback','Experiment']
+const qa=['Confirm scope, success metric and baseline','Check mobile layout, speed and keyboard navigation','Send a test enquiry and confirm receipt','Verify every link, tracking event and consent choice','Get client sign-off and agree a review date']
+function valid(s){
+  return s?.version===1 && Array.isArray(s.deals) && Array.isArray(s.tests) && s.checks && typeof s.checks==='object' &&
+  !Array.isArray(s.checks) && [s.goal,s.cost].every(v=>Number.isFinite(v)&&v>=0) &&
+  s.deals.every(d=>stages.includes(d.stage)&&['alias','market','next','due','source','note'].every(k=>typeof d[k]==='string') &&
+    [d.price,d.paid,d.expenses,d.hours].every(v=>Number.isFinite(v)&&v>=0)&&d.paid<=d.price&&(!d.paid||['Won','Delivered'].includes(d.stage))&&Array.isArray(d.qa)&&d.qa.length===qa.length&&(d.stage!=='Delivered'||d.qa.every(Boolean))&&d.qa.every(x=>typeof x==='boolean')) &&
+  s.tests.every(t=>tests.includes(t.type)&&typeof t.market==='string'&&typeof t.note==='string'&&typeof t.day==='string')
+}
+try{let v=JSON.parse(localStorage.getItem(storage)); if(valid(v))S=v}catch{}
+const metric=(name,v)=>'<div><small>'+esc(name)+'</small><b>'+esc(v??'—')+'</b></div>'
+const button=(label,action,cls='sub')=>'<button type="button" data-action="'+action+'" class="'+cls+'">'+esc(label)+'</button>'
+const check=(key,label)=>'<label class="check"><input type="checkbox" data-done="'+esc(key)+'" '+(S.checks[key]?'checked':'')+'>'+esc(label)+'</label>'
+const opts=(list,v)=>list.map(x=>'<option '+(x===v?'selected':'')+'>'+esc(x)+'</option>').join('')
+const marketList=()=>[...new Set([...D.markets.map(m=>m.label),...S.deals.map(d=>d.market),'Other'])]
+const current=()=>D.markets[chosen]||D.markets[0]
+const picker=()=>D.markets.length?'<label>Market to explore<select id="choose">'+opts(D.markets.map(m=>m.label),current().label)+'</select></label>':''
+const empty='<p class="muted">No eligible groups. Refresh the audit or collect ten checked sites in one market.</p>'
+const won=d=>['Won','Delivered'].includes(d.stage)
+const due=()=>S.deals.filter(d=>d.stage!=='Lost'&&(d.stage!=='Delivered'||d.paid<d.price)&&d.due&&d.due<=date).sort((a,b)=>a.due.localeCompare(b.due))
+function chart(count){
+  if(!D.markets.length)return empty
+  const max=Math.max(1,...D.markets.map(m=>m.gap))
+  return '<div class="chart">'+D.markets.slice(0,count).map(m=>'<div><div class="row between"><span>'+esc(m.label)+'</span><b>'+m.gap+'</b></div><div class="bar" aria-label="'+m.weak+' flagged, '+m.no_website+' without a site"><span style="width:'+100*m.weak/max+'%"></span><i style="width:'+100*m.no_website/max+'%"></i></div></div>').join('')+'</div><div class="row"><small><i class="key"></i>Flagged site</small><small><i class="key dark"></i>No site or social only</small></div>'
+}
+function home(){
+  const s=D.sales||{}, m=D.markets[0], urgent=due()
+  const focus=urgent.length?'Follow up with '+urgent[0].alias:s.waiting_for_review>=5?'Review five pitches before finding more leads.':'Test one offer with five businesses.'
+  const note=urgent.length?(urgent[0].next||'Confirm the next step and log the response.'):m?'Start with '+m.label+'. '+m.scope:'Review your lead records and check for repeated customer problems.'
+  return '<div class="grid"><article class="hero"><div><div class="tag">Priority today &nbsp; / &nbsp; '+esc(fmt(D.date))+'</div><h1>'+esc(focus)+'</h1><p>'+esc(note)+'</p></div>'+button(urgent.length?'Review follow-ups →':'See the offer →',urgent.length?'Sales':'Markets','red')+'</article><article><h2>Where to test</h2><small>Website checks · '+esc(fmt(D.audit.date))+'</small>'+chart(4)+'</article></div>'+
+  '<div class="stats">'+metric('Pitches to review',s.waiting_for_review)+metric('Contacted',s.contacted)+metric('Recorded replies',s.replied)+metric('Recorded wins',s.won)+'</div>'+
+  '<div class="grid"><article><div class="row between"><h2>Today’s work</h2><small>Resets daily · IST</small></div>'+
+  [urgent.length?'Review '+urgent.length+' follow-ups due in Sales.':'Check the recorded contacts for replies and update the sales dashboard.',
+   'Review five suitable drafts in /outreach. Verify the finding and check opt-outs.',
+   m?'Ask one owner “'+m.question+'” Record their answer under Research.':'Record one customer problem under Research.',
+   'Review one campaign draft. Assign its keyword to new enquiries.',
+   'Test one live enquiry path on a phone. Verify who receives it.'].map((x,i)=>check(date+'-'+i,x)).join('')+
+  '<div class="margin">'+button('Open sales log','Sales')+'</div></article><article><h2>Sales review</h2><p class="muted">'+(D.sales?'Outreach totals · '+esc(fmt(s.date))+' · '+s.viewed+' recorded views':'CRM counts unavailable. No values have been assumed.')+'</p>'+
+  '<p>'+((s.contacted||0)<10?'The contact sample is small. Check reply tracking before judging the offer.':'Compare objections and qualified calls before expanding your audience.')+'</p>'+
+  (D.shortlist.length?D.shortlist.map(r=>'<div class="gap"><b>#'+r.id+' · '+esc(r.market)+'</b><br><small>'+esc(r.reason)+' · '+esc(r.checked||"Recheck needed")+'</small></div>').join(''):'<div class="slab">'+(D.studio?'Refresh CRM to check eligible draft IDs.':'This snapshot excludes contact details. Use Studio’s live review for lead IDs.')+'</div>')+
+  '<small>Check the current record in /outreach before deciding to contact anyone. Views alone do not establish interest.</small></article></div>'+
+  '<section><div class="row between"><h2>Publishing health</h2>'+button('Review campaign','Campaigns')+'</div><p>Last recorded Instagram post · '+esc(fmt(D.media.last))+' &nbsp; / &nbsp; '+D.media.due+' due now</p>'+
+  D.warnings.map(w=>'<p class="note gap">'+esc(w)+'</p>').join('')+'</section>'
+}
+function markets(){
+  const m=current();if(!m)return empty
+  return '<div class="grid"><article>'+picker()+'<h1>'+esc(m.offer)+'</h1><p>'+esc(m.scope)+'</p><div class="slab">'+m.weak+' of '+m.checked+' checked sites were flagged. Another '+m.no_website+' of '+m.businesses+' sampled businesses had no site or only a social presence.</div><p>Start with a problem interview. Ask “'+esc(m.question)+'”</p><h3 class="margin">Proposed pilot</h3><p>'+esc(m.experiment)+'</p><h3 class="margin">Measure</h3><p>'+esc(m.metric)+'. Compare equal periods and record visit counts before drawing conclusions.</p><hr>'+button(m.keyword==='ROOM'?'See demo and research →':'Log a conversation','Research','red')+'</article>'+
+  '<article><h2>Market samples</h2>'+chart(12)+'<p class="muted gap">Groups with 10+ checked sites. Ranked by recorded wins, meetings and replies, then by flagged and missing sites combined. A website issue alone does not show buying intent.</p></article></div>'+
+  '<section><h2>First conversation</h2><pre id="message">'+esc('Hi, I’m Chaitanya from OddLambda. I’m looking at how '+m.label.split(' · ')[0].toLowerCase()+' handle enquiries. '+m.question+' I can send a short example of how I’d handle that on a phone. Would it be useful?')+'</pre>'+button('Copy draft','copy:message')+'<p class="muted gap">Add one verified observation about this business before sending. This draft stays private.</p></section>'
+}
+function campaigns(){
+  const d=D.drafts, slots=D.queue.filter(q=>q.id.toLowerCase().startsWith(D.week.toLowerCase()))
+  return '<div class="row between block"><div><div class="tag">'+esc(D.week)+' / India time</div><h2 class="gap">Campaign drafts</h2><p>'+esc(d[0]?.market||"Weekly review")+' · '+d.length+' proposed · '+slots.filter(q=>q.status==="open").length+' open slots</p></div>'+
+  (D.studio&&d.length?button("Create drafts in Studio","stage","red"):"")+'</div>'+
+  (d.length?'<p class="note block">Review the copy and the example first. Use each DM keyword to attribute a conversation in Sales. '+(D.studio?'Creating drafts leaves them unapproved.':'Copy any draft below. Studio can turn these into editable projects.')+'</p>':'<p class="note block">No new suggestions. Check existing projects, the mix, recent campaigns and the date of the website checks.</p>')+
+  d.map((p,i)=>'<section><div class="row between"><span class="tag">'+esc(p.format)+' / '+esc(fmt(p.date))+' · '+esc(p.time)+' IST</span><b>'+esc(p.keyword)+'</b></div><h2 class="margin">'+esc(p.title)+'</h2><pre id="post'+i+'">'+esc(p.caption)+'</pre><div class="row">'+button("Copy caption","copy:post"+i)+button("Log enquiry","new:"+i)+'</div><details><summary>Checklist to send on request</summary><pre id="reply'+i+'">'+esc(p.checklist)+'</pre>'+button('Copy checklist','copy:reply'+i)+'</details></section>').join('')+
+  '<section><h2>What the audience did</h2><div class="scroll"><table><tr><th>Format</th><th>Measured</th><th>Avg. reach</th><th>Saves + shares</th><th>Per 100 reached</th></tr>'+
+  D.media.formats.map(x=>'<tr><td>'+esc(x.format)+'</td><td>'+x.n+'</td><td>'+x.avg+'</td><td>'+x.actions+'</td><td>'+x.per100+'</td></tr>').join('')+'</table></div><p class="muted gap">From saved Instagram metrics. Small samples and different post ages make this directional. Test Reels for discovery and carousels for saves. Use qualified enquiries to judge the offer.</p></section>'
+}
+let seed={}
+const field=(title,key,v,type="text",extra="")=>'<label>'+title+'<input name="'+key+'" type="'+type+'" value="'+esc(v??'')+'" '+extra+'></label>'
+const money=(title,key,v)=>field(title,key,v,'number','min="0" max="999999999" required step="0.01"')
+const sum=(arr,k)=>arr.reduce((n,d)=>n+d[k],0)
+function sales(){
+  const d=S.deals[edit]||seed, wins=S.deals.filter(won), outstanding=sum(wins,'price')-sum(wins,'paid')
+  const paid=sum(wins,'paid'), cash=paid-sum(S.deals,'expenses'), remaining=Math.max(0,S.goal-paid)
+  const summary=Object.create(null)
+  for(const x of S.deals){
+    const k=x.source||'Unassigned'
+    if(!Object.hasOwn(summary,k))Object.defineProperty(summary,k,{value:[],enumerable:true})
+    summary[k].push(x)
+  }
+  return '<div class="row between block"><h2>Sales & delivery</h2><small>Your log only · INR · all entries</small></div><div class="stats">'+
+    metric("Won value",rupees(sum(wins,'price')))+metric("Collected",rupees(paid))+metric("Outstanding",rupees(outstanding))+metric("Cash after costs",rupees(cash))+'</div>'+
+    '<div class="grid"><article id="entry"><h2>'+(edit===-1?'Add an enquiry':'Update '+esc(d.alias))+'</h2><form id="deal" class="form">'+
+    field("Project alias","alias",d.alias,"text",'maxlength="50" required placeholder="Studio A"')+
+    '<label>Stage<select name="stage">'+opts(stages,d.stage)+'</select></label><label>Market<select name="market">'+opts(marketList(),d.market||current()?.label)+'</select></label>'+
+    field("Keyword or channel","source",d.source,"text",'maxlength="32" placeholder="ROOM1"')+money("Quote / agreed fee","price",d.price||0)+money("Collected","paid",d.paid||0)+money("Direct costs to date","expenses",d.expenses||0)+money("Hours spent","hours",d.hours||0)+
+    field("Next action","next",d.next,"text",'maxlength="120"')+field("Due","due",d.due,"date")+
+    '<label class="full">Client feedback, objection or reason lost<textarea name="note" maxlength="420">'+esc(d.note)+'</textarea></label><div class="full"><details id="quality" '+(won(d)?'open':'')+'><summary>Delivery checklist</summary>'+
+    qa.map((q,i)=>'<label class="check"><input name="qa'+i+'" type="checkbox" '+(d.qa?.[i]?'checked':'')+'>'+q+'</label>').join('')+'</details></div><div class="full row"><button class="red">Save entry</button>'+button("Clear","clear")+(edit!==-1?button("Remove","remove"):"")+'</div></form></article>'+
+    '<article><h2>Collection goal</h2><form id="price" class="form">'+money("Goal for this log","goal",S.goal)+money("Cost per hour","cost",S.cost)+'<div class="full"><button class="sub">Set assumptions</button></div></form>'+
+    '<p class="slab">'+(S.goal?rupees(remaining)+' left to collect. '+(outstanding?'Check '+rupees(outstanding)+' in balances before pursuing new work.':''):'Set your own target and cost per hour. No forecast has been assumed.')+'</p>'+
+    '<h3>Quote check</h3><p class="muted">Enter expected effort and external costs. This estimates a pre-tax price at your chosen margin.</p>'+
+    '<form id="quote" class="form margin">'+money('Estimated hours','effort',0)+money('External costs','extra',0)+field('Target margin %','margin',0,'number','min="0" max="99" step=".1" required')+'<div style="align-self:end"><button>Calculate</button></div></form><p class="note margin" id="answer">' + (S.cost?'Enter effort and a margin to check a quote.':'Set a cost per hour to start.') + '</p></article></div>'+
+    '<section><h2>Follow-ups & delivery</h2>'+(S.deals.length?S.deals.map((d,i)=>'<div class="row between gap"><div><b>'+esc(d.alias)+'</b> · '+esc(d.stage)+' · '+esc(d.source||'No source')+'<p class="'+(due().includes(d)?'accent':'muted')+'">'+esc([d.next,d.due&&fmt(d.due)].filter(Boolean).join(" · ")||'No next action set')+'</p></div>'+button("Edit","edit:"+i)+'</div>'+(won(d)?'<p class="muted">'+d.qa.filter(Boolean).length+'/5 delivery checks · '+rupees(d.price-d.paid)+' outstanding</p>':'')+(d.note?'<p class="muted">'+esc(d.note)+'</p>':'')+'<hr>').join(''):'<p>Log each conversation once. Edit the same entry as the deal progresses.</p>')+'</section>'+
+    '<section><h2>Which channels pay?</h2><div class="scroll"><table><tr><th>Source</th><th>Enquiries</th><th>Wins</th><th>Collected</th><th>After costs and time</th></tr>'+
+    Object.entries(summary).map(([k,a])=>{const w=a.filter(won),p=sum(w,'paid');return '<tr><td>'+esc(k)+'</td><td>'+a.length+'</td><td>'+w.length+'</td><td>'+rupees(p)+'</td><td>'+(S.cost?rupees(p-sum(a,'expenses')-sum(a,'hours')*S.cost):'Set hourly cost')+'</td></tr>'}).join('')+'</table></div><p class="muted gap">Cash after costs excludes the cost of time. The last column deducts recorded hours as well. Both exclude tax and overhead.</p></section>'
+}
+function evidence(m){
+  const r=D.references?.[m?.keyword]
+  if(!r)return ''
+  const demo=m.keyword==='ROOM'?(D.studio?'<a class="link" href="/static/room-brief.html" target="_blank" rel="noopener noreferrer">Open room brief demo ↗</a>':'<a class="link" download="OddLambda-Room-Brief.html" href="data:text/html;base64,__ODD_DEMO__">Download room brief demo</a>'):''
+  return '<section><div class="row between"><h2>Offer comparison</h2><small>Public pages checked '+esc(fmt(r.checked))+'</small></div>'+
+    r.examples.filter(x=>/^https:\/\//.test(x.url)).map(x=>'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.name)+' ↗</a> · '+esc(x.observation)+'</p>').join('')+
+    '<p class="slab">'+esc(r.hypothesis)+'</p><div class="row">'+demo+'</div><p class="muted gap">Share only the separate demo with prospective clients. Keep this report private. These examples show available services, and sales still need validation.</p></section>'
+}
+function research(){
+  const m=current()
+  const hits=S.tests.filter(t=>t.market===(m?.label||'Other'))
+  const deals=S.deals.filter(x=>x.market===m?.label)
+  const openChecks=S.deals.filter(d=>won(d)&&d.qa.filter(Boolean).length<qa.length)
+  const notes=hits.filter(t=>['Interview','Feature request','Client feedback'].includes(t.type)).concat(deals).filter(x=>x.note)
+  const repeat=[
+    [/slow|loading|page speed/i, 'Speed', 'Test a compressed hero image on a slow mobile connection. Compare load time.'],
+    [/contact|enquir|book|whatsapp|follow.up|lead quality/i, 'Enquiries', 'Try one clear booking action and verify the proportion that become qualified calls.'],
+    [/expensive|cost|budget|price|afford/i, 'Pricing', 'Offer a smaller paid first milestone. Track accepted proposals and effective hourly earnings.'],
+    [/trust|proof|example|case study|portfolio/i, 'Proof', 'Show one consented case study with a measured result. Track consultation requests.'],
+    [/delay|scope|deadline|revision|handover/i, 'Delivery', 'Agree a scope checklist and sign-off date. Track revision hours against the estimate.']
+  ].map(([pattern,label,change])=>({label,change,n:notes.filter(t=>pattern.test(t.note)).length})).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n)
+  const next=deals.filter(won).length?'Measure delivery time and ask for evidence of the outcome before repeating this offer.':
+    deals.filter(d=>d.stage==="Lost").length>=2?'Read the lost deals together. Change one offer detail and run another small test.':
+    'Interview five owners. If two independently describe the same problem, show a small prototype. Ask for one paid pilot before building it out.'
+  return '<div class="duo"><article>'+picker()+(m?'<div class="tag margin">Product hypothesis</div><h2 class="gap">'+esc(m.product)+'</h2><p>'+esc(m.experiment)+'</p><p class="slab">'+esc(next)+'</p><p>'+esc(m.metric)+'. If the problem does not repeat, test a different offer.</p><p class="muted gap">'+hits.length+' research notes · '+deals.length+' logged enquiries · '+deals.filter(won).length+' wins in this market.</p>':empty)+'</article>'+
+  '<article><h2>Record field evidence</h2><form id="test"><label>Source<select name="type">'+opts(tests)+'</select></label><label class="margin">What did you observe?<textarea name="note" maxlength="600" required rows="4" placeholder="Problem, current workaround, source and what you will test"></textarea></label><button class="red margin">Add note</button></form><p class="muted gap">Notes are private to this browser and do not become public claims.</p></article></div>'+
+  evidence(m)+'<section><h2>Recurring feedback</h2>'+(repeat.length?repeat.map(r=>'<h3 class="margin">'+r.label+' · '+r.n+' mentions</h3><p>'+r.change+'</p>').join(''):'<p>No repeated themes yet. Record the client’s own words after each conversation.</p>')+'<p class="muted gap">Keyword matches across client notes and sales feedback in this market. Verify that different buyers reported the same issue before investing.</p></section>'+
+  '<section><h2>Service quality</h2>'+(openChecks.length?openChecks.map(d=>'<div class="row between gap"><span>'+esc(d.alias)+' · '+esc(qa.find((q,i)=>!d.qa[i]))+'</span>'+button("Review","edit:"+S.deals.indexOf(d))+'</div>').join(''):'<p>Every won deal gets a five-point delivery review. Add one under Sales to start.</p>')+
+  deals.filter(d=>d.note).map(d=>'<p class="gap"><b>'+esc(d.stage)+' · '+esc(d.alias)+'</b> '+esc(d.note)+'</p>').join('')+'</section>'+
+  '<section><h2>Evidence for '+esc(m?.label||'Other')+'</h2>'+(hits.length?hits.map(t=>'<div class="row between gap"><small>'+esc(t.type)+' · '+esc(t.day)+'</small>'+button("Remove","drop:"+S.tests.indexOf(t))+'</div><p>'+esc(t.note)+'</p>').join(''):'<p class="muted">No notes yet for this market.</p>')+'</section>'+
+  '<div class="duo"><article><h2>Market reading</h2>'+(D.trends.length?D.trends.map(t=>'<p><a target="_blank" rel="noopener noreferrer" href="'+esc(t.url)+'">'+esc(t.title)+'</a><br><small>'+esc(t.theme)+' · '+esc(t.source)+'</small></p>').join(''):'<p>No relevant items in this feed. Consult the latest customer questions before choosing a topic.</p>')+'</article>'+
+  '<article><h2>Competitor watch</h2>'+(D.watch.length?D.watch.map(t=>'<p>@'+esc(t.handle)+' · '+(t.unavailable?'Access unavailable':t.samples+' recent posts. '+esc(Object.entries(t.themes).map(a=>a.join(" × ")).join(", ")||"No matching themes")+'. Most visible engagement by likes and comments · '+esc(t.format||"unknown"))+'</p>').join(''):'<p>No watchlist data in this report. Record a competitor offer above or configure professional handles in Studio using ODD_WATCHLIST.</p>')+'<p class="muted">Visible engagement cannot tell you what buyers will pay.</p></article></div>'
+}
+const pages={Today:home,Markets:markets,Campaigns:campaigns,Sales:sales,Research:research}
+function render(){
+  $('tools').innerHTML=D.studio?'<a class="link sub" href="/#/week">Studio</a>'+button('Refresh CRM','refresh'):'<small>Private snapshot · '+esc(fmt(D.date))+'</small>'
+  $('tabs').innerHTML=Object.keys(pages).map(k=>button(k,k,k===tab?'active':'')).join('')
+  $('view').innerHTML=pages[tab]()
+  const choice=$('choose')
+  if(choice)choice.onchange=()=>{chosen=choice.selectedIndex; render()}
+}
+function go(where){tab=where;render();window.scrollTo(0,0)}
+async function post(url,body){
+  const r=await fetch('/api/business/'+url,{method:'POST',headers:{'Content-Type':'application/json','X-Odd-Studio':'business'},body:JSON.stringify(body)})
+  const result=await r.json()
+  if(!r.ok)throw new Error(result.detail||'Unable to complete action.')
+  return result
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-action]');if(!b)return
+  const [a,k]=b.dataset.action.split(':')
+  if(Object.hasOwn(pages,a)){go(a);return}
+  if(a==='copy'){
+    try{await navigator.clipboard.writeText($(k).innerText);notify('Copied')}
+    catch{const r=document.createRange();r.selectNodeContents($(k));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(r);notify('Text selected. Use Copy.')}
+  }
+  if(a==='refresh'||a==='stage'){
+    if(!D.studio)return
+    b.disabled=true
+    try{
+      if(a==='refresh'){D={...await post('refresh',{}),studio:true};chosen=0;go('Today');notify(D.warnings[0]||'CRM checked')}
+      else{
+        const r=await post('draft',{drafts:D.drafts})
+        if(r.created.length)location.href='/#/week?w='+encodeURIComponent(r.week)
+        else notify('No new projects written. Check existing folders.')
+      }
+    }catch(error){notify(error.message)}finally{b.disabled=false}
+  }
+  if(a==='new'){const p=D.drafts[k];seed={market:p.market,source:p.keyword};edit=-1;go('Sales')}
+  if(a==='edit'){edit=+k;go('Sales')}
+  if(a==='clear'){seed={};edit=-1;go('Sales')}
+  if(a==='remove'&&edit>=0&&confirm('Remove this log entry?')){S.deals.splice(edit,1);edit=-1;seed={};persist();go('Sales')}
+  if(a==='drop'&&confirm('Remove this note?')){S.tests.splice(+k,1);persist();render()}
+})
+document.addEventListener('change',e=>{
+  if(e.target.dataset.done){S.checks[e.target.dataset.done]=e.target.checked;persist()}
+  if(e.target.name==='stage'&&['Delivered','Won'].includes(e.target.value))$('quality').open=true
+})
+document.addEventListener('submit',e=>{
+  e.preventDefault()
+  const f=Object.fromEntries(new FormData(e.target))
+  if(e.target.id==='deal'){
+    if(!f.alias.trim())return notify('Choose a project alias.')
+    const entry={...f,source:f.source.trim().toUpperCase(),price:+f.price,paid:+f.paid,expenses:+f.expenses,hours:+f.hours,qa:qa.map((_,i)=>!!f['qa'+i])}
+    if(entry.paid>entry.price||(!won(entry)&&entry.paid))return notify('Use Won or Delivered for payments up to the agreed fee.')
+    if(entry.stage==='Delivered'&&entry.qa.includes(false)){ $('quality').open=true;return notify('Review all five checks before marking delivered.')}
+    if(edit===-1)S.deals.push(entry);else S.deals[edit]=entry
+    edit=-1;seed={}
+  }
+  if(e.target.id==='price'){
+    S.goal=+f.goal;S.cost=+f.cost;persist();notify('Assumptions saved')
+    const old=new FormData($('deal')),q=new FormData($('quote'));render()
+    for(const [id,values] of [['deal',old],['quote',q]])for(const input of $(id).elements){
+      if(input.type==='checkbox')input.checked=values.has(input.name)
+      else if(input.name)input.value=values.get(input.name)
+    }
+    return
+  }
+  if(e.target.id==='quote'){
+    if(!S.cost)return notify('Set a cost per hour first.')
+    const base=S.cost*Number(f.effort)+Number(f.extra)
+    $('answer').textContent='Estimated cost '+rupees(base)+' · Quote at least '+rupees(Math.ceil(base/(1-Number(f.margin)/100)))+' before tax.'
+    return
+  }
+  if(e.target.id==='test'){
+    if(!f.note.trim())return
+    S.tests.push({...f,day:date,market:current()?.label||'Other'})
+  }
+  persist();render();notify('Saved to this log')
+})
+$('save').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}))
+  const a=document.createElement('a');a.href=url;a.download='OddLambda-log-'+date+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2500)
+}
+$('load').onclick=()=>$('backup').click()
+$('backup').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return
+  try{
+    if(file.size>3000000)throw Error()
+    const v=JSON.parse(await file.text())
+    if(!valid(v))throw Error()
+    if(confirm('Replace this browser’s log with your backup?')){S=v;seed={};edit=-1;persist();go('Today')}
+  }catch{notify('Use an exported OddLambda JSON log under 3 MB.')}
+  e.target.value=''
+}
+render()
+</script>
+</html>

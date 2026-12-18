@@ -17,7 +17,7 @@ import uuid
 import webbrowser
 from pathlib import Path
 
-from fastapi import Body, FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Request, Body, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
@@ -33,6 +33,46 @@ PROJECTS.mkdir(exist_ok=True); PACKAGES.mkdir(exist_ok=True)
 app.mount("/files/projects", StaticFiles(directory=PROJECTS), name="projects")
 app.mount("/files/packages", StaticFiles(directory=PACKAGES), name="packages")
 app.mount("/files/brands", StaticFiles(directory=BRANDS), name="brands")
+
+# Business reports stay local, with read-only CRM lookups on explicit refresh.
+def _business_local(request: Request):
+    from urllib.parse import urlsplit
+    if request.url.hostname not in ("localhost", "127.0.0.1", "::1", "testserver"):
+        raise HTTPException(403, "Open Business from local Studio.")
+    if request.method == "POST":
+        origin = request.headers.get("origin", "")
+        if (request.headers.get("x-odd-studio") != "business" or
+                urlsplit(origin).netloc != request.headers.get("host") or urlsplit(origin).scheme != request.url.scheme):
+            raise HTTPException(403, "Refresh from Studio.")
+
+
+@app.get("/business", response_class=HTMLResponse)
+def business_home(request: Request):
+    from engine.business import dashboard, html
+    _business_local(request)
+    return HTMLResponse(html(dashboard(), studio=True), headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
+
+
+@app.post("/api/business/refresh")
+def business_refresh(request: Request):
+    from engine.business import dashboard
+    _business_local(request)
+    return JSONResponse(dashboard(live=True, leads=True), headers={"Cache-Control": "no-store"})
+
+
+@app.post("/api/business/draft")
+def business_stage(request: Request, body: dict = Body(...)):
+    from engine.business import dashboard
+    from engine.campaigns import stage
+    _business_local(request)
+    data = dashboard()
+    if not data["drafts"] or body.get("drafts") != data["drafts"]:
+        raise HTTPException(409, "The draft list has changed. Reload and review it first.")
+    try:
+        return {"created": stage(data), "week": data["week"]}
+    except (ValueError, FileExistsError):
+        raise HTTPException(409, "Refresh the week and retry after the current job finishes.")
+
 
 # ------------------------------------------------------------------ jobs
 JOBS: dict[str, dict] = {}

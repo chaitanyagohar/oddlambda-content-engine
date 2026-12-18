@@ -60,3 +60,6 @@ jobs:
           export PYTHONUNBUFFERED=1
           python -m engine prospect $STEP
           python -m engine prospect report
+      - name: Show the business review in this job summary
+        if: ${{ env.SKIP != '1' && vars.AUTOPILOT_BRAIN == 'business' }}
+        run: python -m engine.business --live --summary

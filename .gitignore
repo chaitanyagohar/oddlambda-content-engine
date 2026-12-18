@@ -31,3 +31,7 @@ brands/oddlambda/demo-refs/**/*.mov
 brands/oddlambda/demo-refs/**/*.webm
 brands/oddlambda/demo-refs/**/*.mkv
 engine/demos/_old/
+
+# Live business review cache stays local
+.business/
+.business-report.html

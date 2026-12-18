@@ -1065,22 +1065,36 @@ def refresh(limit: int | None = None, ids: list[int] | None = None, log=print) -
 
 
 # ------------------------------------------------------------------ 6 · report + anonymised insights for content
+def aggregate_rows(db, columns, **filters):
+    """Page by lead ID, including when the server caps a page below the requested size."""
+    last = 0
+    while True:
+        page = db.select(TABLE, {**filters, "select": "id," + columns, "id": f"gt.{last}", "order": "id.asc", "limit": 500})
+        if not page:
+            return
+        if page[-1]["id"] <= last:
+            raise ValueError("Unstable lead pagination")
+        last = page[-1]["id"]
+        yield from page
+
+
 def insights(save_file=True) -> dict:
     """Aggregate numbers across every website we checked. No business is ever named. Feeds the weekly planner brief."""
     db = DB()
-    rows = db.select(TABLE, {"select": "category,city,segment,score,metrics,findings", "segment": "not.is.null", "limit": 20000})
+    rows = list(aggregate_rows(db, "category,city,segment,score,metrics", segment="not.is.null"))
     checked = [r for r in rows if r.get("segment") in ("weak_site", "good_site")]
     out = {"date": dt.date.today().isoformat(), "businesses": len(rows), "websites_checked": len(checked),
            "no_website": sum(r["segment"] in ("no_website", "social_only") for r in rows), "site_down": sum(r["segment"] == "unreachable" for r in rows)}
     def pct(f, pool):
         return round(100 * sum(1 for r in pool if f(r)) / len(pool)) if pool else None
     mt = [r for r in checked if r.get("metrics")]
+    scores = sorted(r["score"] for r in checked if r.get("score") is not None)
     out.update({"pct_slow_mobile_over_4s": pct(lambda r: (r["metrics"].get("lcp") or 0) >= 4, mt),
                 "pct_not_mobile_friendly": pct(lambda r: not r["metrics"].get("mobile_ok"), mt),
                 "pct_no_https": pct(lambda r: r["metrics"].get("https") is False, mt),
                 "pct_missing_google_basics": pct(lambda r: not r["metrics"].get("seo_basics"), mt),
                 "pct_no_whatsapp_or_call_button": pct(lambda r: not r["metrics"].get("wa_or_call"), mt),
-                "median_score": sorted(r["score"] for r in checked if r.get("score") is not None)[len(checked) // 2] if checked else None})
+                "median_score": scores[len(scores) // 2] if scores else None})
     by = {}
     for r in rows:
         k = f"{r.get('category')} · {r.get('city')}"
@@ -1097,7 +1111,7 @@ def insights(save_file=True) -> dict:
 
 def report(log=print) -> dict:
     db = DB()
-    rows = db.select(TABLE, {"select": "outreach_status,segment,tier,category,city,email_sent_at,whatsapp_sent_at,viewed_at,replied_at", "outreach_status": "neq.new", "limit": 20000})
+    rows = list(aggregate_rows(db, "outreach_status,email_sent_at,whatsapp_sent_at,viewed_at,replied_at", outreach_status="neq.new"))
     st = {}
     for r in rows: st[r["outreach_status"]] = st.get(r["outreach_status"], 0) + 1
     contacted = [r for r in rows if r.get("email_sent_at") or r.get("whatsapp_sent_at")]

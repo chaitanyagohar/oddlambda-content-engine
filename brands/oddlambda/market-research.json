@@ -1,0 +1,23 @@
+{
+  "ROOM": {
+    "checked": "2026-12-18",
+    "hypothesis": "A studio may already get leads. Test whether a short room brief reduces the follow-up needed before a useful consultation. Count messages per qualified booking as well as bookings per 100 visits.",
+    "examples": [
+      {
+        "name": "Orizova Digital",
+        "url": "https://orizovadigital.co.in/industries/architects",
+        "observation": "Offers NCR studios a portfolio site, social content and enquiry screening together. Ask prospects how many leads actually fit their service area."
+      },
+      {
+        "name": "Autobac",
+        "url": "https://autobac.in/industries/construction/",
+        "observation": "Markets portfolios and lead generation to construction and interior firms. Ask what budget information is missing when their phone rings."
+      },
+      {
+        "name": "Livspace",
+        "url": "https://www.livspace.com/in/interiors/kitchen-price-calculator",
+        "observation": "An example from the buyer journey. Its kitchen estimator asks about the layout. Start with a concrete room question before requesting a call."
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room brief · OddLambda concept</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ef;color:#242d2a;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:24px}
+header,footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+header{padding:4px 0 20px;border-bottom:1px solid #cdcac1;letter-spacing:-.04em;font-size:19px}
+small,footer{font-size:13px;color:#565e57;letter-spacing:.01em}
+h1,h2{font:normal clamp(38px,5vw,64px)/1.04 Georgia,serif;margin:34px 0 10px;letter-spacing:-.04em}
+h2{font-size:32px;margin:12px 0 20px}p{max-width:64ch;margin:14px 0 0}
+section,form{display:grid;grid-template-columns:1.18fr 1fr;gap:18px}
+section{margin:30px 0}form{grid-template-columns:1fr 1fr;align-content:start;padding:24px;background:white;border-radius:14px}
+label{font-weight:600;font-size:14px;min-width:0}
+.wide{grid-column:1/-1}
+select,input,button{font:400 15px system-ui;display:block;color:inherit;width:100%;border:1px solid #cecfc9;border-radius:7px;padding:12px;background:#fff;margin-top:7px;min-width:0}
+aside{background:#193d33;color:#f9f7ef;border-radius:14px;padding:26px;display:flex;flex-direction:column;align-items:start}
+aside small{color:#c7ddcf}button{background:#f6c39c;color:#1b352e;font-weight:650;border:none;cursor:pointer}
+output{font-size:17px;flex-grow:1;overflow-wrap:anywhere;white-space:pre-wrap;margin-bottom:20px}
+button:disabled{opacity:.62;cursor:default}#status{margin-top:10px}
+@media(max-width:800px){section{grid-template-columns:1fr}main{padding:18px}form{padding:16px;gap:14px}input,select{font-size:16px}}
+@media(max-width:500px){form{grid-template-columns:1fr}}
+</style>
+<main>
+<header><strong>OddLambda</strong><small>Concept demo &nbsp; / &nbsp; Interior design</small></header>
+<h1>Start with one room.</h1>
+<p>Tell a designer what you want to change. Prepare a short brief to copy into your conversation when you’re ready.</p>
+<section>
+<form id="choices" autocomplete="off">
+<label>Room<select id="room"><option>Kitchen</option><option>Bedroom</option><option>Living room</option><option>Home office</option><option>Bathroom</option></select></label>
+<label>Area or city<input id="area" placeholder="e.g. Dwarka" maxlength="60"></label>
+<label class="wide">What matters most?<select id="priority"><option>More storage</option><option>Better lighting</option><option>Easier maintenance</option><option>Making a small room work</option><option>A fresh look</option><option>Planning from scratch</option></select></label>
+<label>Budget range<select id="budget"><option>Still deciding</option><option>Under ₹1 lakh</option><option>₹1–3 lakh</option><option>₹3–5 lakh</option><option>₹5–10 lakh</option><option>Over ₹10 lakh</option></select></label>
+<label>Start date<select id="start"><option>Flexible</option><option>This month</option><option>In 1–3 months</option><option>In 3–6 months</option><option>Later this year</option></select></label>
+<small class="wide">Enter only a general area. Skip your address and contact details. The budget is your preference and the designer will need to confirm pricing.</small>
+</form>
+<aside><small>YOUR MESSAGE</small><h2>Ready for a first call</h2>
+<output id="message" aria-live="polite"></output>
+<button type="button" id="copy">Copy my brief</button><small id="status" role="status">Nothing has been sent.</small></aside>
+</section>
+<footer><span>This demo runs on your device and sends no data.</span><span>OddLambda · Room brief</span></footer>
+</main>
+<script>
+const el = key => document.getElementById(key)
+function update(){
+  const get=k=>el(k).value.trim()
+  const area=get('area')
+  el('message').textContent='Hi, I’m planning a project for my '+get('room').toLowerCase()+(area?' in '+area:'')+'.\n\nMain goal — '+get('priority')+'\nBudget — '+get('budget')+'\nPreferred start — '+get('start')+'\n\nDo you take on projects like this? What photos or measurements would help before we speak?'
+  el('status').textContent='Nothing has been sent.'
+}
+el('choices').oninput=update
+el('choices').onsubmit=e=>e.preventDefault()
+el('copy').onclick=async()=>{
+  const box=el('message')
+  try{await navigator.clipboard.writeText(box.textContent);el('status').textContent='Copied. Paste it into the chat you choose.'}
+  catch{const r=document.createRange();r.selectNodeContents(box);const s=window.getSelection();s.removeAllRanges();s.addRange(r);el('status').textContent='Text selected. Choose Copy.'}
+}
+update()
+</script>
+</html>
