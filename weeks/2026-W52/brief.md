@@ -14,21 +14,21 @@
 - 2026-w52-7 · Sat 19:30 · reel · showcase · open
 
 ## Trending now
-- [Hacker News] AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors (Breaking reel) https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/
-- [Hacker News] AI is writing the equivalent of the public internet every 15 days (Breaking reel) https://www.sid.ai/research/llm-output-vs-human-text
-- [Hacker News] Young viewers are losing interest in AI-made content (Breaking reel) https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/
-- [Hacker News] Google Fi adds Verizon as a second 5G network (Breaking reel) https://blog.google/products-and-platforms/products/google-fi-wireless/super-network/
-- [Hacker News] Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release (Breaking reel) https://gravitylinux.org/blog/m4-release/
-- [Hacker News] MIT CADR Lisp Machine Emulator in the Browser (Breaking reel) https://stass.github.io/webcadr/
-- [Hacker News] I’m leaving Canonical and planning to support open source software in Namibia (Breaking reel) https://vurt.org/articles/leaving-canonical/
-- [Hacker News] The SØPHIA Android app can spot undercover cop cars using WiFi and Bluetooth (Breaking reel) https://www.thedrive.com/news/your-phone-can-spot-undercover-cop-cars-for-you-using-wifi-and-bluetooth
-- [Hacker News] Native macOS on OnePlus Pad 2 Pro (Breaking reel) https://github.com/yzddmr6/onepluspad-2pro-macos/blob/main/README.en.md
-- [Product Hunt] Free AI Mastering (Tool pick) https://www.producthunt.com/products/free-ai-mastering
-- [Product Hunt] Treehouse (Tool pick) https://www.producthunt.com/products/treehouse-2
-- [Product Hunt] DocsAlot Support Widget (Tool pick) https://www.producthunt.com/products/docsalot-2
-- [Product Hunt] ArtifactKit (Tool pick) https://www.producthunt.com/products/artifactkit
-- [Product Hunt] Aucert (Tool pick) https://www.producthunt.com/products/aucert
-- [Product Hunt] PdfMaker (Tool pick) https://www.producthunt.com/products/pdfmaker
+- [Hacker News] Block Anthropic traffic from your websites (Breaking reel) https://github.com/LEXUGE/robotic
+- [Hacker News] Anthropic is becoming one of the greatest threats to scientific freedom (Breaking reel (real post)) https://twitter.com/mark_k/status/2134189805395120497
+- [Product Hunt] Once UI 3.x (Tool pick) https://www.producthunt.com/products/once-ui-for-figma
+- [Google Trends India] iaf tejas mk2 (Breaking reel) https://theprint.in/defence/exclusive-need-over-160-tejas-mk2-jets-iaf-tells-hal-in-go-ahead-for-programme/3131760/
+- [Hacker News] Show HN: A web browser for going down rabbit holes (Breaking reel) https://news.ycombinator.com/item?id=50975131
+- [Hacker News] TypeScript's new Content Mapper API is a big deal (Breaking reel) https://colinhacks.com/essays/typescript-content-mappers
+- [Google Trends India] laxman utekar (Breaking reel) https://www.telegraphindia.com/entertainment/shraddha-kapoor-starrer-eetha-nears-rs-150-crore-mark-worldwide-mark-in-15-days/cid/2195142
+- [Hacker News] Can Archives Remain Open in the Age of AI? (Breaking reel) https://publicseminar.org/2026/12/archives-in-the-age-of-ai/
+- [Product Hunt] Hue (Tool pick) https://www.producthunt.com/products/hue-5
+- [Product Hunt] Perch (Tool pick) https://www.producthunt.com/products/perch-15
+- [Product Hunt] Morgen MCP (Tool pick) https://www.producthunt.com/products/morgen
+- [Product Hunt] ZizkaDB (Tool pick) https://www.producthunt.com/products/zizka-ai
+- [Product Hunt] Perplexity for Engineering (Tool pick) https://www.producthunt.com/products/perplexity-ai
+- [Product Hunt] Agentrail (Tool pick) https://www.producthunt.com/products/agentrail-2
+- [Product Hunt] Botato (Tool pick) https://www.producthunt.com/products/botato-2
 
 ## Last week
 - No measured posts yet. Results arrive a few hours after posting; the next report will have numbers.
@@ -37,8 +37,8 @@
 - 2026-12-25 Christmas
 
 ## Our own website checks (anonymised, for insight posts)
-- 416 local business websites checked, 418 businesses with no website, 84 sites down (as of 2026-12-14)
-- slow on mobile (4 s+): 13% · not mobile-friendly: 7% · no HTTPS: 7% · missing Google basics: 31% · no WhatsApp/call button: 39% · median score 74/100
+- 430 local business websites checked, 453 businesses with no website, 89 sites down (as of 2026-12-20)
+- slow on mobile (4 s+): 13% · not mobile-friendly: 7% · no HTTPS: 7% · missing Google basics: 31% · no WhatsApp/call button: 38% · median score 74/100
 - Interior Designers · Delhi: 60 businesses, 18 without a website, 24 of 38 sites weak
 - Real Estate Agencies · Delhi: 54 businesses, 29 without a website, 12 of 21 sites weak
 - Restaurants · Delhi: 45 businesses, 23 without a website, 16 of 22 sites weak

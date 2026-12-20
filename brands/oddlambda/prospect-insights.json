@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-14",
-  "businesses": 918,
-  "websites_checked": 416,
-  "no_website": 418,
-  "site_down": 84,
+  "date": "2026-12-20",
+  "businesses": 972,
+  "websites_checked": 430,
+  "no_website": 453,
+  "site_down": 89,
   "pct_slow_mobile_over_4s": 13,
   "pct_not_mobile_friendly": 7,
   "pct_no_https": 7,
   "pct_missing_google_basics": 31,
-  "pct_no_whatsapp_or_call_button": 39,
+  "pct_no_whatsapp_or_call_button": 38,
   "median_score": 74,
   "by_niche_city": {
     "Interior Designers · Delhi": {
@@ -143,6 +143,12 @@
       "checked": 0,
       "weak": 0
     },
+    "ayurveda · Delhi": {
+      "businesses": 10,
+      "no_website": 10,
+      "checked": 0,
+      "weak": 0
+    },
     "clinic · Ahmedabad": {
       "businesses": 10,
       "no_website": 8,
@@ -196,6 +202,18 @@
       "no_website": 9,
       "checked": 0,
       "weak": 0
+    },
+    "sweets · Pune": {
+      "businesses": 10,
+      "no_website": 8,
+      "checked": 2,
+      "weak": 2
+    },
+    "sweets · Bengaluru": {
+      "businesses": 10,
+      "no_website": 2,
+      "checked": 5,
+      "weak": 2
     }
   },
   "rules": "Anonymised aggregates from OddLambda's own checks (one measurement each, from one connection). Fine for content like 'We checked N <niche> websites in <city>: X% ...'. Never name, show or hint at a specific business; round the numbers; say how many were checked; use only groups with at least 10 businesses."
