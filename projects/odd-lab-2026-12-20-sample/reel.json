@@ -1,0 +1,128 @@
+{
+  "size": [
+    1080,
+    1920
+  ],
+  "hud": false,
+  "scenes": [
+    {
+      "type": "oddMachine",
+      "dur": 2.8,
+      "headline": "One order.\nTwo requests.",
+      "vo": "One order. Two requests. What happened?",
+      "labels": [
+        "Request",
+        "Key",
+        "Store"
+      ],
+      "index": 0,
+      "total": 7,
+      "pace": 1.0,
+      "accent": "#ff632b",
+      "dark": true,
+      "film": true
+    },
+    {
+      "type": "oddMachine",
+      "dur": 4.863636363636363,
+      "headline": "Order saved.\nReply lost.",
+      "vo": "The shop saved your order, but the confirmation never reached your phone.",
+      "labels": [
+        "Phone",
+        "Timeout",
+        "Saved"
+      ],
+      "index": 1,
+      "total": 7,
+      "pace": 1.0,
+      "accent": "#ff632b",
+      "dark": true,
+      "film": true
+    },
+    {
+      "type": "oddMachine",
+      "dur": 2.8,
+      "headline": "Your phone\ntries again.",
+      "vo": "So your phone tried again.",
+      "labels": [
+        "Retry",
+        "Key",
+        "Store"
+      ],
+      "index": 2,
+      "total": 7,
+      "pace": 1.0,
+      "accent": "#ff632b",
+      "dark": true,
+      "film": true
+    },
+    {
+      "type": "oddMachine",
+      "dur": 3.772727272727273,
+      "headline": "Give the order\na unique key.",
+      "vo": "Here's the trick. Give that order one unique key.",
+      "labels": [
+        "Request",
+        "Key A17",
+        "Store"
+      ],
+      "index": 3,
+      "total": 7,
+      "pace": 1.0,
+      "accent": "#ff632b",
+      "dark": true,
+      "film": true
+    },
+    {
+      "type": "oddMachine",
+      "dur": 4.5,
+      "headline": "Same details.\nSame key.",
+      "vo": "On a retry, send the same key with the same details.",
+      "labels": [
+        "Retry",
+        "Key A17",
+        "Match"
+      ],
+      "index": 4,
+      "total": 7,
+      "pace": 1.0,
+      "accent": "#ff632b",
+      "dark": true,
+      "film": true
+    },
+    {
+      "type": "oddMachine",
+      "dur": 4.136363636363637,
+      "headline": "Return the\nfirst receipt.",
+      "vo": "The server recognises the key and returns the original receipt.",
+      "labels": [
+        "Receipt",
+        "Key A17",
+        "Saved"
+      ],
+      "index": 5,
+      "total": 7,
+      "pace": 1.0,
+      "accent": "#ff632b",
+      "dark": true,
+      "film": true
+    },
+    {
+      "type": "oddMachine",
+      "dur": 2.8,
+      "headline": "Two requests.\nOne order.",
+      "vo": "Two requests. One order. That's idempotency.",
+      "labels": [
+        "Receipt",
+        "Key A17",
+        "One order"
+      ],
+      "index": 6,
+      "total": 7,
+      "pace": 1.0,
+      "accent": "#ff632b",
+      "dark": true,
+      "film": true
+    }
+  ]
+}
