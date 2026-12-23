@@ -1,0 +1,73 @@
+{
+  "project": "Itna bhaari shutter, ek haath se?",
+  "slug": "shutter-hinglish-v2",
+  "created": "2026-12-24T03:09:12",
+  "pack": "2026-12-25-licensed-voices",
+  "post": "shutter-hinglish-v2",
+  "info": {
+    "why": "Every Indian shop owner lifts one of these, so it is the easiest of the three stories to send to a friend. Same 9 pm slot as the other two, to keep the comparison fair.",
+    "goal": "Reach and shares",
+    "pillar": "3D story",
+    "language": "Hinglish",
+    "experiment": "Does an everyday Indian subject get more shares than a surprising science one?",
+    "checks": [
+      "5 hashtags",
+      "Comment word matches the last screen (KHAZANA)",
+      "Voice: made on ElevenLabs Starter on 24 Dec 2026, so it is licensed for business use."
+    ],
+    "warnings": [
+      "Reply to every KHAZANA comment by hand: automatic DMs aren't built yet."
+    ],
+    "kind": "reel",
+    "title": "Itna bhaari shutter, ek haath se?"
+  },
+  "notes": [
+    "Reply to every KHAZANA comment by hand: automatic DMs aren't built yet."
+  ],
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-reel",
+      "platform": "instagram",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "cover": "covers/cover-9x16.jpg",
+      "caption": "Roz subah lakhon dukaandaar ek haath se itna bhaari shutter utha lete hain. Kaise? 🤔\n\nUpar drum ke andar ek spring chhupi hoti hai. Shutter neeche aata hai toh spring kas jaati hai, aur upar jaate waqt wahi saara wazan utha leti hai.\n\nLekin raat ko shutter girta hai, toh business bhi band. Customer toh raat ko bhi dhoondh raha hai.\n\nEk dukaan aisi hai jiska shutter kabhi nahi girta: aapki website.\n\nYe us dukaandaar dost ko bhejo jo roz shutter uthata hai. 👇\n💬 Comment karo KHAZANA, hum aapko DM karenge.\n\n#dukaan #smallbusinessindia #howitworks #hinglish #oddlambda",
+      "share_to_feed": true,
+      "collaborators": [],
+      "schedule": "2026-12-27T21:00"
+    },
+    {
+      "id": "fb-reel",
+      "platform": "facebook",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "description": "Roz subah lakhon dukaandaar ek haath se itna bhaari shutter utha lete hain. Kaise? 🤔\n\nUpar drum ke andar ek spring chhupi hoti hai. Shutter neeche aata hai toh spring kas jaati hai, aur upar jaate waqt wahi saara wazan utha leti hai.\n\nLekin raat ko shutter girta hai, toh business bhi band. Customer toh raat ko bhi dhoondh raha hai.\n\nEk dukaan aisi hai jiska shutter kabhi nahi girta: aapki website.\n\nYe us dukaandaar dost ko bhejo jo roz shutter uthata hai. 👇\n💬 Comment karo KHAZANA, hum aapko DM karenge.\n\n#dukaan #smallbusinessindia #howitworks #hinglish #oddlambda",
+      "schedule": "2026-12-27T21:00"
+    }
+  ],
+  "files": {
+    "reel": "reel.mp4",
+    "covers": [
+      {
+        "file": "covers/cover-9x16.jpg",
+        "alt": ""
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "ig-reel": {
+      "caption": "Roz subah lakhon dukaandaar ek haath se itna bhaari shutter utha lete hain. Kaise? 🤔\n\nUpar drum ke andar ek spring chhupi hoti hai. Shutter neeche aata hai toh spring kas jaati hai, aur upar jaate waqt wahi saara wazan utha leti hai.\n\nLekin raat ko shutter girta hai, toh business bhi band. Customer toh raat ko bhi dhoondh raha hai.\n\nEk dukaan aisi hai jiska shutter kabhi nahi girta: aapki website.\n\nYe us dukaandaar dost ko bhejo jo roz shutter uthata hai. 👇\n💬 Comment karo KHAZANA, hum aapko DM karenge.\n\n#dukaan #smallbusinessindia #howitworks #hinglish #oddlambda",
+      "schedule": "2026-12-27T21:00"
+    },
+    "fb-reel": {
+      "description": "Roz subah lakhon dukaandaar ek haath se itna bhaari shutter utha lete hain. Kaise? 🤔\n\nUpar drum ke andar ek spring chhupi hoti hai. Shutter neeche aata hai toh spring kas jaati hai, aur upar jaate waqt wahi saara wazan utha leti hai.\n\nLekin raat ko shutter girta hai, toh business bhi band. Customer toh raat ko bhi dhoondh raha hai.\n\nEk dukaan aisi hai jiska shutter kabhi nahi girta: aapki website.\n\nYe us dukaandaar dost ko bhejo jo roz shutter uthata hai. 👇\n💬 Comment karo KHAZANA, hum aapko DM karenge.\n\n#dukaan #smallbusinessindia #howitworks #hinglish #oddlambda",
+      "schedule": "2026-12-27T21:00"
+    }
+  },
+  "approved_at": "2026-12-24T03:10:01"
+}

@@ -165,3 +165,14 @@ def test_timer_list(env, media, monkeypatch):
     b = types.ModuleType("boto3"); b.client = lambda *a, **k: types.SimpleNamespace(put_object=lambda **k: put.update(k)); monkeypatch.setitem(sys.modules, "boto3", b)
     for k in host.R2_KEYS: monkeypatch.setenv(k, "x" * 20)
     assert host.publish_schedule() == 1 and json.loads(put["Body"])["times"] == [f"{FUTURE}T15:30:00Z"]
+
+
+def test_taking_back_a_live_post_must_reach_github():
+    src = (__import__("pathlib").Path(__file__).parents[1] / "engine" / "pack.py").read_text(encoding="utf-8")
+    assert 'm["recall"] = True' in src and 'm.pop("recall", None)' in src
+
+
+def test_ai_label():
+    from engine.publish import ai_label
+    assert ai_label({"pack": "p"}, {"kind": "reel"}) and not ai_label({"pack": "p"}, {"kind": "image"})
+    assert not ai_label({"pack": "p", "ai_label": False}, {"kind": "reel"}) and not ai_label({}, {"kind": "reel"})

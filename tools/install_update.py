@@ -39,7 +39,7 @@ with socket.socket() as k:
     if k.connect_ex(("127.0.0.1", 8765)) == 0: stop("The Studio is still open. Close its black window, then run this again.")
 linked = (ROOT / ".git").exists()
 
-print("1/6 Backing up your code and post records...")
+print("1/5 Backing up your code and post records...")
 bak = ROOT.parent / f"studio-backup-{STAMP}.zip"
 with zipfile.ZipFile(bak, "w", zipfile.ZIP_DEFLATED) as z:
     for p in walk(ROOT):
@@ -50,14 +50,14 @@ if linked:
     if not git("branch", "--show-current"): stop("Git is not on a branch.")
     git("branch", "-f", f"backup-{STAMP}")
 
-print("2/6 Checking for changes of yours that this update doesn't know...")
+print("2/5 Checking for changes of yours that this update doesn't know...")
 unknown = []
 for rel, known in INFO["known"].items():
     p = ROOT / rel
     if p.exists() and digest(p) not in known: unknown.append(rel)
 if unknown: stop("These files have edits that Claude has not seen, so nothing was replaced:\n  " + "\n  ".join(unknown) + f"\nSend Claude this file too: {bak}")
 
-print("3/6 Copying the new version and bringing back missing files...")
+print("3/5 Copying the new version and bringing back missing files...")
 for p in NEW.rglob("*"):
     if p.is_file():
         q = ROOT / p.relative_to(NEW); q.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(p, q)
@@ -69,7 +69,7 @@ if linked:
                 if data.returncode == 0:
                     (ROOT / rel).parent.mkdir(parents=True, exist_ok=True); (ROOT / rel).write_bytes(data.stdout); print("    back: " + rel)
 
-print("4/6 Testing it...")
+print("4/5 Testing it...")
 probe = ("-c", "import engine.pack, engine.results_pack, engine.style_refs, engine.gitsync, studio.server; print('OK')")
 r = py(*probe)
 if r.returncode:
@@ -80,17 +80,18 @@ r = py("-m", "engine", "scrub")
 if r.returncode: stop(r.stderr[-900:])
 
 if linked:
-    print("5/6 Joining with GitHub...")
+    print("5/5 Joining with GitHub...")
     git("rm", "-r", "-q", "--cached", "--ignore-unmatch", ".venv")
     git("add", "--", *INFO["commit"]); git("add", "-A", "--", "packages")
-    git("commit", "-q", "-m", "OddLambda Studio 3.1: content packs, liked posts, safer sync", check=False)
+    git("commit", "-q", "-m", INFO["message"], check=False)
     r = py("-m", "engine", "sync", "--send")
     if not r.returncode:          # GitHub's copies can bring an old saved token back: clean once more and send
         py("-m", "engine", "scrub"); r = py("-m", "engine", "sync", "--send")
     if not r.returncode: print("    Sent to GitHub.")
     else: print("    " + (r.stdout + r.stderr).strip()[-900:].replace("\n", "\n    ") + "\n    The Studio is installed and works on this PC. Only sending to GitHub failed: send Claude a screenshot.")
-else: r = None; print("5/6 This folder is not linked to GitHub, skipped.")
+else: r = None; print("5/5 This folder is not linked to GitHub, skipped.")
 
+if not INFO.get("find_team_desk"): print("\nDONE. Open Start Studio.bat."); sys.exit(0)
 print("6/6 Looking for the Team desk code...")
 MARK = (b"odd-team", b"oddteam", b"odd_team"); CODE = {".py", ".js", ".html", ".yml", ".md", ".css", ".cjs"}
 home = Path.home(); found = {}

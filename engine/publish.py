@@ -97,6 +97,7 @@ class Meta:
         p = {"media_type": "REELS", "video_url": self.url(it["video"]), "caption": it.get("caption", ""), "share_to_feed": "true" if it.get("share_to_feed", True) else "false"}
         if it.get("cover"): p["cover_url"] = self.url(it["cover"])
         if it.get("collaborators"): p["collaborators"] = ",".join(it["collaborators"])
+        if it.get("ai"): p["is_ai_generated"] = "true"          # AI voice or realistic AI pictures: without the label Instagram stops recommending the post
         if it.get("trial"): p["trial_params"] = json.dumps({"graduation_strategy": it["trial"]})     # Trial Reel: non-followers first
         cid = self.call("POST", f"{self.ig}/media", **p)["id"]; self.ig_wait(cid); return self.ig_publish(cid)
 
@@ -108,7 +109,7 @@ class Meta:
             if alt: p["alt_text"] = alt
             kids.append(self.call("POST", f"{self.ig}/media", **p)["id"])
         for k in kids: self.ig_wait(k, 300)
-        cid = self.call("POST", f"{self.ig}/media", media_type="CAROUSEL", children=",".join(kids), caption=it.get("caption", ""))["id"]
+        cid = self.call("POST", f"{self.ig}/media", media_type="CAROUSEL", children=",".join(kids), caption=it.get("caption", ""), **({"is_ai_generated": "true"} if it.get("ai") else {}))["id"]
         self.ig_wait(cid); return self.ig_publish(cid)
 
     def ig_stories(self, it):
@@ -188,6 +189,12 @@ def _due(it, now):
     return t <= now
 
 
+def ai_label(m: dict, it: dict) -> bool:
+    """Does this post need Instagram's AI label? The pack can say so (ai_label true/false); otherwise pack reels, which use AI voices, do."""
+    v = m.get("ai_label")
+    return bool(v) if v is not None else bool(m.get("pack")) and it.get("kind") == "reel"
+
+
 def publish(pkg: Path, only: list[str] | None = None, dry=False, yes=False, now=False) -> dict:
     """Post an approved package. Scheduled items wait for their time unless now=True or they are named in `only`.
     Items marked optional (e.g. short cuts) post only when enabled or named. Instagram media are hosted first if needed."""
@@ -228,7 +235,7 @@ def publish(pkg: Path, only: list[str] | None = None, dry=False, yes=False, now=
                 continue
             if it["platform"] == "instagram":
                 api.need("token", "ig", "base")
-                r = {"reel": api.ig_reel, "carousel": api.ig_carousel, "stories": api.ig_stories, "image": api.ig_image}[it["kind"]](it)
+                r = {"reel": api.ig_reel, "carousel": api.ig_carousel, "stories": api.ig_stories, "image": api.ig_image}[it["kind"]]({**it, "ai": ai_label(m, it)})
             else:
                 api.need("token", "page")
                 r = {"reel": api.fb_reel, "photos": api.fb_photos, "stories": api.fb_stories, "photo": api.fb_photo}[it["kind"]](it, pkg)

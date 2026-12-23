@@ -178,7 +178,7 @@ def _build(data: dict, post: dict, get) -> tuple[str, str]:
         info = {k: post[k] for k in INFO if k in post}
         m = {"project": post.get("title") or post["id"], "slug": post["id"], "created": stamp(), "pack": data["id"], "post": post["id"], "info": info,
              "notes": _media_notes(post["kind"], tmp, files, ig, post.get("hashtags") or []) + list(post.get("warnings") or []),
-             "approved": False, "approved_by": None, "items": items, "files": files, "qa": {}, "published": {}, "first_comment": post.get("first_comment", ""),
+             "ai_label": post.get("ai_label", post["kind"] == "reel"), "approved": False, "approved_by": None, "items": items, "files": files, "qa": {}, "published": {}, "first_comment": post.get("first_comment", ""),
              "original": {i["id"]: {**{k: i[k] for k in TEXT if k in i}, "schedule": when} for i in items}}
         did = "added"
         if prev:          # keep what the owner changed; approval has to be given again because the media may be new
@@ -271,7 +271,7 @@ def rows(pack: str = "") -> list[dict]:
         f, base = m.get("files") or {}, f"/files/packages/{mf.parent.name}/"
         if not any((mf.parent / x).exists() for x in [f.get("reel") or "", *[c["file"] for c in f.get("carousel", []) + f.get("stories", [])]] if x) and (m.get("hosted") or {}).get("url"): base = m["hosted"]["url"].rstrip("/") + "/"
         pub = m.get("published") or {}
-        out.append({"package": mf.parent.name, "pack": m["pack"], "title": m.get("project"), "info": m.get("info") or {}, "notes": m.get("notes") or [], "state": post_state(m), "approved": bool(m.get("approved")),
+        out.append({"package": mf.parent.name, "pack": m["pack"], "title": m.get("project"), "info": m.get("info") or {}, "notes": m.get("notes") or [], "state": post_state(m), "recall": bool(m.get("recall")), "ai_label": m.get("ai_label", bool(m["files"].get("reel"))), "approved": bool(m.get("approved")),
                     "at": min((i["schedule"] for i in m["items"] if i.get("schedule")), default=""), "base": base, "video": f.get("reel") or next((s["file"] for s in f.get("stories", []) if s["type"] == "video"), None),
                     "cover": (f.get("covers") or [{}])[0].get("file") or f.get("frame"), "images": [c["file"] for c in f.get("carousel", [])] or [s["file"] for s in f.get("stories", []) if s["type"] == "image"],
                     "hosted": bool(m.get("hosted")), "owner_note": m.get("owner_note", ""), "edited": bool(m.get("edited")), "first_comment": m.get("first_comment", ""),
@@ -348,8 +348,10 @@ def act(name: str, action: str, by: str = "owner") -> None:
         if n > 5: raise PackError(f"The Instagram caption has {n} hashtags and Instagram allows 5. Remove {n - 5} first.")
         if len(cap) > 2200: raise PackError(f"The Instagram caption is {len(cap) - 2200} characters too long.")
         m.update(approved=True, approved_by=by, approved_at=stamp())
-    elif action == "unapprove": m["approved"] = False
-    elif action == "drop": m["dropped"] = True; m["approved"] = False
+    elif action in ("unapprove", "drop"):
+        if m.get("hosted") and m.get("approved"): m["recall"] = True   # it may be live on GitHub: it must be told, or it still posts
+        m["approved"] = False
+        if action == "drop": m["dropped"] = True
     elif action == "restore": m.pop("dropped", None)
     elif action == "retry":
         for k in [k for k, v in (m.get("published") or {}).items() if not v.get("ok")]: m["published"].pop(k)
@@ -383,6 +385,9 @@ def go_live(log=print) -> dict:
         if r["hosted"]: continue
         log(f"uploading {r['title']}…"); host(PACKAGES / r["package"]); up += 1
     linked = (ROOT / ".git").exists()
+    for mf in PACKAGES.glob("*/manifest.json"):
+        m = load(mf)
+        if m.pop("recall", None): save(mf, m)
     if linked:
         gitsync.commit("Studio: content calendar"); gitsync.push(log); log("calendar sent to GitHub")
     n = publish_schedule(); log(f"timer list updated: {n} times")

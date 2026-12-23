@@ -1,0 +1,74 @@
+{
+  "project": "Samandar ki sabse khatarnak roshni",
+  "slug": "anglerfish-hinglish-v2",
+  "created": "2026-12-24T03:09:12",
+  "pack": "2026-12-25-licensed-voices",
+  "post": "anglerfish-hinglish-v2",
+  "info": {
+    "why": "Same format as the fingerprint reel, which reached 1,512 people in about 4.5 hours. Posted close to the same time of day so the two can be compared.",
+    "goal": "Reach and follows",
+    "pillar": "3D story",
+    "language": "Hinglish",
+    "experiment": "Does a second 3D story reel repeat the result, or was the fingerprint a one-off? Watch the skip rate (fingerprint: 20.9%) and shares (fingerprint: 0).",
+    "checks": [
+      "Video, sound and captions checked frame by frame in the export",
+      "5 hashtags",
+      "Comment word matches the last screen (CHAMAK)",
+      "Voice: made on ElevenLabs Starter on 24 Dec 2026, so it is licensed for business use."
+    ],
+    "warnings": [
+      "Reply to every CHAMAK comment by hand: automatic DMs aren't built yet."
+    ],
+    "kind": "reel",
+    "title": "Samandar ki sabse khatarnak roshni"
+  },
+  "notes": [
+    "Reply to every CHAMAK comment by hand: automatic DMs aren't built yet."
+  ],
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-reel",
+      "platform": "instagram",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "cover": "covers/cover-9x16.jpg",
+      "caption": "Samandar ki sabse khatarnak cheez andhera nahi, ye roshni hai. 🐟💡\n\nIs chhote se bulb ke andar laakhon zinda bacteria chamakte hain. Ye kisi ke peechhe nahi bhaagti. Bas chamakti hai, aur sab iske paas aate hain.\n\nGoogle par bhi yahi hota hai. Customer usi ke paas jaata hai jo chamakta hai.\n\nAapka business chamak raha hai, ya andhere mein hai?\n\nUs dost ko bhejo jiska business abhi Google par nahi dikhta. 👇\n💬 Comment karo CHAMAK, hum aapko DM karenge.\n\n#anglerfish #deepsea #sciencefacts #hinglish #oddlambda",
+      "share_to_feed": true,
+      "collaborators": [],
+      "schedule": "2026-12-25T21:00"
+    },
+    {
+      "id": "fb-reel",
+      "platform": "facebook",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "description": "Samandar ki sabse khatarnak cheez andhera nahi, ye roshni hai. 🐟💡\n\nIs chhote se bulb ke andar laakhon zinda bacteria chamakte hain. Ye kisi ke peechhe nahi bhaagti. Bas chamakti hai, aur sab iske paas aate hain.\n\nGoogle par bhi yahi hota hai. Customer usi ke paas jaata hai jo chamakta hai.\n\nAapka business chamak raha hai, ya andhere mein hai?\n\nUs dost ko bhejo jiska business abhi Google par nahi dikhta. 👇\n💬 Comment karo CHAMAK, hum aapko DM karenge.\n\n#anglerfish #deepsea #sciencefacts #hinglish #oddlambda",
+      "schedule": "2026-12-25T21:00"
+    }
+  ],
+  "files": {
+    "reel": "reel.mp4",
+    "covers": [
+      {
+        "file": "covers/cover-9x16.jpg",
+        "alt": ""
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "ig-reel": {
+      "caption": "Samandar ki sabse khatarnak cheez andhera nahi, ye roshni hai. 🐟💡\n\nIs chhote se bulb ke andar laakhon zinda bacteria chamakte hain. Ye kisi ke peechhe nahi bhaagti. Bas chamakti hai, aur sab iske paas aate hain.\n\nGoogle par bhi yahi hota hai. Customer usi ke paas jaata hai jo chamakta hai.\n\nAapka business chamak raha hai, ya andhere mein hai?\n\nUs dost ko bhejo jiska business abhi Google par nahi dikhta. 👇\n💬 Comment karo CHAMAK, hum aapko DM karenge.\n\n#anglerfish #deepsea #sciencefacts #hinglish #oddlambda",
+      "schedule": "2026-12-25T21:00"
+    },
+    "fb-reel": {
+      "description": "Samandar ki sabse khatarnak cheez andhera nahi, ye roshni hai. 🐟💡\n\nIs chhote se bulb ke andar laakhon zinda bacteria chamakte hain. Ye kisi ke peechhe nahi bhaagti. Bas chamakti hai, aur sab iske paas aate hain.\n\nGoogle par bhi yahi hota hai. Customer usi ke paas jaata hai jo chamakta hai.\n\nAapka business chamak raha hai, ya andhere mein hai?\n\nUs dost ko bhejo jiska business abhi Google par nahi dikhta. 👇\n💬 Comment karo CHAMAK, hum aapko DM karenge.\n\n#anglerfish #deepsea #sciencefacts #hinglish #oddlambda",
+      "schedule": "2026-12-25T21:00"
+    }
+  },
+  "approved_at": "2026-12-24T03:10:01"
+}

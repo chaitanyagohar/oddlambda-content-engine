@@ -1,0 +1,58 @@
+{
+  "project": "Who is really lifting that shutter?",
+  "slug": "shutter-english-v2",
+  "created": "2026-12-24T03:09:12",
+  "pack": "2026-12-25-licensed-voices",
+  "post": "shutter-english-v2",
+  "info": {
+    "why": "A daily sight for every shop owner, explained in 40 seconds.",
+    "goal": "Business owners on LinkedIn",
+    "pillar": "3D story",
+    "language": "English",
+    "checks": [
+      "Voice: made on ElevenLabs Starter on 24 Dec 2026, so it is licensed for business use."
+    ],
+    "warnings": [
+      "LinkedIn needs a fresh connection first (Settings, LinkedIn, Connect)."
+    ],
+    "kind": "reel",
+    "title": "Who is really lifting that shutter?"
+  },
+  "notes": [
+    "LinkedIn needs a fresh connection first (Settings, LinkedIn, Connect)."
+  ],
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "li-video",
+      "platform": "linkedin",
+      "kind": "video",
+      "video": "reel.mp4",
+      "title": "Who is really lifting that shutter?",
+      "text": "One hand. One heavy steel shutter. So who is really doing the lifting?\n\nThere is a spring hidden inside the drum. Every time the shutter comes down, it winds up. When you lift, it gives that energy back.\n\nBut when the shutter comes down at night, your customers are still searching.\n\nYour website is the one shutter that never closes. What does yours say at 11 pm?\n\n#webdesign #retail #smallbusiness #oddlambda",
+      "optional": true,
+      "enabled": true,
+      "schedule": "2027-01-05T10:30"
+    }
+  ],
+  "files": {
+    "reel": "reel.mp4",
+    "covers": [
+      {
+        "file": "covers/cover-9x16.jpg",
+        "alt": ""
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "li-video": {
+      "text": "One hand. One heavy steel shutter. So who is really doing the lifting?\n\nThere is a spring hidden inside the drum. Every time the shutter comes down, it winds up. When you lift, it gives that energy back.\n\nBut when the shutter comes down at night, your customers are still searching.\n\nYour website is the one shutter that never closes. What does yours say at 11 pm?\n\n#webdesign #retail #smallbusiness #oddlambda",
+      "schedule": "2027-01-05T10:30"
+    }
+  },
+  "approved_at": "2026-12-24T03:10:01"
+}

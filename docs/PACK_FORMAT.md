@@ -18,7 +18,7 @@ A zip with `pack.json`, `research.md`, `learning.md` and `media/…`. Import it 
     "captions": { "facebook": "…", "linkedin": "…" },        // optional, otherwise the Instagram text
     "first_comment": "…", "concept": false, // concept: true for work without a real client
     "why": "…", "goal": "…", "experiment": "…",
-    "sources": [{ "title": "…", "url": "https://…", "date": "2027-01-08" }], "checks": ["…"], "warnings": ["…"] } ] }
+    "sources": [{ "title": "…", "url": "https://…", "date": "2027-01-08" }], "checks": ["…"], "warnings": ["…"], "ai_label": true } ] }
 ```
 
 Importing the same pack again replaces media but keeps the owner's own captions, times, platforms, cover and notes. Posts already on the page are left alone.

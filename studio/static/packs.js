@@ -47,6 +47,7 @@ function pkCard(p) {
       <div class="row pkset"><label>Post at <span class="hint">(India time)</span><input type="datetime-local" data-when value="${esc(p.at.slice(0, 16))}"></label>
         <div class="row pknets">${nets.map(([n, l]) => `<label class="check"><input type="checkbox" data-net="${l.map((x) => x.id).join(",")}" ${l.some((x) => x.on) ? "checked" : ""} ${l.every((x) => x.ok) ? "disabled" : ""}> ${PK_NET[n]}${l.every((x) => x.ok) ? " ✓" : ""}</label>`).join("")}</div></div>`}
       ${p.first_comment ? `<details class="small"><summary>First comment (add it by hand)</summary><pre class="cap">${esc(p.first_comment)}</pre></details>` : ""}
+      ${p.ai_label ? `<div class="small muted">Instagram's AI label is added when this is posted (AI voice).</div>` : ""}
       ${(i.sources || []).length || (i.checks || []).length ? `<details class="small"><summary>Sources and checks</summary><ul>${(i.checks || []).map((c) => `<li>✓ ${esc(c)}</li>`).join("")}${(i.sources || []).map((s) => { const u = typeof s === "string" ? s : s.url || ""; const t = typeof s === "string" ? s : `${s.title || s.url}${s.date ? " · " + s.date : ""}`; return `<li>${/^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)}</li>`; }).join("")}</ul></details>` : ""}
       <details class="small" ${p.owner_note ? "open" : ""}><summary>Your note for the next pack</summary><textarea data-note rows="2" placeholder="What did you like? What should change next time?">${esc(p.owner_note)}</textarea></details>
       <div class="row pkact"><button class="btn sm" data-save disabled>Save changes</button>
@@ -61,12 +62,14 @@ async function packsView() {
   if (!F[PK_FILTER]) PK_FILTER = "todo";
   const show = P.filter(F[PK_FILTER][1]); if (PK_FILTER === "posted") show.reverse();
   const unsent = PK.unsent.length + P.filter((p) => p.state === "scheduled" && !p.hosted && !PK.unsent.includes(p.package)).length;
+  const recall = P.filter((p) => p.recall && !p.approved).length;
   const fl = Object.entries(PK.followers).sort(); let day = "";
   const waiting = PK.packs.filter((k) => k.here < k.posts && k.parts > 1);
   VIEW.innerHTML = `<div class="head"><div><h1>Content packs</h1><p>${P.length ? `${n("review")} need your OK · ${n("scheduled")} scheduled · ${n("posted")} posted${fl.length ? ` · ${fl[fl.length - 1][1]} followers` : ""}` : "Import the zip that Claude made for you."}</p></div>
       <div class="row">${PK.git ? `<button class="btn ghost" id="pull" title="Get posting results from GitHub">↓ Sync</button>` : ""}<a class="btn ghost" href="/api/results/download" download>Download results</a><label class="btn ${P.length ? "ghost" : "red"}" id="impl">Import pack<input type="file" accept=".zip" multiple id="imp" hidden></label></div></div>
     ${PK.ready.meta && PK.ready.r2 ? "" : `<div class="note">Posting isn't connected yet: add ${[PK.ready.meta ? "" : "Meta", PK.ready.r2 ? "" : "Cloudflare R2"].filter(Boolean).join(" and ")} in <a href="#/settings">Settings</a>.</div>`}
     ${waiting.map((k) => `<div class="note"><b>${esc(k.title)}</b> has ${k.parts} parts: ${k.here} of ${k.posts} posts are here. Import the other zip files too.</div>`).join("")}
+    ${recall ? `<div class="card pkgo"><div><b>${recall} taken-back ${recall === 1 ? "post is" : "posts are"} still live</b><div class="small muted">GitHub will post ${recall === 1 ? "it" : "them"} until you press this.</div></div><button class="btn red" id="${unsent ? "live2" : "live"}">Stop ${recall === 1 ? "it" : "them"} now</button></div>` : ""}
     ${unsent ? `<div class="card pkgo"><div><b>${unsent} approved ${unsent === 1 ? "post isn't" : "posts aren't"} live yet</b><div class="small muted">Send them once. They then go out on time, even when this PC is off.</div></div><button class="btn red" id="live" ${PK.ready.r2 ? "" : "disabled"}>Send live</button></div>` : ""}
     ${P.length ? pkCalendar(P) : `<div class="empty"><b>How it works</b><br>1. Ask Claude for content for the next 10 or 15 days.<br>2. Import the zip here.<br>3. Change what you like, approve, and press Send live.<br>4. Later, press Download results and give that file to Claude for the next pack.</div>`}
     ${P.length ? `<div class="spread" style="margin-bottom:14px"><div class="tabs" style="margin:0">${Object.entries(F).map(([k, [l, f]]) => `<a href="javascript:void 0" data-f="${k}" class="${k === PK_FILTER ? "on" : ""}">${l} ${P.filter(f).length}</a>`).join("")}</div>${n("review") > 1 ? `<button class="btn" id="all">Approve all ${n("review")}</button>` : ""}</div>` : ""}
@@ -82,6 +85,7 @@ async function packsView() {
   };
   $("#pull") && ($("#pull").onclick = async (e) => { e.target.disabled = true; try { await api("/api/git/pull", { method: "POST" }); toast("Up to date"); } catch { } packsView(); });
   $("#live") && ($("#live").onclick = () => { $("#live").disabled = true; startJob({ action: "go-live" }, () => { if (location.hash.startsWith("#/packs")) packsView(); }); });
+  $("#live2") && ($("#live2").onclick = () => $("#live").click());
   $("#all") && ($("#all").onclick = async () => { if ($$("[data-save]:not(:disabled)").length) return toast("Save your changes first", true); if (!confirm(`Approve ${n("review")} posts? They go out at their times once you press Send live.`)) return; const by = await pkName(); if (!by) return; const r = await api("/api/packs/approve-all", { json: { by } }); if (r.skipped.length) toast(`Not approved: ${r.skipped.join(" · ")}`, true); toast(`${r.approved.length} approved. Now press Send live.`); packsView(); });
   $$(".pkp").forEach((c) => {
     const name = c.dataset.p, sv = $("[data-save]", c), ta = $("[data-main]", c), cnt = $("[data-count]", c), post = P.find((x) => x.package === name);
