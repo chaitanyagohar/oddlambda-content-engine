@@ -37,3 +37,12 @@ engine/demos/_old/
 .cover-upload-*
 /pack-*/
 .results/
+
+# liked posts: recordings stay on this PC (links, notes, screenshots and frame sheets are kept)
+brands/oddlambda/style-refs/*.mp4
+brands/oddlambda/style-refs/*.mov
+brands/oddlambda/style-refs/*.webm
+brands/oddlambda/style-refs/*.mkv
+/_update/
+/Install Studio*.bat
+/studio-history.bundle

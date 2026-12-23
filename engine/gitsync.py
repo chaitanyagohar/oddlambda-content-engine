@@ -57,14 +57,16 @@ def merge(base, cloud, mine):
 
 
 def _resolve_conflicts() -> list[str]:
-    """During a rebase: :2 = the cloud's version (upstream), :3 = this PC's commit."""
+    """During a rebase :2 is the cloud's version and :3 this PC's; during a merge it is the other way round."""
+    cloud_at, mine_at = (2, 3) if _rebasing() else (3, 2)
     files = [f for f in git("diff", "--name-only", "--diff-filter=U", check=False).splitlines() if f.strip()]
     done, left = [], []
     for f in files:
+        if f.startswith("weeks/") and f.endswith(".md"): git("checkout", "--ours", "--", f, check=False); git("add", "--", f); done.append(f); continue
         if not f.endswith(".json"): left.append(f); continue
         show = lambda stage: git("show", f":{stage}:{f}", check=False)
         try:
-            cloud, mine = json.loads(show(2) or "{}"), json.loads(show(3) or "{}")
+            cloud, mine = json.loads(show(cloud_at) or "{}"), json.loads(show(mine_at) or "{}")
             try: base = json.loads(show(1) or "{}")
             except Exception: base = {}
         except Exception:
@@ -90,6 +92,18 @@ def _finish_rebase(log) -> None:
     if _rebasing(): raise RuntimeError("Sync got stuck. Run: git rebase --abort   then try again.")
 
 
+def _merging() -> bool:
+    return (ROOT / ".git" / "MERGE_HEAD").exists()
+
+
+def _finish_merge(log) -> None:
+    try: merged = _resolve_conflicts()
+    except Exception:
+        git("merge", "--abort", check=False); raise      # leave the folder exactly as it was
+    if merged: log("merged: " + ", ".join(merged))
+    git("commit", "--no-edit")
+
+
 def commit(msg: str) -> None:
     git("add", "-A", *[d for d in DIRS if (ROOT / d).exists()])
     git("commit", "-m", msg, check=False)
@@ -106,13 +120,16 @@ def unsent() -> list[str]:
 def pull(log=print) -> str:
     if not (ROOT / ".git").exists(): raise RuntimeError("This folder isn't linked to GitHub yet. See AUTOPILOT.md, step 1.")
     if _rebasing(): _finish_rebase(log)
+    if _merging(): _finish_merge(log)
     repair(log)
     commit("Studio: local changes")
-    r = subprocess.run(["git", "pull", "--rebase", "--autostash"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+    # Merge, never rebase: a rebase first puts every GitHub file back on disk, which fails on Windows for files in use.
+    git("fetch", "origin", timeout=300)
+    r = subprocess.run(["git", "merge", "--no-edit", "@{upstream}"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
     out = (r.stdout + r.stderr).strip()
     if r.returncode:
-        if not _rebasing(): raise RuntimeError(out[-1500:])
-        _finish_rebase(log)
+        if not _merging(): raise RuntimeError(out[-1500:])
+        _finish_merge(log)
     return out or "up to date"
 
 

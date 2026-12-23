@@ -86,7 +86,7 @@ async function loadState() {
 const ROUTES = [
   [/^#?\/?$/, home], [/^#\/new(?:\?(.*))?$/, newView], [/^#\/p\/([^/?]+)(?:\/(\w+))?(?:\?(.*))?$/, projectView],
   [/^#\/pkg\/([^/?]+)$/, packageView], [/^#\/calendar$/, calendarView], [/^#\/results$/, resultsView], [/^#\/settings$/, settingsView], [/^#\/trending$/, trendingView],
-  [/^#\/week(?:\?w=([\d-W]+))?$/, weekView], [/^#\/mix(?:\?w=([\d-W]+))?$/, mixView], [/^#\/demos$/, demosView], [/^#\/packs$/, packsView],
+  [/^#\/week(?:\?w=([\d-W]+))?$/, weekView], [/^#\/mix(?:\?w=([\d-W]+))?$/, mixView], [/^#\/demos$/, demosView], [/^#\/liked$/, likedView], [/^#\/packs$/, packsView],
 ];
 let ROUTE_ID = 0;
 async function route() {
@@ -1009,7 +1009,8 @@ async function demosView() {
     const img = (r.files || []).find((f) => /\.(jpe?g|png|webp|gif)$/i.test(f)); const vid = (r.files || []).find((f) => /\.(mp4|mov|webm|mkv)$/i.test(f));
     return `<div class="dref">${img ? `<div class="gallery"><img src="${refFile(k, img)}" alt=""></div>` : `<div class="dref-ph">${vid ? "video" : "link"}</div>`}
       <div><div>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>` : "<i>No link</i>"}</div>
-      <div class="small muted">${esc(r.note || "")}</div>${vid ? `<a class="small" href="${refFile(k, vid)}" target="_blank">Play recording</a>` : ""}</div>
+      <div class="small muted">${esc(r.note || "")}</div>${vid ? `<a class="small" href="${refFile(k, vid)}" target="_blank">Play recording</a>` : ""}
+      ${r.url ? `<label class="check small"><input type="checkbox" data-show="${k}/${r.id}" ${r.show === false ? "" : "checked"}> Link it on review pages (“Websites in this style”)</label>` : ""}</div>
       <button class="btn sm ghost" data-delref="${k}/${r.id}" title="Remove">✕</button></div>`;
   };
   VIEW.innerHTML = `<div class="head"><div><h1>Demo websites</h1><p>Every business without a website (or with a weak one) gets a personal demo site with its own name on it. Build each template from references you like.</p></div></div>
@@ -1034,6 +1035,7 @@ async function demosView() {
   <div class="card"><h3>Add a business type</h3><p class="small muted">e.g. salons, dentists or schools. Matching uses the lead's category, then its name.</p>
     <form id="addkind" class="row"><input name="key" placeholder="salon" style="max-width:160px"><input name="label" placeholder="Salons and spas"><input name="match" placeholder="salon|beauty|spa|parlour"><button class="btn sm">Add</button></form></div>`;
   $$("[data-delref]").forEach((b) => b.onclick = async () => { if (!confirm("Remove this reference?")) return; const [k, id] = b.dataset.delref.split("/"); await api(`/api/demos/${k}/refs/${id}`, { method: "DELETE" }); route(); });
+  $$("[data-show]").forEach((c) => c.onchange = async () => { const [k, id] = c.dataset.show.split("/"); await api(`/api/demos/${k}/refs/${id}/show`, { json: { show: c.checked } }); toast(c.checked ? "Shown on review pages" : "Hidden from review pages"); });
   $$("form[data-addref]").forEach((f) => {
     const fi = f.querySelector("input[type=file]"); fi.onchange = () => f.querySelector("[data-fcount]").textContent = fi.files.length ? `${fi.files.length} file(s)` : "";
     f.onsubmit = async (e) => { e.preventDefault(); const fd = new FormData(f); const b = f.querySelector("button"); b.disabled = true; b.textContent = "Uploading…";
@@ -1045,4 +1047,54 @@ async function demosView() {
     const r = await api(`/api/demos/${i.dataset.assets}/assets`, { method: "POST", body: fd }); toast(`Saved ${r.saved.length} file(s). They go into the next design pack.`); route(); });
   $$("[data-tryname]").forEach((i) => i.onchange = () => { const fr = i.closest(".demo-prev").querySelector("iframe"); fr.src = `/demo-preview/${i.dataset.tryname}?name=${encodeURIComponent(i.value)}`; });
   $("#addkind").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); await api("/api/demos/kind", { json: d }); toast("Added. Now add references and import a template for it."); route(); };
+}
+
+// ------------------------------------------------------------------ liked posts: style references for the weekly content
+async function likedView() {
+  const { refs, aspects, formats } = await api("/api/style-refs");
+  const file = (f) => `/files/brands/oddlambda/style-refs/${encodeURIComponent(f)}`;
+  const isImg = (f) => /\.(jpe?g|png|webp|gif)$/i.test(f), isVid = (f) => /\.(mp4|mov|webm|mkv)$/i.test(f);
+  const short = (u) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "").slice(0, 48);
+  const card = (r, i) => {
+    const imgs = (r.files || []).filter(isImg); const sheet = imgs.find((f) => f.endsWith("-frames.jpg")); const img = sheet || imgs[0]; const vid = (r.files || []).find(isVid);
+    return `<div class="liked${r.active === false ? " off" : ""}" data-id="${r.id}">
+      <div class="liked-img">${img ? `<a href="${file(img)}" target="_blank"><img src="${file(img)}" alt=""></a>` : `<div class="dref-ph">${r.url ? "link only" : "no image"}</div>`}
+        <span class="pill dark">L${i + 1}${r.format ? " · " + esc(r.format) : ""}</span></div>
+      <div class="liked-body">
+        <div class="small">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(short(r.url))}</a>` : "<i>No link</i>"}${r.platform ? ` <span class="muted">· ${esc(r.platform)}</span>` : ""}
+          ${vid ? ` · <a href="${file(vid)}" target="_blank">Play recording</a>` : ""}</div>
+        <div class="chips-row">${Object.keys(aspects).map((a) => `<button class="pill${(r.aspects || []).includes(a) ? " on" : ""}" data-asp="${a}" title="${esc(aspects[a])}">${a}</button>`).join("")}</div>
+        <textarea rows="2" data-note placeholder="What exactly you like, e.g. the hook freezes on a bad website, then a red circle and a 3-word verdict">${esc(r.note || "")}</textarea>
+        <div class="row small"><label><input type="checkbox" data-active ${r.active === false ? "" : "checked"}> Use for new posts</label>
+          <select data-fmt><option value="">format…</option>${formats.map((f) => `<option${f === r.format ? " selected" : ""}>${f}</option>`).join("")}</select>
+          <span class="muted">added ${esc(r.added || "")}</span><button class="btn sm ghost" data-del>Remove</button></div>
+      </div></div>`;
+  };
+  const on = refs.filter((r) => r.active !== false).length;
+  VIEW.innerHTML = `<div class="head"><div><h1>Liked posts</h1><p>Save posts you like on Instagram. Every week's plan and posts copy their <b>style</b>: hook, pacing, text, colours. Never their content.</p></div></div>
+  <div class="note small"><b>How:</b> 1. Paste the post link (Instagram: ⋯ → Copy link). 2. Add a screenshot, or a screen recording for reels: the Studio turns it into a 16-frame sheet Claude can read.
+  Private posts can't be fetched, so a screenshot or recording is the safe way. 3. Tick what you like about it and add one line. ${on ? `<br><b>${on} active</b>: they go into the next planner and writer packs and the in-Studio AI.` : ""}</div>
+  <div class="card"><form id="likedadd" class="liked-form">
+    <div class="row"><input name="url" placeholder="https://www.instagram.com/reel/…" style="flex:2;min-width:240px">
+      <select name="fmt"><option value="">Format (auto)</option>${formats.map((f) => `<option>${f}</option>`).join("")}</select>
+      <label class="btn sm ghost">Screenshot / recording<input type="file" name="files" multiple accept="image/*,video/*" hidden></label><span class="small muted" data-fcount></span></div>
+    <div class="aspects">${Object.entries(aspects).map(([a, d]) => `<label title="${esc(d)}"><input type="checkbox" name="aspects" value="${a}"> ${a}</label>`).join("")}</div>
+    <div class="row"><input name="note" placeholder="What you like, in one line" style="flex:1"><button class="btn">Save liked post</button></div>
+  </form></div>
+  ${refs.length ? `<div class="liked-grid">${refs.map(card).join("")}</div>` : `<p class="muted">Nothing saved yet.</p>`}`;
+  const f = $("#likedadd"); const fi = f.querySelector("input[type=file]");
+  fi.onchange = () => f.querySelector("[data-fcount]").textContent = fi.files.length ? `${fi.files.length} file(s)` : "";
+  f.onsubmit = async (e) => { e.preventDefault(); const b = f.querySelector("button.btn:not(.ghost)"); b.disabled = true; b.textContent = "Saving… (fetching the post)";
+    try { const r = await api("/api/style-refs", { method: "POST", body: new FormData(f) });
+      toast((r.files || []).some(isImg) ? "Saved" : "Saved. Couldn't fetch a picture of the post: add a screenshot so Claude can see it."); route(); }
+    catch { b.disabled = false; b.textContent = "Save liked post"; } };
+  $$(".liked").forEach((c) => {
+    const id = c.dataset.id; const save = (body) => api(`/api/style-refs/${id}`, { json: body });
+    c.querySelectorAll("[data-asp]").forEach((p) => p.onclick = async () => { p.classList.toggle("on");
+      await save({ aspects: [...c.querySelectorAll("[data-asp].on")].map((x) => x.dataset.asp) }); });
+    c.querySelector("[data-note]").onchange = async (e) => { await save({ note: e.target.value }); toast("Note saved"); };
+    c.querySelector("[data-fmt]").onchange = (e) => save({ format: e.target.value });
+    c.querySelector("[data-active]").onchange = async (e) => { await save({ active: e.target.checked }); c.classList.toggle("off", !e.target.checked); };
+    c.querySelector("[data-del]").onclick = async () => { if (!confirm("Remove this liked post?")) return; await api(`/api/style-refs/${id}`, { method: "DELETE" }); route(); };
+  });
 }

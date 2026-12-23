@@ -657,6 +657,12 @@ async def demos_add_ref(kind: str, url: str = Form(""), note: str = Form(""), fi
     return D.add_ref(kind, url, note, [(f.filename, await f.read()) for f in files])
 
 
+@app.post("/api/demos/{kind}/refs/{rid}/show")
+def demos_ref_show(kind: str, rid: str, body: dict = Body(...)):
+    from engine import demo_refs as D
+    D.set_show(kind, rid, bool(body.get("show"))); return {"ok": True}
+
+
 @app.delete("/api/demos/{kind}/refs/{rid}")
 def demos_del_ref(kind: str, rid: str):
     from engine import demo_refs as D
@@ -693,6 +699,36 @@ def demos_preview(kind: str, name: str = "", category: str = "", city: str = "",
     if rating: lead["rating"] = float(rating); lead["reviews"] = int(reviews or 0)
     try: return HTMLResponse(D.preview_html(kind, lead))
     except FileNotFoundError as ex: raise HTTPException(404, str(ex))
+
+# ------------------------------------------------------------------ liked posts: style references for the weekly content
+@app.get("/api/style-refs")
+def style_refs_list():
+    from engine import style_refs as SR
+    return {"refs": SR.listing(), "aspects": SR.ASPECTS, "formats": list(SR.FORMATS)}
+
+
+@app.post("/api/style-refs")
+async def style_refs_add(url: str = Form(""), note: str = Form(""), fmt: str = Form(""), aspects: list[str] = Form(default=[]),
+                         files: list[UploadFile] = File(default=[])):
+    from engine import style_refs as SR
+    import asyncio
+    data = [(f.filename or "file", await f.read()) for f in files if f.filename]
+    try: return await asyncio.to_thread(SR.add, url, note, fmt, aspects, data)
+    except ValueError as ex: raise HTTPException(400, str(ex))
+
+
+@app.post("/api/style-refs/{rid}")
+def style_refs_update(rid: str, body: dict = Body(...)):
+    from engine import style_refs as SR
+    try: return SR.update(rid, note=body.get("note"), format=body.get("format"), aspects=body.get("aspects"), active=body.get("active"))
+    except KeyError: raise HTTPException(404, "Not found")
+
+
+@app.delete("/api/style-refs/{rid}")
+def style_refs_delete(rid: str):
+    from engine import style_refs as SR
+    SR.delete(rid); return {"ok": True}
+
 
 def scheduler():
     """Post due items every minute and refresh results every 6 hours while the Studio is open."""

@@ -237,6 +237,15 @@ def brief(wid: str | None = None, refresh_trends: bool = True) -> dict:
                f"missing Google basics: {pins.get('pct_missing_google_basics')}% · no WhatsApp/call button: {pins.get('pct_no_whatsapp_or_call_button')}% · median score {pins.get('median_score')}/100",
                *[f"- {k}: {v['businesses']} businesses, {v['no_website']} without a website, {v['weak']} of {v['checked']} sites weak" for k, v in list(pins.get("by_niche_city", {}).items())[:8]],
                f"- Rule: {pins['rules']}"]
+    try:
+        from . import style_refs as SR
+        liked = SR.brief_lines()
+    except Exception:
+        liked = []
+    if liked:
+        md += ["", "## Posts the owner liked (borrow the style, not the content)", *liked,
+               "- Rule: plan at least two items this week that use these formats or angles, and say in the brief which liked post (L1, L2…) each one borrows from. "
+               "Details and screenshots: style-refs/STYLE_REFS.md. " + SR.RULES]
     md += ["", "## Rules"] + [f"- {r}" for r in b["rules"]]
     (d / "brief.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     return b
@@ -621,6 +630,9 @@ Fill the {n} items in plan.json whose status is "open":
 - insight: news from the last 14 days with primary sources and exact dates; links = real post/article URLs to show (optional);
 - trending (reel slots): url of the real post/article from the last 7 days + take (one sentence: what it means for a business owner).
 Only real, checkable things. Use last week's suggestions, the calendar and the trends.
+LIKED POSTS: if style-refs/STYLE_REFS.md is in this zip, the owner saved posts they like (with screenshots and frame sheets).
+Plan at least two items in those formats or angles and write in each brief which liked post (L1, L2…) it borrows from and what.
+Borrow the style, never the content.
 
 First show me the plan as a table (day · time · format · kind · title · site/source) and wait for my changes or OK.
 Then send me **claude-plan-{wid}.zip** containing only the updated plan.json.
@@ -630,6 +642,10 @@ Then send me **claude-plan-{wid}.zip** containing only the updated plan.json.
         z.writestr("PROMPT.md", prompt)
         for f in ("brief.md", "brief.json", "plan.json"): z.write(WEEKS / wid / f, f)
         _zip_docs(z)
+        try:
+            from . import style_refs as SR; SR.add_to_zip(z)
+        except Exception:
+            pass
     return out
 
 
@@ -659,6 +675,12 @@ but exist on the owner's PC: use them in reels with the `clip` scene, e.g.
 {{"type": "clip", "video": "captures/scroll-desktop.mp4", "device": "browser", "url": "site.com", "srcStart": 2, "beats": 8, "chip": "…", "lines": ["…"]}}
 or "device": "phone" with scroll-mobile.mp4. Use 2–3 clip scenes per showcase reel for the motion moments; stills for the rest.
 
+STYLE: if style-refs/STYLE_REFS.md is in this zip, the owner saved posts they like. Look at the screenshots and frame sheets
+(…-frames.jpg = 16 frames of a reel) and write in that style, but only the aspects the owner marked (hook, pacing, text, colours…).
+Build it with docs/SCENES.md scenes and custom scenes, OddLambda's own topics, captures and brand. Borrow the style, never the content:
+no copied words, footage, characters, logos or exact designs. If a plan brief names a liked post (L1, L2…), follow it.
+In your 1-line summary per post, say which liked post it borrows from (or "none").
+
 {chr(10).join(lines)}
 
 Send me **claude-posts-{wid}.zip** with the files at projects/<slug>/<file>.json (and project.json only if you changed facts,
@@ -667,6 +689,10 @@ sources, style or meta). Then 1 line per post: hook · music.
     out = WEEKS / wid / f"writer-pack-{wid}.zip"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("PROMPT.md", prompt); z.write(WEEKS / wid / "plan.json", "plan.json"); _zip_docs(z)
+        try:
+            from . import style_refs as SR; SR.add_to_zip(z)
+        except Exception:
+            pass
         for i in todo:
             pdir = PROJECTS / i["slug"]
             for f in pdir.glob("*.json"): z.write(f, f"projects/{i['slug']}/{f.name}")
