@@ -54,5 +54,11 @@
       "schedule": "2027-01-05T10:30"
     }
   },
-  "approved_at": "2026-12-24T03:10:01"
+  "approved_at": "2026-12-24T03:10:01",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2027-01-05-shutter-english-v2",
+    "provider": "r2",
+    "at": "2026-12-24T03:24:18",
+    "uploaded": 2
+  }
 }

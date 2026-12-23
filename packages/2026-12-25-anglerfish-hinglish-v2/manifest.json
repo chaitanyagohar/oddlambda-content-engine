@@ -70,5 +70,11 @@
       "schedule": "2026-12-25T21:00"
     }
   },
-  "approved_at": "2026-12-24T03:10:01"
+  "approved_at": "2026-12-24T03:10:01",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-12-25-anglerfish-hinglish-v2",
+    "provider": "r2",
+    "at": "2026-12-24T03:24:01",
+    "uploaded": 2
+  }
 }
