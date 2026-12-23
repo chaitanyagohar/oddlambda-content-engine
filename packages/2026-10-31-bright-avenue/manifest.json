@@ -25,45 +25,6 @@
       "schedule": "2026-11-05T19:30"
     },
     {
-      "id": "ig-trial-A",
-      "platform": "instagram",
-      "kind": "reel",
-      "video": "reel-short.mp4",
-      "cover": "covers\\cover-9x16.jpg",
-      "hook": "A",
-      "hook_text": "How do you sell what nobody can see?",
-      "trial": "SS_PERFORMANCE",
-      "share_to_feed": true,
-      "caption": "How do you sell what nobody can see? 🏠 5 ideas from a Tokyo renovation website. Want one like this? DM “WEBSITE”.\n\n#OddLambda #WebsiteInspiration #WebDesign #WebDesignInspiration #UIUX #HomeRenovation #InteriorDesignIndia #RealEstateWebsite #RenovationIdeas #SmallBusinessIndia #Delhi #DelhiNCR",
-      "schedule": "2026-11-02T19:30"
-    },
-    {
-      "id": "ig-trial-B",
-      "platform": "instagram",
-      "kind": "reel",
-      "video": "hooks\\reel-short-hookB.mp4",
-      "cover": "covers\\cover-9x16.jpg",
-      "hook": "B",
-      "hook_text": "Your website sells what nobody can see.",
-      "trial": "SS_PERFORMANCE",
-      "share_to_feed": true,
-      "caption": "How do you sell what nobody can see? 🏠 5 ideas from a Tokyo renovation website. Want one like this? DM “WEBSITE”.\n\n#OddLambda #WebsiteInspiration #WebDesign #WebDesignInspiration #UIUX #HomeRenovation #InteriorDesignIndia #RealEstateWebsite #RenovationIdeas #SmallBusinessIndia #Delhi #DelhiNCR",
-      "schedule": "2026-11-03T19:30"
-    },
-    {
-      "id": "ig-trial-C",
-      "platform": "instagram",
-      "kind": "reel",
-      "video": "hooks\\reel-short-hookC.mp4",
-      "cover": "covers\\cover-9x16.jpg",
-      "hook": "C",
-      "hook_text": "43 homes. 60% insulated. One clear story.",
-      "trial": "SS_PERFORMANCE",
-      "share_to_feed": true,
-      "caption": "How do you sell what nobody can see? 🏠 5 ideas from a Tokyo renovation website. Want one like this? DM “WEBSITE”.\n\n#OddLambda #WebsiteInspiration #WebDesign #WebDesignInspiration #UIUX #HomeRenovation #InteriorDesignIndia #RealEstateWebsite #RenovationIdeas #SmallBusinessIndia #Delhi #DelhiNCR",
-      "schedule": "2026-11-04T19:30"
-    },
-    {
       "id": "ig-carousel",
       "platform": "instagram",
       "kind": "carousel",
@@ -299,24 +260,6 @@
         "post_id": "122113473441509562"
       },
       "at": "2026-11-01T01:24:14"
-    },
-    "ig-trial-A": {
-      "ok": false,
-      "error": "POST 17841447805349944/media failed: {'message': 'Application does not have permission for this action', 'type': 'OAuthException', 'code': 10, 'error_subcode': 2207081, 'is_transient': False, 'error_user_title': 'Trial Reel Not Enough Followers', 'error_user_msg': 'The instagram account does not meet the trial reel follower requirement to create trial reels.', 'fbtrace_id': 'AYI-g3Od0faFOoLsQqluF61'}",
-      "attempts": 1,
-      "at": "2026-11-01T01:24:16"
-    },
-    "ig-trial-B": {
-      "ok": false,
-      "error": "POST 17841447805349944/media failed: {'message': 'Application does not have permission for this action', 'type': 'OAuthException', 'code': 10, 'error_subcode': 2207081, 'is_transient': False, 'error_user_title': 'Trial Reel Not Enough Followers', 'error_user_msg': 'The instagram account does not meet the trial reel follower requirement to create trial reels.', 'fbtrace_id': 'AsVD26TinUlCUQjU82yzwN1'}",
-      "attempts": 1,
-      "at": "2026-11-01T01:24:17"
-    },
-    "ig-trial-C": {
-      "ok": false,
-      "error": "POST 17841447805349944/media failed: {'message': 'Application does not have permission for this action', 'type': 'OAuthException', 'code': 10, 'error_subcode': 2207081, 'is_transient': False, 'error_user_title': 'Trial Reel Not Enough Followers', 'error_user_msg': 'The instagram account does not meet the trial reel follower requirement to create trial reels.', 'fbtrace_id': 'A_IZv5eP5MOrwR337iY7tLP'}",
-      "attempts": 1,
-      "at": "2026-11-01T01:24:19"
     },
     "ig-carousel": {
       "ok": true,

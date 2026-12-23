@@ -25,35 +25,8 @@
       "schedule": "2026-10-29T19:30"
     },
     {
-      "id": "li-video",
-      "platform": "linkedin",
-      "kind": "video",
-      "video": "reel.mp4",
-      "title": "PulseDev",
-      "text": "PulseDev\n\nWhat it means for you: Click any UI bug on localhost and your AI agent fixes it Discussion\n\nSource: Product Hunt, 26 Oct 2026: https://www.producthunt.com/products/pulsedev\n\n#OddLambda #TechNews #AIForBusiness",
-      "optional": true,
-      "enabled": true,
-      "schedule": "2026-11-03T19:30"
-    },
-    {
       "id": "ig-stories",
       "platform": "instagram",
-      "kind": "stories",
-      "media": [
-        {
-          "file": "stories\\story-breaking.mp4",
-          "type": "video"
-        },
-        {
-          "file": "stories\\story-poll.jpg",
-          "type": "image"
-        }
-      ],
-      "schedule": "2026-10-29T10:00"
-    },
-    {
-      "id": "fb-stories",
-      "platform": "facebook",
       "kind": "stories",
       "media": [
         {
@@ -140,12 +113,6 @@
       ],
       "at": "2026-10-29T10:42:30"
     },
-    "fb-stories": {
-      "ok": false,
-      "error": "404 Client Error: Not Found for url: https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-breaking-pulsedev/stories%5Cstory-breaking.mp4",
-      "attempts": 1,
-      "at": "2026-10-29T10:42:30"
-    },
     "fb-reel": {
       "ok": true,
       "dry": false,
@@ -156,12 +123,6 @@
         "post_id": "122112442803509562"
       },
       "at": "2026-10-29T17:19:48"
-    },
-    "li-video": {
-      "ok": false,
-      "error": "Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Bearer [hidden]'",
-      "attempts": 1,
-      "at": "2026-11-03T19:01:52"
     }
   },
   "first_comment": "Source: https://www.producthunt.com/products/pulsedev",

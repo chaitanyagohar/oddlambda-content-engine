@@ -1,0 +1,63 @@
+{
+  "project": "The light you should swim away from",
+  "slug": "anglerfish-english",
+  "created": "2026-12-24T02:42:11",
+  "pack": "2026-12-25-first-reels",
+  "post": "anglerfish-english",
+  "info": {
+    "why": "Turns a surprising fact into the case for being found on Google.",
+    "goal": "Business owners on LinkedIn",
+    "pillar": "3D story",
+    "language": "English",
+    "warnings": [
+      "Voice: made on ElevenLabs' free plan, which doesn't cover business use. Upgrade and regenerate it, or accept that risk, before posting.",
+      "LinkedIn needs a fresh connection first (Settings, LinkedIn, Connect)."
+    ],
+    "kind": "reel",
+    "title": "The light you should swim away from"
+  },
+  "notes": [
+    "Voice: made on ElevenLabs' free plan, which doesn't cover business use. Upgrade and regenerate it, or accept that risk, before posting.",
+    "LinkedIn needs a fresh connection first (Settings, LinkedIn, Connect)."
+  ],
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "li-video",
+      "platform": "linkedin",
+      "kind": "video",
+      "video": "reel.mp4",
+      "title": "The light you should swim away from",
+      "text": "1,000 metres down, the only light you see is the one you should swim away from.\n\nThe anglerfish never chases anyone. She glows, and they come to her.\n\nSearch works the same way. Customers go to the business they can see. The rest are just as good, but in the dark.\n\nIf someone searched for what you sell right now, would they find you?\n\n#seo #webdesign #smallbusiness #oddlambda",
+      "optional": true,
+      "enabled": true,
+      "schedule": "2026-12-31T10:30"
+    }
+  ],
+  "files": {
+    "reel": "reel.mp4",
+    "covers": [
+      {
+        "file": "covers/cover-9x16.jpg",
+        "alt": ""
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "li-video": {
+      "text": "1,000 metres down, the only light you see is the one you should swim away from.\n\nThe anglerfish never chases anyone. She glows, and they come to her.\n\nSearch works the same way. Customers go to the business they can see. The rest are just as good, but in the dark.\n\nIf someone searched for what you sell right now, would they find you?\n\n#seo #webdesign #smallbusiness #oddlambda",
+      "schedule": "2026-12-31T10:30"
+    }
+  },
+  "approved_at": "2026-12-24T02:43:09",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-12-31-anglerfish-english",
+    "provider": "r2",
+    "at": "2026-12-24T02:43:28",
+    "uploaded": 2
+  }
+}

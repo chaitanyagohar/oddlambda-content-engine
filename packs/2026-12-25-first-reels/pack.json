@@ -1,0 +1,108 @@
+{
+  "format": "oddlambda-pack/1",
+  "id": "2026-12-25-first-reels",
+  "title": "First pack: the reels we already made",
+  "created": "2026-12-24",
+  "part": 1,
+  "parts": 1,
+  "from": "2026-12-25",
+  "to": "2027-01-05",
+  "posts": [
+    {
+      "id": "anglerfish-hinglish",
+      "date": "2026-12-25",
+      "time": "21:00",
+      "kind": "reel",
+      "language": "Hinglish",
+      "pillar": "3D story",
+      "title": "Samandar ki sabse khatarnak roshni",
+      "video": "media/anglerfish-hinglish.mp4",
+      "cover": "media/cover-anglerfish.jpg",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "goal": "Reach and follows",
+      "why": "Same format as the fingerprint reel, which reached 1,512 people in about 4.5 hours. Posted close to the same time of day so the two can be compared.",
+      "experiment": "Does a second 3D story reel repeat the result, or was the fingerprint a one-off? Watch the skip rate (fingerprint: 20.9%) and shares (fingerprint: 0).",
+      "caption": "Samandar ki sabse khatarnak cheez andhera nahi, ye roshni hai. 🐟💡\n\nIs chhote se bulb ke andar laakhon zinda bacteria chamakte hain. Ye kisi ke peechhe nahi bhaagti. Bas chamakti hai, aur sab iske paas aate hain.\n\nGoogle par bhi yahi hota hai. Customer usi ke paas jaata hai jo chamakta hai.\n\nAapka business chamak raha hai, ya andhere mein hai?\n\nUs dost ko bhejo jiska business abhi Google par nahi dikhta. 👇\n💬 Comment karo CHAMAK, hum aapko DM karenge.\n\n#anglerfish #deepsea #sciencefacts #hinglish #oddlambda",
+      "checks": [
+        "Video, sound and captions checked frame by frame in the export",
+        "5 hashtags",
+        "Comment word matches the last screen (CHAMAK)"
+      ],
+      "warnings": [
+        "Voice: made on ElevenLabs' free plan, which doesn't cover business use. Upgrade and regenerate it, or accept that risk, before posting.",
+        "Reply to every CHAMAK comment by hand: automatic DMs aren't built yet."
+      ]
+    },
+    {
+      "id": "fingerprint-english",
+      "date": "2026-12-29",
+      "time": "10:30",
+      "kind": "reel",
+      "language": "English",
+      "pillar": "3D story",
+      "title": "Your phone has never seen your finger",
+      "video": "media/fingerprint-english.mp4",
+      "cover": "media/cover-fingerprint.jpg",
+      "platforms": [
+        "linkedin"
+      ],
+      "goal": "Business owners on LinkedIn",
+      "why": "The English version goes to LinkedIn so the same video doesn't appear twice on Instagram.",
+      "experiment": "First 3D reel on LinkedIn: is this format worth making in English?",
+      "caption": "The fingerprint sensor on your phone has never actually seen your finger.\n\nIt feels tiny electric charges. Strong where a ridge touches, weak where there is only air. Thousands of those points become a map that even an identical twin can't match.\n\nNow look at most business websites. Same template. Same layout. Same AI-written words.\n\nYour business has a fingerprint too. Does your website show it?\n\n#webdesign #branding #smallbusiness #oddlambda",
+      "checks": [
+        "Explains capacitive sensors; some in-display sensors use light instead"
+      ],
+      "warnings": [
+        "Voice: made on ElevenLabs' free plan, which doesn't cover business use. Upgrade and regenerate it, or accept that risk, before posting.",
+        "LinkedIn needs a fresh connection first (Settings, LinkedIn, Connect)."
+      ]
+    },
+    {
+      "id": "anglerfish-english",
+      "date": "2026-12-31",
+      "time": "10:30",
+      "kind": "reel",
+      "language": "English",
+      "pillar": "3D story",
+      "title": "The light you should swim away from",
+      "video": "media/anglerfish-english.mp4",
+      "cover": "media/cover-anglerfish.jpg",
+      "platforms": [
+        "linkedin"
+      ],
+      "goal": "Business owners on LinkedIn",
+      "why": "Turns a surprising fact into the case for being found on Google.",
+      "caption": "1,000 metres down, the only light you see is the one you should swim away from.\n\nThe anglerfish never chases anyone. She glows, and they come to her.\n\nSearch works the same way. Customers go to the business they can see. The rest are just as good, but in the dark.\n\nIf someone searched for what you sell right now, would they find you?\n\n#seo #webdesign #smallbusiness #oddlambda",
+      "warnings": [
+        "Voice: made on ElevenLabs' free plan, which doesn't cover business use. Upgrade and regenerate it, or accept that risk, before posting.",
+        "LinkedIn needs a fresh connection first (Settings, LinkedIn, Connect)."
+      ]
+    },
+    {
+      "id": "shutter-english",
+      "date": "2027-01-05",
+      "time": "10:30",
+      "kind": "reel",
+      "language": "English",
+      "pillar": "3D story",
+      "title": "Who is really lifting that shutter?",
+      "video": "media/shutter-english.mp4",
+      "cover": "media/cover-shutter.jpg",
+      "platforms": [
+        "linkedin"
+      ],
+      "goal": "Business owners on LinkedIn",
+      "why": "A daily sight for every shop owner, explained in 40 seconds.",
+      "caption": "One hand. One heavy steel shutter. So who is really doing the lifting?\n\nThere is a spring hidden inside the drum. Every time the shutter comes down, it winds up. When you lift, it gives that energy back.\n\nBut when the shutter comes down at night, your customers are still searching.\n\nYour website is the one shutter that never closes. What does yours say at 11 pm?\n\n#webdesign #retail #smallbusiness #oddlambda",
+      "warnings": [
+        "Voice: made on ElevenLabs' free plan, which doesn't cover business use. Upgrade and regenerate it, or accept that risk, before posting.",
+        "LinkedIn needs a fresh connection first (Settings, LinkedIn, Connect)."
+      ]
+    }
+  ],
+  "imported": "2026-12-24T02:42:12"
+}

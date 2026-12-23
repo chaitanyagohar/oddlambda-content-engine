@@ -33,67 +33,6 @@
       ],
       "caption": "5 ideas to steal from a housing website 🏙️ Website inspiration #02\n\nERA (era.estate) is an Art Deco residential project in Russia. Its site, made by the studio Vide Infra, sells a feeling first and floor plans second, and every idea works for a builder in India:\n\n01 · Open with a feeling (“Place of Art”), not a price list\n02 · Show the towers at golden hour, full screen\n03 · Name your style and own one word (Art Deco)\n04 · Filters and floor plans on the page, not a PDF\n05 · Let buyers pick a home by tapping pins on the real skyline\n\nWhich one would sell your project? 👇\n\nBuilding something? Send this to your marketing team. Want a website like this? DM us “WEBSITE” 💬\n\n#OddLambda #WebsiteInspiration #RealEstateWebsite #RealEstateMarketing #WebDesign #UIUX #ArtDeco #PropertyDevelopers #WebDesignInspiration #Delhi #DelhiNCR #Gurgaon #Noida",
       "schedule": "2026-11-03T13:30"
-    },
-    {
-      "id": "fb-photos",
-      "platform": "facebook",
-      "kind": "photos",
-      "images": [
-        "carousel\\slide-01.jpg",
-        "carousel\\slide-02.jpg",
-        "carousel\\slide-03.jpg",
-        "carousel\\slide-04.jpg",
-        "carousel\\slide-05.jpg",
-        "carousel\\slide-06.jpg",
-        "carousel\\slide-07.jpg",
-        "carousel\\slide-08.jpg",
-        "carousel\\slide-09.jpg"
-      ],
-      "message": "5 ideas to steal from a housing website 🏙️\n\nERA (era.estate), an Art Deco residential project in Russia: a feeling first, golden-hour renders, one style word, filters and floor plans on the page, and homes picked by tapping the real skyline. Swipe through.\n\nWant a website like this for your project? Message us or visit oddlambda.com.\n\n#OddLambda #WebsiteInspiration #RealEstateWebsite",
-      "schedule": "2026-11-03T13:30"
-    },
-    {
-      "id": "li-document",
-      "platform": "linkedin",
-      "kind": "document",
-      "document": "carousel.pdf",
-      "title": "5 ideas to steal from a housing website",
-      "text": "Website inspiration #02: era.estate (by Vide Infra). Five ideas Indian real estate developers can borrow for their project websites.",
-      "optional": true,
-      "enabled": true,
-      "schedule": "2026-11-03T13:30"
-    },
-    {
-      "id": "ig-stories",
-      "platform": "instagram",
-      "kind": "stories",
-      "media": [
-        {
-          "file": "stories\\story-era.mp4",
-          "type": "video"
-        },
-        {
-          "file": "stories\\story-poll.jpg",
-          "type": "image"
-        }
-      ],
-      "schedule": "2026-11-03T10:30"
-    },
-    {
-      "id": "fb-stories",
-      "platform": "facebook",
-      "kind": "stories",
-      "media": [
-        {
-          "file": "stories\\story-era.mp4",
-          "type": "video"
-        },
-        {
-          "file": "stories\\story-poll.jpg",
-          "type": "image"
-        }
-      ],
-      "schedule": "2026-11-03T10:30"
     }
   ],
   "files": {

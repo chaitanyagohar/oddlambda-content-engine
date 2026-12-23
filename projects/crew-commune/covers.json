@@ -1,9 +1,0 @@
-{
-  "base": { "hud": { "label": "OddLambda / Work", "counter": false, "progress": false } },
-  "items": [
-    { "name": "cover-9x16", "size": [1080, 1920], "alt": "We built a website that moves. Crew Commune case study by OddLambda.",
-      "scene": { "type": "cover", "bg": "ink", "fx": "grid lanes", "kicker": "Case study 01 · Crew Commune", "lines": ["We built", "a website", "that *moves.*"], "size": 21, "chip": "× Crew Commune · Pune", "image": "captures/m-home-0.jpg", "device": "phone", "tilt": 8 } },
-    { "name": "cover-4x5", "size": [1080, 1350], "alt": "We built a website that moves. Crew Commune case study by OddLambda.",
-      "scene": { "type": "cover", "bg": "ink", "fx": "grid lanes", "kicker": "Case study 01 · Crew Commune", "lines": ["We built a website", "that *moves.*"], "size": 15, "chip": "× Crew Commune · Pune", "image": "captures/m-home-0.jpg", "device": "phone", "tilt": 8 } }
-  ]
-}

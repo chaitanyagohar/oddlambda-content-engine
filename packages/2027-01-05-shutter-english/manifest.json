@@ -1,0 +1,63 @@
+{
+  "project": "Who is really lifting that shutter?",
+  "slug": "shutter-english",
+  "created": "2026-12-24T02:42:11",
+  "pack": "2026-12-25-first-reels",
+  "post": "shutter-english",
+  "info": {
+    "why": "A daily sight for every shop owner, explained in 40 seconds.",
+    "goal": "Business owners on LinkedIn",
+    "pillar": "3D story",
+    "language": "English",
+    "warnings": [
+      "Voice: made on ElevenLabs' free plan, which doesn't cover business use. Upgrade and regenerate it, or accept that risk, before posting.",
+      "LinkedIn needs a fresh connection first (Settings, LinkedIn, Connect)."
+    ],
+    "kind": "reel",
+    "title": "Who is really lifting that shutter?"
+  },
+  "notes": [
+    "Voice: made on ElevenLabs' free plan, which doesn't cover business use. Upgrade and regenerate it, or accept that risk, before posting.",
+    "LinkedIn needs a fresh connection first (Settings, LinkedIn, Connect)."
+  ],
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "li-video",
+      "platform": "linkedin",
+      "kind": "video",
+      "video": "reel.mp4",
+      "title": "Who is really lifting that shutter?",
+      "text": "One hand. One heavy steel shutter. So who is really doing the lifting?\n\nThere is a spring hidden inside the drum. Every time the shutter comes down, it winds up. When you lift, it gives that energy back.\n\nBut when the shutter comes down at night, your customers are still searching.\n\nYour website is the one shutter that never closes. What does yours say at 11 pm?\n\n#webdesign #retail #smallbusiness #oddlambda",
+      "optional": true,
+      "enabled": true,
+      "schedule": "2027-01-05T10:30"
+    }
+  ],
+  "files": {
+    "reel": "reel.mp4",
+    "covers": [
+      {
+        "file": "covers/cover-9x16.jpg",
+        "alt": ""
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "li-video": {
+      "text": "One hand. One heavy steel shutter. So who is really doing the lifting?\n\nThere is a spring hidden inside the drum. Every time the shutter comes down, it winds up. When you lift, it gives that energy back.\n\nBut when the shutter comes down at night, your customers are still searching.\n\nYour website is the one shutter that never closes. What does yours say at 11 pm?\n\n#webdesign #retail #smallbusiness #oddlambda",
+      "schedule": "2027-01-05T10:30"
+    }
+  },
+  "approved_at": "2026-12-24T02:43:09",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2027-01-05-shutter-english",
+    "provider": "r2",
+    "at": "2026-12-24T02:43:33",
+    "uploaded": 2
+  }
+}

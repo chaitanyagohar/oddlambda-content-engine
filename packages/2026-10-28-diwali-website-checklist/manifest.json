@@ -25,35 +25,8 @@
       "schedule": "2026-11-03T19:30"
     },
     {
-      "id": "li-video",
-      "platform": "linkedin",
-      "kind": "video",
-      "video": "reel.mp4",
-      "title": "Dhanteras is Friday: 5 website fixes before the rush",
-      "text": "Dhanteras is Friday. Five website fixes every shop can do by Thursday: WhatsApp on every page, Diwali hours on Google, a mobile-data speed test, one clear offer with an end date, and tested payment links.\n\n#OddLambda #Diwali2026 #WebsiteTips",
-      "optional": true,
-      "enabled": true,
-      "schedule": "2026-11-03T19:30"
-    },
-    {
       "id": "ig-stories",
       "platform": "instagram",
-      "kind": "stories",
-      "media": [
-        {
-          "file": "stories\\story-diwali.mp4",
-          "type": "video"
-        },
-        {
-          "file": "stories\\story-poll.jpg",
-          "type": "image"
-        }
-      ],
-      "schedule": "2026-11-03T10:30"
-    },
-    {
-      "id": "fb-stories",
-      "platform": "facebook",
       "kind": "stories",
       "media": [
         {
@@ -113,12 +86,6 @@
           "id": "18034082486676750"
         }
       ],
-      "at": "2026-11-03T11:36:52"
-    },
-    "fb-stories": {
-      "ok": false,
-      "error": "404 Client Error: Not Found for url: https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-diwali-website-checklist/stories%5Cstory-diwali.mp4",
-      "attempts": 1,
       "at": "2026-11-03T11:36:52"
     },
     "ig-reel": {

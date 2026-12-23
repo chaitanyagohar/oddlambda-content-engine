@@ -25,74 +25,8 @@
       "schedule": "2026-11-04T19:30"
     },
     {
-      "id": "ig-trial-A",
-      "platform": "instagram",
-      "kind": "reel",
-      "video": "reel-short.mp4",
-      "cover": "covers\\cover-9x16.jpg",
-      "hook": "A",
-      "hook_text": "Real estate websites look like brochures.",
-      "trial": "SS_PERFORMANCE",
-      "share_to_feed": true,
-      "caption": "Real estate websites look like brochures. Not this one. ✨ Want a website like this? DM “WEBSITE” 💬\n\n#OddLambda #WebsiteInspiration #3DWebsite #WebGL #RealEstateWebsite #RealEstateMarketing #WebDesign #UIUX #MotionDesign #Mumbai #Delhi #DelhiNCR",
-      "schedule": "2026-11-05T12:30"
-    },
-    {
-      "id": "ig-trial-B",
-      "platform": "instagram",
-      "kind": "reel",
-      "video": "hooks\\reel-short-hookB.mp4",
-      "cover": "covers\\cover-9x16.jpg",
-      "hook": "B",
-      "hook_text": "You're buying a flat and the website glows.",
-      "trial": "SS_PERFORMANCE",
-      "share_to_feed": true,
-      "caption": "Real estate websites look like brochures. Not this one. ✨ Want a website like this? DM “WEBSITE” 💬\n\n#OddLambda #WebsiteInspiration #3DWebsite #WebGL #RealEstateWebsite #RealEstateMarketing #WebDesign #UIUX #MotionDesign #Mumbai #Delhi #DelhiNCR",
-      "schedule": "2026-11-06T12:30"
-    },
-    {
-      "id": "ig-trial-C",
-      "platform": "instagram",
-      "kind": "reel",
-      "video": "hooks\\reel-short-hookC.mp4",
-      "cover": "covers\\cover-9x16.jpg",
-      "hook": "C",
-      "hook_text": "This is a Mumbai builder's website.",
-      "trial": "SS_PERFORMANCE",
-      "share_to_feed": true,
-      "caption": "Real estate websites look like brochures. Not this one. ✨ Want a website like this? DM “WEBSITE” 💬\n\n#OddLambda #WebsiteInspiration #3DWebsite #WebGL #RealEstateWebsite #RealEstateMarketing #WebDesign #UIUX #MotionDesign #Mumbai #Delhi #DelhiNCR",
-      "schedule": "2026-11-07T12:30"
-    },
-    {
-      "id": "li-video",
-      "platform": "linkedin",
-      "kind": "video",
-      "video": "reel.mp4",
-      "title": "Hubtown: an Indian real-estate site in 3D",
-      "text": "Real estate websites look like brochures. Hubtown's (hubtown.co.in, by Unseen Studio) doesn't: one 3D symbol, a dark premium palette, motion on scroll and projects on a city map. Five ideas Indian developers can borrow.\n\n#OddLambda #WebsiteInspiration #3DWebsite",
-      "optional": true,
-      "enabled": true,
-      "schedule": "2026-11-04T19:30"
-    },
-    {
       "id": "ig-stories",
       "platform": "instagram",
-      "kind": "stories",
-      "media": [
-        {
-          "file": "stories\\story-hubtown.mp4",
-          "type": "video"
-        },
-        {
-          "file": "stories\\story-poll.jpg",
-          "type": "image"
-        }
-      ],
-      "schedule": "2026-11-04T10:30"
-    },
-    {
-      "id": "fb-stories",
-      "platform": "facebook",
       "kind": "stories",
       "media": [
         {
@@ -182,12 +116,6 @@
       ],
       "at": "2026-11-04T11:51:39"
     },
-    "fb-stories": {
-      "ok": false,
-      "error": "404 Client Error: Not Found for url: https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-10-28-hubtown-3d-website/stories%5Cstory-hubtown.mp4",
-      "attempts": 1,
-      "at": "2026-11-04T11:51:39"
-    },
     "ig-reel": {
       "ok": true,
       "dry": false,
@@ -206,33 +134,6 @@
         "post_id": "122115343461509562"
       },
       "at": "2026-11-04T19:19:55"
-    },
-    "li-video": {
-      "ok": false,
-      "error": "Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Bearer [hidden]'",
-      "attempts": 1,
-      "at": "2026-11-04T19:19:55"
-    },
-    "ig-trial-A": {
-      "ok": false,
-      "skipped": true,
-      "error": "Skipped: Instagram only allows trial reels once the account has more followers. Hook tests are now off in the Weekly mix; turn them back on there when the account grows.",
-      "attempts": 99,
-      "at": "2026-11-05T11:50:09"
-    },
-    "ig-trial-B": {
-      "ok": false,
-      "skipped": true,
-      "error": "Skipped: Instagram only allows trial reels once the account has more followers. Hook tests are now off in the Weekly mix; turn them back on there when the account grows.",
-      "attempts": 99,
-      "at": "2026-11-06T11:46:44"
-    },
-    "ig-trial-C": {
-      "ok": false,
-      "skipped": true,
-      "error": "Skipped: Instagram only allows trial reels once the account has more followers. Hook tests are now off in the Weekly mix; turn them back on there when the account grows.",
-      "attempts": 99,
-      "at": "2026-11-07T10:52:54"
     }
   },
   "first_comment": "Site: hubtown.co.in · Awwwards Site of the Day, June 2026, by Unseen Studio. Developers in Delhi NCR: ask us how this works for your project 👇",

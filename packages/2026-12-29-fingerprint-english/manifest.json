@@ -1,0 +1,67 @@
+{
+  "project": "Your phone has never seen your finger",
+  "slug": "fingerprint-english",
+  "created": "2026-12-24T02:42:11",
+  "pack": "2026-12-25-first-reels",
+  "post": "fingerprint-english",
+  "info": {
+    "why": "The English version goes to LinkedIn so the same video doesn't appear twice on Instagram.",
+    "goal": "Business owners on LinkedIn",
+    "pillar": "3D story",
+    "language": "English",
+    "experiment": "First 3D reel on LinkedIn: is this format worth making in English?",
+    "checks": [
+      "Explains capacitive sensors; some in-display sensors use light instead"
+    ],
+    "warnings": [
+      "Voice: made on ElevenLabs' free plan, which doesn't cover business use. Upgrade and regenerate it, or accept that risk, before posting.",
+      "LinkedIn needs a fresh connection first (Settings, LinkedIn, Connect)."
+    ],
+    "kind": "reel",
+    "title": "Your phone has never seen your finger"
+  },
+  "notes": [
+    "Voice: made on ElevenLabs' free plan, which doesn't cover business use. Upgrade and regenerate it, or accept that risk, before posting.",
+    "LinkedIn needs a fresh connection first (Settings, LinkedIn, Connect)."
+  ],
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "li-video",
+      "platform": "linkedin",
+      "kind": "video",
+      "video": "reel.mp4",
+      "title": "Your phone has never seen your finger",
+      "text": "The fingerprint sensor on your phone has never actually seen your finger.\n\nIt feels tiny electric charges. Strong where a ridge touches, weak where there is only air. Thousands of those points become a map that even an identical twin can't match.\n\nNow look at most business websites. Same template. Same layout. Same AI-written words.\n\nYour business has a fingerprint too. Does your website show it?\n\n#webdesign #branding #smallbusiness #oddlambda",
+      "optional": true,
+      "enabled": true,
+      "schedule": "2026-12-29T10:30"
+    }
+  ],
+  "files": {
+    "reel": "reel.mp4",
+    "covers": [
+      {
+        "file": "covers/cover-9x16.jpg",
+        "alt": ""
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "li-video": {
+      "text": "The fingerprint sensor on your phone has never actually seen your finger.\n\nIt feels tiny electric charges. Strong where a ridge touches, weak where there is only air. Thousands of those points become a map that even an identical twin can't match.\n\nNow look at most business websites. Same template. Same layout. Same AI-written words.\n\nYour business has a fingerprint too. Does your website show it?\n\n#webdesign #branding #smallbusiness #oddlambda",
+      "schedule": "2026-12-29T10:30"
+    }
+  },
+  "approved_at": "2026-12-24T02:43:09",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-12-29-fingerprint-english",
+    "provider": "r2",
+    "at": "2026-12-24T02:43:22",
+    "uploaded": 2
+  }
+}
