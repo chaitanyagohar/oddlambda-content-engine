@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "instagram": {
+    "reel_caption": "Your checkout saved the order. The connection dropped before the receipt arrived. What should happen on retry?\n\nIn this demo the client reuses the same key and payload. The server recognises the completed request and returns receipt #41. A new order gets a new key. A17 is shorthand for the animation.\n\nDM RETRY for the three checks I’d run on a checkout.",
+    "carousel_caption": "Your checkout saved the order. The connection dropped before the receipt arrived. What should happen on retry?\n\nIn this demo the client reuses the same key and payload. The server recognises the completed request and returns receipt #41. A new order gets a new key. A17 is shorthand for the animation.\n\nDM RETRY for the three checks I’d run on a checkout.",
+    "first_comment": ""
+  },
+  "schedule": {},
+  "hashtags": {
+    "instagram": [
+      "#OddLambda"
+    ]
+  }
+}
