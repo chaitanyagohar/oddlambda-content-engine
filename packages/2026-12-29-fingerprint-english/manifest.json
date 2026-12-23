@@ -24,7 +24,7 @@
     "Voice: made on ElevenLabs' free plan, which doesn't cover business use. Upgrade and regenerate it, or accept that risk, before posting.",
     "LinkedIn needs a fresh connection first (Settings, LinkedIn, Connect)."
   ],
-  "approved": true,
+  "approved": false,
   "approved_by": "Chaitanya",
   "items": [
     {
@@ -63,5 +63,6 @@
     "provider": "r2",
     "at": "2026-12-24T02:43:22",
     "uploaded": 2
-  }
+  },
+  "dropped": true
 }
