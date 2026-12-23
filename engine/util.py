@@ -1,6 +1,7 @@
 """Shared paths and helpers."""
 from __future__ import annotations
 
+import datetime as _dt
 import json
 import re
 import shutil
@@ -52,6 +53,18 @@ def load(p: Path | str):
 def save(p: Path | str, data, indent=2):
     Path(p).parent.mkdir(parents=True, exist_ok=True)
     Path(p).write_text(json.dumps(data, indent=indent, ensure_ascii=False), encoding="utf-8")
+
+
+IST = _dt.timezone(_dt.timedelta(hours=5, minutes=30))
+
+
+def now_ist() -> "_dt.datetime":
+    """India time without an offset: every saved time uses it, on this PC and in the cloud (which runs on UTC)."""
+    return _dt.datetime.now(IST).replace(tzinfo=None)
+
+
+def stamp(spec: str = "seconds") -> str:
+    return now_ist().isoformat(timespec=spec)
 
 
 def slugify(s: str) -> str:

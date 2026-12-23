@@ -31,3 +31,9 @@ brands/oddlambda/demo-refs/**/*.mov
 brands/oddlambda/demo-refs/**/*.webm
 brands/oddlambda/demo-refs/**/*.mkv
 engine/demos/_old/
+
+# content packs: temporary uploads and the results download
+.pack-upload-*.zip
+.cover-upload-*
+/pack-*/
+.results/

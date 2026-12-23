@@ -8,6 +8,7 @@ The planner reads the report every Sunday; the owner sees it on Monday in Studio
 from __future__ import annotations
 
 import datetime as dt
+import math
 import statistics
 from collections import defaultdict
 from pathlib import Path
@@ -30,10 +31,18 @@ def _num(v) -> float:
     except (TypeError, ValueError): return 0.0
 
 
+MIN_REACH = 100          # below this a post says almost nothing about what works
+MIN_POSTS = 3
+
+
 def score(r: dict) -> float:
+    """Quality x reach. The engagement rate is pulled towards a normal 3% when few people saw the post, so a carousel seen
+    by 6 people can't beat a reel seen by 1,500. Shares, saves and follows count more than likes."""
     reach = _num(r.get("reach")) or _num(r.get("views")) or _num(r.get("post_impressions_unique"))
     if not reach: return 0.0
-    return round((_num(r.get("saved")) * 3 + _num(r.get("shares")) * 3 + _num(r.get("comments")) * 2 + _num(r.get("likes")) + _num(r.get("follows")) * 4) / reach * 100, 2)
+    acts = _num(r.get("shares")) * 5 + _num(r.get("saved")) * 4 + _num(r.get("follows")) * 4 + _num(r.get("reposts")) * 4 + _num(r.get("comments")) * 3 + _num(r.get("likes"))
+    rate = (acts + 200 * .03) / (reach + 200) * 100
+    return round(rate * math.log10(reach + 10), 2)
 
 
 def _fmt(item_id: str) -> str:
@@ -63,7 +72,7 @@ def rows(start: dt.date, end: dt.date) -> list[dict]:
                         "variant": it.get("hook"), "voice": voiced, "day": t.strftime("%a"), "hour": t.hour, "at": p["at"],
                         "reach": _num(r.get("reach") or r.get("post_impressions_unique")), "views": _num(r.get("views") or r.get("blue_reels_play_count")),
                         "saves": _num(r.get("saved")), "shares": _num(r.get("shares")), "comments": _num(r.get("comments")), "likes": _num(r.get("likes")),
-                        "follows": _num(r.get("follows")), "score": score(r), "removed": bool(p.get("removed") or r.get("removed")) and "stories" not in iid, "has_data": bool(r)})
+                        "follows": _num(r.get("follows")), "watch_ms": _num(r.get("ig_reels_avg_watch_time")), "skip": r.get("reels_skip_rate"), "score": score(r), "removed": bool(p.get("removed") or r.get("removed")) and "stories" not in iid, "has_data": bool(r)})
     return sorted(out, key=lambda x: x["at"])
 
 
@@ -89,23 +98,27 @@ def report(wid: str | None = None) -> dict:
         s.append("No measured posts yet. Results arrive a few hours after posting; the next report will have numbers.")
     else:
         bf = rep["by_format"]
+        solid = lambda g: {k: v for k, v in g.items() if v["posts"] >= MIN_POSTS and v["avg_reach"] >= MIN_REACH}
+        if sum(r["reach"] >= MIN_REACH for r in ig) < MIN_POSTS:
+            s.append(f"Too early for conclusions: fewer than {MIN_POSTS} posts reached {MIN_REACH} people. Keep testing hooks; watch time and shares come first.")
+        bf = solid(bf)
         if len(bf) > 1:
             top = max(bf.items(), key=lambda kv: kv[1]["avg_score"]); low = min(bf.items(), key=lambda kv: kv[1]["avg_score"])
             if low[1]["avg_score"] and top[1]["avg_score"] >= 1.5 * low[1]["avg_score"]:
                 s.append(f"{top[0].capitalize()}s scored {top[1]['avg_score']} vs {low[1]['avg_score']} for {low[0]}s. Consider one more {top[0]} and one less {low[0]} next week (Weekly mix).")
-        bk = rep["by_kind"]
+        bk = solid(rep["by_kind"])
         if len(bk) > 1:
             top = max(bk.items(), key=lambda kv: kv[1]["avg_score"]); s.append(f"Best topic type: {top[0]} (score {top[1]['avg_score']}). The planner will lean toward it within your mix.")
-        bh = {int(k): v for k, v in rep["by_hour"].items()}
+        bh = {int(k): v for k, v in solid(rep["by_hour"]).items()}
         if len(bh) > 1:
             h = max(bh.items(), key=lambda kv: kv[1]["avg_reach"])[0]; s.append(f"Highest reach around {h:02d}:00. Best-time scheduling uses this once enough posts have results.")
-        bv = rep["by_voice"]
+        bv = solid(rep["by_voice"])
         if "True" in bv and "False" in bv:
             better = "with" if bv["True"]["avg_score"] > bv["False"]["avg_score"] else "without"
             s.append(f"Reels {better} voice-over did better ({bv['True']['avg_score']} vs {bv['False']['avg_score']}).")
         if rep["removed"]: s.append("Instagram removed: " + "; ".join(rep["removed"]) + ". Check Account status in the Instagram app before reposting.")
         med = statistics.median([r["reach"] for r in ig]) if ig else 0
-        rep["boost"] = [r for r in sorted(ig, key=lambda r: -r["score"]) if r["score"] > 0 and r["format"] in ("reel", "carousel")][:2]
+        rep["boost"] = [r for r in sorted(ig, key=lambda r: -r["score"]) if r["reach"] >= 300 and r["format"] in ("reel", "carousel")][:2]
         if rep["boost"]: s.append("Worth boosting with a small ad budget (already strong without ads): " + "; ".join(f"{r['project']} ({r['format']}, score {r['score']})" for r in rep["boost"]) + f". Median reach was {int(med)}.")
     d = WEEKS / wid; d.mkdir(parents=True, exist_ok=True)
     save(d / "report.json", rep); (d / "report.md").write_text(to_md(rep), encoding="utf-8")

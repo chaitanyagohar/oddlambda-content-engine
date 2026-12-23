@@ -38,7 +38,7 @@ WEEKS = ROOT / "weeks"
 CFG = BRANDS / "oddlambda" / "autopilot.json"
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 DEFAULT_MIX = {
-    "enabled": True,
+    "enabled": False,          # replaced by content packs (Studio -> Content packs); turn on again in Weekly mix
     "reels": 4, "carousels": 2, "images": 1, "stories_per_day": 2,
     "split": {"insight": 40, "showcase": 40, "trending": 20},
     "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],

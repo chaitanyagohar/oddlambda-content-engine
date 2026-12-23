@@ -79,6 +79,9 @@ def main(argv=None):
     a.add_argument("--city", nargs="*"); a.add_argument("--niche", nargs="*"); a.add_argument("--limit", type=int); a.add_argument("--id", type=int, nargs="*")
     a.add_argument("--videos", action="store_true", help="with run: also make videos for tier A")
     a = sp.add_parser("record", help="record the site scrolling (real 3D/animation motion) for the clip scene"); a.add_argument("project"); a.add_argument("--url"); a.add_argument("--seconds", type=float, default=14); a.add_argument("--click", nargs="*", default=None); a.add_argument("--wait", type=int); a.add_argument("--speed", type=float, default=1.0); a.add_argument("--only", choices=["desktop", "mobile"])
+    a = sp.add_parser("pack", help="content packs: import a zip, list the calendar, send approved posts live"); a.add_argument("action", choices=["import", "list", "live", "schedule"]); a.add_argument("file", nargs="?")
+    sp.add_parser("results-zip", help="make the results file for the next content pack")
+    sp.add_parser("scrub", help="remove tokens that older versions saved in error messages")
     a = sp.add_parser("sync", help="get the latest from GitHub (and with --send, send your changes); merges result files safely"); a.add_argument("--send", action="store_true")
     a = sp.add_parser("studio", help="open OddLambda Studio in your browser"); a.add_argument("--port", type=int, default=int(__import__("os").environ.get("STUDIO_PORT", 8765))); a.add_argument("--no-browser", action="store_true")
     args = ap.parse_args(argv)
@@ -294,6 +297,23 @@ def main(argv=None):
         elif st == "portfolio": print(P.portfolio(force=args.force), "portfolio sites captured")
         elif st == "report": P.report()
         else: print(json.dumps(P.insights(), indent=2, ensure_ascii=False))
+    elif args.cmd == "pack":
+        from . import pack as CP
+        try:
+            if args.action == "import": print(json.dumps(CP.import_pack(Path(args.file or sys.exit("Which zip?"))), indent=2, ensure_ascii=False))
+            elif args.action == "live": print(json.dumps(CP.go_live(), indent=2))
+            elif args.action == "schedule":
+                from .host import publish_schedule
+                print(publish_schedule(), "posting times on the timer list")
+            else:
+                for r in CP.rows(): print(f"{r['at']:<17} {r['state']:<10} {r['title']}")
+        except CP.PackError as ex: sys.exit(str(ex))
+    elif args.cmd == "results-zip":
+        from .results_pack import export
+        print(export())
+    elif args.cmd == "scrub":
+        from .safe import scrub_manifests
+        print(scrub_manifests(), "files cleaned")
     elif args.cmd == "sync":
         from . import gitsync
         try:

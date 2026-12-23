@@ -100,6 +100,7 @@ def start_job(body: dict = Body(...)):
         "ap-materialize": (["autopilot", "materialize", "--week", body.get("week", "")], f"Capture week {body.get('week')}"),
         "ap-build": (["autopilot", "build", "--week", body.get("week", "")], f"Render week {body.get('week')}"),
         "ap-brief": (["autopilot", "brief", "--week", body.get("week", "")], f"Brief for {body.get('week')}"),
+        "go-live": (["pack", "live"], "Send approved posts live"),
         "ap-report": (["autopilot", "report", "--week", body.get("week", "")], f"Report card {body.get('week')}"),
     }
     if a not in m: raise HTTPException(400, "Unknown action")
@@ -149,7 +150,7 @@ def _package_summary(pkg: Path) -> dict:
     m = load(pkg / "manifest.json"); pub = m.get("published", {})
     items = [{"id": i["id"], "platform": i["platform"], "kind": i["kind"], "schedule": i.get("schedule"), "optional": i.get("optional", False), "enabled": i.get("enabled", False),
               "posted": bool(pub.get(i["id"], {}).get("ok")), "error": pub.get(i["id"], {}).get("error")} for i in m.get("items", [])]
-    status = "private" if m.get("private") else "posted" if items and all(i["posted"] or (i["optional"] and not i["enabled"]) for i in items) else "approved" if m.get("approved") else "review"
+    status = "private" if m.get("private") else "dropped" if m.get("dropped") else "posted" if items and all(i["posted"] or (i["optional"] and not i["enabled"]) for i in items) else "approved" if m.get("approved") else "review"
     return {"name": pkg.name, "project": m.get("project"), "slug": m.get("slug"), "status": status, "items": items, "created": m.get("created"), "results": m.get("results", {}), "hosted": m.get("hosted")}
 
 
@@ -560,6 +561,74 @@ def git_push():
     _log("Sent to GitHub"); return {"ok": True, "out": out}
 
 
+# ------------------------------------------------------------------ v3: content packs
+from engine import pack as CP
+
+PACK_LOCK = threading.Lock()
+
+
+def _pack_payload() -> dict:
+    from engine import gitsync
+    from engine.meta_tools import ACCOUNT
+    try: unsent = gitsync.unsent()
+    except Exception: unsent = []
+    acc = load(ACCOUNT) if ACCOUNT.exists() else {}
+    posts = CP.rows()
+    return {"packs": CP.packs(), "posts": posts, "unsent": [r["package"] for r in posts if r["package"] in unsent and r["approved"]], "git": (ROOT / ".git").exists(), "now": CP.now_ist().isoformat(timespec="minutes"),
+            "followers": acc.get("followers", {}), "ready": {"meta": bool(os.environ.get("META_PAGE_TOKEN")), "r2": bool(os.environ.get("R2_SECRET_ACCESS_KEY"))}}
+
+
+@app.get("/api/packs")
+def get_packs():
+    return _pack_payload()
+
+
+@app.post("/api/packs/import")
+def pack_import(file: UploadFile = File(...)):
+    tmp = ROOT / f".pack-upload-{uuid.uuid4().hex[:8]}.zip"; log: list[str] = []
+    try:
+        with open(tmp, "wb") as f:
+            while chunk := file.file.read(1 << 20): f.write(chunk)
+        with PACK_LOCK: res = CP.import_pack(tmp, log.append)
+    except CP.PackError as ex: raise HTTPException(400, str(ex))
+    finally: tmp.unlink(missing_ok=True)
+    _log(f"Imported pack {res['title'] or res['pack']}: {len(res['posts'])} posts"); return {**res, "log": log}
+
+
+@app.put("/api/packs/post/{name}")
+def pack_edit(name: str, body: dict = Body(...)):
+    try: return CP.edit(name, body)
+    except CP.PackError as ex: raise HTTPException(400, str(ex))
+
+
+@app.post("/api/packs/post/{name}/act")
+def pack_act(name: str, body: dict = Body(...)):
+    try: CP.act(name, body.get("action", ""), body.get("by") or "owner")
+    except CP.PackError as ex: raise HTTPException(400, str(ex))
+    return {"ok": True}
+
+
+@app.post("/api/packs/post/{name}/cover")
+def pack_cover(name: str, file: UploadFile = File(...)):
+    tmp = ROOT / f".cover-upload-{uuid.uuid4().hex[:8]}"
+    try:
+        tmp.write_bytes(file.file.read(30_000_000)); CP.set_cover(name, tmp)
+    except CP.PackError as ex: raise HTTPException(400, str(ex))
+    finally: tmp.unlink(missing_ok=True)
+    return {"ok": True}
+
+
+@app.post("/api/packs/approve-all")
+def pack_approve_all(body: dict = Body(default={})):
+    return CP.approve_all(body.get("pack", ""), body.get("by") or "owner")
+
+
+@app.get("/api/results/download")
+def results_download():
+    from engine.results_pack import export
+    p = export(); return FileResponse(p, filename=p.name, media_type="application/zip")
+
+
 # ------------------------------------------------------------------ app shell + scheduler
 @app.get("/", response_class=HTMLResponse)
 def index():
@@ -654,6 +723,11 @@ def serve(port: int = 8765, open_browser: bool = True):
         repair(lambda m: print("Fixed files left half-merged by git:", m))
     except Exception as ex:
         print("Couldn't check files:", ex)
+    try:
+        from engine.safe import scrub_manifests
+        scrub_manifests(lambda m: print("Cleaned:", m))
+    except Exception as ex:
+        print("Couldn't clean old logs:", ex)
     threading.Thread(target=scheduler, daemon=True).start()
     url = f"http://127.0.0.1:{port}"
     print(f"OddLambda Studio is running at {url}  (keep this window open; Ctrl+C to stop)")

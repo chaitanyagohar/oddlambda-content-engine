@@ -18,6 +18,9 @@ from pathlib import Path
 from .util import FFMPEG, PACKAGES, load, save
 
 
+MAX_TAGS = 5          # Instagram allows five hashtags per post since December 2025
+
+
 def _cap(*parts, tags=None):
     s = "\n\n".join(p.strip() for p in parts if p and p.strip())
     if tags: s += "\n\n" + " ".join(tags)
@@ -32,7 +35,7 @@ def build(pdir: Path, qa: dict | None = None) -> Path:
     pkg = PACKAGES / f"{dt.date.today().isoformat()}-{slug}"
     if pkg.exists(): shutil.rmtree(pkg)
     pkg.mkdir(parents=True)
-    rel = lambda p: str(Path(p).relative_to(pkg))
+    rel = lambda p: Path(p).relative_to(pkg).as_posix()          # forward slashes: these become web addresses
     files = {}
 
     if outs.get("reel"):
@@ -84,7 +87,7 @@ def build(pdir: Path, qa: dict | None = None) -> Path:
         (pkg / "review-artifact.html").write_text(fragment(review_html(manifest, content)), encoding="utf-8")
         return pkg
     ig, fb = content.get("instagram", {}), content.get("facebook", {})
-    tags_ig, tags_fb = content.get("hashtags", {}).get("instagram", []), content.get("hashtags", {}).get("facebook", [])
+    tags_ig, tags_fb = content.get("hashtags", {}).get("instagram", [])[:MAX_TAGS], content.get("hashtags", {}).get("facebook", [])
     cover = next((c["file"] for c in files.get("covers", []) if "9x16" in c["file"]), None)
     items = []
     if "reel" in files:

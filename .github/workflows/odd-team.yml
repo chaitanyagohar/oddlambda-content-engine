@@ -1,0 +1,71 @@
+name: OddLambda private studio
+on:
+  schedule:
+    - cron: '17 0 * * *'
+    - cron: '47 3 * * *'
+    - cron: '23 9 * * *'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: odd-private-desk
+  cancel-in-progress: false
+jobs:
+  desk:
+    if: github.event.repository.private && vars.ODD_DESK_ENABLED == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read sales totals and performance
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          ODD_URL: ${{ vars.ODD_URL }}
+          ODD_RUN_KEY: ${{ secrets.ODD_RUN_KEY }}
+        id: sales
+        continue-on-error: true
+        run: python -m oddteam.tasks snapshot
+      - name: Collect one unsent review
+        id: draft
+        if: github.event.schedule != '17 0 * * *'
+        env:
+          ODD_URL: ${{ vars.ODD_URL }}
+          ODD_RUN_KEY: ${{ secrets.ODD_RUN_KEY }}
+        run: python -m oddteam.tasks fetch
+      - uses: actions/setup-node@v4
+        if: steps.draft.outputs.render == 'yes'
+        with:
+          node-version: 22
+      - name: Render a private proof with synthetic English voice
+        if: steps.draft.outputs.render == 'yes'
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          npm install --ignore-scripts --no-audit --no-fund --prefix oddteam/media @napi-rs/canvas@0.1.82
+          python -m pip install numpy==2.2.6 onnxruntime==1.23.2
+          python oddteam/media/voice.py --setup
+          python oddteam/media/voice.py script.txt --voice am_michael --speed 1.055
+          python oddteam/media/sound.py
+          node oddteam/media/render.cjs --render
+          ffmpeg -v error -xerror -i review/reel.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        if: steps.draft.outputs.render == 'yes'
+        with:
+          name: OddLambda-private-review
+          path: review/
+          if-no-files-found: error
+          retention-days: 5
+      - name: Report render state
+        if: always() && steps.draft.outputs.render == 'yes'
+        env:
+          ODD_URL: ${{ vars.ODD_URL }}
+          ODD_RUN_KEY: ${{ secrets.ODD_RUN_KEY }}
+        run: python -m oddteam.tasks ${{ job.status == 'success' && 'ok' || 'failed' }}
+      - name: Flag missing sales data
+        if: steps.sales.outcome == 'failure'
+        run: exit 1

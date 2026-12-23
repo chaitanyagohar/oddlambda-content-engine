@@ -74,4 +74,7 @@ def public() -> dict:
     return out
 
 
+from .safe import clean_env
+clean_env()
 load_env()
+clean_env()

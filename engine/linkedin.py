@@ -69,7 +69,7 @@ def _esc(s: str) -> str:
 
 class LinkedIn:
     def __init__(self, dry=False):
-        self.dry = dry; self.token = os.environ.get("LINKEDIN_TOKEN", ""); self.author = author(); self.log = []
+        self.dry = dry; self.token = os.environ.get("LINKEDIN_TOKEN", "").strip(); self.author = author(); self.log = []
 
     def need(self):
         if self.dry: return

@@ -86,7 +86,7 @@ async function loadState() {
 const ROUTES = [
   [/^#?\/?$/, home], [/^#\/new(?:\?(.*))?$/, newView], [/^#\/p\/([^/?]+)(?:\/(\w+))?(?:\?(.*))?$/, projectView],
   [/^#\/pkg\/([^/?]+)$/, packageView], [/^#\/calendar$/, calendarView], [/^#\/results$/, resultsView], [/^#\/settings$/, settingsView], [/^#\/trending$/, trendingView],
-  [/^#\/week(?:\?w=([\d-W]+))?$/, weekView], [/^#\/mix(?:\?w=([\d-W]+))?$/, mixView], [/^#\/demos$/, demosView],
+  [/^#\/week(?:\?w=([\d-W]+))?$/, weekView], [/^#\/mix(?:\?w=([\d-W]+))?$/, mixView], [/^#\/demos$/, demosView], [/^#\/packs$/, packsView],
 ];
 let ROUTE_ID = 0;
 async function route() {
@@ -116,7 +116,7 @@ async function home() {
   const cal = s.calendar.slice(0, 6);
   VIEW.innerHTML = `
   <div class="head"><div><h1>OddLambda Studio</h1><p>${new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })} · everything runs on this computer.</p></div>
-    <a class="btn red" href="#/new">+ New content</a></div>
+    <div class="row"><a class="btn ghost" href="#/new">+ New content</a><a class="btn red" href="#/packs">Content packs</a></div></div>
   ${failed.length ? `<div class="note red"><b>Posting problems:</b> ${failed.map((f) => `<a href="#/pkg/${f.pkg}">${esc(f.pkg)} · ${esc(f.id)}</a>: ${esc(f.error)}`).join("<br>")}</div>` : ""}
   <div class="cols">
     <section><h2>Needs you</h2>
@@ -643,6 +643,7 @@ function tabPublish(T, slug) {
 async function packageView(name) {
   const [r] = await Promise.all([api(`/api/packages/${name}`), loadState()]);
   const m = r.manifest; const s = r.summary; const base = r.base; const ready = STATE.ready;
+  if (m.pack) { PK_FILTER = s.status === "posted" ? "posted" : s.status === "dropped" ? "dropped" : "todo"; location.replace("#/packs"); return; }          // pack posts are managed on their own page
   const priv = m.private; const re = refreshIf(`#/pkg/${name}`);
   const thumb = (i) => (i.kind === "document" && m.files.carousel && m.files.carousel[0].file) || i.cover || (i.video && m.items.find((x) => x.cover)?.cover) || (i.images && i.images[0]) || (i.media && (i.media[0].type === "image" ? i.media[0].file : i.media[0].file.replace(/\.mp4$/, ".jpg"))) || "";
   const txtKey = (i) => ["caption", "description", "message", "text"].find((k) => k in i);

@@ -19,10 +19,12 @@ import json
 import os
 import time
 from pathlib import Path
+from urllib.parse import quote
 
 import requests
 
-from .util import load, save
+from .safe import redact
+from .util import IST, load, save, stamp
 
 V = os.environ.get("META_GRAPH_VERSION", "v26.0")
 G = f"https://graph.facebook.com/{V}"
@@ -55,15 +57,15 @@ class Meta:
             time.sleep(5 * (attempt + 1))
         j = r.json() if r.content else {}
         if r.status_code >= 400 or "error" in j:
-            raise RuntimeError(f"{method} {path} failed: {j.get('error', j)}")
+            raise RuntimeError(redact(f"{method} {path} failed: {j.get('error', j)}"))
         return j
 
     def url(self, rel):
-        return f"{self.base}/{rel}"
+        return f"{self.base}/" + quote(str(rel).replace("\\", "/"))          # older packages saved Windows paths (stories\\x.mp4)
 
     def local(self, pkg: Path, rel: str) -> Path:
         """The package file on this machine; in the cloud (or on another PC) download it from the hosted copy."""
-        p = pkg / rel
+        p = pkg / str(rel).replace("\\", "/")
         if p.exists() or self.dry or not self.base: return p
         p.parent.mkdir(parents=True, exist_ok=True)
         with requests.get(self.url(rel), stream=True, timeout=600) as r:
@@ -170,7 +172,7 @@ class Meta:
 
 
 def approve(pkg: Path, who="owner"):
-    m = load(pkg / "manifest.json"); m["approved"] = True; m["approved_by"] = who; m["approved_at"] = dt.datetime.now().isoformat(timespec="seconds")
+    m = load(pkg / "manifest.json"); m["approved"] = True; m["approved_by"] = who; m["approved_at"] = stamp()
     save(pkg / "manifest.json", m)
     from .package import review_html
     content = {}
@@ -184,9 +186,6 @@ def _due(it, now):
     t = dt.datetime.fromisoformat(sch)
     if t.tzinfo is None: t = t.replace(tzinfo=IST)
     return t <= now
-
-
-IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
 
 def publish(pkg: Path, only: list[str] | None = None, dry=False, yes=False, now=False) -> dict:
@@ -210,7 +209,7 @@ def publish(pkg: Path, only: list[str] | None = None, dry=False, yes=False, now=
         if not base:
             from .host import host
             try: base = host(pkg); m = load(pkg / "manifest.json")
-            except BaseException as ex: host_error = f"Could not put the files online for Instagram: {ex}"
+            except BaseException as ex: host_error = redact(f"Could not put the files online for Instagram: {ex}")
     api = Meta(dry=dry)
     if not base: base = (m.get("hosted") or {}).get("url") or ""          # cloud runs fetch files from the hosted copy
     from .linkedin import LinkedIn
@@ -219,13 +218,13 @@ def publish(pkg: Path, only: list[str] | None = None, dry=False, yes=False, now=
     results = m.setdefault("published", {})
     for it in todo:
         if it.get("trial") and _trials_blocked():
-            results[it["id"]] = {"ok": False, "skipped": True, "error": TRIAL_MSG, "attempts": 99, "at": dt.datetime.now().isoformat(timespec="seconds")}
+            results[it["id"]] = {"ok": False, "skipped": True, "error": TRIAL_MSG, "attempts": 99, "at": stamp()}
             continue
         try:
             if host_error and it["platform"] == "instagram": raise RuntimeError(host_error)
             if it["platform"] == "linkedin":
                 r = li.publish_item(it, pkg)
-                results[it["id"]] = {"ok": not dry, "dry": dry, "result": r, "at": dt.datetime.now().isoformat(timespec="seconds")}
+                results[it["id"]] = {"ok": not dry, "dry": dry, "result": r, "at": stamp()}
                 continue
             if it["platform"] == "instagram":
                 api.need("token", "ig", "base")
@@ -233,15 +232,15 @@ def publish(pkg: Path, only: list[str] | None = None, dry=False, yes=False, now=
             else:
                 api.need("token", "page")
                 r = {"reel": api.fb_reel, "photos": api.fb_photos, "stories": api.fb_stories, "photo": api.fb_photo}[it["kind"]](it, pkg)
-            results[it["id"]] = {"ok": not dry, "dry": dry, "result": r, "at": dt.datetime.now().isoformat(timespec="seconds")}
+            results[it["id"]] = {"ok": not dry, "dry": dry, "result": r, "at": stamp()}
         except BaseException as ex:  # keep going; report per item (attempts stop the scheduler retrying forever)
             if isinstance(ex, KeyboardInterrupt): raise
             if it.get("trial") and any(x in str(ex) for x in TRIAL_BLOCK):
                 if not dry: _block_trials()
-                results[it["id"]] = {"ok": False, "skipped": True, "error": TRIAL_MSG, "attempts": 99, "at": dt.datetime.now().isoformat(timespec="seconds")}
+                results[it["id"]] = {"ok": False, "skipped": True, "error": TRIAL_MSG, "attempts": 99, "at": stamp()}
                 continue
             prev = results.get(it["id"], {}).get("attempts", 0)
-            results[it["id"]] = {"ok": False, "error": str(ex), "attempts": prev + 1, "at": dt.datetime.now().isoformat(timespec="seconds")}
+            results[it["id"]] = {"ok": False, "error": redact(ex), "attempts": prev + 1, "at": stamp()}
     if not dry: save(pkg / "manifest.json", m)
     pending = [it["id"] for it in m["items"] if not results.get(it["id"], {}).get("ok") and it not in todo]
     return {"results": {it["id"]: results.get(it["id"]) for it in todo}, "pending": pending, "log": api.log + li.log}
@@ -274,27 +273,41 @@ def _block_trials():
         pass
 
 
-def publish_due(skip_autopilot: bool = False) -> dict:
-    """Post every approved item whose scheduled time has come (run by Studio every minute, or by the GitHub cron workflow)."""
+LATE_HOURS = 20          # a post that is later than this is never sent on its own; it shows as "Missed" for you to decide
+
+
+def waiting(skip_cloud: bool = False, now: dt.datetime | None = None) -> list[dict]:
+    """Every approved item that is due, oldest first: [{package, items, at}]. One entry = one post (all platforms together)."""
     from .util import PACKAGES
+    now = now or dt.datetime.now(IST); out = []
+    for mf in sorted(PACKAGES.glob("*/manifest.json")):
+        try: m = load(mf)
+        except Exception: continue          # a broken file must not stop the other posts
+        if not m.get("approved") or m.get("private") or m.get("dropped"): continue
+        if skip_cloud and (m.get("plan_item") or m.get("pack")): continue          # the cloud posts these (avoids double posts)
+        pub = m.get("published", {}); groups: dict[str, list[str]] = {}
+        for it in m["items"]:
+            p = pub.get(it["id"], {})
+            if not it.get("schedule") or p.get("ok") or p.get("attempts", 0) >= 3 or (it.get("optional") and not it.get("enabled")): continue
+            if not _due(it, now) or _due(it, now - dt.timedelta(hours=LATE_HOURS)): continue
+            groups.setdefault(it["schedule"], []).append(it["id"])
+        out += [{"package": mf.parent, "items": ids, "at": at} for at, ids in groups.items()]
+    return sorted(out, key=lambda g: g["at"])
+
+
+def quiet(now: dt.datetime | None = None) -> bool:
+    """00:00-07:00 India time: a late post waits for the morning instead of going out while everyone sleeps."""
+    return (now or dt.datetime.now(IST)).hour < 7
+
+
+def publish_due(skip_autopilot: bool = False) -> dict:
+    """Post every approved item whose scheduled time has come (Studio: every minute · cloud: when the timer calls)."""
     out = {}
-    tnow = dt.datetime.now(IST); posted = 0          # spread automated posts out: at most MAX_POSTS_PER_RUN per run
-    for pkg in sorted(PACKAGES.glob("*")):
-        mf = pkg / "manifest.json"
-        if not mf.exists(): continue
-        m = load(mf)
-        if not m.get("approved") or m.get("private"): continue
-        if skip_autopilot and m.get("plan_item"): continue          # the cloud posts autopilot weeks (avoids double posts)
-        pub = m.get("published", {})
-        due = [it["id"] for it in m["items"] if it.get("schedule") and _due(it, tnow)
-               and not _due(it, tnow - dt.timedelta(hours=12))            # more than 12 h late (PC was off): post by hand
-               and not pub.get(it["id"], {}).get("ok")
-               and pub.get(it["id"], {}).get("attempts", 0) < 3          # after 3 failures, wait for a manual retry
-               and (not it.get("optional") or it.get("enabled"))]
-        if due:
-            due = due[: max(0, int(os.environ.get("MAX_POSTS_PER_RUN", "3")) - posted)]
-            if not due: break
-            out[pkg.name] = publish(pkg, only=due, yes=True); posted += len(due)
+    if quiet(): return out
+    for g in waiting(skip_autopilot)[: max(1, int(os.environ.get("MAX_POSTS_PER_RUN", "3") or 3))]:
+        r = publish(g["package"], only=g["items"], yes=True)
+        prev = out.get(g["package"].name)
+        out[g["package"].name] = {**r, "results": {**prev["results"], **r["results"]}} if prev else r
     return out
 
 

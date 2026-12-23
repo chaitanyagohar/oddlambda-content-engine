@@ -1,12 +1,14 @@
 name: Autopilot · post what's due
 
-# Every hour on the half hour, 09:30–22:30 India time: posts approved items whose time has come
-# (at most MAX_POSTS_PER_RUN per run, so posts are spaced out). The 22:30 run also pulls results
-# and checks posts are still live. Media come from Cloudflare R2, so this needs only `requests`.
+# Woken exactly on time by the Cloudflare timer (cloud/timer-worker.js, see CLOUD_TIMER.md).
+# GitHub's own schedule is only a backup: it runs hours late or not at all, so it must not be the main clock.
+# Media come from Cloudflare R2, so this needs only `requests`.
 on:
   schedule:
-    - cron: "0 4-17 * * *"
+    - cron: "10 2-17/3 * * *"
   workflow_dispatch:
+    inputs:
+      job: { description: "post (due posts) or results (numbers from Instagram)", required: false, default: "post" }
 
 permissions:
   contents: write
@@ -24,6 +26,7 @@ jobs:
       LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
       LINKEDIN_PERSON: ${{ secrets.LINKEDIN_PERSON }}
       LINKEDIN_ORG_ID: ${{ secrets.LINKEDIN_ORG_ID }}
+      TZ: Asia/Kolkata
       MAX_POSTS_PER_RUN: ${{ vars.MAX_POSTS_PER_RUN || '3' }}
     steps:
       - uses: actions/checkout@v4
@@ -32,9 +35,10 @@ jobs:
       - run: pip install requests
       - name: Post everything that is approved and due
         run: python -m engine publish-due
-      - name: Results + still-live check (evening run)
+      - name: Results + still-live check (evening)
+        env: { JOB: "${{ inputs.job }}" }
         run: |
-          if [ "$(date -u +%H)" = "17" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "$JOB" = "results" ] || { [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%H)" -ge 17 ]; }; then
             python -m engine insights > /dev/null || echo "insights failed"
           fi
           python -m engine autopilot sync || true

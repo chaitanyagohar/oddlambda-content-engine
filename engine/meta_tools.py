@@ -8,7 +8,8 @@ from pathlib import Path
 import requests
 
 from . import ledger
-from .util import PACKAGES, load, save
+from .safe import redact
+from .util import BRANDS, PACKAGES, load, now_ist, save, stamp
 
 
 def _v():
@@ -59,8 +60,44 @@ def test() -> dict:
     return out
 
 
-IG_SETS = [["reach", "likes", "comments", "shares", "saved", "total_interactions", "views", "follows", "profile_visits"],
+REEL_SETS = [["reach", "views", "likes", "comments", "shares", "saved", "reposts", "total_interactions", "ig_reels_avg_watch_time", "reels_skip_rate"],
+             ["reach", "views", "likes", "comments", "shares", "saved", "total_interactions", "ig_reels_avg_watch_time"], ["reach", "likes", "comments", "shares", "saved"], ["reach"]]
+IG_SETS = [["reach", "likes", "comments", "shares", "saved", "reposts", "total_interactions", "views", "follows", "profile_visits"],
            ["reach", "likes", "comments", "shares", "saved", "total_interactions", "views"], ["reach", "likes", "comments", "shares", "saved"], ["reach"]]
+
+
+def ig_metrics(media_id: str, tok: str, reel: bool) -> dict:
+    """All numbers Instagram gives for one post. Falls back to shorter lists when a metric isn't available."""
+    for metrics in REEL_SETS if reel else IG_SETS:
+        try: rows = _get(f"{media_id}/insights", tok, metric=",".join(metrics)).get("data", [])
+        except Exception: continue
+        out = {}
+        for r in rows:
+            v = (r.get("values") or [{}])[0].get("value")
+            out[r["name"]] = v if v is not None else (r.get("total_value") or {}).get("value", 0)
+        return out
+    return {}
+
+
+ACCOUNT = BRANDS / "oddlambda" / "account.json"
+
+
+def account_refresh(limit: int = 40) -> dict:
+    """Followers over time, and the latest posts on the page with their numbers (also the ones posted by hand)."""
+    tok, ig = os.environ.get("META_PAGE_TOKEN"), os.environ.get("META_IG_USER_ID")
+    acc = load(ACCOUNT) if ACCOUNT.exists() else {"followers": {}, "posts": []}
+    if not tok or not ig: return acc
+    me = _get(ig, tok, fields="username,followers_count,media_count")
+    acc["username"] = me.get("username"); acc["media_count"] = me.get("media_count")
+    acc["followers"][stamp()[:10]] = me.get("followers_count")
+    posts = []
+    for x in _get(f"{ig}/media", tok, fields="id,caption,media_type,media_product_type,timestamp,permalink,like_count,comments_count", limit=limit).get("data", []):
+        t = dt.datetime.strptime(x["timestamp"], "%Y-%m-%dT%H:%M:%S%z").astimezone(dt.timezone(dt.timedelta(hours=5, minutes=30)))
+        reel = x.get("media_product_type") == "REELS"
+        posts.append({"id": x["id"], "at": t.replace(tzinfo=None).isoformat(timespec="minutes"), "kind": "reel" if reel else {"CAROUSEL_ALBUM": "carousel", "IMAGE": "image"}.get(x.get("media_type"), "video"),
+                      "permalink": x.get("permalink"), "caption": (x.get("caption") or "")[:600], **{"likes": x.get("like_count"), "comments": x.get("comments_count"), **ig_metrics(x["id"], tok, reel)}})
+    acc["posts"] = posts; acc["updated"] = stamp("minutes"); save(ACCOUNT, acc)
+    return acc
 
 
 def insights(pkg: Path) -> dict:
@@ -74,29 +111,26 @@ def insights(pkg: Path) -> dict:
         vals = {}
         for mid in [i for i in ids if i]:
             if item_id.startswith("ig-") and "stories" not in item_id:
-                for metrics in IG_SETS:
-                    try:
-                        for row in _get(f"{mid}/insights", tok, metric=",".join(metrics)).get("data", []):
-                            vals[row["name"]] = vals.get(row["name"], 0) + (row.get("values", [{}])[0].get("value", 0) or 0)
-                        break
-                    except Exception: continue
+                kind = next((x.get("kind") for x in m.get("items", []) if x["id"] == item_id), "")
+                for k, v in ig_metrics(mid, tok, kind == "reel").items(): vals[k] = v
             elif item_id == "fb-reel":
                 try:
                     for row in _get(f"{mid}/video_insights", tok).get("data", []):
                         if row.get("name") in ("blue_reels_play_count", "post_impressions_unique", "post_video_social_actions", "post_video_avg_time_watched"):
                             vals[row["name"]] = row.get("values", [{}])[0].get("value")
-                except Exception as ex: vals["error"] = str(ex)
+                except Exception as ex: vals["error"] = redact(ex)
         # still live? (Instagram can remove a post after publishing it)
         if item_id.startswith("ig-") and "stories" not in item_id and ids:      # stories vanish after 24 h by design
-            try: _get(ids[0], tok, fields="id")
-            except Exception as ex:
-                if "does not exist" in str(ex) or "Unsupported get request" in str(ex):
-                    pub["removed"] = dt.datetime.now().isoformat(timespec="minutes"); vals["removed"] = True
+            try: _get(ids[0], tok, fields="id"); pub.pop("removed", None); pub.pop("missing", None)
+            except Exception as ex:          # one bad answer isn't proof: call it removed only after two checks on different days
+                if "does not exist" in str(ex):
+                    first = pub.setdefault("missing", stamp("minutes"))
+                    if first[:10] != stamp()[:10]: pub["removed"] = stamp("minutes"); vals["removed"] = True
         if vals:
-            res[item_id] = dict(vals, at=dt.datetime.now().isoformat(timespec="minutes"))
+            res[item_id] = dict(vals, at=stamp("minutes"))
             # keep snapshots at 24 h, 3 days and 7 days after posting, for fair comparisons
             try:
-                age = (dt.datetime.now() - dt.datetime.fromisoformat(pub.get("at", "")[:19])).total_seconds() / 3600
+                age = (now_ist() - dt.datetime.fromisoformat(pub.get("at", "")[:19])).total_seconds() / 3600
                 hist = m.setdefault("history", {}).setdefault(item_id, {})
                 for label, hrs in (("24h", 24), ("3d", 72), ("7d", 168)):
                     if age >= hrs and label not in hist: hist[label] = dict(vals, age_h=round(age))
@@ -112,4 +146,13 @@ def insights(pkg: Path) -> dict:
 
 
 def insights_all() -> dict:
-    return {p.name: insights(p) for p in sorted(PACKAGES.glob("*")) if (p / "manifest.json").exists() and load(p / "manifest.json").get("published")}
+    """Refresh every post of the last 60 days (older numbers no longer move) and the account itself."""
+    old = (now_ist() - dt.timedelta(days=60)).isoformat(); out = {}
+    for p in sorted(PACKAGES.glob("*")):
+        try:
+            pub = load(p / "manifest.json").get("published") or {}
+            if any(v.get("ok") and str(v.get("at", "")) > old for v in pub.values()): out[p.name] = insights(p)
+        except Exception as ex: out[p.name] = {"error": redact(ex)}
+    try: account_refresh()
+    except Exception as ex: out["account"] = {"error": redact(ex)}
+    return out

@@ -12,7 +12,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from .util import load, save
+from .util import load, save, stamp
 
 
 R2_KEYS = ("R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET", "R2_PUBLIC_URL")
@@ -57,9 +57,35 @@ def host_r2(pkg: Path) -> str:
             s3.put_object(Bucket=bucket, Key=key, Body=page.encode(), ContentType="text/html; charset=utf-8", CacheControl="public, max-age=300")
     url = os.environ["R2_PUBLIC_URL"].rstrip("/") + "/" + prefix
     m = load(pkg / "manifest.json")
-    m["hosted"] = {"url": url, "provider": "r2", "at": dt.datetime.now().isoformat(timespec="seconds"), "uploaded": n}
+    m["hosted"] = {"url": url, "provider": "r2", "at": stamp(), "uploaded": n}
     save(pkg / "manifest.json", m)
     return url
+
+
+def publish_schedule() -> int:
+    """Put the list of coming posting times on R2 (times only, nothing else). The Cloudflare timer reads it and wakes GitHub
+    exactly when something is due. See CLOUD_TIMER.md."""
+    if not r2_ready(): return 0
+    import datetime as _dt
+    import json as _json
+
+    import boto3
+    from botocore.config import Config
+
+    from .util import IST, PACKAGES
+    now = _dt.datetime.now(IST); times = set()
+    for mf in PACKAGES.glob("*/manifest.json"):
+        try: m = load(mf)
+        except Exception: continue
+        if not m.get("approved") or m.get("dropped") or m.get("private"): continue
+        for it in m.get("items", []):
+            if not it.get("schedule") or (it.get("optional") and not it.get("enabled")) or (m.get("published") or {}).get(it["id"], {}).get("ok"): continue
+            t = _dt.datetime.fromisoformat(it["schedule"]); t = t if t.tzinfo else t.replace(tzinfo=IST)
+            if t > now - _dt.timedelta(hours=1): times.add(t.astimezone(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:00Z"))
+    s3 = boto3.client("s3", endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com", aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"],
+                      aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"], region_name="auto", config=Config(signature_version="s3v4", retries={"max_attempts": 5}))
+    s3.put_object(Bucket=os.environ["R2_BUCKET"], Key="system/schedule.json", Body=_json.dumps({"times": sorted(times)}).encode(), ContentType="application/json", CacheControl="no-store")
+    return len(times)
 
 
 def host(pkg: Path) -> str:
@@ -78,6 +104,6 @@ def host(pkg: Path) -> str:
     if r.returncode != 0 or not urls:
         raise RuntimeError("Vercel deploy failed:\n" + out[-2000:])
     url = (os.environ.get("VERCEL_PUBLIC_URL") or urls[-1]).rstrip("/")
-    m["hosted"] = {"url": url, "deployment": urls[-1], "at": dt.datetime.now().isoformat(timespec="seconds")}
+    m["hosted"] = {"url": url, "deployment": urls[-1], "at": stamp()}
     save(pkg / "manifest.json", m)
     return url

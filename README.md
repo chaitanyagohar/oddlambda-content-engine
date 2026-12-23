@@ -1,4 +1,4 @@
-# OddLambda Content Engine 2.3 + Studio
+# OddLambda Content Engine 3.0 + Studio
 
 Turns websites, offers, client reviews and tech news into scroll-stopping social content: **motion-graphic Reels with original music, 4:5 carousels, Stories, covers, captions and subtitles**, then **posts them to Instagram and Facebook after you approve**.
 
@@ -6,7 +6,10 @@ Turns websites, offers, client reviews and tech news into scroll-stopping social
 1. **SETUP.md**: install on Windows (`Setup.bat`), connect Meta, Vercel and (optionally) the Claude API.
 2. **Start Studio.bat**: opens **OddLambda Studio** in your browser (http://127.0.0.1:8765).
 3. **USER_GUIDE.md**: how to make each kind of content, edit, approve, schedule and post.
-4. **AUTOPILOT.md** + **WEEKLY_PROMPT.md**: the weekly autopilot. The system plans, makes and schedules next week; you approve on Monday; it posts from the cloud while your PC is off.
+4. **Studio → Content packs**: import, approve and send live. Set up the posting timer once: **CLOUD_TIMER.md**.
+5. **AUTOPILOT.md** + **WEEKLY_PROMPT.md**: the older weekly autopilot (off by default). The system plans, makes and schedules next week; you approve on Monday; it posts from the cloud while your PC is off.
+
+New in 3.0: **content packs**. Claude makes 10 to 15 days of posts in a chat and gives you a zip; you import it, change anything, approve and press Send live; the Studio posts on time and gives you a results file for the next pack. Also: a reliable posting timer (CLOUD_TIMER.md), tokens can no longer end up in saved error messages, Facebook video stories work from Windows, and the report card no longer calls a post seen by 6 people the best one. The weekly autopilot is off by default.
 
 New in 2.3: **weekly autopilot** (cloud on GitHub Actions + Cloudflare R2, Monday planning prompt for Claude (WEEKLY_PROMPT.md), Monday review in the Studio or from your phone via a GitHub issue), a **Weekly mix** (how many reels, carousels, single images and stories; topic split; days, times, your own slots), **performance tracking** with a weekly report card that feeds the next plan, single-image posts, a still-live check that flags posts Instagram removed, and spaced-out automated posting.
 

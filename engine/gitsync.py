@@ -12,7 +12,7 @@ from pathlib import Path
 
 from .util import ROOT
 
-DIRS = ("weeks", "projects", "packages", "brands")
+DIRS = ("weeks", "projects", "packages", "packs", "brands")
 LOGS = {"published", "results", "history", "hosted"}          # written by the cloud: merge both sides
 
 
@@ -93,6 +93,14 @@ def _finish_rebase(log) -> None:
 def commit(msg: str) -> None:
     git("add", "-A", *[d for d in DIRS if (ROOT / d).exists()])
     git("commit", "-m", msg, check=False)
+
+
+def unsent() -> list[str]:
+    """Packages with approvals or edits that GitHub doesn't have yet (the cloud can't post those)."""
+    if not (ROOT / ".git").exists(): return []
+    out = set(git("diff", "--name-only", "HEAD", "--", "packages", check=False).splitlines()) | set(git("ls-files", "--others", "--exclude-standard", "--", "packages", check=False).splitlines())
+    out |= set(git("diff", "--name-only", "@{upstream}...HEAD", "--", "packages", check=False).splitlines())
+    return sorted({p.split("/")[1] for p in out if p.startswith("packages/") and p.endswith("manifest.json")})
 
 
 def pull(log=print) -> str:
