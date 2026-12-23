@@ -78,14 +78,6 @@ def add_ref(kind: str, url: str = "", note: str = "", files: list[tuple[str, byt
     return ref
 
 
-def set_show(kind: str, rid: str, show: bool):
-    """Whether this reference is linked on review pages ("Websites in this style")."""
-    d = REFS / kind; refs = load(d / "refs.json") if (d / "refs.json").exists() else []
-    for r in refs:
-        if r["id"] == rid: r["show"] = bool(show)
-    save(d / "refs.json", refs)
-
-
 def delete_ref(kind: str, rid: str):
     d = REFS / kind; refs = load(d / "refs.json") if (d / "refs.json").exists() else []
     for r in [r for r in refs if r["id"] == rid]:

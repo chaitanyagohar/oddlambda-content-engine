@@ -188,12 +188,8 @@ def biz(lead: dict) -> str:
 
 
 def niche_label(n: str | None) -> str:
-    n = (n or "business").lower().strip()
-    if n in NICHE_LABEL: return NICHE_LABEL[n]
-    n = n.replace("_", " ")
-    if n.endswith("s"): return n
-    if n.endswith("y") and n[-2:-1] not in "aeiou": return n[:-1] + "ies"
-    return n + ("es" if n.endswith(("ch", "sh", "x")) else "s")
+    n = (n or "business").lower()
+    return NICHE_LABEL.get(n, n.replace("_", " ") + ("s" if not n.endswith("s") else ""))
 
 
 # ------------------------------------------------------------------ Supabase (PostgREST with the service key)
@@ -817,17 +813,6 @@ def demo_html(lead: dict, kind: str | None = None, local_assets: bool = False) -
     return re.sub(r"\{\{([A-Z0-9_]+)\}\}", lambda m: vals.get(m.group(1), ""), src)
 
 
-def inspiration(kind: str, n: int = 3) -> list[dict]:
-    """Reference sites saved in Studio → Demo websites for this business type (only those marked to show, by default all with a link)."""
-    f = BRANDS / "oddlambda" / "demo-refs" / kind / "refs.json"
-    if not f.exists(): return []
-    out = []
-    for r in load(f):
-        if not r.get("url") or r.get("show") is False: continue
-        out.append({"url": norm_url(r["url"]), "domain": domain_of(norm_url(r["url"])), "why": r.get("public_note") or ""})
-    return out[:n]
-
-
 def page_html(lead: dict, brand: dict) -> str:
     e = htmllib.escape
     sb_url = (os.environ.get("SUPABASE_URL") or os.environ.get("NEXT_PUBLIC_SUPABASE_URL") or "").rstrip("/")
@@ -872,16 +857,6 @@ def page_html(lead: dict, brand: dict) -> str:
         cards = "".join(f'<a class="pf" href="{e(norm_url(it["url"]))}"><img src="{e(portfolio_url(it))}" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
                         f'<b>{e(it.get("name", ""))}</b><span>{e(it.get("what", ""))}</span></a>' for it in port[:3])
         work_html = f'<section><h2>Websites we\'ve built</h2><div class="pfs">{cards}</div></section>'
-    insp_html = ""
-    kind = shots.get("demo_kind") or demo_kind(lead)
-    insp = inspiration(kind) if kind else []
-    if insp:
-        rows = "".join(f'<li><a href="{e(r["url"])}" target="_blank" rel="noopener nofollow">{e(r["domain"])}</a>'
-                       + (f'<span>{e(r["why"])}</span>' if r.get("why") else "") + "</li>" for r in insp)
-        what = {"realestate": "real estate and architecture", "cafe": "café and coffee", "restaurant": "restaurant", "gym": "fitness", "interior": "interior design"}.get(kind, "")
-        insp_html = (f'<section><h2>Websites in this style</h2><p class="small">A few of the best {what} websites from around the world. '
-                     f'They show the kind of website {bn} could have.</p>'
-                     f'<ul class="insp">{rows}</ul></section>')
     proof = "".join(f"<li>{e(p)}</li>" for p in cfg().get("proof_points") or [])
     proof_html = (f'<section><h2>Recent work</h2><ul class="proof">{proof}</ul></section>' if proof else "") + work_html
     date = dt.date.today().strftime("%d %b %Y")
@@ -909,8 +884,6 @@ video{{width:100%;max-width:380px;border-radius:16px;background:#000}}.steps{{di
 .phone img{{width:100%;max-width:240px;display:block;margin:0 auto;border-radius:28px;border:6px solid var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.18)}}
 .pfs{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}}.pf{{text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}}
 .pf img{{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}}.pf b{{padding:10px 12px 0}}.pf span{{padding:0 12px 12px;color:var(--mute);font-size:14px}}
-.insp{{list-style:none;padding:0;margin:0;display:grid;gap:8px}}.insp li{{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:2px}}
-.insp a{{font-weight:600;color:var(--ink)}}.insp span{{color:var(--mute);font-size:14px}}.small{{color:var(--mute);font-size:15px;margin:-6px 0 14px}}
 .proof{{padding-left:18px}}footer{{margin-top:50px;font-size:13px;color:var(--mute)}}#optout button{{font:inherit;background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:8px 12px;cursor:pointer}}
 @media(max-width:640px){{.demo{{grid-template-columns:1fr}}.pfs{{grid-template-columns:1fr}}.shots{{flex-direction:column}}.shots .desktop,.shots .mobile{{width:100%}}.shots .mobile{{max-width:260px}}.steps{{grid-template-columns:1fr}}}}
 </style></head><body><div class="w">
@@ -921,7 +894,6 @@ video{{width:100%;max-width:380px;border-radius:16px;background:#000}}.steps{{di
 <section><h2>{"What we found" if seg == "weak_site" else "Why it matters"}</h2><ul class="f">{items}</ul></section>
 {demo_html_ if seg == "weak_site" else ""}
 {vid}
-{insp_html}
 <section><h2>How we'd do it</h2><div class="steps"><div><b>1 · Plan</b>A free 15-minute call: your services, customers and what you want people to do.</div>
 <div><b>2 · Build</b>{"A fast, mobile-first site that fixes the points above." if seg == "weak_site" else "A fast, mobile-first site with WhatsApp and call buttons."}</div>
 <div><b>3 · Get found</b>Page titles, Google basics and a link from your map listing.</div></div></section>
@@ -937,7 +909,6 @@ function rpc(fn){{if(!U||!K)return Promise.resolve();return fetch(U+"/rest/v1/rp
 try{{if(!navigator.webdriver&&!/[?&]preview/.test(location.search))setTimeout(()=>rpc("log_view"),1500);}}catch(e){{}}
 function optOut(){{rpc("opt_out").then(()=>{{document.getElementById("oo").textContent="Done. We won't contact you again.";}}).catch(()=>{{document.getElementById("oo").textContent="Please reply STOP to our message instead.";}});}}
 if(location.hash==="#optout")document.getElementById("optout").scrollIntoView();
-if(/[?&]preview/.test(location.search))document.querySelectorAll('a[href*="/demo/"]').forEach(function(a){{a.href+=(a.href.indexOf("?")<0?"?":"&")+"preview=1";}});
 </script></body></html>"""
 
 
@@ -1022,9 +993,8 @@ def template_draft(lead: dict, sender: str) -> dict:
         else:
             sub = f"A website for {bn}?"
             made = "so I put together a short page on what a website of your own could do for you"
-        insp = " The page also links a few of the best websites of this kind from around the world, to show the kind of website you could have." if demo and inspiration(demo_kind(lead) or "") else ""
         body = (f"Hi {bn} team,\n\nI'm {first} from OddLambda, a web studio. People {where} search for {niche_label(lead.get('category'))} on Google every day. "
-                f"{have}, {made}.{insp}\n\nIf you like it, I'm happy to share a free plan. No pressure either way.\n\n{first}")
+                f"{have}, {made}.\n\nIf you like it, I'm happy to share a free plan. No pressure either way.\n\n{first}")
         wa = f"Hi! I'm {first} from OddLambda. {have}, {made}. Have a look:"
     return {"subject": sub, "email": body, "whatsapp": wa}
 
@@ -1044,8 +1014,7 @@ def draft(limit: int | None = None, ids: list[int] | None = None, log=print) -> 
                                "unreachable": "has a website that did not load when we tried", "weak_site": "has a website with problems we measured"}.get(lead.get("segment"), ""),
                  "findings": [{k: f.get(k) for k in ("severity", "title", "metric", "unit", "fix")} for f in (lead.get("findings") or [])[:4]],
                  "google_rating": lead.get("rating"), "reviews": lead.get("reviews"), "has_review_page": bool(lead.get("page_url")), "has_video": bool(lead.get("video_url")),
-                 "has_demo_website": bool((lead.get("shots") or {}).get("demo")),
-                 "page_links_inspiration_sites": bool(inspiration(demo_kind(lead) or ""))}
+                 "has_demo_website": bool((lead.get("shots") or {}).get("demo"))}
         prompt = f"""You write first-contact messages for {sender} of OddLambda, a small web studio in India ({c['services']}).
 Write to this local business. Use ONLY these facts; never invent numbers, clients, results, awards or compliments:
 {json.dumps(facts, ensure_ascii=False)}
@@ -1053,7 +1022,6 @@ Real proof points you may mention (or none): {json.dumps(c.get('proof_points') o
 Rules: {c.get('language_note', '')} Be specific: mention ONE or TWO findings in plain words (no jargon like LCP, CLS, meta). Respectful, no hype, no fake urgency,
 no "I hope this finds you well". Say we made them a short private review page (the link is added automatically, do not write a URL) and offer a free plan.
 If has_demo_website is true, the page includes a working demo website with their name on it: mention it ("a demo website you can open on your phone"); never call it finished or live.
-If page_links_inspiration_sites is true, you may add that the page also links a few top websites of this kind (built by other studios) to show the level we aim for. Never say or imply we built them.
 Email: 60-110 words, greeting "Hi <business> team,", sign off with just "{sender.split(' ')[0]}" (signature and opt-out are added automatically).
 Subject: under 55 characters, specific to them, no clickbait, no emoji. WhatsApp: 1-2 short sentences, friendly, ends with a colon or a question (the link follows).
 Return JSON: {{"subject": "...", "email": "...", "whatsapp": "..."}}"""

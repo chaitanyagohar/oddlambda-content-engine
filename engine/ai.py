@@ -46,12 +46,6 @@ def system_prompt(pj: dict) -> str:
     for d in DOCS + [f"brands/{pj.get('brand', 'oddlambda')}/LEARNINGS.md"]:
         p = ROOT / d
         if p.exists(): parts.append(f"\n===== {d} =====\n" + p.read_text(encoding="utf-8"))
-    try:
-        from . import style_refs as SR
-        liked = SR.digest(with_files=False)
-        if liked: parts.append("\n===== Posts the owner liked =====\n" + liked)
-    except Exception:
-        pass
     return "\n".join(parts)
 
 
