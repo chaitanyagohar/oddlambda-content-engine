@@ -1,0 +1,113 @@
+{
+  "project": "The 5 second test for your homepage",
+  "slug": "five-second-test",
+  "created": "2026-12-24T15:52:59",
+  "pack": "2026-12-25-brand-posts-english",
+  "post": "five-second-test",
+  "info": {
+    "why": "A test any owner can run for free, so it is worth saving.",
+    "goal": "Saves",
+    "pillar": "Useful",
+    "language": "English",
+    "experiment": "Do practical steps get more saves than opinion posts?",
+    "sources": [],
+    "checks": [
+      "Example headline is stated as made up",
+      "Designed graphics, so no AI label"
+    ],
+    "kind": "carousel",
+    "title": "The 5 second test for your homepage"
+  },
+  "notes": [],
+  "ai_label": false,
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-carousel",
+      "platform": "instagram",
+      "kind": "carousel",
+      "images": [
+        "carousel/slide-01.jpg",
+        "carousel/slide-02.jpg",
+        "carousel/slide-03.jpg",
+        "carousel/slide-04.jpg",
+        "carousel/slide-05.jpg",
+        "carousel/slide-06.jpg"
+      ],
+      "alt_texts": [
+        "A giant number 5 with the words second test for your homepage",
+        "Step 1: find someone who has never seen it",
+        "Step 2: show it for five seconds, with a clock face marking five seconds",
+        "Step 3: ask them what you sell. One written answer reads: something with weddings",
+        "Before: Welcome to our website, crossed out. After: Wedding catering in Jaipur, from 50 guests",
+        "Run it this week. Save it."
+      ],
+      "caption": "Your homepage has a few seconds to explain what you sell. Here is a free way to check whether it does.\n\nFind someone who has never seen your site. Show it to them for five seconds, turn the phone over, and ask what the business sells.\n\nIf the answer is vague, start with your first line. Say what you do, where you do it and who it is for. The catering headline on slide 5 is an example we made up to show the difference.\n\nSave this and run the test this week.\n\n#websitetips #webdesign #homepage #smallbusinessindia #copywriting",
+      "schedule": "2026-12-30T13:00"
+    },
+    {
+      "id": "fb-photos",
+      "platform": "facebook",
+      "kind": "photos",
+      "images": [
+        "carousel/slide-01.jpg",
+        "carousel/slide-02.jpg",
+        "carousel/slide-03.jpg",
+        "carousel/slide-04.jpg",
+        "carousel/slide-05.jpg",
+        "carousel/slide-06.jpg"
+      ],
+      "message": "Your homepage has a few seconds to explain what you sell. Here is a free way to check whether it does.\n\nFind someone who has never seen your site. Show it to them for five seconds, turn the phone over, and ask what the business sells.\n\nIf the answer is vague, start with your first line. Say what you do, where you do it and who it is for. The catering headline on slide 5 is an example we made up to show the difference.\n\nSave this and run the test this week.\n\n#websitetips #webdesign #homepage #smallbusinessindia #copywriting",
+      "schedule": "2026-12-30T13:00"
+    }
+  ],
+  "files": {
+    "carousel": [
+      {
+        "file": "carousel/slide-01.jpg",
+        "alt": "A giant number 5 with the words second test for your homepage"
+      },
+      {
+        "file": "carousel/slide-02.jpg",
+        "alt": "Step 1: find someone who has never seen it"
+      },
+      {
+        "file": "carousel/slide-03.jpg",
+        "alt": "Step 2: show it for five seconds, with a clock face marking five seconds"
+      },
+      {
+        "file": "carousel/slide-04.jpg",
+        "alt": "Step 3: ask them what you sell. One written answer reads: something with weddings"
+      },
+      {
+        "file": "carousel/slide-05.jpg",
+        "alt": "Before: Welcome to our website, crossed out. After: Wedding catering in Jaipur, from 50 guests"
+      },
+      {
+        "file": "carousel/slide-06.jpg",
+        "alt": "Run it this week. Save it."
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "ig-carousel": {
+      "caption": "Your homepage has a few seconds to explain what you sell. Here is a free way to check whether it does.\n\nFind someone who has never seen your site. Show it to them for five seconds, turn the phone over, and ask what the business sells.\n\nIf the answer is vague, start with your first line. Say what you do, where you do it and who it is for. The catering headline on slide 5 is an example we made up to show the difference.\n\nSave this and run the test this week.\n\n#websitetips #webdesign #homepage #smallbusinessindia #copywriting",
+      "schedule": "2026-12-30T13:00"
+    },
+    "fb-photos": {
+      "message": "Your homepage has a few seconds to explain what you sell. Here is a free way to check whether it does.\n\nFind someone who has never seen your site. Show it to them for five seconds, turn the phone over, and ask what the business sells.\n\nIf the answer is vague, start with your first line. Say what you do, where you do it and who it is for. The catering headline on slide 5 is an example we made up to show the difference.\n\nSave this and run the test this week.\n\n#websitetips #webdesign #homepage #smallbusinessindia #copywriting",
+      "schedule": "2026-12-30T13:00"
+    }
+  },
+  "approved_at": "2026-12-24T15:57:02",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-12-30-five-second-test",
+    "provider": "r2",
+    "at": "2026-12-24T15:58:24",
+    "uploaded": 6
+  }
+}

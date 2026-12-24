@@ -1,0 +1,75 @@
+{
+  "project": "Our work: Crew Commune",
+  "slug": "story-crew-commune",
+  "created": "2026-12-24T15:53:00",
+  "pack": "2026-12-25-brand-posts-english",
+  "post": "story-crew-commune",
+  "info": {
+    "why": "Sends followers to the project post.",
+    "goal": "Bring followers back to the profile",
+    "pillar": "Story",
+    "language": "English",
+    "sources": [],
+    "checks": [
+      "Designed graphics, so no AI label"
+    ],
+    "kind": "story",
+    "title": "Our work: Crew Commune"
+  },
+  "notes": [],
+  "ai_label": false,
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-stories",
+      "platform": "instagram",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories/story-01.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2027-01-03T18:30"
+    },
+    {
+      "id": "fb-stories",
+      "platform": "facebook",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories/story-01.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2027-01-03T18:30"
+    }
+  ],
+  "files": {
+    "stories": [
+      {
+        "file": "stories/story-01.jpg",
+        "type": "image"
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "ig-stories": {
+      "schedule": "2027-01-03T18:30"
+    },
+    "fb-stories": {
+      "schedule": "2027-01-03T18:30"
+    }
+  },
+  "approved_at": "2026-12-24T15:57:02",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2027-01-03-story-crew-commune",
+    "provider": "r2",
+    "at": "2026-12-24T15:58:35",
+    "uploaded": 1
+  }
+}

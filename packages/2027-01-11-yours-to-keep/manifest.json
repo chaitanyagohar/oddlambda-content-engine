@@ -1,0 +1,78 @@
+{
+  "project": "Paid in full. Yours to keep.",
+  "slug": "yours-to-keep",
+  "created": "2026-12-24T15:53:00",
+  "pack": "2026-12-25-brand-posts-english",
+  "post": "yours-to-keep",
+  "info": {
+    "why": "Answers a worry buyers rarely say out loud.",
+    "goal": "Trust",
+    "pillar": "How we work",
+    "language": "English",
+    "experiment": "Do trust posts lead to website visits?",
+    "sources": [
+      {
+        "title": "OddLambda website and service terms",
+        "url": "https://oddlambda.com",
+        "date": "2026-12-24"
+      }
+    ],
+    "checks": [
+      "Matches the ownership section of our terms",
+      "Designed graphics, so no AI label"
+    ],
+    "kind": "image",
+    "title": "Paid in full. Yours to keep."
+  },
+  "notes": [],
+  "ai_label": false,
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-image",
+      "platform": "instagram",
+      "kind": "image",
+      "image": "carousel/slide-01.jpg",
+      "alt": "Paid in full. Yours to keep.",
+      "caption": "Before you sign with any web agency, ask who owns the website once you have paid for it.\n\nWith us, after full payment you own the final design, the content and the custom code we create for your project, and we hand over the files and access. Open-source software and our own reusable tools stay under their own licences, and you can keep using them as part of your site.\n\nIt is written in our terms at oddlambda.com\n\n#webdesign #websitedevelopment #smallbusinessindia #businesstips",
+      "schedule": "2027-01-11T13:00"
+    },
+    {
+      "id": "fb-photo",
+      "platform": "facebook",
+      "kind": "photo",
+      "image": "carousel/slide-01.jpg",
+      "message": "Before you sign with any web agency, ask who owns the website once you have paid for it.\n\nWith us, after full payment you own the final design, the content and the custom code we create for your project, and we hand over the files and access. Open-source software and our own reusable tools stay under their own licences, and you can keep using them as part of your site.\n\nIt is written in our terms at oddlambda.com\n\n#webdesign #websitedevelopment #smallbusinessindia #businesstips",
+      "schedule": "2027-01-11T13:00"
+    }
+  ],
+  "files": {
+    "carousel": [
+      {
+        "file": "carousel/slide-01.jpg",
+        "alt": "Paid in full. Yours to keep."
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "ig-image": {
+      "caption": "Before you sign with any web agency, ask who owns the website once you have paid for it.\n\nWith us, after full payment you own the final design, the content and the custom code we create for your project, and we hand over the files and access. Open-source software and our own reusable tools stay under their own licences, and you can keep using them as part of your site.\n\nIt is written in our terms at oddlambda.com\n\n#webdesign #websitedevelopment #smallbusinessindia #businesstips",
+      "schedule": "2027-01-11T13:00"
+    },
+    "fb-photo": {
+      "message": "Before you sign with any web agency, ask who owns the website once you have paid for it.\n\nWith us, after full payment you own the final design, the content and the custom code we create for your project, and we hand over the files and access. Open-source software and our own reusable tools stay under their own licences, and you can keep using them as part of your site.\n\nIt is written in our terms at oddlambda.com\n\n#webdesign #websitedevelopment #smallbusinessindia #businesstips",
+      "schedule": "2027-01-11T13:00"
+    }
+  },
+  "approved_at": "2026-12-24T15:57:02",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2027-01-11-yours-to-keep",
+    "provider": "r2",
+    "at": "2026-12-24T15:58:48",
+    "uploaded": 1
+  }
+}

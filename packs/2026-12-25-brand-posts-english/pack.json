@@ -1,0 +1,472 @@
+{
+  "format": "oddlambda-pack/1",
+  "id": "2026-12-25-brand-posts-english",
+  "title": "Brand posts and stories (English)",
+  "created": "2026-12-24",
+  "part": 1,
+  "parts": 1,
+  "from": "2026-12-25",
+  "to": "2027-01-11",
+  "posts": [
+    {
+      "id": "story-christmas",
+      "date": "2026-12-25",
+      "time": "10:00",
+      "kind": "story",
+      "language": "English",
+      "pillar": "Story",
+      "title": "Merry Christmas",
+      "stories": [
+        "media/S1.jpg"
+      ],
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "",
+      "why": "Christmas greeting.",
+      "goal": "Bring followers back to the profile",
+      "sources": [],
+      "checks": [
+        "Designed graphics, so no AI label"
+      ],
+      "ai_label": false
+    },
+    {
+      "id": "one-odd",
+      "date": "2026-12-28",
+      "time": "13:00",
+      "kind": "image",
+      "language": "English",
+      "pillar": "Point of view",
+      "title": "All the same. One odd.",
+      "images": [
+        "media/A1.jpg"
+      ],
+      "alt": [
+        "A grid of fifteen tiles. Fourteen are empty squares and one is the OddLambda logo. Text reads: All the same. One odd."
+      ],
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "Put five competitors' websites side by side and cover the logos. Most people couldn't tell you which is which.\n\nThat is the problem we work on. OddLambda designs each website from scratch, starting with what makes that one business worth choosing.\n\nSee our work at oddlambda.com\n\n#webdesign #branding #websitedesign #smallbusinessindia",
+      "why": "Says what the brand stands for in one picture.",
+      "goal": "Profile visits",
+      "experiment": "Does a one-image statement bring profile visits?",
+      "sources": [],
+      "checks": [
+        "Designed graphics, so no AI label"
+      ],
+      "ai_label": false
+    },
+    {
+      "id": "story-gecko",
+      "date": "2026-12-29",
+      "time": "12:00",
+      "kind": "story",
+      "language": "English",
+      "pillar": "Story",
+      "title": "Reel tonight: how does a gecko walk on glass?",
+      "stories": [
+        "media/S2.jpg"
+      ],
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "",
+      "why": "Builds up to Chhipkali Part 1 at 9 pm.",
+      "goal": "Bring followers back to the profile",
+      "sources": [],
+      "checks": [
+        "Designed graphics, so no AI label"
+      ],
+      "ai_label": false
+    },
+    {
+      "id": "five-second-test",
+      "date": "2026-12-30",
+      "time": "13:00",
+      "kind": "carousel",
+      "language": "English",
+      "pillar": "Useful",
+      "title": "The 5 second test for your homepage",
+      "images": [
+        "media/B1.jpg",
+        "media/B2.jpg",
+        "media/B3.jpg",
+        "media/B4.jpg",
+        "media/B5.jpg",
+        "media/B6.jpg"
+      ],
+      "alt": [
+        "A giant number 5 with the words second test for your homepage",
+        "Step 1: find someone who has never seen it",
+        "Step 2: show it for five seconds, with a clock face marking five seconds",
+        "Step 3: ask them what you sell. One written answer reads: something with weddings",
+        "Before: Welcome to our website, crossed out. After: Wedding catering in Jaipur, from 50 guests",
+        "Run it this week. Save it."
+      ],
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "Your homepage has a few seconds to explain what you sell. Here is a free way to check whether it does.\n\nFind someone who has never seen your site. Show it to them for five seconds, turn the phone over, and ask what the business sells.\n\nIf the answer is vague, start with your first line. Say what you do, where you do it and who it is for. The catering headline on slide 5 is an example we made up to show the difference.\n\nSave this and run the test this week.\n\n#websitetips #webdesign #homepage #smallbusinessindia #copywriting",
+      "why": "A test any owner can run for free, so it is worth saving.",
+      "goal": "Saves",
+      "experiment": "Do practical steps get more saves than opinion posts?",
+      "sources": [],
+      "checks": [
+        "Example headline is stated as made up",
+        "Designed graphics, so no AI label"
+      ],
+      "ai_label": false
+    },
+    {
+      "id": "story-five-second",
+      "date": "2026-12-30",
+      "time": "18:30",
+      "kind": "story",
+      "language": "English",
+      "pillar": "Story",
+      "title": "Can a stranger tell what you sell?",
+      "stories": [
+        "media/S3.jpg"
+      ],
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "",
+      "why": "Sends followers to the carousel.",
+      "goal": "Bring followers back to the profile",
+      "sources": [],
+      "checks": [
+        "Designed graphics, so no AI label"
+      ],
+      "ai_label": false
+    },
+    {
+      "id": "story-upi",
+      "date": "2026-12-31",
+      "time": "12:00",
+      "kind": "story",
+      "language": "English",
+      "pillar": "Story",
+      "title": "₹1.12 lakh crore in one day",
+      "stories": [
+        "media/S4.jpg"
+      ],
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "",
+      "why": "Builds up to UPI Part 1 at 9 pm.",
+      "goal": "Bring followers back to the profile",
+      "sources": [
+        {
+          "title": "UPI on 31 December 2025, RBI data (YourStory)",
+          "url": "https://yourstory.com/2026/01/india-upi-transactions-how-indians-spent-saved-speculated-2025",
+          "date": "2026-01-01"
+        }
+      ],
+      "checks": [
+        "Designed graphics, so no AI label"
+      ],
+      "ai_label": false
+    },
+    {
+      "id": "story-new-year",
+      "date": "2027-01-01",
+      "time": "08:00",
+      "kind": "story",
+      "language": "English",
+      "pillar": "Story",
+      "title": "New year. Stay odd.",
+      "stories": [
+        "media/S5.jpg"
+      ],
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "",
+      "why": "New Year greeting.",
+      "goal": "Bring followers back to the profile",
+      "sources": [],
+      "checks": [
+        "Designed graphics, so no AI label"
+      ],
+      "ai_label": false
+    },
+    {
+      "id": "new-year-2027",
+      "date": "2027-01-01",
+      "time": "11:00",
+      "kind": "image",
+      "language": "English",
+      "pillar": "Brand",
+      "title": "New year. Stay odd.",
+      "images": [
+        "media/C1.jpg"
+      ],
+      "alt": [
+        "New year. Stay odd. 2027, with the zero drawn as the OddLambda logo"
+      ],
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "Happy New Year from OddLambda.\n\nThank you to every client who trusted us with their business in 2026, and to everyone who follows along here.\n\n#happynewyear #newyear2027 #oddlambda",
+      "why": "A greeting that still looks like the brand.",
+      "goal": "Warmth",
+      "experiment": "",
+      "sources": [],
+      "checks": [
+        "Designed graphics, so no AI label"
+      ],
+      "ai_label": false
+    },
+    {
+      "id": "crew-commune",
+      "date": "2027-01-03",
+      "time": "13:00",
+      "kind": "carousel",
+      "language": "English",
+      "pillar": "Our work",
+      "title": "Our work: Crew Commune",
+      "images": [
+        "media/D1.jpg",
+        "media/D2.jpg",
+        "media/D3.jpg",
+        "media/D4.jpg",
+        "media/D5.jpg"
+      ],
+      "alt": [
+        "Crew Commune website on a laptop screen and a phone",
+        "Close view of the headline: Sports. People. Experiences.",
+        "The Udaan Nari Shakti Run 2.0 event page",
+        "Three phone screens from the Crew Commune website",
+        "Want a website like this? DM us WEBSITE"
+      ],
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "Crew Commune organises sports events in Pune, from community runs to corporate sports days. We designed and built their website.\n\nThe first screen is three words: sports, people, experiences. Each event then gets a page of its own, with the date, flag-off time, area and race categories in one place.\n\nWant a website like this? Send us a DM with the word WEBSITE and tell us what your business does.\n\n#websitedesign #webdevelopment #sportsevents #pune #casestudy",
+      "why": "Real work is the strongest proof we have.",
+      "goal": "Enquiries",
+      "experiment": "How many DMs does a project post bring?",
+      "sources": [],
+      "checks": [
+        "Screens are captures of the real site",
+        "Tag Crew Commune by hand when it goes live",
+        "Designed graphics, so no AI label"
+      ],
+      "ai_label": false
+    },
+    {
+      "id": "story-crew-commune",
+      "date": "2027-01-03",
+      "time": "18:30",
+      "kind": "story",
+      "language": "English",
+      "pillar": "Story",
+      "title": "Our work: Crew Commune",
+      "stories": [
+        "media/S6.jpg"
+      ],
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "",
+      "why": "Sends followers to the project post.",
+      "goal": "Bring followers back to the profile",
+      "sources": [],
+      "checks": [
+        "Designed graphics, so no AI label"
+      ],
+      "ai_label": false
+    },
+    {
+      "id": "fail-quietly",
+      "date": "2027-01-05",
+      "time": "13:00",
+      "kind": "carousel",
+      "language": "English",
+      "pillar": "Point of view",
+      "title": "Most business websites fail quietly",
+      "images": [
+        "media/E1.jpg",
+        "media/E2.jpg",
+        "media/E3.jpg",
+        "media/E4.jpg",
+        "media/E5.jpg",
+        "media/E6.jpg"
+      ],
+      "alt": [
+        "Most business websites fail quietly, with the last word fading away",
+        "They load slowly, with a loading bar stuck at 31 percent",
+        "They bury the phone number, shown in tiny type at the bottom of a long page",
+        "They look like everyone else's, with six identical page layouts",
+        "Start with one action, with a very large Call now button",
+        "Not sure what to fix first? DM us AUDIT"
+      ],
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "Nobody calls to tell you your website lost them. They close it and ring the next business on the list.\n\nThree things we look for first: how fast it opens on mobile data, how quickly you can find the phone number, and whether the design could belong to anyone else in the same trade.\n\nIf you would like us to look at yours, send us a DM with the word AUDIT and your link.\n\n#websitetips #webdesign #leadgeneration #smallbusinessindia #ux",
+      "why": "Names the problem our clients come to us with.",
+      "goal": "Enquiries",
+      "experiment": "Does AUDIT bring more DMs than WEBSITE?",
+      "sources": [
+        {
+          "title": "OddLambda website and service terms",
+          "url": "https://oddlambda.com",
+          "date": "2026-12-24"
+        }
+      ],
+      "checks": [
+        "Designed graphics, so no AI label"
+      ],
+      "ai_label": false
+    },
+    {
+      "id": "story-phone-check",
+      "date": "2027-01-05",
+      "time": "18:30",
+      "kind": "story",
+      "language": "English",
+      "pillar": "Story",
+      "title": "Open your website on your phone",
+      "stories": [
+        "media/S7.jpg"
+      ],
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "",
+      "why": "Sends followers to the carousel.",
+      "goal": "Bring followers back to the profile",
+      "sources": [],
+      "checks": [
+        "Designed graphics, so no AI label"
+      ],
+      "ai_label": false
+    },
+    {
+      "id": "clarity-out",
+      "date": "2027-01-07",
+      "time": "13:00",
+      "kind": "image",
+      "language": "English",
+      "pillar": "Services",
+      "title": "Complexity in. Clarity out.",
+      "images": [
+        "media/F1.jpg"
+      ],
+      "alt": [
+        "Tangled lines run into the OddLambda logo and leave as one straight line. Text reads: Complexity in. Clarity out."
+      ],
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "Orders on WhatsApp, stock in Excel, payments in a notebook. Many growing businesses run this way until someone misses something important.\n\nWe build custom software that brings those pieces into one place, designed around the way your team already works.\n\nTell us in a DM which part of your day takes the most copying and pasting.\n\n#customsoftware #businessautomation #crm #smallbusinessindia",
+      "why": "Tells followers we do more than websites.",
+      "goal": "Enquiries",
+      "experiment": "Do software posts reach a different audience?",
+      "sources": [],
+      "checks": [
+        "Designed graphics, so no AI label"
+      ],
+      "ai_label": false
+    },
+    {
+      "id": "how-we-build",
+      "date": "2027-01-09",
+      "time": "13:00",
+      "kind": "carousel",
+      "language": "English",
+      "pillar": "How we work",
+      "title": "How we build a website",
+      "images": [
+        "media/G1.jpg",
+        "media/G2.jpg",
+        "media/G3.jpg",
+        "media/G4.jpg",
+        "media/G5.jpg",
+        "media/G6.jpg"
+      ],
+      "alt": [
+        "How we build a website",
+        "Step 1, Discover: a call, a written scope and a fixed price",
+        "Step 2, Design: feedback in 2 to 5 revision rounds",
+        "Step 3, Build: development, content, forms and testing",
+        "Step 4, Launch: go live, submit to Google, support",
+        "Have your text ready early. We send a checklist on day one."
+      ],
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "If you have never commissioned a website before, this is what working with us looks like.\n\nIt starts with a call, after which you get a written scope and a fixed price. You then see the real layout and give feedback before we build it. We test on phones and desktops, go live, submit the site to Google and stay on for support.\n\nThe most useful thing you can do early is gather your text and photos.\n\nSave this for when you plan yours.\n\n#websitedevelopment #webdesign #smallbusinessindia #websitedesign",
+      "why": "Removes the fear of the first call.",
+      "goal": "Saves and enquiries",
+      "experiment": "Do process posts get saved?",
+      "sources": [
+        {
+          "title": "OddLambda website and service terms",
+          "url": "https://oddlambda.com",
+          "date": "2026-12-24"
+        }
+      ],
+      "checks": [
+        "Every step comes from the services page on oddlambda.com",
+        "Designed graphics, so no AI label"
+      ],
+      "ai_label": false
+    },
+    {
+      "id": "yours-to-keep",
+      "date": "2027-01-11",
+      "time": "13:00",
+      "kind": "image",
+      "language": "English",
+      "pillar": "How we work",
+      "title": "Paid in full. Yours to keep.",
+      "images": [
+        "media/H1.jpg"
+      ],
+      "alt": [
+        "Paid in full. Yours to keep."
+      ],
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "caption": "Before you sign with any web agency, ask who owns the website once you have paid for it.\n\nWith us, after full payment you own the final design, the content and the custom code we create for your project, and we hand over the files and access. Open-source software and our own reusable tools stay under their own licences, and you can keep using them as part of your site.\n\nIt is written in our terms at oddlambda.com\n\n#webdesign #websitedevelopment #smallbusinessindia #businesstips",
+      "why": "Answers a worry buyers rarely say out loud.",
+      "goal": "Trust",
+      "experiment": "Do trust posts lead to website visits?",
+      "sources": [
+        {
+          "title": "OddLambda website and service terms",
+          "url": "https://oddlambda.com",
+          "date": "2026-12-24"
+        }
+      ],
+      "checks": [
+        "Matches the ownership section of our terms",
+        "Designed graphics, so no AI label"
+      ],
+      "ai_label": false
+    }
+  ],
+  "imported": "2026-12-24T15:53:00"
+}

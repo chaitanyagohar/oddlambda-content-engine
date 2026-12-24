@@ -1,0 +1,107 @@
+{
+  "project": "Our work: Crew Commune",
+  "slug": "crew-commune",
+  "created": "2026-12-24T15:52:59",
+  "pack": "2026-12-25-brand-posts-english",
+  "post": "crew-commune",
+  "info": {
+    "why": "Real work is the strongest proof we have.",
+    "goal": "Enquiries",
+    "pillar": "Our work",
+    "language": "English",
+    "experiment": "How many DMs does a project post bring?",
+    "sources": [],
+    "checks": [
+      "Screens are captures of the real site",
+      "Tag Crew Commune by hand when it goes live",
+      "Designed graphics, so no AI label"
+    ],
+    "kind": "carousel",
+    "title": "Our work: Crew Commune"
+  },
+  "notes": [],
+  "ai_label": false,
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-carousel",
+      "platform": "instagram",
+      "kind": "carousel",
+      "images": [
+        "carousel/slide-01.jpg",
+        "carousel/slide-02.jpg",
+        "carousel/slide-03.jpg",
+        "carousel/slide-04.jpg",
+        "carousel/slide-05.jpg"
+      ],
+      "alt_texts": [
+        "Crew Commune website on a laptop screen and a phone",
+        "Close view of the headline: Sports. People. Experiences.",
+        "The Udaan Nari Shakti Run 2.0 event page",
+        "Three phone screens from the Crew Commune website",
+        "Want a website like this? DM us WEBSITE"
+      ],
+      "caption": "Crew Commune organises sports events in Pune, from community runs to corporate sports days. We designed and built their website.\n\nThe first screen is three words: sports, people, experiences. Each event then gets a page of its own, with the date, flag-off time, area and race categories in one place.\n\nWant a website like this? Send us a DM with the word WEBSITE and tell us what your business does.\n\n#websitedesign #webdevelopment #sportsevents #pune #casestudy",
+      "schedule": "2027-01-03T13:00"
+    },
+    {
+      "id": "fb-photos",
+      "platform": "facebook",
+      "kind": "photos",
+      "images": [
+        "carousel/slide-01.jpg",
+        "carousel/slide-02.jpg",
+        "carousel/slide-03.jpg",
+        "carousel/slide-04.jpg",
+        "carousel/slide-05.jpg"
+      ],
+      "message": "Crew Commune organises sports events in Pune, from community runs to corporate sports days. We designed and built their website.\n\nThe first screen is three words: sports, people, experiences. Each event then gets a page of its own, with the date, flag-off time, area and race categories in one place.\n\nWant a website like this? Send us a DM with the word WEBSITE and tell us what your business does.\n\n#websitedesign #webdevelopment #sportsevents #pune #casestudy",
+      "schedule": "2027-01-03T13:00"
+    }
+  ],
+  "files": {
+    "carousel": [
+      {
+        "file": "carousel/slide-01.jpg",
+        "alt": "Crew Commune website on a laptop screen and a phone"
+      },
+      {
+        "file": "carousel/slide-02.jpg",
+        "alt": "Close view of the headline: Sports. People. Experiences."
+      },
+      {
+        "file": "carousel/slide-03.jpg",
+        "alt": "The Udaan Nari Shakti Run 2.0 event page"
+      },
+      {
+        "file": "carousel/slide-04.jpg",
+        "alt": "Three phone screens from the Crew Commune website"
+      },
+      {
+        "file": "carousel/slide-05.jpg",
+        "alt": "Want a website like this? DM us WEBSITE"
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "ig-carousel": {
+      "caption": "Crew Commune organises sports events in Pune, from community runs to corporate sports days. We designed and built their website.\n\nThe first screen is three words: sports, people, experiences. Each event then gets a page of its own, with the date, flag-off time, area and race categories in one place.\n\nWant a website like this? Send us a DM with the word WEBSITE and tell us what your business does.\n\n#websitedesign #webdevelopment #sportsevents #pune #casestudy",
+      "schedule": "2027-01-03T13:00"
+    },
+    "fb-photos": {
+      "message": "Crew Commune organises sports events in Pune, from community runs to corporate sports days. We designed and built their website.\n\nThe first screen is three words: sports, people, experiences. Each event then gets a page of its own, with the date, flag-off time, area and race categories in one place.\n\nWant a website like this? Send us a DM with the word WEBSITE and tell us what your business does.\n\n#websitedesign #webdevelopment #sportsevents #pune #casestudy",
+      "schedule": "2027-01-03T13:00"
+    }
+  },
+  "approved_at": "2026-12-24T15:57:02",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2027-01-03-crew-commune",
+    "provider": "r2",
+    "at": "2026-12-24T15:58:34",
+    "uploaded": 5
+  }
+}

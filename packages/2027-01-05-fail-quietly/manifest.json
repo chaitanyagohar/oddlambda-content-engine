@@ -1,0 +1,118 @@
+{
+  "project": "Most business websites fail quietly",
+  "slug": "fail-quietly",
+  "created": "2026-12-24T15:53:00",
+  "pack": "2026-12-25-brand-posts-english",
+  "post": "fail-quietly",
+  "info": {
+    "why": "Names the problem our clients come to us with.",
+    "goal": "Enquiries",
+    "pillar": "Point of view",
+    "language": "English",
+    "experiment": "Does AUDIT bring more DMs than WEBSITE?",
+    "sources": [
+      {
+        "title": "OddLambda website and service terms",
+        "url": "https://oddlambda.com",
+        "date": "2026-12-24"
+      }
+    ],
+    "checks": [
+      "Designed graphics, so no AI label"
+    ],
+    "kind": "carousel",
+    "title": "Most business websites fail quietly"
+  },
+  "notes": [],
+  "ai_label": false,
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-carousel",
+      "platform": "instagram",
+      "kind": "carousel",
+      "images": [
+        "carousel/slide-01.jpg",
+        "carousel/slide-02.jpg",
+        "carousel/slide-03.jpg",
+        "carousel/slide-04.jpg",
+        "carousel/slide-05.jpg",
+        "carousel/slide-06.jpg"
+      ],
+      "alt_texts": [
+        "Most business websites fail quietly, with the last word fading away",
+        "They load slowly, with a loading bar stuck at 31 percent",
+        "They bury the phone number, shown in tiny type at the bottom of a long page",
+        "They look like everyone else's, with six identical page layouts",
+        "Start with one action, with a very large Call now button",
+        "Not sure what to fix first? DM us AUDIT"
+      ],
+      "caption": "Nobody calls to tell you your website lost them. They close it and ring the next business on the list.\n\nThree things we look for first: how fast it opens on mobile data, how quickly you can find the phone number, and whether the design could belong to anyone else in the same trade.\n\nIf you would like us to look at yours, send us a DM with the word AUDIT and your link.\n\n#websitetips #webdesign #leadgeneration #smallbusinessindia #ux",
+      "schedule": "2027-01-05T13:00"
+    },
+    {
+      "id": "fb-photos",
+      "platform": "facebook",
+      "kind": "photos",
+      "images": [
+        "carousel/slide-01.jpg",
+        "carousel/slide-02.jpg",
+        "carousel/slide-03.jpg",
+        "carousel/slide-04.jpg",
+        "carousel/slide-05.jpg",
+        "carousel/slide-06.jpg"
+      ],
+      "message": "Nobody calls to tell you your website lost them. They close it and ring the next business on the list.\n\nThree things we look for first: how fast it opens on mobile data, how quickly you can find the phone number, and whether the design could belong to anyone else in the same trade.\n\nIf you would like us to look at yours, send us a DM with the word AUDIT and your link.\n\n#websitetips #webdesign #leadgeneration #smallbusinessindia #ux",
+      "schedule": "2027-01-05T13:00"
+    }
+  ],
+  "files": {
+    "carousel": [
+      {
+        "file": "carousel/slide-01.jpg",
+        "alt": "Most business websites fail quietly, with the last word fading away"
+      },
+      {
+        "file": "carousel/slide-02.jpg",
+        "alt": "They load slowly, with a loading bar stuck at 31 percent"
+      },
+      {
+        "file": "carousel/slide-03.jpg",
+        "alt": "They bury the phone number, shown in tiny type at the bottom of a long page"
+      },
+      {
+        "file": "carousel/slide-04.jpg",
+        "alt": "They look like everyone else's, with six identical page layouts"
+      },
+      {
+        "file": "carousel/slide-05.jpg",
+        "alt": "Start with one action, with a very large Call now button"
+      },
+      {
+        "file": "carousel/slide-06.jpg",
+        "alt": "Not sure what to fix first? DM us AUDIT"
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "ig-carousel": {
+      "caption": "Nobody calls to tell you your website lost them. They close it and ring the next business on the list.\n\nThree things we look for first: how fast it opens on mobile data, how quickly you can find the phone number, and whether the design could belong to anyone else in the same trade.\n\nIf you would like us to look at yours, send us a DM with the word AUDIT and your link.\n\n#websitetips #webdesign #leadgeneration #smallbusinessindia #ux",
+      "schedule": "2027-01-05T13:00"
+    },
+    "fb-photos": {
+      "message": "Nobody calls to tell you your website lost them. They close it and ring the next business on the list.\n\nThree things we look for first: how fast it opens on mobile data, how quickly you can find the phone number, and whether the design could belong to anyone else in the same trade.\n\nIf you would like us to look at yours, send us a DM with the word AUDIT and your link.\n\n#websitetips #webdesign #leadgeneration #smallbusinessindia #ux",
+      "schedule": "2027-01-05T13:00"
+    }
+  },
+  "approved_at": "2026-12-24T15:57:02",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2027-01-05-fail-quietly",
+    "provider": "r2",
+    "at": "2026-12-24T15:58:39",
+    "uploaded": 6
+  }
+}

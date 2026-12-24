@@ -1,0 +1,75 @@
+{
+  "project": "Reel tonight: how does a gecko walk on glass?",
+  "slug": "story-gecko",
+  "created": "2026-12-24T15:52:59",
+  "pack": "2026-12-25-brand-posts-english",
+  "post": "story-gecko",
+  "info": {
+    "why": "Builds up to Chhipkali Part 1 at 9 pm.",
+    "goal": "Bring followers back to the profile",
+    "pillar": "Story",
+    "language": "English",
+    "sources": [],
+    "checks": [
+      "Designed graphics, so no AI label"
+    ],
+    "kind": "story",
+    "title": "Reel tonight: how does a gecko walk on glass?"
+  },
+  "notes": [],
+  "ai_label": false,
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-stories",
+      "platform": "instagram",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories/story-01.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2026-12-29T12:00"
+    },
+    {
+      "id": "fb-stories",
+      "platform": "facebook",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories/story-01.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2026-12-29T12:00"
+    }
+  ],
+  "files": {
+    "stories": [
+      {
+        "file": "stories/story-01.jpg",
+        "type": "image"
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "ig-stories": {
+      "schedule": "2026-12-29T12:00"
+    },
+    "fb-stories": {
+      "schedule": "2026-12-29T12:00"
+    }
+  },
+  "approved_at": "2026-12-24T15:57:02",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-12-29-story-gecko",
+    "provider": "r2",
+    "at": "2026-12-24T15:58:20",
+    "uploaded": 1
+  }
+}

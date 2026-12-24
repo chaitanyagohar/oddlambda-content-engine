@@ -1,0 +1,119 @@
+{
+  "project": "How we build a website",
+  "slug": "how-we-build",
+  "created": "2026-12-24T15:53:00",
+  "pack": "2026-12-25-brand-posts-english",
+  "post": "how-we-build",
+  "info": {
+    "why": "Removes the fear of the first call.",
+    "goal": "Saves and enquiries",
+    "pillar": "How we work",
+    "language": "English",
+    "experiment": "Do process posts get saved?",
+    "sources": [
+      {
+        "title": "OddLambda website and service terms",
+        "url": "https://oddlambda.com",
+        "date": "2026-12-24"
+      }
+    ],
+    "checks": [
+      "Every step comes from the services page on oddlambda.com",
+      "Designed graphics, so no AI label"
+    ],
+    "kind": "carousel",
+    "title": "How we build a website"
+  },
+  "notes": [],
+  "ai_label": false,
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-carousel",
+      "platform": "instagram",
+      "kind": "carousel",
+      "images": [
+        "carousel/slide-01.jpg",
+        "carousel/slide-02.jpg",
+        "carousel/slide-03.jpg",
+        "carousel/slide-04.jpg",
+        "carousel/slide-05.jpg",
+        "carousel/slide-06.jpg"
+      ],
+      "alt_texts": [
+        "How we build a website",
+        "Step 1, Discover: a call, a written scope and a fixed price",
+        "Step 2, Design: feedback in 2 to 5 revision rounds",
+        "Step 3, Build: development, content, forms and testing",
+        "Step 4, Launch: go live, submit to Google, support",
+        "Have your text ready early. We send a checklist on day one."
+      ],
+      "caption": "If you have never commissioned a website before, this is what working with us looks like.\n\nIt starts with a call, after which you get a written scope and a fixed price. You then see the real layout and give feedback before we build it. We test on phones and desktops, go live, submit the site to Google and stay on for support.\n\nThe most useful thing you can do early is gather your text and photos.\n\nSave this for when you plan yours.\n\n#websitedevelopment #webdesign #smallbusinessindia #websitedesign",
+      "schedule": "2027-01-09T13:00"
+    },
+    {
+      "id": "fb-photos",
+      "platform": "facebook",
+      "kind": "photos",
+      "images": [
+        "carousel/slide-01.jpg",
+        "carousel/slide-02.jpg",
+        "carousel/slide-03.jpg",
+        "carousel/slide-04.jpg",
+        "carousel/slide-05.jpg",
+        "carousel/slide-06.jpg"
+      ],
+      "message": "If you have never commissioned a website before, this is what working with us looks like.\n\nIt starts with a call, after which you get a written scope and a fixed price. You then see the real layout and give feedback before we build it. We test on phones and desktops, go live, submit the site to Google and stay on for support.\n\nThe most useful thing you can do early is gather your text and photos.\n\nSave this for when you plan yours.\n\n#websitedevelopment #webdesign #smallbusinessindia #websitedesign",
+      "schedule": "2027-01-09T13:00"
+    }
+  ],
+  "files": {
+    "carousel": [
+      {
+        "file": "carousel/slide-01.jpg",
+        "alt": "How we build a website"
+      },
+      {
+        "file": "carousel/slide-02.jpg",
+        "alt": "Step 1, Discover: a call, a written scope and a fixed price"
+      },
+      {
+        "file": "carousel/slide-03.jpg",
+        "alt": "Step 2, Design: feedback in 2 to 5 revision rounds"
+      },
+      {
+        "file": "carousel/slide-04.jpg",
+        "alt": "Step 3, Build: development, content, forms and testing"
+      },
+      {
+        "file": "carousel/slide-05.jpg",
+        "alt": "Step 4, Launch: go live, submit to Google, support"
+      },
+      {
+        "file": "carousel/slide-06.jpg",
+        "alt": "Have your text ready early. We send a checklist on day one."
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "ig-carousel": {
+      "caption": "If you have never commissioned a website before, this is what working with us looks like.\n\nIt starts with a call, after which you get a written scope and a fixed price. You then see the real layout and give feedback before we build it. We test on phones and desktops, go live, submit the site to Google and stay on for support.\n\nThe most useful thing you can do early is gather your text and photos.\n\nSave this for when you plan yours.\n\n#websitedevelopment #webdesign #smallbusinessindia #websitedesign",
+      "schedule": "2027-01-09T13:00"
+    },
+    "fb-photos": {
+      "message": "If you have never commissioned a website before, this is what working with us looks like.\n\nIt starts with a call, after which you get a written scope and a fixed price. You then see the real layout and give feedback before we build it. We test on phones and desktops, go live, submit the site to Google and stay on for support.\n\nThe most useful thing you can do early is gather your text and photos.\n\nSave this for when you plan yours.\n\n#websitedevelopment #webdesign #smallbusinessindia #websitedesign",
+      "schedule": "2027-01-09T13:00"
+    }
+  },
+  "approved_at": "2026-12-24T15:57:02",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2027-01-09-how-we-build",
+    "provider": "r2",
+    "at": "2026-12-24T15:58:47",
+    "uploaded": 6
+  }
+}

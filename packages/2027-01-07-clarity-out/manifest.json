@@ -1,0 +1,71 @@
+{
+  "project": "Complexity in. Clarity out.",
+  "slug": "clarity-out",
+  "created": "2026-12-24T15:53:00",
+  "pack": "2026-12-25-brand-posts-english",
+  "post": "clarity-out",
+  "info": {
+    "why": "Tells followers we do more than websites.",
+    "goal": "Enquiries",
+    "pillar": "Services",
+    "language": "English",
+    "experiment": "Do software posts reach a different audience?",
+    "sources": [],
+    "checks": [
+      "Designed graphics, so no AI label"
+    ],
+    "kind": "image",
+    "title": "Complexity in. Clarity out."
+  },
+  "notes": [],
+  "ai_label": false,
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-image",
+      "platform": "instagram",
+      "kind": "image",
+      "image": "carousel/slide-01.jpg",
+      "alt": "Tangled lines run into the OddLambda logo and leave as one straight line. Text reads: Complexity in. Clarity out.",
+      "caption": "Orders on WhatsApp, stock in Excel, payments in a notebook. Many growing businesses run this way until someone misses something important.\n\nWe build custom software that brings those pieces into one place, designed around the way your team already works.\n\nTell us in a DM which part of your day takes the most copying and pasting.\n\n#customsoftware #businessautomation #crm #smallbusinessindia",
+      "schedule": "2027-01-07T13:00"
+    },
+    {
+      "id": "fb-photo",
+      "platform": "facebook",
+      "kind": "photo",
+      "image": "carousel/slide-01.jpg",
+      "message": "Orders on WhatsApp, stock in Excel, payments in a notebook. Many growing businesses run this way until someone misses something important.\n\nWe build custom software that brings those pieces into one place, designed around the way your team already works.\n\nTell us in a DM which part of your day takes the most copying and pasting.\n\n#customsoftware #businessautomation #crm #smallbusinessindia",
+      "schedule": "2027-01-07T13:00"
+    }
+  ],
+  "files": {
+    "carousel": [
+      {
+        "file": "carousel/slide-01.jpg",
+        "alt": "Tangled lines run into the OddLambda logo and leave as one straight line. Text reads: Complexity in. Clarity out."
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "ig-image": {
+      "caption": "Orders on WhatsApp, stock in Excel, payments in a notebook. Many growing businesses run this way until someone misses something important.\n\nWe build custom software that brings those pieces into one place, designed around the way your team already works.\n\nTell us in a DM which part of your day takes the most copying and pasting.\n\n#customsoftware #businessautomation #crm #smallbusinessindia",
+      "schedule": "2027-01-07T13:00"
+    },
+    "fb-photo": {
+      "message": "Orders on WhatsApp, stock in Excel, payments in a notebook. Many growing businesses run this way until someone misses something important.\n\nWe build custom software that brings those pieces into one place, designed around the way your team already works.\n\nTell us in a DM which part of your day takes the most copying and pasting.\n\n#customsoftware #businessautomation #crm #smallbusinessindia",
+      "schedule": "2027-01-07T13:00"
+    }
+  },
+  "approved_at": "2026-12-24T15:57:02",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2027-01-07-clarity-out",
+    "provider": "r2",
+    "at": "2026-12-24T15:58:42",
+    "uploaded": 1
+  }
+}

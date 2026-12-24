@@ -1,0 +1,81 @@
+{
+  "project": "₹1.12 lakh crore in one day",
+  "slug": "story-upi",
+  "created": "2026-12-24T15:52:59",
+  "pack": "2026-12-25-brand-posts-english",
+  "post": "story-upi",
+  "info": {
+    "why": "Builds up to UPI Part 1 at 9 pm.",
+    "goal": "Bring followers back to the profile",
+    "pillar": "Story",
+    "language": "English",
+    "sources": [
+      {
+        "title": "UPI on 31 December 2025, RBI data (YourStory)",
+        "url": "https://yourstory.com/2026/01/india-upi-transactions-how-indians-spent-saved-speculated-2025",
+        "date": "2026-01-01"
+      }
+    ],
+    "checks": [
+      "Designed graphics, so no AI label"
+    ],
+    "kind": "story",
+    "title": "₹1.12 lakh crore in one day"
+  },
+  "notes": [],
+  "ai_label": false,
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-stories",
+      "platform": "instagram",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories/story-01.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2026-12-31T12:00"
+    },
+    {
+      "id": "fb-stories",
+      "platform": "facebook",
+      "kind": "stories",
+      "media": [
+        {
+          "file": "stories/story-01.jpg",
+          "type": "image"
+        }
+      ],
+      "schedule": "2026-12-31T12:00"
+    }
+  ],
+  "files": {
+    "stories": [
+      {
+        "file": "stories/story-01.jpg",
+        "type": "image"
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "ig-stories": {
+      "schedule": "2026-12-31T12:00"
+    },
+    "fb-stories": {
+      "schedule": "2026-12-31T12:00"
+    }
+  },
+  "approved_at": "2026-12-24T15:57:02",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-12-31-story-upi",
+    "provider": "r2",
+    "at": "2026-12-24T15:58:27",
+    "uploaded": 1
+  }
+}

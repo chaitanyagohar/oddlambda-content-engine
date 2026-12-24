@@ -1,0 +1,71 @@
+{
+  "project": "All the same. One odd.",
+  "slug": "one-odd",
+  "created": "2026-12-24T15:52:59",
+  "pack": "2026-12-25-brand-posts-english",
+  "post": "one-odd",
+  "info": {
+    "why": "Says what the brand stands for in one picture.",
+    "goal": "Profile visits",
+    "pillar": "Point of view",
+    "language": "English",
+    "experiment": "Does a one-image statement bring profile visits?",
+    "sources": [],
+    "checks": [
+      "Designed graphics, so no AI label"
+    ],
+    "kind": "image",
+    "title": "All the same. One odd."
+  },
+  "notes": [],
+  "ai_label": false,
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-image",
+      "platform": "instagram",
+      "kind": "image",
+      "image": "carousel/slide-01.jpg",
+      "alt": "A grid of fifteen tiles. Fourteen are empty squares and one is the OddLambda logo. Text reads: All the same. One odd.",
+      "caption": "Put five competitors' websites side by side and cover the logos. Most people couldn't tell you which is which.\n\nThat is the problem we work on. OddLambda designs each website from scratch, starting with what makes that one business worth choosing.\n\nSee our work at oddlambda.com\n\n#webdesign #branding #websitedesign #smallbusinessindia",
+      "schedule": "2026-12-28T13:00"
+    },
+    {
+      "id": "fb-photo",
+      "platform": "facebook",
+      "kind": "photo",
+      "image": "carousel/slide-01.jpg",
+      "message": "Put five competitors' websites side by side and cover the logos. Most people couldn't tell you which is which.\n\nThat is the problem we work on. OddLambda designs each website from scratch, starting with what makes that one business worth choosing.\n\nSee our work at oddlambda.com\n\n#webdesign #branding #websitedesign #smallbusinessindia",
+      "schedule": "2026-12-28T13:00"
+    }
+  ],
+  "files": {
+    "carousel": [
+      {
+        "file": "carousel/slide-01.jpg",
+        "alt": "A grid of fifteen tiles. Fourteen are empty squares and one is the OddLambda logo. Text reads: All the same. One odd."
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "ig-image": {
+      "caption": "Put five competitors' websites side by side and cover the logos. Most people couldn't tell you which is which.\n\nThat is the problem we work on. OddLambda designs each website from scratch, starting with what makes that one business worth choosing.\n\nSee our work at oddlambda.com\n\n#webdesign #branding #websitedesign #smallbusinessindia",
+      "schedule": "2026-12-28T13:00"
+    },
+    "fb-photo": {
+      "message": "Put five competitors' websites side by side and cover the logos. Most people couldn't tell you which is which.\n\nThat is the problem we work on. OddLambda designs each website from scratch, starting with what makes that one business worth choosing.\n\nSee our work at oddlambda.com\n\n#webdesign #branding #websitedesign #smallbusinessindia",
+      "schedule": "2026-12-28T13:00"
+    }
+  },
+  "approved_at": "2026-12-24T15:57:02",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-12-28-one-odd",
+    "provider": "r2",
+    "at": "2026-12-24T15:58:18",
+    "uploaded": 1
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "project": "New year. Stay odd.",
+  "slug": "new-year-2027",
+  "created": "2026-12-24T15:52:59",
+  "pack": "2026-12-25-brand-posts-english",
+  "post": "new-year-2027",
+  "info": {
+    "why": "A greeting that still looks like the brand.",
+    "goal": "Warmth",
+    "pillar": "Brand",
+    "language": "English",
+    "experiment": "",
+    "sources": [],
+    "checks": [
+      "Designed graphics, so no AI label"
+    ],
+    "kind": "image",
+    "title": "New year. Stay odd."
+  },
+  "notes": [],
+  "ai_label": false,
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-image",
+      "platform": "instagram",
+      "kind": "image",
+      "image": "carousel/slide-01.jpg",
+      "alt": "New year. Stay odd. 2027, with the zero drawn as the OddLambda logo",
+      "caption": "Happy New Year from OddLambda.\n\nThank you to every client who trusted us with their business in 2026, and to everyone who follows along here.\n\n#happynewyear #newyear2027 #oddlambda",
+      "schedule": "2027-01-01T11:00"
+    },
+    {
+      "id": "fb-photo",
+      "platform": "facebook",
+      "kind": "photo",
+      "image": "carousel/slide-01.jpg",
+      "message": "Happy New Year from OddLambda.\n\nThank you to every client who trusted us with their business in 2026, and to everyone who follows along here.\n\n#happynewyear #newyear2027 #oddlambda",
+      "schedule": "2027-01-01T11:00"
+    }
+  ],
+  "files": {
+    "carousel": [
+      {
+        "file": "carousel/slide-01.jpg",
+        "alt": "New year. Stay odd. 2027, with the zero drawn as the OddLambda logo"
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "ig-image": {
+      "caption": "Happy New Year from OddLambda.\n\nThank you to every client who trusted us with their business in 2026, and to everyone who follows along here.\n\n#happynewyear #newyear2027 #oddlambda",
+      "schedule": "2027-01-01T11:00"
+    },
+    "fb-photo": {
+      "message": "Happy New Year from OddLambda.\n\nThank you to every client who trusted us with their business in 2026, and to everyone who follows along here.\n\n#happynewyear #newyear2027 #oddlambda",
+      "schedule": "2027-01-01T11:00"
+    }
+  },
+  "approved_at": "2026-12-24T15:57:02",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2027-01-01-new-year-2027",
+    "provider": "r2",
+    "at": "2026-12-24T15:58:30",
+    "uploaded": 1
+  }
+}
