@@ -1,0 +1,87 @@
+{
+  "project": "Ye girti kyun nahi? (Part 1)",
+  "slug": "chhipkali-part-1",
+  "created": "2026-12-24T15:02:59",
+  "pack": "2026-12-29-two-part-stories",
+  "post": "chhipkali-part-1",
+  "info": {
+    "why": "Everyone has one of these on the ceiling. No marketing in this part, it only explains and ends on a question.",
+    "goal": "Reach and follows",
+    "pillar": "3D story",
+    "language": "Hinglish",
+    "experiment": "Does a question at the end bring more follows than a finished story?",
+    "sources": [
+      {
+        "title": "Adhesive force of a single gecko foot-hair, Nature 405",
+        "url": "https://www.nature.com/articles/35015073",
+        "date": "2000-06-08"
+      }
+    ],
+    "checks": [
+      "Part 2 is planned for the next evening",
+      "Voice made on ElevenLabs Starter on 24 Dec 2026, so it is licensed for business use.",
+      "Parody names only. No real logo is copied, and no parody brand is shown doing anything wrong."
+    ],
+    "warnings": [
+      "Facebook: add the AI label by hand."
+    ],
+    "kind": "reel",
+    "title": "Ye girti kyun nahi? (Part 1)"
+  },
+  "notes": [
+    "Facebook: add the AI label by hand."
+  ],
+  "ai_label": true,
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-reel",
+      "platform": "instagram",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "cover": "covers/cover-9x16.jpg",
+      "caption": "Chhat pe ulti chalti hai, par girti nahi. Kyun? 🦎\n\nAsli sawaal toh aakhir mein hai. Jawaab Part 2 mein.\n\nAapko kya lagta hai, pair uthati kaise hai?\n\n#chhipkali #science #facts #hinglish #didyouknow",
+      "share_to_feed": true,
+      "collaborators": [],
+      "schedule": "2026-12-29T21:00"
+    },
+    {
+      "id": "fb-reel",
+      "platform": "facebook",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "description": "Chhat pe ulti chalti hai, par girti nahi. Kyun? 🦎\n\nAsli sawaal toh aakhir mein hai. Jawaab Part 2 mein.\n\nAapko kya lagta hai, pair uthati kaise hai?\n\n#chhipkali #science #facts #hinglish #didyouknow",
+      "schedule": "2026-12-29T21:00"
+    }
+  ],
+  "files": {
+    "reel": "reel.mp4",
+    "covers": [
+      {
+        "file": "covers/cover-9x16.jpg",
+        "alt": ""
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "ig-reel": {
+      "caption": "Chhat pe ulti chalti hai, par girti nahi. Kyun? 🦎\n\nAsli sawaal toh aakhir mein hai. Jawaab Part 2 mein.\n\nAapko kya lagta hai, pair uthati kaise hai?\n\n#chhipkali #science #facts #hinglish #didyouknow",
+      "schedule": "2026-12-29T21:00"
+    },
+    "fb-reel": {
+      "description": "Chhat pe ulti chalti hai, par girti nahi. Kyun? 🦎\n\nAsli sawaal toh aakhir mein hai. Jawaab Part 2 mein.\n\nAapko kya lagta hai, pair uthati kaise hai?\n\n#chhipkali #science #facts #hinglish #didyouknow",
+      "schedule": "2026-12-29T21:00"
+    }
+  },
+  "approved_at": "2026-12-24T15:21:17",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-12-29-chhipkali-part-1",
+    "provider": "r2",
+    "at": "2026-12-24T15:22:31",
+    "uploaded": 2
+  }
+}

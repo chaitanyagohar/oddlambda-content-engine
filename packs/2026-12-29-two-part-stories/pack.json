@@ -1,0 +1,154 @@
+{
+  "format": "oddlambda-pack/1",
+  "id": "2026-12-29-two-part-stories",
+  "title": "Chhipkali and UPI, two parts each",
+  "created": "2026-12-24",
+  "part": 1,
+  "parts": 1,
+  "from": "2026-12-29",
+  "to": "2027-01-01",
+  "posts": [
+    {
+      "id": "chhipkali-part-1",
+      "date": "2026-12-29",
+      "time": "21:00",
+      "kind": "reel",
+      "language": "Hinglish",
+      "pillar": "3D story",
+      "title": "Ye girti kyun nahi? (Part 1)",
+      "video": "media/chhipkali-part-1.mp4",
+      "cover": "media/cover-chhipkali-1.jpg",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "goal": "Reach and follows",
+      "why": "Everyone has one of these on the ceiling. No marketing in this part, it only explains and ends on a question.",
+      "experiment": "Does a question at the end bring more follows than a finished story?",
+      "caption": "Chhat pe ulti chalti hai, par girti nahi. Kyun? 🦎\n\nAsli sawaal toh aakhir mein hai. Jawaab Part 2 mein.\n\nAapko kya lagta hai, pair uthati kaise hai?\n\n#chhipkali #science #facts #hinglish #didyouknow",
+      "sources": [
+        {
+          "title": "Adhesive force of a single gecko foot-hair, Nature 405",
+          "url": "https://www.nature.com/articles/35015073",
+          "date": "2000-06-08"
+        }
+      ],
+      "checks": [
+        "Part 2 is planned for the next evening",
+        "Voice made on ElevenLabs Starter on 24 Dec 2026, so it is licensed for business use.",
+        "Parody names only. No real logo is copied, and no parody brand is shown doing anything wrong."
+      ],
+      "warnings": [
+        "Facebook: add the AI label by hand."
+      ],
+      "ai_label": true
+    },
+    {
+      "id": "chhipkali-part-2",
+      "date": "2026-12-30",
+      "time": "21:00",
+      "kind": "reel",
+      "language": "Hinglish",
+      "pillar": "3D story",
+      "title": "Raaz hai angle (Part 2)",
+      "video": "media/chhipkali-part-2.mp4",
+      "cover": "media/cover-chhipkali-2.jpg",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "goal": "Trust and enquiries",
+      "why": "Answers Part 1, then uses the same idea to explain good websites.",
+      "experiment": "How many Part 1 viewers come back for Part 2?",
+      "caption": "Pakad strong ho, par zabardasti nahi. 🦎\n\nChhipkali ka ye raaz scientists ne copy kiya, aur aapki website bhi isse seekh sakti hai.\n\nAapki website pe customer rukta hai, ya bhaagta hai?\n\n#chhipkali #science #website #smallbusiness #hinglish",
+      "sources": [
+        {
+          "title": "Adhesive force of a single gecko foot-hair, Nature 405",
+          "url": "https://www.nature.com/articles/35015073",
+          "date": "2000-06-08"
+        }
+      ],
+      "checks": [
+        "The Garam Chai website is made up",
+        "Voice made on ElevenLabs Starter on 24 Dec 2026, so it is licensed for business use.",
+        "Parody names only. No real logo is copied, and no parody brand is shown doing anything wrong."
+      ],
+      "warnings": [
+        "Facebook: add the AI label by hand."
+      ],
+      "ai_label": true
+    },
+    {
+      "id": "upi-part-1",
+      "date": "2026-12-31",
+      "time": "21:00",
+      "kind": "reel",
+      "language": "Hinglish",
+      "pillar": "3D story",
+      "title": "Aapke ₹20 gaye kahan? (Part 1)",
+      "video": "media/upi-part-1.mp4",
+      "cover": "media/cover-upi-1.jpg",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "goal": "Reach and follows",
+      "why": "Posted on 31 December, the same day of the year the reel talks about.",
+      "experiment": "Does a date-linked fact get more shares?",
+      "caption": "Aapne ₹20 bheje, lekin note toh kahin gaya hi nahi. ☕\n\nPichhle saal sirf 31 December ko ₹1.12 lakh crore aise hi ghoome.\n\nKabhi paise kat gaye aur saamne wale ko mile nahi? Wo paisa kahan jaata hai, Part 2 mein batata hoon.\n\n#upi #newyear #facts #hinglish #didyouknow",
+      "sources": [
+        {
+          "title": "UPI value on 31 December 2025, RBI data reported by YourStory",
+          "url": "https://yourstory.com/2026/01/india-upi-transactions-how-indians-spent-saved-speculated-2025",
+          "date": "2026-01-01"
+        }
+      ],
+      "checks": [
+        "Post on 31 December only: the script says 'pichhle saal, sirf 31 December ko'",
+        "Voice made on ElevenLabs Starter on 24 Dec 2026, so it is licensed for business use.",
+        "Parody names only. No real logo is copied, and no parody brand is shown doing anything wrong.",
+        "Notifications and balances on screen are examples"
+      ],
+      "warnings": [
+        "Facebook: add the AI label by hand."
+      ],
+      "ai_label": true
+    },
+    {
+      "id": "upi-part-2",
+      "date": "2027-01-01",
+      "time": "21:00",
+      "kind": "reel",
+      "language": "Hinglish",
+      "pillar": "3D story",
+      "title": "Kat gaye, par mile nahi (Part 2)",
+      "video": "media/upi-part-2.mp4",
+      "cover": "media/cover-upi-2.jpg",
+      "platforms": [
+        "instagram",
+        "facebook"
+      ],
+      "goal": "Trust and enquiries",
+      "why": "Useful on its own: tells people the refund rule, then links it to missed website enquiries.",
+      "experiment": "Do saves go up when the reel contains a rule people can use?",
+      "caption": "Paise kat gaye, dukaandaar ko mile nahi? Ghabrao mat. ☕\n\nRBI ka rule: dukaan wali payment 5 din mein wapas aani chahiye. Late hua, toh har din ke ₹100.\n\nUPI ka paisa wapas aa jaata hai. Website se gaya customer nahi aata.\n\nYe save kar lo, kabhi kaam aayega.\n\n#upi #rbi #website #smallbusiness #hinglish",
+      "sources": [
+        {
+          "title": "RBI: Harmonisation of Turn Around Time (TAT) and customer compensation",
+          "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=11693",
+          "date": "2019-09-20"
+        }
+      ],
+      "checks": [
+        "The 5-day rule is for payments to shops. Person-to-person is the next day.",
+        "Voice made on ElevenLabs Starter on 24 Dec 2026, so it is licensed for business use.",
+        "Parody names only. No real logo is copied, and no parody brand is shown doing anything wrong."
+      ],
+      "warnings": [
+        "Facebook: add the AI label by hand."
+      ],
+      "ai_label": true
+    }
+  ],
+  "imported": "2026-12-24T15:02:59"
+}

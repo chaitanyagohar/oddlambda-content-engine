@@ -1,0 +1,88 @@
+{
+  "project": "Aapke ₹20 gaye kahan? (Part 1)",
+  "slug": "upi-part-1",
+  "created": "2026-12-24T15:02:59",
+  "pack": "2026-12-29-two-part-stories",
+  "post": "upi-part-1",
+  "info": {
+    "why": "Posted on 31 December, the same day of the year the reel talks about.",
+    "goal": "Reach and follows",
+    "pillar": "3D story",
+    "language": "Hinglish",
+    "experiment": "Does a date-linked fact get more shares?",
+    "sources": [
+      {
+        "title": "UPI value on 31 December 2025, RBI data reported by YourStory",
+        "url": "https://yourstory.com/2026/01/india-upi-transactions-how-indians-spent-saved-speculated-2025",
+        "date": "2026-01-01"
+      }
+    ],
+    "checks": [
+      "Post on 31 December only: the script says 'pichhle saal, sirf 31 December ko'",
+      "Voice made on ElevenLabs Starter on 24 Dec 2026, so it is licensed for business use.",
+      "Parody names only. No real logo is copied, and no parody brand is shown doing anything wrong.",
+      "Notifications and balances on screen are examples"
+    ],
+    "warnings": [
+      "Facebook: add the AI label by hand."
+    ],
+    "kind": "reel",
+    "title": "Aapke ₹20 gaye kahan? (Part 1)"
+  },
+  "notes": [
+    "Facebook: add the AI label by hand."
+  ],
+  "ai_label": true,
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-reel",
+      "platform": "instagram",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "cover": "covers/cover-9x16.jpg",
+      "caption": "Aapne ₹20 bheje, lekin note toh kahin gaya hi nahi. ☕\n\nPichhle saal sirf 31 December ko ₹1.12 lakh crore aise hi ghoome.\n\nKabhi paise kat gaye aur saamne wale ko mile nahi? Wo paisa kahan jaata hai, Part 2 mein batata hoon.\n\n#upi #newyear #facts #hinglish #didyouknow",
+      "share_to_feed": true,
+      "collaborators": [],
+      "schedule": "2026-12-31T21:00"
+    },
+    {
+      "id": "fb-reel",
+      "platform": "facebook",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "description": "Aapne ₹20 bheje, lekin note toh kahin gaya hi nahi. ☕\n\nPichhle saal sirf 31 December ko ₹1.12 lakh crore aise hi ghoome.\n\nKabhi paise kat gaye aur saamne wale ko mile nahi? Wo paisa kahan jaata hai, Part 2 mein batata hoon.\n\n#upi #newyear #facts #hinglish #didyouknow",
+      "schedule": "2026-12-31T21:00"
+    }
+  ],
+  "files": {
+    "reel": "reel.mp4",
+    "covers": [
+      {
+        "file": "covers/cover-9x16.jpg",
+        "alt": ""
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "ig-reel": {
+      "caption": "Aapne ₹20 bheje, lekin note toh kahin gaya hi nahi. ☕\n\nPichhle saal sirf 31 December ko ₹1.12 lakh crore aise hi ghoome.\n\nKabhi paise kat gaye aur saamne wale ko mile nahi? Wo paisa kahan jaata hai, Part 2 mein batata hoon.\n\n#upi #newyear #facts #hinglish #didyouknow",
+      "schedule": "2026-12-31T21:00"
+    },
+    "fb-reel": {
+      "description": "Aapne ₹20 bheje, lekin note toh kahin gaya hi nahi. ☕\n\nPichhle saal sirf 31 December ko ₹1.12 lakh crore aise hi ghoome.\n\nKabhi paise kat gaye aur saamne wale ko mile nahi? Wo paisa kahan jaata hai, Part 2 mein batata hoon.\n\n#upi #newyear #facts #hinglish #didyouknow",
+      "schedule": "2026-12-31T21:00"
+    }
+  },
+  "approved_at": "2026-12-24T15:21:22",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-12-31-upi-part-1",
+    "provider": "r2",
+    "at": "2026-12-24T15:22:42",
+    "uploaded": 2
+  }
+}

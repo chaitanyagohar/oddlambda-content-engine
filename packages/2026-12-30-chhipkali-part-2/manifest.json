@@ -1,0 +1,87 @@
+{
+  "project": "Raaz hai angle (Part 2)",
+  "slug": "chhipkali-part-2",
+  "created": "2026-12-24T15:02:59",
+  "pack": "2026-12-29-two-part-stories",
+  "post": "chhipkali-part-2",
+  "info": {
+    "why": "Answers Part 1, then uses the same idea to explain good websites.",
+    "goal": "Trust and enquiries",
+    "pillar": "3D story",
+    "language": "Hinglish",
+    "experiment": "How many Part 1 viewers come back for Part 2?",
+    "sources": [
+      {
+        "title": "Adhesive force of a single gecko foot-hair, Nature 405",
+        "url": "https://www.nature.com/articles/35015073",
+        "date": "2000-06-08"
+      }
+    ],
+    "checks": [
+      "The Garam Chai website is made up",
+      "Voice made on ElevenLabs Starter on 24 Dec 2026, so it is licensed for business use.",
+      "Parody names only. No real logo is copied, and no parody brand is shown doing anything wrong."
+    ],
+    "warnings": [
+      "Facebook: add the AI label by hand."
+    ],
+    "kind": "reel",
+    "title": "Raaz hai angle (Part 2)"
+  },
+  "notes": [
+    "Facebook: add the AI label by hand."
+  ],
+  "ai_label": true,
+  "approved": true,
+  "approved_by": "Chaitanya",
+  "items": [
+    {
+      "id": "ig-reel",
+      "platform": "instagram",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "cover": "covers/cover-9x16.jpg",
+      "caption": "Pakad strong ho, par zabardasti nahi. 🦎\n\nChhipkali ka ye raaz scientists ne copy kiya, aur aapki website bhi isse seekh sakti hai.\n\nAapki website pe customer rukta hai, ya bhaagta hai?\n\n#chhipkali #science #website #smallbusiness #hinglish",
+      "share_to_feed": true,
+      "collaborators": [],
+      "schedule": "2026-12-30T21:00"
+    },
+    {
+      "id": "fb-reel",
+      "platform": "facebook",
+      "kind": "reel",
+      "video": "reel.mp4",
+      "description": "Pakad strong ho, par zabardasti nahi. 🦎\n\nChhipkali ka ye raaz scientists ne copy kiya, aur aapki website bhi isse seekh sakti hai.\n\nAapki website pe customer rukta hai, ya bhaagta hai?\n\n#chhipkali #science #website #smallbusiness #hinglish",
+      "schedule": "2026-12-30T21:00"
+    }
+  ],
+  "files": {
+    "reel": "reel.mp4",
+    "covers": [
+      {
+        "file": "covers/cover-9x16.jpg",
+        "alt": ""
+      }
+    ]
+  },
+  "qa": {},
+  "published": {},
+  "first_comment": "",
+  "original": {
+    "ig-reel": {
+      "caption": "Pakad strong ho, par zabardasti nahi. 🦎\n\nChhipkali ka ye raaz scientists ne copy kiya, aur aapki website bhi isse seekh sakti hai.\n\nAapki website pe customer rukta hai, ya bhaagta hai?\n\n#chhipkali #science #website #smallbusiness #hinglish",
+      "schedule": "2026-12-30T21:00"
+    },
+    "fb-reel": {
+      "description": "Pakad strong ho, par zabardasti nahi. 🦎\n\nChhipkali ka ye raaz scientists ne copy kiya, aur aapki website bhi isse seekh sakti hai.\n\nAapki website pe customer rukta hai, ya bhaagta hai?\n\n#chhipkali #science #website #smallbusiness #hinglish",
+      "schedule": "2026-12-30T21:00"
+    }
+  },
+  "approved_at": "2026-12-24T15:21:20",
+  "hosted": {
+    "url": "https://pub-d6dda02d069b4679bb4c9c6c94f4fab2.r2.dev/packages/2026-12-30-chhipkali-part-2",
+    "provider": "r2",
+    "at": "2026-12-24T15:22:37",
+    "uploaded": 2
+  }
+}
