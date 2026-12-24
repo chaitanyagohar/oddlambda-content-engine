@@ -41,7 +41,8 @@
       "result": {
         "id": "18642188329042699"
       },
-      "at": "2026-10-26T20:24:20"
+      "at": "2026-10-26T20:24:20",
+      "missing": "2026-12-24T23:09"
     },
     "ig-carousel": {
       "ok": true,
@@ -49,7 +50,8 @@
       "result": {
         "id": "18112296587615585"
       },
-      "at": "2026-10-26T20:25:20"
+      "at": "2026-10-26T20:25:20",
+      "missing": "2026-12-24T23:09"
     },
     "fb-stories": {
       "ok": true,
@@ -78,7 +80,7 @@
       "post_video_avg_time_watched": 1257,
       "post_video_social_actions": {},
       "blue_reels_play_count": 3,
-      "at": "2026-12-22T17:54"
+      "at": "2026-12-24T23:09"
     },
     "ig-reel": {
       "reach": 28,
