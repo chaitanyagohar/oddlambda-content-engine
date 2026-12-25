@@ -106,7 +106,8 @@
         "id": "18359397433172535"
       },
       "at": "2026-11-03T11:38:01",
-      "missing": "2026-12-24T23:09"
+      "missing": "2026-12-24T23:09",
+      "removed": "2026-12-25T23:10"
     }
   },
   "first_comment": "Site: era.estate · design and development by Vide Infra (Site of the Day at Awwwards, FWA and CSS Design Awards, per videinfra.com). Real estate developers in Delhi NCR: ask us how this works for your project 👇",
@@ -125,16 +126,8 @@
   "approved_at": "2026-10-28T21:57:28",
   "results": {
     "ig-carousel": {
-      "reach": 9,
-      "likes": 3,
-      "comments": 0,
-      "shares": 0,
-      "saved": 1,
-      "total_interactions": 4,
-      "views": 28,
-      "follows": 0,
-      "profile_visits": 0,
-      "at": "2026-12-22T17:54"
+      "removed": true,
+      "at": "2026-12-25T23:10"
     }
   },
   "history": {

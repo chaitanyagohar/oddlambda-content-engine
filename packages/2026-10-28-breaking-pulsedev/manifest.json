@@ -98,7 +98,7 @@
         "id": "18118441229107599"
       },
       "at": "2026-10-28T22:17:06",
-      "removed": "2026-12-22T17:54",
+      "removed": "2026-12-25T23:10",
       "missing": "2026-12-24T23:09"
     },
     "ig-stories": {
@@ -141,13 +141,13 @@
   "results": {
     "ig-reel": {
       "removed": true,
-      "at": "2026-12-22T17:54"
+      "at": "2026-12-25T23:10"
     },
     "fb-reel": {
       "post_video_avg_time_watched": 1063,
       "post_video_social_actions": {},
       "blue_reels_play_count": 3,
-      "at": "2026-12-24T23:09"
+      "at": "2026-12-25T23:10"
     }
   },
   "history": {
