@@ -95,7 +95,7 @@
       },
       "at": "2026-11-02T12:00:46",
       "missing": "2026-12-24T23:09",
-      "removed": "2026-12-25T23:10"
+      "removed": "2026-12-27T02:16"
     }
   },
   "first_comment": "Sources: blog.google (20 Oct 2026) · seroundtable.com (22 Oct 2026) · 9to5google.com (26 Oct 2026)",
@@ -115,7 +115,7 @@
   "results": {
     "ig-carousel": {
       "removed": true,
-      "at": "2026-12-25T23:10"
+      "at": "2026-12-27T02:16"
     }
   },
   "history": {
