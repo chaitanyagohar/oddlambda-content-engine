@@ -57,7 +57,27 @@
     ]
   },
   "qa": {},
-  "published": {},
+  "published": {
+    "ig-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "18658852660005726"
+      },
+      "at": "2026-12-27T22:51:25"
+    },
+    "fb-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "video_id": "2284990819117895",
+        "success": true,
+        "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+        "post_id": "122133813003509562"
+      },
+      "at": "2026-12-27T22:51:40"
+    }
+  },
   "first_comment": "",
   "original": {
     "ig-reel": {
@@ -75,5 +95,30 @@
     "provider": "r2",
     "at": "2026-12-24T03:24:04",
     "uploaded": 2
+  },
+  "results": {
+    "ig-reel": {
+      "reach": 0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "reposts": 0,
+      "total_interactions": 0,
+      "ig_reels_avg_watch_time": 0,
+      "reels_skip_rate": 0,
+      "at": "2026-12-27T22:51"
+    },
+    "fb-reel": {
+      "post_video_avg_time_watched": 0,
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 0,
+      "at": "2026-12-27T22:51"
+    }
+  },
+  "history": {
+    "ig-reel": {},
+    "fb-reel": {}
   }
 }
