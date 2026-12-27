@@ -100,7 +100,7 @@
   "results": {
     "ig-reel": {
       "reach": 161,
-      "views": 182,
+      "views": 183,
       "likes": 6,
       "comments": 1,
       "shares": 0,
@@ -108,14 +108,14 @@
       "reposts": 2,
       "total_interactions": 9,
       "ig_reels_avg_watch_time": 11411,
-      "reels_skip_rate": 42.6,
-      "at": "2026-12-27T22:51"
+      "reels_skip_rate": 42.3,
+      "at": "2026-12-28T00:02"
     },
     "fb-reel": {
       "post_video_avg_time_watched": 0,
       "post_video_social_actions": {},
       "blue_reels_play_count": 0,
-      "at": "2026-12-27T22:51"
+      "at": "2026-12-28T00:02"
     }
   },
   "history": {

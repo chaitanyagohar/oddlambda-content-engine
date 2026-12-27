@@ -1,0 +1,122 @@
+{
+  "week": "2026-W52",
+  "from": "2026-12-21",
+  "to": "2026-12-27",
+  "posted": 6,
+  "measured": 2,
+  "removed": [],
+  "totals": {
+    "reach": 428,
+    "views": 1376,
+    "saves": 0,
+    "shares": 0,
+    "comments": 1,
+    "likes": 20,
+    "follows": 0
+  },
+  "best": [
+    {
+      "package": "2026-12-25-anglerfish-hinglish-v2",
+      "project": "Samandar ki sabse khatarnak roshni",
+      "item": "ig-reel",
+      "platform": "ig",
+      "format": "reel",
+      "kind": "",
+      "hook": "",
+      "variant": null,
+      "voice": false,
+      "day": "Fri",
+      "hour": 23,
+      "at": "2026-12-25T23:09:59",
+      "reach": 161.0,
+      "views": 183.0,
+      "saves": 0.0,
+      "shares": 0.0,
+      "comments": 1.0,
+      "likes": 6.0,
+      "follows": 0.0,
+      "watch_ms": 11411.0,
+      "skip": 42.3,
+      "score": 14.23,
+      "removed": false,
+      "has_data": true
+    },
+    {
+      "package": "2026-12-27-shutter-hinglish-v2",
+      "project": "Itna bhaari shutter, ek haath se?",
+      "item": "ig-reel",
+      "platform": "ig",
+      "format": "reel",
+      "kind": "",
+      "hook": "",
+      "variant": null,
+      "voice": false,
+      "day": "Sun",
+      "hour": 22,
+      "at": "2026-12-27T22:51:25",
+      "reach": 267.0,
+      "views": 1193.0,
+      "saves": 0.0,
+      "shares": 0.0,
+      "comments": 0.0,
+      "likes": 14.0,
+      "follows": 0.0,
+      "watch_ms": 11529.0,
+      "skip": 6.3,
+      "score": 10.46,
+      "removed": false,
+      "has_data": true
+    }
+  ],
+  "worst": [],
+  "by_format": {
+    "reel": {
+      "posts": 2,
+      "avg_score": 12.35,
+      "avg_reach": 214
+    }
+  },
+  "by_kind": {
+    "": {
+      "posts": 2,
+      "avg_score": 12.35,
+      "avg_reach": 214
+    }
+  },
+  "by_day": {
+    "Fri": {
+      "posts": 1,
+      "avg_score": 14.23,
+      "avg_reach": 161
+    },
+    "Sun": {
+      "posts": 1,
+      "avg_score": 10.46,
+      "avg_reach": 267
+    }
+  },
+  "by_hour": {
+    "22": {
+      "posts": 1,
+      "avg_score": 10.46,
+      "avg_reach": 267
+    },
+    "23": {
+      "posts": 1,
+      "avg_score": 14.23,
+      "avg_reach": 161
+    }
+  },
+  "by_voice": {
+    "False": {
+      "posts": 2,
+      "avg_score": 12.35,
+      "avg_reach": 214
+    }
+  },
+  "hook_tests": [],
+  "suggestions": [
+    "Too early for conclusions: fewer than 3 posts reached 100 people. Keep testing hooks; watch time and shares come first."
+  ],
+  "boost": []
+}
