@@ -124,23 +124,23 @@
   "approved_at": "2026-10-28T21:59:47",
   "results": {
     "ig-reel": {
-      "reach": 67,
-      "views": 89,
+      "reach": 68,
+      "views": 91,
       "likes": 2,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "reposts": 0,
       "total_interactions": 2,
-      "ig_reels_avg_watch_time": 2586,
-      "reels_skip_rate": 90.9,
-      "at": "2026-12-28T00:02"
+      "ig_reels_avg_watch_time": 2594,
+      "reels_skip_rate": 91,
+      "at": "2026-12-29T02:57"
     },
     "fb-reel": {
-      "post_video_avg_time_watched": 0,
+      "post_video_avg_time_watched": 22,
       "post_video_social_actions": {},
-      "blue_reels_play_count": 0,
-      "at": "2026-12-28T00:02"
+      "blue_reels_play_count": 1,
+      "at": "2026-12-29T02:57"
     }
   },
   "history": {
