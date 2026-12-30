@@ -127,5 +127,23 @@
     "provider": "r2",
     "at": "2026-12-24T15:58:24",
     "uploaded": 6
+  },
+  "results": {
+    "ig-carousel": {
+      "reach": 4,
+      "likes": 3,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "reposts": 0,
+      "total_interactions": 3,
+      "views": 7,
+      "follows": 0,
+      "profile_visits": 0,
+      "at": "2026-12-30T23:55"
+    }
+  },
+  "history": {
+    "ig-carousel": {}
   }
 }

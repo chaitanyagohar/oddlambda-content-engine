@@ -55,7 +55,29 @@
     ]
   },
   "qa": {},
-  "published": {},
+  "published": {
+    "ig-stories": {
+      "ok": true,
+      "dry": false,
+      "result": [
+        {
+          "id": "18065127104807274"
+        }
+      ],
+      "at": "2026-12-30T23:54:16"
+    },
+    "fb-stories": {
+      "ok": true,
+      "dry": false,
+      "result": [
+        {
+          "success": true,
+          "post_id": "2639760939842845"
+        }
+      ],
+      "at": "2026-12-30T23:54:22"
+    }
+  },
   "first_comment": "",
   "original": {
     "ig-stories": {
@@ -71,5 +93,6 @@
     "provider": "r2",
     "at": "2026-12-24T15:58:26",
     "uploaded": 1
-  }
+  },
+  "results": {}
 }
