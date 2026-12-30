@@ -65,7 +65,27 @@
     ]
   },
   "qa": {},
-  "published": {},
+  "published": {
+    "ig-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "18110347787355598"
+      },
+      "at": "2026-12-30T14:45:09"
+    },
+    "fb-reel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "video_id": "2216227272339201",
+        "success": true,
+        "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+        "post_id": "122134876875509562"
+      },
+      "at": "2026-12-30T14:45:21"
+    }
+  },
   "first_comment": "",
   "original": {
     "ig-reel": {

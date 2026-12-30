@@ -91,7 +91,25 @@
     ]
   },
   "qa": {},
-  "published": {},
+  "published": {
+    "ig-carousel": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "18124463696074523"
+      },
+      "at": "2026-12-30T14:46:08"
+    },
+    "fb-photos": {
+      "ok": true,
+      "dry": false,
+      "result": {
+        "id": "1275461755659883_122134877367509562",
+        "post_supports_client_mutation_id": true
+      },
+      "at": "2026-12-30T14:46:23"
+    }
+  },
   "first_comment": "",
   "original": {
     "ig-carousel": {
