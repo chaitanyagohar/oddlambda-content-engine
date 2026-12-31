@@ -61,7 +61,29 @@
     ]
   },
   "qa": {},
-  "published": {},
+  "published": {
+    "ig-stories": {
+      "ok": true,
+      "dry": false,
+      "result": [
+        {
+          "id": "17919674883577058"
+        }
+      ],
+      "at": "2026-12-31T14:46:38"
+    },
+    "fb-stories": {
+      "ok": true,
+      "dry": false,
+      "result": [
+        {
+          "success": true,
+          "post_id": "4215295825440458"
+        }
+      ],
+      "at": "2026-12-31T14:46:44"
+    }
+  },
   "first_comment": "",
   "original": {
     "ig-stories": {

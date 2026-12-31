@@ -46,7 +46,14 @@
     ]
   },
   "qa": {},
-  "published": {},
+  "published": {
+    "li-video": {
+      "ok": false,
+      "error": "LinkedIn 401: {\"status\":401,\"serviceErrorCode\":65602,\"code\":\"EXPIRED_ACCESS_TOKEN\",\"message\":\"The token used in the request has expired\"}",
+      "attempts": 1,
+      "at": "2026-12-31T14:46:31"
+    }
+  },
   "first_comment": "",
   "original": {
     "li-video": {
