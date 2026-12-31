@@ -130,20 +130,34 @@
   },
   "results": {
     "ig-carousel": {
-      "reach": 4,
-      "likes": 3,
+      "reach": 7,
+      "likes": 4,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "reposts": 0,
-      "total_interactions": 3,
-      "views": 7,
+      "total_interactions": 4,
+      "views": 17,
       "follows": 0,
       "profile_visits": 0,
-      "at": "2026-12-30T23:55"
+      "at": "2027-01-01T00:06"
     }
   },
   "history": {
-    "ig-carousel": {}
+    "ig-carousel": {
+      "24h": {
+        "reach": 7,
+        "likes": 4,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "reposts": 0,
+        "total_interactions": 4,
+        "views": 17,
+        "follows": 0,
+        "profile_visits": 0,
+        "age_h": 33
+      }
+    }
   }
 }
