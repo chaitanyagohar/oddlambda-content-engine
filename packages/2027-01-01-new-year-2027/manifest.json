@@ -85,5 +85,23 @@
     "provider": "r2",
     "at": "2026-12-24T15:58:30",
     "uploaded": 1
+  },
+  "results": {
+    "ig-image": {
+      "reach": 7,
+      "likes": 3,
+      "comments": 0,
+      "shares": 0,
+      "saved": 0,
+      "reposts": 0,
+      "total_interactions": 3,
+      "views": 16,
+      "follows": 0,
+      "profile_visits": 0,
+      "at": "2027-01-02T00:20"
+    }
+  },
+  "history": {
+    "ig-image": {}
   }
 }
