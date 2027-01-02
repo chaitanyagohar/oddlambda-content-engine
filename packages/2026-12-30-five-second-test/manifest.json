@@ -140,7 +140,7 @@
       "views": 19,
       "follows": 0,
       "profile_visits": 0,
-      "at": "2027-01-02T00:20"
+      "at": "2027-01-02T22:51"
     }
   },
   "history": {
@@ -157,6 +157,19 @@
         "follows": 0,
         "profile_visits": 0,
         "age_h": 33
+      },
+      "3d": {
+        "reach": 7,
+        "likes": 4,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "reposts": 0,
+        "total_interactions": 4,
+        "views": 19,
+        "follows": 0,
+        "profile_visits": 0,
+        "age_h": 80
       }
     }
   }

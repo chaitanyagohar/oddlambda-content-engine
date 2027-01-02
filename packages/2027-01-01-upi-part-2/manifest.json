@@ -103,5 +103,30 @@
     "provider": "r2",
     "at": "2026-12-24T15:22:47",
     "uploaded": 2
+  },
+  "results": {
+    "ig-reel": {
+      "reach": 1169,
+      "views": 1305,
+      "likes": 19,
+      "comments": 0,
+      "shares": 0,
+      "saved": 1,
+      "reposts": 0,
+      "total_interactions": 20,
+      "ig_reels_avg_watch_time": 13095,
+      "reels_skip_rate": 40.2,
+      "at": "2027-01-02T22:51"
+    },
+    "fb-reel": {
+      "post_video_avg_time_watched": 0,
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 0,
+      "at": "2027-01-02T22:51"
+    }
+  },
+  "history": {
+    "ig-reel": {},
+    "fb-reel": {}
   }
 }

@@ -88,20 +88,34 @@
   },
   "results": {
     "ig-image": {
-      "reach": 7,
+      "reach": 8,
       "likes": 3,
       "comments": 0,
       "shares": 0,
       "saved": 0,
       "reposts": 0,
       "total_interactions": 3,
-      "views": 16,
+      "views": 17,
       "follows": 0,
       "profile_visits": 0,
-      "at": "2027-01-02T00:20"
+      "at": "2027-01-02T22:51"
     }
   },
   "history": {
-    "ig-image": {}
+    "ig-image": {
+      "24h": {
+        "reach": 8,
+        "likes": 3,
+        "comments": 0,
+        "shares": 0,
+        "saved": 0,
+        "reposts": 0,
+        "total_interactions": 3,
+        "views": 17,
+        "follows": 0,
+        "profile_visits": 0,
+        "age_h": 32
+      }
+    }
   }
 }

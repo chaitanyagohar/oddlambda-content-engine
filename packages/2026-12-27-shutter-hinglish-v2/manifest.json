@@ -99,22 +99,22 @@
   "results": {
     "ig-reel": {
       "reach": 1297,
-      "views": 1473,
+      "views": 1474,
       "likes": 22,
       "comments": 2,
       "shares": 1,
       "saved": 1,
       "reposts": 0,
       "total_interactions": 26,
-      "ig_reels_avg_watch_time": 17746,
-      "reels_skip_rate": 22,
-      "at": "2027-01-02T00:20"
+      "ig_reels_avg_watch_time": 17745,
+      "reels_skip_rate": 22.1,
+      "at": "2027-01-02T22:51"
     },
     "fb-reel": {
       "post_video_avg_time_watched": 1060,
       "post_video_social_actions": {},
       "blue_reels_play_count": 2,
-      "at": "2027-01-02T00:20"
+      "at": "2027-01-02T22:51"
     }
   },
   "history": {
